@@ -437,7 +437,7 @@ adverb to what it would usually do:
     LOOK Re-describe the current location
     LOOK UP [adjective] &lt;;noun\&gt; IN [adjective] &lt;noun&gt;; look something up in an index for example
   </help>
-  <adverbs **defaultHandler**="LookHandler">
+  <adverbs defaultHandler="LookHandler">
     <adverb adverbs="UP" handler="DoTaskHandler">
   </adverbs>
 </verb>
@@ -2605,26 +2605,29 @@ to specify the verb part in the trigger action, e.g. the following
 trigger specifies LOOK as a supported verb but it is only the LOOK UP
 adverb enhanced form that is actually supported:
 
-\<trigger action="COMPARE\|MATCH\|LOOK" actionObject="FILE\|FOLDER"
-targetObject="CARD\|INDEX" targetObjectAdjective="REFERENCE"
-roomId="546"/\>\
-
+```xml
+<trigger 
+  action="COMPARE|MATCH|LOOK" 
+  actionObject="FILE|FOLDER" 
+  targetObject="CARD|INDEX" 
+  targetObjectAdjective="REFERENCE"
+roomId="546"/>
+```
 \
 Here’s the verb definition in game.xml:
 
-\<verb synonyms="LOOK" implementation="**AdverbHandler**"
-acceptedPrepositions="IN"\>
-\<help\>\
-LOOK: Re-describe the current location or\
-LOOK UP \[adjective\] \<noun\> IN \[adjective\] \<noun\>; do a
-comparison of one object with another, look something up in an index,
-etc\
-\</help\>
-
-\<adverbs defaultHandler="LookHandler"\>\
-\<adverb adverbs="UP" handler="DoTaskHandler"/\>\
-\</adverbs\>\
-\</verb\>\
+```xml
+<verb synonyms="LOOK" implementation="AdverbHandler" acceptedPrepositions="IN">
+  <help>
+LOOK: Re-describe the current location or 
+LOOK UP [adjective] <noun> IN [adjective] <noun>; do a comparison of one object with another, look something up in an index,
+etc
+  </help>
+  <adverbs defaultHandler="LookHandler">
+    <adverb adverbs="UP" handler="DoTaskHandler"/>
+  </adverbs>
+</verb>
+```
 \
 The main handler is **AdverbHandler** which acts to delegate processing
 to a matching subsystem. The **defaultHandler** specified in the
@@ -2656,10 +2659,11 @@ and mapping the dark room renderer to that tag.
 
 game.xml again provides the definitions for the renderers.
 
-\<renderers package="org.happysoft.games.renderers"\>\
-\<renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/\>\
-\</renderers\>\
-
+```xml
+<renderers package="org.happysoft.games.renderers">
+  <renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/>
+</renderers>
+```
 \
 The DarkRoomRenderer and the default renderer are the only renderers
 available at the moment.
@@ -2695,7 +2699,7 @@ This is where specific types of NPC behaviour can defined
 ## <span id="anchor-47"></span>Trade
 
 Trade is conducted through three main verbs, BUY, SELL and
-EXCHANGE\|SWAP.
+EXCHANGE|SWAP.
 
 These verbs take the form:
 
@@ -2708,6 +2712,8 @@ offer.
 
 ## <span id="anchor-48"></span>Combat
 
+Combat configuration
+
 ## <span id="anchor-49"></span>Patrols
 
 NPCs may patrol back and forth along specific routes. If they encounter
@@ -2718,19 +2724,21 @@ interaction is finished.
 Within the \<npc\>\<configuration\> tag you need to add the \<patrol\>
 tag to define a patrol.
 
-\<configuration\>\
-\<patrol\>\
-\<rooms\>1\|2\|3\|2\</rooms\>\
-\<states\>20\</states\>\
-\</patrol\>\
-\<proximityHints\>\
-You notice the sweep of a flashlight :1; the night guard is near! |\
-You hear footsteps :1; somebody is nearby! |\
-You hear the jangle of keys :1; the night guard is nearby!
-\</proximityHints\>\
-\</configuration\>\
+```xml
+<configuration>
+  <patrol> 
+    <rooms\>1|2|3|2</rooms>
+    <states>20</states>
+  </patrol>
+  <proximityHints>
+    You notice the sweep of a flashlight :1; the night guard is near! |
+    You hear footsteps :1; somebody is nearby! |
+    You hear the jangle of keys :1; the night guard is nearby!
+  </proximityHints>
+</configuration>
+```
 
-The \<rooms \> tag simply defines a list of rooms to proceed through,
+The \<rooms\> tag simply defines a list of rooms to proceed through,
 one per turn or on player timeout if they don’t make a move. The cycle
 is round-robin so once the end is reached it starts again from the
 beginning, hence the route wil be 1 → 2 → 3 → 2 then back to 1 again.\
@@ -2765,51 +2773,46 @@ You hear footsteps to the NORTHEAST; somebody is nearby!
 Here’s an abridged version of the full games.xml definition file. The
 only thing missing is some verb definitions which you don’t really need
 all of.\
-There are currently eight sections in the mains \<**game**\> tag, six of
-which are required. Note the game tag has a **debug** attribute which if
+Note the game tag has a **debug** attribute which if
 set to true allows you to see extra output which may be useful while
 you’re developing a game.
 
-\<?xml version="1.0" encoding="UTF-8"?\>\
-\<game **debug**="false"\>\
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<game **debug**="false">
+  <welcome>*** Welcome to 1984: Eyes of the State****</welcome>
 
-\<welcome\>\*\*\*\* Welcome to 1984: Eyes of the State\*\*\*\*\</welcome\>
+  <player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000"\>
 
-\<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
-onDeathEvent="500000"/\>
+  <currency major="Dollars" minor="Cents" symbol="$" initialBalance="0"/>
 
-\<currency major="Dollars" minor="Cents" symbol="\$"
-initialBalance="0"/\>
+  <gameClock type="24" startTime="13:00"/>
 
-\<gameClock type="24" startTime="13:00"/\>
+  <renderers package="org.happysoft.games.renderers">
+    <renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/>
+  </renderers>
 
-\<renderers package="org.happysoft.games.renderers"\>\
-\<renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/\>\
-\</renderers\>\
-
-\<verbs defaultPackage="org.happysoft.games.action.handler"\>\
-\<verb
-synonyms="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN"
-handler="DirectionHandler" parameters="1.0"\>\
-\<help\>\
-Move from the current location in the direction specified
-\</help\>\
-\</verb\>\
-
-\<verb synonyms="LOOK" handler="AdverbHandler" acceptedPrepositions="IN"\>\
-\<help\>\
-LOOK; Re-describe the current location
-LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;;
-look something up in an index for example\
-\</help\>\
-\<adverbs defaultHandler="LookHandler"\>\
-\<adverb adverbs="UP" handler="DoTaskHandler"/\>\
-\</adverbs\>\
-\</verb\>\
-... All the other verbs ...\ 
-\</verbs\>\
-\</game\>\
-
+  <verbs defaultPackage="org.happysoft.games.action.handler">
+    <verb
+    synonyms="N|E|S|W|NE|NW|SE|SW|NORTH|SOUTH|EAST|WEST|NORTHEAST|NORTHWEST|SOUTHEAST|SOUTHWEST|U|D|UP|DOWN" handler="DirectionHandler" parameters="1.0">
+    <help>
+      Move from the current location in the direction specified
+    </help\>
+  </verb>
+  <verb synonyms="LOOK" handler="AdverbHandler" acceptedPrepositions="IN">
+    <help>
+      LOOK; Re-describe the current location
+      LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;;look something up in an index for example 
+    </help>
+    <adverbs defaultHandler="LookHandler">
+      <adverb adverbs="UP" handler="DoTaskHandler"/>
+    </adverbs\>
+  </verb>
+  ... All the other verbs ...  
+ </verbs>
+</game>
+```
+\
 We now describe each of the elements that are valid in the game.xml
 file. There are two further element blocks that aren’t used but are
 valid which are \<properties\> and \<counts\>. These are usefult for
@@ -2824,8 +2827,9 @@ see at the beginning of the game.
 
 Defines the initial player conditions.
 
-\<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
-onDeathEvent="500000"/\>
+```xml
+<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000"/>
+```
 
 inventory – pipe | separated list of items the player is initially
 carrying.\
@@ -2840,14 +2844,15 @@ onDeathEvent – should the player die in battle this event is fired.
 
 Definition of the currency for your world.
 
-\<currency major="Dollars" minor="Cents" symbol="\$"
-initialBalance="0"/\>
+```xml
+<currency major="Dollars" minor="Cents" symbol="$" initialBalance="0"/>
+```
 
 major – the main unit\
 minor – the minor unit\
 symbol – currency symbol, being a text adventure this is pretty well
 restricted to usual printable characters but UTF-8 should be OK to use.\
-InitialBalance – the players starting wallet. Fractions are supported.
+InitialBalance – the players starting wallet. Deimals are supported but only two decimal places will be shown. 
 
 <span id="anchor-56"></span>\<gameClock/\>
 
@@ -2861,8 +2866,9 @@ Otherwise hours run from 0 to hours-1.
 Hours always have 60 minutes. I should make this configurable but I
 haven’t got around to it yet.\
 Negative hours don’t mean anything.
-
-\<gameClock type="24" startTime="13:00"/\>
+```xml
+<gameClock type="24" startTime="13:00"/\>
+```
 \
 type – type of clock to use\
 startTime – the time at the beginning of the game.
@@ -2879,10 +2885,11 @@ The renderers as discussed in the main text.
 
 A block level element defining any number of \<property /\>
 sub-elements, e.g.
-
-\<properties\>\
-\<property key=”homeDeskUnlocked” value=”true”/\>\
-\</properties\>\
+```xml 
+<properties>
+  <property key=”homeDeskUnlocked” value=”true”/>
+</properties>
+```
 \
 This can be used to pre-set some game states. Mainly useful for testing
 but you can use it to set any game state if you so need to.
@@ -2891,9 +2898,11 @@ but you can use it to set any game state if you so need to.
 
 Like properties but for game counters. It can contain any number of
 \<count\> sub-elements, e.g.
-\<counts\>
-\<count key=”thoughtPoliceSuspicion” count=”90”/\>
-\</counts\>
+```xml
+<counts>
+  <count key=”thoughtPoliceSuspicion” count=”90”/>
+</counts>
+```
 \
 Again, certainly useful for testing but can be used to set any counts
 you use in advance.
