@@ -967,35 +967,32 @@ You can see: THE PLUNGER\
 tags="home"\>\
 \<description\>\
 There is a sofa, a desk and the ubiquitous telescreen. The flat on the
-whole is dilapidated but not dirty or untidy.
-\</description\>\
-\<exits\>\
-\<exit room="2" direction="S"/\>\
-\<exit room="3" direction="N"/\>\
-\</exits\>\
-\<roomItems\>\
-\<roomItem id="2"/\>\
-\<roomItem id="5"/\>\
-\</roomItems\>\
-\</room\>
-
-\<room id="2" name="the kitchen in your flat." youPrefix="in"
-tags="home"\>
-
-\<description\>
-
-The telescreen is blaring brassy music loudly.
-
+whole is dilapidated but not dirty or untidy.\
+</description\>\
+<exits\>\
+<exit room="2" direction="S"/\>\
+<exit room="3" direction="N"/\>\
+</exits\>\
+<roomItems\>\
+<roomItem id="2"/\>\
+<roomItem id="5"/\>\
+</roomItems\>\
+</room\>\
+<room id="2" name="the kitchen in your flat." youPrefix="in"
+tags="home"\>\
+<description\>\
+The telescreen is blaring brassy music loudly.\
+\
 Through the window to the South you can see the four Ministries rising
 far above all other structures in the city. Huge gleaming white
-pyramidal structures, a stark contrast to the grey Airstrip One skyline.
-
+pyramidal structures, a stark contrast to the grey Airstrip One skyline.\
+\
 The Party slogans, in black lettering large enough to read even at this
-distance, are picked out on the Ministry of Truth:
-
-WAR IS PEACE.
-FREEDOM IS SLAVERY.
-IGNORANCE IS STRENGTH.
+distance, are picked out on the Ministry of Truth:\
+\
+WAR IS PEACE.\
+FREEDOM IS SLAVERY.\
+IGNORANCE IS STRENGTH.\
 \</description\>\
 \<exits\>\
 \<exit room="1" direction="N"/\>\
@@ -1104,37 +1101,23 @@ and the checkGameState condition ensures that once it has happened it
 doesn’t happen again.
 
 \<event id="600" name="Mrs Parsons children fire catapult at you"
-roomIds="6\|7"\>
-
-\<conditions\>
-
-\<condition type=”chance” occurs=”1” probabilitySpace=”5”/\>
-
+roomIds="6\|7"\>\
+\<conditions\>\
+\<condition type=”chance” occurs=”1” probabilitySpace=”5”/\>\
 \<condition type="checkGameState" key="hasCatapultBeenFired"
-invert=”true”/\>
-
+invert=”true”/\>\
 \</conditions\>
-
 \<onSuccess\>
-
 \<consequence type="message"\>
-
 There's a sudden stinging blow on the back of your neck.
-
 You spin round just in time to see one of Mrs Parsons children pocketing
 a catapult.
-
 "Goldstein!" he yells as Mrs Parsons drags him away to a bedroom.
-
-\</consequence\>
-
+\</consequence\>\
 \<consequence type="setGameState" key="hasCatapultBeenFired"
-value="true"/\>
-
-\</onSuccess\>
-
-\</event\>
-
+value="true"/\>\
+\</onSuccess\>\
+\</event\>\
 \
 So we see there are two conditions, one is the chance, just 1 in 5 and
 the flag is not set. Only if **both** conditions pass will the
@@ -1171,7 +1154,7 @@ Here’s a list of all conditions you can currently use:
 - roll a dice</td>
 <td><blockquote>
 <p><strong>type</strong>="chance"<br />
-<strong>probabilitySpace</strong> = total number of outcomes<br />
+<strong>probabilitySpace</strong> = total number of outcomes<br/>
 <strong>occurs = </strong>chance<br />
 e.g. for a 1 in 6 chance set:<br />
 <strong>occurs</strong>=“1” and <strong>probabilitySpace</strong>=
@@ -1208,7 +1191,7 @@ e.g. for a 1 in 6 chance set:<br />
 check for. Any match returns true. <strong>ItemId</strong> can be used
 for a single item.<br />
 If you need to check multiple items use multiple conditions.<br />
-<strong>tags</strong>=| separated list of item tags to check the players
+<strong>tags</strong>=\| separated list of item tags to check the players
 inventory for. It will return true if the player is carrying at least
 one item with at least one matching tag. </p>
 <p>Both <strong>itemIds</strong> and <strong>tags</strong> attributes
@@ -1316,7 +1299,7 @@ This doesn’t include carried items.</p>
 <td><blockquote>
 <p><strong>type</strong>=”checkRoomHasItem”<br />
 <strong>roomId</strong> = the id of the room to check<br />
-<strong>itemId</strong> or <strong>itemIds</strong> = | separated list
+<strong>itemId</strong> or <strong>itemIds</strong> = \| separated list
 of items to check, any one match will make the condition pass. </p>
 </blockquote></td>
 </tr>
@@ -1440,7 +1423,7 @@ N, E, S, W, etc.</p>
 an NPC.</td>
 <td><blockquote>
 <p><strong>type</strong>=”addItemsToInventory”<br />
-<strong>itemIds</strong>: pipe separated list of ids of the new
+<strong>itemIds</strong>: \| pipe separated list of ids of the new
 items<br />
 <strong>npcId</strong>: (optional) the NPC to add the items to, if not
 present thn they go to the player. </p>
@@ -1453,9 +1436,9 @@ present thn they go to the player. </p>
 NPC.</p></td>
 <td><blockquote>
 <p><strong>type</strong>=”removeItemsFromInventory”<br />
-<strong>itemIds</strong>: pipe separated list of ids of the items to
+<strong>itemIds</strong>: \| pipe separated list of ids of the items to
 remove</p>
-<p><strong>tags</strong>: | pipe separated list of tags. Remove all
+<p><strong>tags</strong>: \| pipe separated list of tags. Remove all
 items with any of the tags specified.<br />
 <strong>toRoom</strong>: (optional) by default items removed do not
 reappear anywhere but if a <strong>toRoom</strong> room id is specified
@@ -1472,7 +1455,7 @@ room.<br />
 By default the player but you can specify an NPC. </td>
 <td><blockquote>
 <p><strong>type</strong>=”dropItems”<br />
-<strong>itemIds</strong>: pipe separated list of IDs of the items to
+<strong>itemIds</strong>: \| pipe separated list of IDs of the items to
 drop.<br />
 When dropped the items appear in the current room.<br />
 This is different from using <strong>removeItemsFromInventory</strong>
@@ -1490,7 +1473,7 @@ from. If not present it will assume the player. </p>
 </blockquote></td>
 <td><blockquote>
 <p><strong>type</strong>=”addItemsToRoom”<br />
-<strong>itemIds</strong>: pipe separated list of items IDs to add. All
+<strong>itemIds</strong>: \| pipe separated list of items IDs to add. All
 items are added.<br />
 <strong>roomId</strong>: optional, if not present the current room is
 assumed</p>
@@ -1501,7 +1484,7 @@ assumed</p>
 <td>Remove items from a room.</td>
 <td><blockquote>
 <p><strong>type</strong>=”removeRoomItems”<br />
-<strong>itemIds</strong>: pipe separated list of items IDs to
+<strong>itemIds</strong>: \| pipe separated list of items IDs to
 remove<br />
 <strong>roomId</strong>: optional, if not present the current room is
 assumed</p>
@@ -1513,7 +1496,7 @@ assumed</p>
 <td><blockquote>
 <p><strong>type</strong>=”addItemTags”<br />
 <strong>itemId</strong>: singular – the item to tag.<br />
-<strong>tags</strong>: pipe separated list of tags to add</p>
+<strong>tags</strong>: \| pipe separated list of tags to add</p>
 </blockquote></td>
 </tr>
 <tr>
@@ -1534,7 +1517,7 @@ assumed</p>
 <p><strong>type</strong>=”addRoomTags”<br />
 <strong>roomId</strong>: the room to tag (only one room can be
 specified)<br />
-<strong>tags</strong>: pipe separated list of tags to add</p>
+<strong>tags</strong>: \| pipe separated list of tags to add</p>
 </blockquote></td>
 </tr>
 <tr>
@@ -1544,7 +1527,7 @@ specified)<br />
 <p><strong>type</strong>=”removeIRoomTags”<br />
 <strong>roomId</strong>: the room to tag (only one room can be
 specified)<br />
-<strong>tags</strong>: pipe separated list of tags to add</p>
+<strong>tags</strong>: \| pipe separated list of tags to add</p>
 </blockquote></td>
 </tr>
 <tr>
@@ -1601,7 +1584,7 @@ Output a message</td>
 <td><blockquote>
 <p><strong>type</strong>=”message”<br />
 The message itself is the CDATA in the tag rather than given as an
-attribute. Multiple messages can be specified separated by | pipe
+attribute. Multiple messages can be specified separated by \| pipe
 characters.<br />
 If there’s more than one a random message is chosen.<a href="#fn2"
 class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
@@ -1883,22 +1866,22 @@ the section on NPCs and combat for a full description. </p>
 role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p> This is required only if it it’s intended for the items
+<li id="fn1">
+<p> This is required only if it’s intended for the items
 to be pulled apart again. A “REMOVE BATTERIES FROM TORCH” task will not
 work without this.<a href="#fnref1" class="footnote-back"
-role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><blockquote>
+role="doc-backlink">↩︎ </a></p></li>
+<li id="fn2">
 <p> - When using pipe separated messages some can be empty so you don’t
 have to have a message appear after every turn. To set this up you just
 need empty pipes like so: ‘message1 | message2| | | | |‘ but you must
 keep a space between them otherwise they won’t be used. So in this
 example 4 times out of 6 there will be no message and 1/3 of the time
 you’ll see either message1 or message2. </p>
-</blockquote>
-<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></li>
+<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎ </a></li>
 <li id="fn3"><p> - A little care should be taken using the runNpcState
 or setNpcState consequences in an event. </p>
-<blockquote>
+<br/>
 <p>You should probably <strong>NOT</strong> make an NPC jump to a state
 that attempts to interpret a player response as any player action
 response is unlikely to still be valid in the context of an event or
@@ -1910,8 +1893,8 @@ fine, and in fact expected.</p>
 <p>Also bear in mind this can be used on any NPC anywhere in your world,
 if the new state has any text output it will be shown even if the NPC is
 not present in the players location! </p>
-</blockquote>
 <a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></li>
+</br>
 </ol>
 </section>
 
@@ -1919,42 +1902,26 @@ not present in the players location! </p>
 
 Here’s an example of an event that makes use of a **gateway** condition:
 
-\<event id="100002" name="No telescreen" type="UNIVERSAL"\>
-
-\<conditions\>
-
+\<event id="100002" name="No telescreen" type="UNIVERSAL"\>\
+\<conditions\>\
 \<condition type="checkRoomHasTag"
-tags="no-curfew\|telescreen-hidden"/\>
-
-\<condition type="checkRoomHasTag" tags="dark" invert="true"/\>
-
-\</conditions\>
-
-\<onSuccess\>
-
+tags="no-curfew\|telescreen-hidden"/\>\
+\<condition type="checkRoomHasTag" tags="dark" invert="true"/\>\
+\</conditions\>\
+\<onSuccess\>\
 \<consequence type="message"\>You note that there's no telescreen
-here.\</consequence\>
-
-\</onSuccess\>
-
-\<onFailed\>
-
-\<gateway\>
-
+here.\</consequence\>\
+\</onSuccess\>\
+\<onFailed\>\
+\<gateway\>\
 \<condition type="checkRoomHasTag"
-tags="no-curfew\|telescreen-hidden"/\>
-
-\<condition type="checkRoomHasTag" tags="dark"/\>
-
-\<condition type="checkCarrying" tags="light-source-active"/\>
-
-\</gateway\>
-
+tags="no-curfew\|telescreen-hidden"/\>\
+\<condition type="checkRoomHasTag" tags="dark"/\>\
+\<condition type="checkCarrying" tags="light-source-active"/\>\
+\</gateway\>\
 \<consequence type="message"\>You note that there's no telescreen
-here.\</consequence\>
-
-\</onFailed\>
-
+here.\</consequence\>\
+\</onFailed\>\
 \</event\>
 
 So the upshot of this event is either:\
@@ -2036,43 +2003,18 @@ Here’s a simple task, let’s OPEN the caretakers’ desk (the room with id
 = 13 is where the Caretaker NPC is and more importantly for this task
 where the DESK object has been added.
 
-\<task id="13000" name="Open Caretakers Desk"\>
-
-\<trigger
-
-> action="OPEN"
->
-> actionObject="DESK"
->
-> actionAdjective="CARETAKERS"
->
-> roomId="13"/\>
-
-\<conditions\>
-
-\<condition type="checkGameState" key="isCaretakersDeskOpen"
-value="true"\>It's already open.\</condition\>
-
-\<condition type="checkDistracted" npcId="13"\>
-
-The Caretaker barks at you, "Don't touch that!"
-
-\</condition\>
-
+\<task id="13000" name="Open Caretakers Desk"\>\
+\<trigger action="OPEN" actionObject="DESK" actionAdjective="CARETAKERS" roomId="13"/\>\
+\<conditions\>\
+\<condition type="checkGameState" key="isCaretakersDeskOpen" value="true"\>It's already open.\</condition\>\
+\<condition type="checkDistracted" npcId="13"\>The Caretaker barks at you, "Don't touch that!"\</condition\>\
 \</conditions\>
-
 \<onSuccess\>\
-\<consequence type="setGameState" key="isCaretakersDeskOpen"
-value="true"/\>\
-\<consequence type="message"\>\
-You open the desk drawer.\</consequence\>
-
-\<consequence type="addItemToRoom" itemId="13"/\>
-
-\<consequence type="removeItemFromRoom" itemId="12"/\>
-
-\</onSuccess\>
-
+\<consequence type="setGameState" key="isCaretakersDeskOpen" value="true"/\>\
+\<consequence type="message"\>You open the desk drawer.</consequence\>\
+\<consequence type="addItemToRoom" itemId="13"/\>\
+\<consequence type="removeItemFromRoom" itemId="12"/\>\
+\</onSuccess\>\
 \</task\>\
 
 The trigger specifies the **action** attribute which is the verb the
@@ -2098,11 +2040,7 @@ All game state flags are global and start off with value **false
 The condition checks the value of the flag so say we’re faced with the
 puzzle of trying to unlock the service door, you could use:
 
-\<condition type="checkGameState" key="isServiceDoorLocked"\>
-
-The door is locked.
-
-\</condition\>\
+\<condition type="checkGameState" key="isServiceDoorLocked"\>The door is locked.\</condition\>\
 
 So that reads easily enough but there’s a couple of pitfalls here:\
 1) The message is only printed if the condition fails so either the key
@@ -2115,11 +2053,7 @@ isServiceDoorLocked.
 
 So actually you really need:
 
-\<condition type="checkGameState" key="isServiceDoorUnlocked"\>
-
-The door is locked.
-
-\</condition\>
+\<condition type="checkGameState" key="isServiceDoorUnlocked"\>The door is locked.\</condition\>\
 
 I could suggest a few simple rules of play:\
 \
@@ -2145,7 +2079,8 @@ invert="true"\>The door is locked.\</condition\>
 \
 So that’s another option. Use whichever you’re comfortable with. I tend
 to use invert and keep things in the positive.\
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+
+<hr/>
 
 So going back to the discussion of the above task, the conditions block
 checks that the desk isn’t already open (**isCaretakersDeskOpen** flag)
@@ -2171,39 +2106,27 @@ Here’s a task that requires you to specify both action and target
 objects, let’s throw a rock at the lamp by the bandstand and smash the
 glass thus distracting the guards:
 
-\<task id="10400" name="Distract patrols with rock"\>
-
-\<trigger action="THROW" actionObject="ROCK\|STONE"
-actionAdjective="LOOSE" targetObject="LAMP\|LANTERN\|LAMPPOST"
-roomId="104" useTarget="true"/\>
-
-\<conditions\>
-
+\<task id="10400" name="Distract patrols with rock"\>\
+\<trigger action="THROW" actionObject="ROCK\|STONE" actionAdjective="LOOSE" targetObject="LAMP\|LANTERN\|LAMPPOST"
+roomId="104" useTarget="true"/\>\
+\<conditions\>\
 \<condition type="carrying" itemId="101"\>You need something to throw at
-the lamp.\</condition\>
-
+the lamp.\</condition\>\
 \<condition type="roomHasItem" itemId="102"\>The glass is already
-broken.\</condition\>
-
-\</conditions\>
-
-\<onSuccess\>
-
-\<consequence type="message"\>
-
+broken.\</condition\>\
+\</conditions\>\
+\<onSuccess\>\
+\<consequence type="message"\>\
 You hurl the rock at the lantern and the glass shatters loudly, echoing
 across the park.
-
 The patrols shout and rush toward the noise, leaving the southern path
 clear.
-
-\</consequence\>
-
+\</consequence\>\
+\
 ...More consequences...
-
-\</onSuccess\>
-
-\</task\>
+\
+\</onSuccess\>\
+\</task\>\
 
 Any synonyms defined for lamp are all understood in place of the
 canonical noun. You can also define these synonyms in the synonyms.xml
@@ -2230,26 +2153,16 @@ the names should be the official NPC name as defined in an npc_xxx.xml
 file. Others can be shortened versions, anything natural that the player
 may type instead of spelling out the full name.
 
-\<task id="11000" name="Show flyer to prole"\>
-
-\<trigger action="SHOW" actionObject="LEAFLET" npcId="11000"/\>
-
-\<conditions\>
-
-\<condition type="carrying" itemId="412"\>
-
-> The prole tuts and says, "Don't waste my time, comrade."
->
-> \</condition\>
-
-\</conditions\>
-
-\<onSuccess\>
-
-\<consequence type="message"\>The prole says, "OK, wait a minute."/\>
-
-\<consequence type="message"\>
-
+\<task id="11000" name="Show flyer to prole"\>\
+\<trigger action="SHOW" actionObject="LEAFLET" npcId="11000"/\>\
+\<conditions\>\
+\<condition type="carrying" itemId="412"\>\
+The prole tuts and says, "Don't waste my time, comrade."
+\</condition\>\
+\</conditions\>\
+\<onSuccess\>\
+\<consequence type="message"\>The prole says, "OK, wait a minute."/\>\
+\<consequence type="message"\>\
 You watch as he leaves by an alley beside the National Gallery North
 towards Charing Cross Road.
 
@@ -2259,24 +2172,15 @@ There's a tap on your shoulder and your blood runs cold, not the Thought
 Police already?
 
 But a gaunt man with sharp eyes steps forward, "I'm Silas."
-
-\</consequence\>
-
-\<consequence type="runNpcState" npcId="110" newState="8"/\>
-
+\</consequence\>\
+\<consequence type="runNpcState" npcId="110" newState="8"/\>\
 \<!-- Bring Silas out of limbo and trigger his first state --\>
-
-\<consequence type="moveNpc" npcId="111" roomId="110"/\>
-
-\<consequence type="moveNpc" npcId="110" roomId="999"/\>
-
-\<consequence type="runNpcState" npcId="111" newState="0"/\>
-
-\<consequence type="timeCost" timeCost="10"/\>
-
-\</onSuccess\>
-
-\</task\>
+\<consequence type="moveNpc" npcId="111" roomId="110"/\>\
+\<consequence type="moveNpc" npcId="110" roomId="999"/\>\
+\<consequence type="runNpcState" npcId="111" newState="0"/\>\
+\<consequence type="timeCost" timeCost="10"/\>\
+\</onSuccess\>\
+\</task\>\
 
 The trigger for this task translates to the player typing SHOW LEAFLET
 TO \[PROLE\|LOITERING PROLE\|PROLE LOITERER\]
@@ -2287,34 +2191,23 @@ for the player to be able to trigger it.
 Here’s a task where you say a password in a location to open up a new
 location:
 
-\<task id="32600" name="Say Harry sent me"\>
-
-\<trigger action="SAY" quote="HARRY SENT ME" roomId="326"/\>
-
-\<conditions\>
-
-\<condition type="checkGameState" key="passwordHarrySet" value="true"\>\
-Maybe a drink first? Check out the Victory Arms pub.\
-\</condition\>
-
-\</conditions\>
-
-\<onSuccess\>
-
+\<task id="32600" name="Say Harry sent me"\>\
+\<trigger action="SAY" quote="HARRY SENT ME" roomId="326"/\>\
+\<conditions\>\
+\<condition type="checkGameState" key="passwordHarrySet" value="true"\>Maybe a drink first? Check out the Victory Arms pub.</condition\>\
+\</conditions\>\
+\<onSuccess\>\
 \<consequence type="message"\>
-
 Someone looks over the top of the gate and eyes your blue overalls
 suspiciously.
 
 He disappears for a minute or two but then returns and the gate is
-unlocked.\</consequence\>
-
-\<consequence type="addExit" roomId="326" direction="NE" toRoom="355"
-timeCost="2"/\>
-
-\</onSuccess\>
-
-\</task\>
+unlocked.\
+</consequence\>\
+<consequence type="addExit" roomId="326" direction="NE" toRoom="355"
+timeCost="2"/\>\
+</onSuccess\>\
+</task\>\
 
 Quoted text must match exactly and is in quotes when the player types it
 – SAY “HARRY SENT ME” so it must be clear what to type.
@@ -2331,17 +2224,15 @@ checkAdjective condition in the \<conditions\> block of the trigger.
 This also has the advantage of being able to provide specific feedback
 to the player if the adjective they typed doesn’t match:
 
-\<condition type=”checkAdjective” adjective=”BLUE”\>
-
+<condition type=”checkAdjective” adjective=”BLUE”\>
 You’ve cut the wrong wire! A countdown timer starts...
-
-\</condition\>
+</condition\>\
 
 # <span id="anchor-40"></span>Non-Player Characters (NPCs)
 
 NPCs can of course also be split among multiple XML definition files:
 
-npc\_\*\*\*\*.xml\
+npc\_\*.xml\
 
 You can have as many NPCs as you like. Unless you're a masochist you'll
 probably want to keep all the definitions in separate files, just call
@@ -2350,33 +2241,22 @@ the file ‘npc\_\[character name\].xml’ and add it to the dev directory.
 Each NPC has an id, a name, some optional local properties and a set of
 states, the general structure is as follows (properties are optional):
 
-\<npcs\>
-
-\<npc id="40" name="Silas" altNames=”SILAS”\>
-
-\<configuration initialRoom="999" initialState="1"/\>
-
-\<properties\>
-
-\<property name="loop_exit" value="false"/\>
-
-\</properties\>
-
-\<state id="1" evaluateUnless="loop_exit"\>
-
-... various actions ...
-
-\</state\>
-
-...More states...
-
+<npcs\>\
+<npc id="40" name="Silas" altNames=”SILAS”\>\
+<configuration initialRoom="999" initialState="1"/\>\
+<properties\>\
+<property name="loop_exit" value="false"/\>\
+</properties\>\
+<state id="1" evaluateUnless="loop_exit"\>\
+... various actions ...\
+\</state\>\
+\
+\...More states...\
+\
 \<!-- idle state is empty --\>
-
-\<state id="7"/\>
-
-\</npc\>
-
-\</npcs\>
+<state id="7"/\>
+</npc\>\
+</npcs\>\
 
 Each state can be optionally evaluated using the evaluateUnless
 attribute, if the local property named is set to true the state will be
@@ -2409,7 +2289,7 @@ remain completely inert whilst in that state.
 
 Each action is defined as follows:
 
-\<action type=”xxx” parameters...\>(Optional message)\</action\>
+\<action type=”xxx” parameters...\>(Optional message)\</action\>\
 
 within a **\<state\>\</state\>** block.
 
@@ -2617,40 +2497,29 @@ I’ll cover these situations further in the relevant sections below.
 ## <span id="anchor-43"></span>The Classic ASK and TELL Verbs
 
 These are now easy to implement for your game.\
+You must first map ASK and/or TELL with their prepositions against the DoTaskHandler in game.xml
 All you need to implement these is a task against the either the ASK or
 TELL verb and the Npc you need to respond:
 
-\<task id="32600" name="ASK Gandalf about the Ring"\>
-
-\<trigger action="ASK" npcId="50000"/\>
-
-\<conditions\>
-
-\<condition type="checkNoun" nouns=”RING”/\>
-
-\</conditions\>
-
-\<onSuccess\>
-
-\<consequence type="runNpcState" npcId=”50000” nextState=”20”/\>
-
-\</onSuccess\>
-
-\</task\>
+<task id="32600" name="ASK Gandalf about the Ring"\>\
+<trigger action="ASK" npcId="50000"/\>\
+<conditions\>\
+<condition type="checkNoun" nouns=”RING”/\>\
+</conditions\>\
+<onSuccess\>\
+<consequence type="runNpcState" npcId=”50000” nextState=”20”/\>\
+</onSuccess\>\
+</task\>\
 
 Then the NPC state machine state 20 interprets what is asked:
 
-\<state id="20"\>\
-\<action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”\>\
-\</state\>
-
-\<state id=”21”\>
-
-\<action type=”message”\>Gandalf, urges you not to use it!\</sction\>
-
-\</state\>
-
-\<state id=”22”\>
+<state id="20"\>\
+<action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”\>\
+</state\>
+<state id=”21”\>
+<action type=”message”\>Gandalf, urges you not to use it!\</sction\>\
+</state\>\
+<state id=”22”\>\
 
 You can add checks for other nouns here and cascade through to support
 knowledge of as many items as you like.\
@@ -2669,7 +2538,7 @@ those items can be virtual so you can ask about a password or even ME.
 # <span id="anchor-44"></span>Verbs and Adverbs
 
 \
-Now we’ve discussed events we can discuss further one form of adverb
+Now we’ve discussed events we can discuss further one form of adverb, an
 augmented verb which allows an event to be fired.
 
 We talked about the verb SWITCH which can be used to switch on or off a
@@ -2686,12 +2555,10 @@ First of all here’s a reminder of the verb and adverb definition.
 itemTag="switchable"\>
 
 \<adverbs\>\
-\<adverb names=”ON\|OFF” handler=”ItemStateChangeHandler”/\>
-
-\</adverbs\>
-
+\<adverb names=”ON\|OFF” handler=”ItemStateChangeHandler”/\>\
+\</adverbs\>\
 \<help\>SWITCH ON\|OFF \[adjective\] noun\</help\>\
-\</verb\>
+\</verb\>\
 
 Recall the itemTag attribute that was declared. This is the missing link
 and bridge to the event system via the item declarations.\
@@ -2701,13 +2568,13 @@ checks the item for this tag and then fires the event defined in the
 onStateChanged attribute in the item.
 
 \<item id="20" name="TORCH" description="A battery powered waterproof
-torch." tags="switchable" onStateChanged="200100" /\>
+torch." tags="switchable" onStateChanged="200100" /\>\
 
 \
 \<item id="21" name="TORCH" description="A battery powered waterproof
 torch. It is switched on and emits a bright beam cutting easily through
 the dark." tags="switchable\|light-source-active"
-onStateChanged="200101"/\>
+onStateChanged="200101"/\>\
 
 Two versions of the torch exist, one for when it is switched off and one
 for when it is on. The event defined by the onStateChanged attribute
@@ -2716,43 +2583,26 @@ swaps the two.
 \<!-- event fired from item.onStateChanged – so the item must either be
 present in the room or is being carried --\>
 
-\<event id="200100" name="Switch on Torch" type="EVENT_TRIGGERED"\>
-
-\<conditions\>
-
-\<condition type="checkCarrying" itemIds="20"/\>
-
-\</conditions\>
-
-\<onSuccess\>
-
+\<event id="200100" name="Switch on Torch" type="EVENT_TRIGGERED"\>\
+\<conditions\>\
+\<condition type="checkCarrying" itemIds="20"/\>\
+\</conditions\>\
+\<onSuccess\>\
 \<consequence type="message"\>You switch on the torch.\
-\</consequence\>
-
-\<consequence type="removeItemsFromInventory" itemIds="20"/\>
-
-\<consequence type="addItemsToInventory" itemIds="21"/\>
-
-\<consequence type="describeRoom"/\>
-
-\</onSuccess\>
-
-\<!-- we know the item is in the room, just not being carried --\>
-
-\<onFailed\>
-
+\</consequence\>\
+\<consequence type="removeItemsFromInventory" itemIds="20"/\>\
+\<consequence type="addItemsToInventory" itemIds="21"/\>\
+\<consequence type="describeRoom"/\>\
+\</onSuccess\>\
+\<!-- we know the item is in the room, just not being carried --\>\
+\<onFailed\>\
 \<consequence type="message"\>You switch on the torch.\
-\</consequence\>
-
-\<consequence type="removeItemsFromRoom" itemIds="20"/\>
-
-\<consequence type="addItemsToRoom" itemIds="21"/\>
-
-\<consequence type="describeRoom"/\>
-
-\</onFailed\>
-
-\</event\>
+\</consequence\>\
+\<consequence type="removeItemsFromRoom" itemIds="20"/\>\
+\<consequence type="addItemsToRoom" itemIds="21"/\>\
+\<consequence type="describeRoom"/\>\
+\</onFailed\>\
+\</event\>\
 
 So the adverb enhanced verbs are a halfway between a Task (which is
 specific to a room or NPC) and the first level generic verbs which
@@ -2777,14 +2627,13 @@ adverb enhanced form that is actually supported:
 
 \<trigger action="COMPARE\|MATCH\|LOOK" actionObject="FILE\|FOLDER"
 targetObject="CARD\|INDEX" targetObjectAdjective="REFERENCE"
-roomId="546"/\>
+roomId="546"/\>\
 
 \
 Here’s the verb definition in game.xml:
 
 \<verb synonyms="LOOK" implementation="**AdverbHandler**"
 acceptedPrepositions="IN"\>
-
 \<help\>\
 LOOK: Re-describe the current location or\
 LOOK UP \[adjective\] \<noun\> IN \[adjective\] \<noun\>; do a
@@ -2792,14 +2641,10 @@ comparison of one object with another, look something up in an index,
 etc\
 \</help\>
 
-\<adverbs defaultHandler="LookHandler"\>
-
-\<adverb adverbs="UP" handler="DoTaskHandler"/\>
-
-\</adverbs\>
-
-\</verb\>
-
+\<adverbs defaultHandler="LookHandler"\>\
+\<adverb adverbs="UP" handler="DoTaskHandler"/\>\
+\</adverbs\>\
+\</verb\>\
 \
 The main handler is **AdverbHandler** which acts to delegate processing
 to a matching subsystem. The **defaultHandler** specified in the
@@ -2831,15 +2676,9 @@ and mapping the dark room renderer to that tag.
 
 game.xml again provides the definitions for the renderers.
 
-\<renderers package="org.happysoft.games.renderers"\>
-
-\<renderer type="DarkRoomRenderer"
-
-roomTag="dark"
-
-itemTagsNotPresent="light-source-active"/\>
-
-\</renderers\>
+\<renderers package="org.happysoft.games.renderers"\>\
+\<renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/\>\
+\</renderers\>\
 
 \
 The DarkRoomRenderer and the default renderer are the only renderers
@@ -2882,7 +2721,7 @@ These verbs take the form:
 
 BUY x FROM y,\
 SELL x TO y and\
-SWAP x FOR y.
+SWAP x FOR y.\
 
 You can also SHOW x TO y and if the NPC is a trader he will make you an
 offer.
@@ -2899,26 +2738,16 @@ interaction is finished.
 Within the \<npc\>\<configuration\> tag you need to add the \<patrol\>
 tag to define a patrol.
 
-\<configuration\>
-
-\<patrol\>
-
-\<rooms\>1\|2\|3\|2\</rooms\>
-
-\<states\>20\</states\>
-
-\</patrol\>
-
-\<proximityHints\>
-
+\<configuration\>\
+\<patrol\>\
+\<rooms\>1\|2\|3\|2\</rooms\>\
+\<states\>20\</states\>\
+\</patrol\>\
+\<proximityHints\>\
 You notice the sweep of a flashlight :1; the night guard is near! \|
-
 You hear footsteps :1; somebody is nearby! \|
-
 You hear the jangle of keys :1; the night guard is nearby!
-
 \</proximityHints\>
-
 \</configuration\>
 
 The \<rooms \> tag simply defines a list of rooms to proceed through,
@@ -2930,12 +2759,12 @@ STATE_MODE and its current or initial state will start execute.\
 The state machine should put the NPC back to its AUTONOMOUS mode using
 the setNpcStatus action when the encounter is finished.
 
+This does mean you may need to be careful when scripting, you could
+leave the NPC not motionless in a room somewhere.
+
 The \<states\> tag above defines a list of states to run at each stop on
 its route. This can check a room for items and pick things up or do
 whatever you need.
-
-This does mean you may need to be careful when scripting, you could
-leave the NPC not motionless in a room somewhere.
 
 ## <span id="anchor-50"></span>Proximity Hints
 
@@ -2973,12 +2802,12 @@ onDeathEvent="500000"/\>\
 \<currency major="Dollars" minor="Cents" symbol="\$"
 initialBalance="0"/\>\
 
-\<gameClock type="24" startTime="13:00"/\>
+\<gameClock type="24" startTime="13:00"/\>\
 
-\<renderers package="org.happysoft.games.renderers"\>
+\<renderers package="org.happysoft.games.renderers"\>\
 \<renderer type="DarkRoomRenderer" roomTag="dark"
 itemTagsNotPresent="light-source-active"/\>
-\</renderers\>
+\</renderers\>\
 
 \<verbs defaultPackage="org.happysoft.games.action.handler"\>
 \<verb
