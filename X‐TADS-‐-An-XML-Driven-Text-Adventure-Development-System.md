@@ -57,16 +57,14 @@ separated from the element name by a space hence why you can’t have a
 space in the element name, that would be interpreted as an attribute.
 For example:
 
-<p style="font-family:'Courier New'">
-<samp><kbd>&lt;room id=”1"&gt;</kbd></samp>
-</p>
+<kbd>&lt;room id=”1"&gt;</kbd>
 
 room is the element name and id is an attribute.
 
 There can be as many attributes as you like, e.g.
 
 <kbd>
-<room id=”1” name=”Living room” purpose=”relaxing”>
+&lt;room id=”1” name=”Living room” purpose=”relaxing”&gt;
 </kbd>
 
 Every element must be closed with a closing tag so \<room id=”1”\> is
