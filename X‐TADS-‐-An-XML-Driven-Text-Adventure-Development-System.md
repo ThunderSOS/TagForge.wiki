@@ -65,16 +65,16 @@ room is the element name and id is an attribute.
 
 There can be as many attributes as you like, e.g.
 
-<samp>
+<kbd>
 <room id=”1” name=”Living room” purpose=”relaxing”>
-</samp>
+</kbd>
 
 Every element must be closed with a closing tag so \<room id=”1”\> is
 closed with \</room\> or if there’s nothing else inside it (you can have
 elements within elements, see below) then you can use the shortcut slash
 at the end like this:
 
-\<room id=”1”/\>
+<kbd><room id=”1”/></kbd>
 
 An element can contain what is called character data or CDATA for short,
 this is just some text that lives between the open and close tag. For
