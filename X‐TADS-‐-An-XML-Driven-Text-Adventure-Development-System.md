@@ -57,13 +57,17 @@ separated from the element name by a space hence why you can’t have a
 space in the element name, that would be interpreted as an attribute.
 For example:
 
-<samp><room id=”1”\></samp>
+<p style="font-family:'Courier New'">
+<samp><room id=”1"></samp>
+</p>
 
 room is the element name and id is an attribute.
 
 There can be as many attributes as you like, e.g.
 
-\<room id=”1” name=”Living room” purpose=”relaxing”\>
+<samp>
+<room id=”1” name=”Living room” purpose=”relaxing”>
+</samp>
 
 Every element must be closed with a closing tag so \<room id=”1”\> is
 closed with \</room\> or if there’s nothing else inside it (you can have
