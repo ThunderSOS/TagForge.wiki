@@ -563,21 +563,21 @@ The room description that the lamp is in alludes to its existence and
 why you might want to use it in some way:
 
 ```xml
-<room id="104" name="a ruined bandstand." youPrefix="by"> <description>
-```
-
-The remains of a bandstand rise like broken teeth, its roof long
-collapsed. This part of the park feels quieter, as if it's been
+<room id="104" name="a ruined bandstand." youPrefix="by"> 
+  <description>
+    The remains of a bandstand rise like broken teeth, its roof long collapsed. This part of the park feels quieter, as if it's been
 forgotten.
 
-A lamppost stands next to the bandstand, paint peeling and it’s heavily
-rusted beneath. It's been many years since it was last lit.
+    A lamppost stands next to the bandstand, paint peeling and it’s heavily rusted beneath. 
+    It's been many years since it was last lit.
 
-A pane of cracked glass dangles precariously from the rusted lamp
-housing catching the light. It looks like a stiff breeze would blow it
-down.
+    A pane of cracked glass dangles precariously from the rusted lamp housing catching the light. 
+    It looks like a stiff breeze would blow it down.
 
-To the South lies Freedom Square but the route is blocked by patrols.
+    To the South lies Freedom Square but the route is blocked by patrols.
+  </description>
+</room>
+```
 
 The **hidden** attribute also has a second use in conjunction with
 virtual items explained below.
