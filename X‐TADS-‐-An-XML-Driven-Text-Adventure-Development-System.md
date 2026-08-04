@@ -641,22 +641,13 @@ for fixed is false).
 Some items are naturally used to store other items inside, obvious
 examples being a cupboard or the drawer of a desk.
 
-\<item id="6"
-
-name="THE OPEN DESK"
-
-description="The drawer is open."
-
-container="true"
-
-fixed="true"
-
-prefix="In the drawer of the desk is "\>
-
-\<contains itemId="7"/\>
-
-\<contains itemId="8"/\>
-
+\<item id="6" name="THE OPEN DESK"
+description="The drawer is open."\
+container="true"\
+fixed="true"\
+prefix="In the drawer of the desk is "\>\
+\<contains itemId="7"/\>\
+\<contains itemId="8"/\>\
 \</item\>
 
 This item is a container item, meaning other items can be placed inside
@@ -705,13 +696,11 @@ deliminator, e.g. tags=”stolen\|contraband”.
 ## <span id="anchor-18"></span>Holders
 
 Other items might require further items to work or to complete them,
-consider the torch and batteries scenario:\
+consider the torch and batteries scenario:
 
 \<item id="23" name="A TORCH" description="A battery powered waterproof
-torch. It requires batteries." price="4"\>
-
-\<accepts itemId="24" eventId="200102"/\>
-
+torch. It requires batteries." price="4"\>\
+\<accepts itemId="24" eventId="200102"/\>\
 \</item\>
 
 \<item id="24" article="SOME" name="SOME BATTERIES" description="Some
@@ -724,7 +713,7 @@ container or even allowing anything else to be put in it. So, you can’t
 PUT DIARY IN TORCH because TORCH is not a container.
 
 When the player types PUT BATTERIES IN TORCH, the engine runs event
-`200102`, as specified by the `<``accepts``>` element.
+`200102`, as specified by the `<**accepts**>` element.
 
 Events are covered in detail in the next chapter. For now, simply think
 of an event as a list of actions that the engine performs in response to
@@ -737,7 +726,7 @@ event. The event just defines a list of things that happen in response
 to this particular change.
 
 If the added item can later be removed again, the event must associate
-the two items using something called the `combineItems` consequence so
+the two items using something called the **combineItemsK** consequence so
 that we can check the batteries are actually in the torch before
 removing them. This is covered in more detail when we talk about the
 events.
@@ -776,18 +765,13 @@ Sub items are items that are part of something else. They’re used when
 something appears in a description so it ought to be examinable in and
 of its own right. For example, take the Telescreen item:
 
-\<item id="2" name="TELESCREEN" fixed="true" onTaken="200001"\>
-
-\<description\>
-
+\<item id="2" name="TELESCREEN" fixed="true" onTaken="200001"\>\
+\<description\>\
 It's playing brassy music. There's a slot on the side and a camera above
 the main screen.
-
 It is securely fixed to the wall.
-
-\</description\>
-
-\</item\>
+\</description\>\
+\</item\>\
 
 The telescreen description makes mention of a slot on the side and a
 camera so you ought to be able to look at these objects too.
@@ -798,29 +782,18 @@ camera so you ought to be able to look at these objects too.
 
 It's playing brassy music. There's a slot on the side and a camera above
 the main screen.
-
 It is securely fixed to the wall.
-
-\</description\>
-
-\<subItems\>
-
-\<subItem name="SLOT"\>
-
+\</description\>\
+\<subItems\>\
+\<subItem name="SLOT"\>\
 \<description\>It looks like something can be plugged into
-it.\</description\>
-
-\</subItem\>
-
-\<subItem name="CAMERA"\>
-
+it.\</description\>\
+\</subItem\>\
+\<subItem name="CAMERA"\>\
 \<description\>A tiny camera mounted above the screen. You feel
 self-conscious looking closely at it.\</description\>
-
-\</subItem\>
-
-\</subItems\>
-
+\</subItem\>\
+\</subItems\>\
 \</item\>
 
 Sub items are the same as normal items in most ways so they become part
@@ -863,24 +836,16 @@ out the item for its inactive version in the active items
 Imagine the torch from earlier, now it has batteries it can be switched
 on or off. So we define two versions of the torch:
 
-\<item id="20"
-
-name="TORCH" article="A"
-
-description="A battery powered waterproof torch."
-
-tags="activatable"
-
+\<item id="20"\
+name="TORCH" article="A"\
+description="A battery powered waterproof torch."\
+tags="activatable"\
 **onStateChanged**="200100"/\>\
 
-\<item id="21"
-
-name="TORCH" article="A"
-
-description="A battery powered waterproof torch. It is switched on."
-
-tags="activatable\|light-source-active"
-
+\<item id="21"\
+name="TORCH" article="A"\
+description="A battery powered waterproof torch. It is switched on."\
+tags="activatable\|light-source-active"\
 **onStateChanged**="200101"/\>
 
 Note the two different **onStateChanged** events, these events define
@@ -896,10 +861,8 @@ uses before it requires replenishing. If the item doesn’t have a limited
 number of uses set uses to -1.
 
 \<item id=”351” name=”FOOD RATIONS” article=”SOME”\>
-
 \<description\>A box of basic rations.\</description\>\
 \<consumable uses=”10” onEmpty=”There is nothing left.”/\>
-
 \</item\>
 
 An item may also be used as a weapon – this will be covered more fully
@@ -921,27 +884,24 @@ A one-liner definition. Nothing more nothing less.
 
 A few will be containers:
 
-\<item id="13" name="OPEN DESK" description="It is strewn with bits of
-discarded electronics and burned out circuit boards." container="true"
-fixed="true"
-
-prefix="In the drawer of the desk is "\>
-
-\<contains itemId="16"/\>
-
-\<contains itemId="22"/\>
-
-\</item\>
+\<item id="13" name="OPEN DESK" \
+description="It is strewn with bits of\
+discarded electronics and burned out circuit boards."\ 
+container="true"\
+fixed="true"\
+prefix="In the drawer of the desk is "\>\
+\<contains itemId="16"/\>\
+\<contains itemId="22"/\>\
+\</item\>\
 
 A few will accept other items:
 
 \<item id="23" name="TORCH" article="A" description="A battery powered
-waterproof torch. It requires batteries." price="4"
-tags="plural\|activatable" onStateChanged="200103"\>
-
-\<accepts itemId="24" eventId="200102"/\>
-
-\</item\>
+waterproof torch. It requires batteries."\
+price="4"\
+tags="plural\|activatable" onStateChanged="200103"\>\
+\<accepts itemId="24" eventId="200102"/\>\
+\</item\>\
 
 and so on.
 
@@ -952,29 +912,21 @@ This is about as complicated as it gets as this item is a weapon and
 consumable (limited number of uses):
 
 \<item id="409" name="ETCHING ACID" article="SOME" price="14"
-tags="dangerous"\>
-
-\<description\>
-
-A small jar of acid with a rubber stopper. It is very dangerous.
-
-\</description\>
-
-\<consumable uses="2" onEmpty="That was the last of the acid."/\>
-
-\<weapon damage="50"\>
-
+tags="dangerous"\>\
+&nbsp;\<description\>\
+A small jar of acid with a rubber stopper. It is very dangerous.\
+\</description\>\
+\<consumable uses="2" onEmpty="That was the last of the acid."/\>\
+\<weapon damage="50"\>\
 \<hit hitChance="3" probabilitySpace="4"\>You throw the acid at :1 and
-he shrieks in pain as it burns through his skin.\</hit\>
-
+he shrieks in pain as it burns through his skin.\
+</hit\>\
 \<miss\>You throw the acid at :1 but miss, it splashes on the floor and
-hisses.\</miss\>
-
-\<empty\>The jar is empty.\</empty\>
-
-\</weapon\>
-
-\</item\>
+hisses.\
+</miss\>\
+\<empty\>The jar is empty.\</empty\>\
+\</weapon\>\
+\</item\>\
 
 It’s conceivable a weapon could also have sub items. Imagine a gun with
 six bullets. You might want to be able to examine the bullets.\
@@ -1010,35 +962,21 @@ far above all other structures in the city.\
 You can see: THE PLUNGER\
 
 \<?xml version="1.0" encoding="UTF-8"?\>
-
-\<rooms\>
-
+\<rooms\>\
 \<room id="1" name="the living room of your flat." youPrefix="in"
-tags="home"\>
-
-\<description\>
-
+tags="home"\>\
+\<description\>\
 There is a sofa, a desk and the ubiquitous telescreen. The flat on the
 whole is dilapidated but not dirty or untidy.
-
-\</description\>
-
-\<exits\>
-
-\<exit room="2" direction="S"/\>
-
-\<exit room="3" direction="N"/\>
-
-\</exits\>
-
-\<roomItems\>
-
-\<roomItem id="2"/\>
-
-\<roomItem id="5"/\>
-
-\</roomItems\>
-
+\</description\>\
+\<exits\>\
+\<exit room="2" direction="S"/\>\
+\<exit room="3" direction="N"/\>\
+\</exits\>\
+\<roomItems\>\
+\<roomItem id="2"/\>\
+\<roomItem id="5"/\>\
+\</roomItems\>\
 \</room\>
 
 \<room id="2" name="the kitchen in your flat." youPrefix="in"
@@ -1056,30 +994,18 @@ The Party slogans, in black lettering large enough to read even at this
 distance, are picked out on the Ministry of Truth:
 
 WAR IS PEACE.
-
 FREEDOM IS SLAVERY.
-
 IGNORANCE IS STRENGTH.
-
-\</description\>
-
-\<exits\>
-
-\<exit room="1" direction="N"/\>
-
-\</exits\>
-
-\<roomItems\>
-
-\<roomItem id="11"/\>
-
-\</roomItems\>
-
-\</room\>
-
+\</description\>\
+\<exits\>\
+\<exit room="1" direction="N"/\>\
+\</exits\>\
+\<roomItems\>\
+\<roomItem id="11"/\>\
+\</roomItems\>\
+\</room\>\
 \</rooms\>
 
-\
 Each room has a list of exits which take a compass direction and the id
 of the room that direction takes you to.\
 Each room also has a list of items that are available in that room
