@@ -1910,26 +1910,26 @@ not present in the players location! </p>
 
 Here’s an example of an event that makes use of a **gateway** condition:
 
-<kbd>
-<p>&lt;event id="100002" name="No telescreen" type="UNIVERSAL"&gt;<space>
-&nbsp;&lt;conditions&gt;<space>
-&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;
-<p>&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="dark" invert="true"/&gt;
-<p>&nbsp;&lt;/conditions&gt;
-<p>&nbsp;&lt;onSuccess&gt;
-<p>&nbsp;&nbsp;&lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence&gt;
-<p>&nbsp;&lt;/onSuccess&gt;
-<p>&nbsp;&lt;onFailed&gt;
-<p>&nbsp;&lt;gateway&gt;
-<p>&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;
-<p>&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="dark"/&gt;
-<p>&nbsp;&nbsp;&lt;condition type="checkCarrying" tags="light-source-active"/&gt;
-<p>&nbsp;&lt;/gateway&gt;
-<p>&nbsp;&nbsp;&lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence&gt;\
-<p>&nbsp;&lt;/onFailed&gt;
-<p>&lt;/event&gt;
-</kbd>
-
+```xml
+<event id="100002" name="No telescreen" type="UNIVERSAL">
+<conditions>
+<condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/>
+<condition type="checkRoomHasTag" tags="dark" invert="true"/>
+</conditions>
+<onSuccess>
+<consequence type="message"\>You note that there's no telescreen here.</consequence>
+<onSuccess>
+<onFailed>
+<gateway>
+<condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden">
+<condition type="checkRoomHasTag" tags="dark">
+<condition type="checkCarrying" tags="light-source-active">
+</gateway>
+<consequence type="message"\>You note that there's no telescreen here.</consequence>
+</onFailed>
+</event>
+```
+\
 So the upshot of this event is either:\
 1, If the room has a **no-telescreen** or **telescreen-hidden** tag then
 by default the player sees the No telescreen here message unless it also
