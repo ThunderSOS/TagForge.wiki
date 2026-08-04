@@ -58,7 +58,7 @@ space in the element name, that would be interpreted as an attribute.
 For example:
 
 <p style="font-family:'Courier New'">
-<samp><kbd><room id=”1"></kbd></samp>
+<samp><kbd>&lt;room id=”1"&gt;</kbd></samp>
 </p>
 
 room is the element name and id is an attribute.
