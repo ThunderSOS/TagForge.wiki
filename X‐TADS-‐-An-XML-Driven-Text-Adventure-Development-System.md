@@ -67,6 +67,7 @@ There can be as many attributes as you like, e.g.
 &lt;room id=”1” name=”Living room” purpose=”relaxing”&gt;
 </kbd>
 
+
 Every element must be closed with a closing tag so \<room id=”1”\> is
 closed with \</room\> or if there’s nothing else inside it (you can have
 elements within elements, see below) then you can use the shortcut slash
@@ -78,8 +79,7 @@ An element can contain what is called character data or CDATA for short,
 this is just some text that lives between the open and close tag. For
 example:
 
-\<room id=”1” name=”Living room”\>Description of room goes
-here.\</room\>
+<kbd>room id=”1” name=”Living room”>Description of room can go here.</room&gt;
 
 Elements can be nested (elements within elements) so
 
