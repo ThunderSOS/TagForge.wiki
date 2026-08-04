@@ -1911,23 +1911,23 @@ not present in the players location! </p>
 Here’s an example of an event that makes use of a **gateway** condition:
 
 <kbd>
-&lt;event id="100002" name="No telescreen" type="UNIVERSAL">
-\  &lt;conditions>
-\    &lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/>
-\    &lt;condition type="checkRoomHasTag" tags="dark" invert="true"/>
-\  &lt;/conditions>
-\  &lt;onSuccess>
-\    &lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence>
-\  &lt;/onSuccess>
-\  &lt;onFailed>
-\  &lt;gateway>
-\    &lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/>
-\    &lt;condition type="checkRoomHasTag" tags="dark"/>
-\    &lt;condition type="checkCarrying" tags="light-source-active"/>
-\  &lt;/gateway>
-\    &lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence>
-\  &lt;/onFailed>
-\&lt;/event>
+&lt;event id="100002" name="No telescreen" type="UNIVERSAL"&gt;\
+\  &lt;conditions&gt;\
+\    &lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;\
+\    &lt;condition type="checkRoomHasTag" tags="dark" invert="true"/&gt;\
+\  &lt;/conditions&gt;\
+\  &lt;onSuccess&gt;\
+\    &lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence&gt;\
+\  &lt;/onSuccess&gt;\
+\  &lt;onFailed&gt;\
+\  &lt;gateway&gt;\
+\    &lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;\
+\    &lt;condition type="checkRoomHasTag" tags="dark"/&gt;\
+\    &lt;condition type="checkCarrying" tags="light-source-active"/&gt;\
+\  &lt;/gateway&gt;\
+\    &lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence&gt;\
+\  &lt;/onFailed&gt;\
+\&lt;/event&gt;\
 </kbd>
 
 So the upshot of this event is either:\
