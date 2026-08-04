@@ -73,13 +73,13 @@ closed with \</room\> or if there’s nothing else inside it (you can have
 elements within elements, see below) then you can use the shortcut slash
 at the end like this:
 
-<kbd><room id=”1”/></kbd>
+<kbd>&lt;room id=”1”/></kbd>
 
 An element can contain what is called character data or CDATA for short,
 this is just some text that lives between the open and close tag. For
 example:
 
-<kbd>room id=”1” name=”Living room”>Description of room can go here.</room&gt;
+<kbd>&lt;room id=”1” name=”Living room”>Description of room can go here.</room&gt;
 
 Elements can be nested (elements within elements) so
 
