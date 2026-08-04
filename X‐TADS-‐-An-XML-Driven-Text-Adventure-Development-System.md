@@ -67,7 +67,6 @@ There can be as many attributes as you like, e.g.
 &lt;room id=”1” name=”Living room” purpose=”relaxing”&gt;
 </kbd>
 
-
 Every element must be closed with a closing tag so \<room id=”1”\> is
 closed with \</room\> or if there’s nothing else inside it (you can have
 elements within elements, see below) then you can use the shortcut slash
@@ -96,6 +95,8 @@ element e,g,
 \<furniture\>Deckchair\</furniture\>\
 \</garden\>\
 
+***
+
 You can have multiple of the same element inside another element and/or
 multiple different elements inside one another.
 
@@ -115,7 +116,7 @@ inside so:
 \<furniture\>Deckchair\</furniture\>\
 \</garden\>
 
-**is not valid** in *this* system**.** When we need both we just make
+**is not valid** in **this** system. When we need both we just make
 another element containing the text, e.g. a \<description\> inner
 element.
 
@@ -132,7 +133,7 @@ but all it is is replacing those characters with a small alternative
 sequence of characters that mean the same thing. There are only five of
 these as follows:
 
-|         |     |                |
+| Entity  |     | Meaning        |
 |---------|-----|----------------|
 | \&lt;   | \<  | less than      |
 | \&gt;   | \>  | greater than   |
@@ -1152,48 +1153,48 @@ Here’s a list of all conditions you can currently use:
 <tr>
 <td></td>
 <td>Condition</td>
-<td><blockquote>
+<td>
 <p>Attributes</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td><p>1</p></td>
 <td>Chance<br />
 - roll a dice</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>="chance"<br />
 <strong>probabilitySpace</strong> = total number of outcomes<br/>
 <strong>occurs = </strong>chance<br />
 e.g. for a 1 in 6 chance set:<br />
 <strong>occurs</strong>=“1” and <strong>probabilitySpace</strong>=
 “6”</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Check game state<br />
 - has a certain state been set. </td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”checkGameState”<br />
 <strong>key</strong> = the state to check</p>
 <p>Return true if the key is set to true. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Check a count<br />
 – check if a counter has reached a certain level.</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”checkCount”<br />
 <strong>key </strong>= counter to check<br />
 <strong>amount</strong>=the threshold to fire if exceeded</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Check if player is carrying<br />
 – does the player possess a particular item? </td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”checkCarrying”<br />
 <strong>itemIds</strong> = | separated list of id’s of the items to
 check for. Any match returns true. <strong>ItemId</strong> can be used
@@ -1204,15 +1205,15 @@ inventory for. It will return true if the player is carrying at least
 one item with at least one matching tag. </p>
 <p>Both <strong>itemIds</strong> and <strong>tags</strong> attributes
 can be used, any match will result in a true. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>5</td>
-<td><blockquote>
+<td>
 <p>Check time<br />
 – check the time of day. Will the event only run at night say? </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”checkTime”<br />
 <strong>startHour</strong>=”HH” – start time (which should accord with
 your clock definition in game.xml, if you use a 12 hour clock keep the
@@ -1220,7 +1221,7 @@ values in the range 1 - 12)<br />
 <strong>endHour</strong>=”HH” - end time<br />
 The current world time is evaluated against the interval defined by
 <strong>startHour</strong> and <strong>endHour</strong></p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>6</td>
@@ -1228,10 +1229,10 @@ The current world time is evaluated against the interval defined by
 – Is this particular NPC distracted, can you perform the task without
 being seen?<br />
 One of the possible consequences is to mark an NPC as distracted.</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”checkDistracted”<br />
 <strong>npcId</strong> = id of the NPC to check</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>7</td>
@@ -1239,105 +1240,105 @@ One of the possible consequences is to mark an NPC as distracted.</td>
 – is the NPC still alive?<br />
 Damage HP is taken automatically during combat. If HP reduces below 0
 then the NPC is marked as dead.</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”checkAlive”<br />
 <strong>npcId</strong> = id of the NPC to check</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>8</td>
-<td><blockquote>
+<td>
 <p>Check the players balance<br />
 – does the player have enough money?<br />
 There are task and event consequences available that enable you to
 manipulate the players’ balance. </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”checkBalance”<br />
 <strong>amount</strong> = minimum amount (floating point value
 allowed)</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>9</td>
-<td><blockquote>
+<td>
 <p>Check uses<br />
 – how many uses left on an item?<br />
 e.g. Guns can run out of bullets. </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”checkUses”<br />
 <strong>itemId</strong> = the item to check.<br />
 </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>10</td>
-<td><blockquote>
+<td>
 <p>Check item tag<br />
 – does the item have a particular tag? </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”checkItemHasTag”<br />
 <strong>itemId</strong> the item to check.<br />
 t<strong>ags </strong>= | pipe separated list of tags to check for, any
 one match will make the condition pass. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>11</td>
-<td><blockquote>
+<td>
 <p>Check room tag<br />
 – does the room have the particular tag? </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”checkRoomHasTag”<br />
 <strong>roomId</strong> the id of the room to check<br />
 t<strong>ags </strong>= | pipe separated list of tags to check for, any
 one match will make the condition pass. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>12</td>
-<td><blockquote>
+<td>
 <p>Check room has an item<br />
 – is an item in the room?<br />
 This doesn’t include carried items.</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”checkRoomHasItem”<br />
 <strong>roomId</strong> = the id of the room to check<br />
 <strong>itemId</strong> or <strong>itemIds</strong> = | separated list
 of items to check, any one match will make the condition pass. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>13</td>
-<td><blockquote>
+<td>
 <p>Check Noun</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”checkNoun”<br />
 <strong>nouns</strong> = the set of nouns (pipe separated list) to check
 against the last type sentence. Any one match will pass. </p>
 <p>This should <strong>NOT</strong> be used in an event, certainly a
 universal event anyway as you need the current player input for it to
 evaluate properly. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>14</td>
-<td><blockquote>
+<td>
 <p>Check Adjective</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”checkAdjective”<br />
 <strong>adjectives</strong> = the set of adjectives to check against the
 last sentence typed (pipe separated list). Any one match will pass. </p>
 <p>This should <strong>NOT</strong> be used in an event, certainly a
 universal event anyway as you need the current player input for it to
 evaluate properly. </p>
-</blockquote></td>
+</td>
 </tr>
 </tbody>
 </table>
@@ -1396,53 +1397,53 @@ possible consequences.
 <tr>
 <td></td>
 <td>Consequence</td>
-<td><blockquote>
+<td>
 <p>Parameters</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>1</td>
 <td>Add an Exit to a room</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”addExit”<br />
 <strong>roomId</strong>: the id of the room to add the exit to<br />
 <strong>direction</strong>: the direction this new exit lies in; compass
 directions N, E, S, W will do or if you want to be explicit you can
 spell out NORTH, EAST, etc<br />
 <strong>toRoom</strong>: id of the room the exit leads to</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>2</td>
-<td><blockquote>
+<td>
 <p>Remove an Exit from a room</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”removeExit”<br />
 <strong>roomId</strong>: the id of the room to remove the exit
 from.<br />
 d<strong>irection</strong>: which exit to remove; use compass direction
 N, E, S, W, etc.</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Add Items to an actors inventory, this may be either the player or
 an NPC.</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”addItemsToInventory”<br />
 <strong>itemIds</strong>: | pipe separated list of ids of the new
 items<br />
 <strong>npcId</strong>: (optional) the NPC to add the items to, if not
 present thn they go to the player. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>4</td>
 <td><p>Remove items from an actors inventory.</p>
 <p>By default this will be the player but you can specify an
 NPC.</p></td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”removeItemsFromInventory”<br />
 <strong>itemIds</strong>: | pipe separated list of ids of the items to
 remove</p>
@@ -1453,7 +1454,7 @@ reappear anywhere but if a <strong>toRoom</strong> room id is specified
 the items will be placed there.<br />
 <strong>npcId</strong>: (optional) the NPC to remove the items from. iI
 not present it will be the players inventory.</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>5</td>
@@ -1461,7 +1462,7 @@ not present it will be the players inventory.</p>
 Remove item from an actors inventory and add them to the current
 room.<br />
 By default the player but you can specify an NPC. </td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”dropItems”<br />
 <strong>itemIds</strong>: | pipe separated list of IDs of the items to
 drop.<br />
@@ -1472,92 +1473,92 @@ some or all of the items, the items you’re not carrying won’t be added
 to the room.<br />
 <strong>npcId</strong>: (optional) the NPC you want to remove the items
 from. If not present it will assume the player. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>6</td>
-<td><blockquote>
+<td>
 <p>Add new items to the room.</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”addItemsToRoom”<br />
 <strong>itemIds</strong>: | pipe separated list of items IDs to add. All
 items are added.<br />
 <strong>roomId</strong>: optional, if not present the current room is
 assumed</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>7</td>
 <td>Remove items from a room.</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”removeRoomItems”<br />
 <strong>itemIds</strong>: | pipe separated list of items IDs to
 remove<br />
 <strong>roomId</strong>: optional, if not present the current room is
 assumed</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>8</td>
 <td>Add tags to an item. </td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”addItemTags”<br />
 <strong>itemId</strong>: singular – the item to tag.<br />
 <strong>tags</strong>: | pipe separated list of tags to add</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>9</td>
-<td><blockquote>
+<td>
 <p>Remove tags from an item</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”removeItemTags”<br />
 <strong>itemId: </strong>singular – the item to remove tags from.<br />
 <strong>tags: </strong>pipe separated list of tags to add</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>10</td>
 <td>Add room tags.</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”addRoomTags”<br />
 <strong>roomId</strong>: the room to tag (only one room can be
 specified)<br />
 <strong>tags</strong>: | pipe separated list of tags to add</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>11</td>
 <td>Remove room tags.</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”removeIRoomTags”<br />
 <strong>roomId</strong>: the room to tag (only one room can be
 specified)<br />
 <strong>tags</strong>: | pipe separated list of tags to add</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>12</td>
 <td>Add items to container</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”addItemsToContainer”<br />
 <strong>container</strong>: the container to put them in (can be
 anywhere, not necessarily the current room).<br />
 <strong>itemId</strong> or <strong>itemIds</strong>: the items to
 add</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>13</td>
 <td>Remove items from container</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”removeItemsToContainer”<br />
 <strong>container</strong>: the container to remove items from (can be
 anywhere, not necessarily the current room).<br />
 <strong>itemId</strong> or <strong>itemIds</strong>: the items to ad</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>14</td>
@@ -1567,29 +1568,29 @@ objects are combined to make one so we keep a record of which two
 individual items were originally combined. <a href="#fn1"
 class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a></p></td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”combineItems”<br />
 <strong>container</strong>: the holder item<br />
 <strong>itemId </strong>or<strong> itemIds</strong>: the items to be
 subsumed</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>15</td>
 <td><p>Separate Items</p>
 <p>The opposite of combine items. </p></td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”separateItems”<br />
 <strong>container</strong>: the holder item<br />
 <strong>itemId </strong>or<strong> itemIds</strong>: the items to be
 reconstituted from the holder. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>16</td>
 <td>Message.<br />
 Output a message</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”message”<br />
 The message itself is the CDATA in the tag rather than given as an
 attribute. Multiple messages can be specified separated by | pipe
@@ -1597,37 +1598,37 @@ characters.<br />
 If there’s more than one a random message is chosen.<a href="#fn2"
 class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
 </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>17</td>
-<td><blockquote>
+<td>
 <p>Move an actor (player or NPC)</p>
 <p>Move an NPC from its current location to a different location</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”moveActor”<br />
 <strong>type</strong>=”movePlayer” or <strong>type</strong>=”moveNpc” do
 exactly the same thing.<br />
 <strong>npcId</strong>: (optional) id of the NPC to move if not present
 move the player.<br />
 <strong>roomId</strong>: the room to move them to</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>18</td>
 <td>Make an NPC give items to another actor</td>
-<td><blockquote>
+<td>
 <p><strong>type=</strong>”npcGiveItems”<strong><br />
 npcId</strong>: the NPC who’s trading the items<br />
 <strong>toNpc</strong>: (optional) the NPC to receive them. If not
 specified then the player will receive them into their inventory. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>19</td>
 <td>Make an NPC take things from a room </td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”npcTakeItemsFromRoom”<br />
 <strong>tags</strong>: (optional) specifying the type of item you want
 them to take.<br />
@@ -1637,23 +1638,23 @@ Both lists are optional but I suppose you ought to define one or the
 other at least. </p>
 <p>It’s probably more useful to use <strong>tags</strong> to specify the
 ‘type’ off thing to take. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>20</td>
 <td>Set a game state flag.<br />
 e.g. homeDeskIsOpen = true or false</td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”setGameState”<br />
 <strong>key</strong>: the flag to set (any string)<br />
 <strong>value</strong>: true or false</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>21</td>
 <td>Set a new time.<br />
 Unlike time cost below we can set a specific time of day. </td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”setNewTime”<br />
 <strong>time</strong>: Time string of the form HH:mm<br />
 HH must be appropriate to the number of hours in a day defined in
@@ -1662,104 +1663,104 @@ game.xml.<br />
 can be anything, if you set 12 then am/pm will be used and the day will
 start at hour 12 otherwise there’s no suffix and the day starts at hour
 0). </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>22</td>
-<td><blockquote>
+<td>
 <p>Set an NPC state machine state.<br />
 Set the next state for an NPC. This is often used in conjunction with
 runNpcState</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”setNpcState” also type=”setNextState”<br />
 <strong>npcId</strong>: the id of the Npc<br />
 <strong>nextState</strong>: the id of the state to set</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>23</td>
-<td><blockquote>
+<td>
 <p>Run an NPC state.<br />
 Invoke the state machine for an NPC for whatever state it’s currently in
 or set and run the state.<br />
 </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”runNpcState”<br />
 <strong>npcId</strong>: the id of the NPC to invoke<br />
 <strong>nextState</strong>: optional if not specified use the state set
 in the NPC’s current context otherwise set the state specified and run
 that. <a href="#fn3" class="footnote-ref" id="fnref3"
 role="doc-noteref"><sup>3</sup></a></p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>24</td>
-<td><blockquote>
+<td>
 <p>Time cost.<br />
 There can be a time cost involved in performing this action or because
 of this event.<br />
 This will advance the world clock by a number of minutes. </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”timeCost”<br />
 <strong>timeCost</strong>: the number of minutes to advance the clock.
 </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>25</td>
-<td><blockquote>
+<td>
 <p>Update an item description</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”updateItemDescription”<br />
 <strong>itemId</strong>: the item id of the item to update</p>
 <p>The description itself is set as the CDATA in the tag rather than
 being an attribute. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>26</td>
-<td><blockquote>
+<td>
 <p>Update a room description.</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”updateRoomDescription”<br />
 <strong>roomId</strong>: the ID of the room to update the description
 for</p>
 <p>The description itself is set as the CDATA in the tag rather than
 being an attribute. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>27</td>
-<td><blockquote>
+<td>
 <p>Update balance.<br />
 Update the players’ balance.</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”updateBalance”<br />
 <strong>amount</strong>: a floating point amount, may be negative. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>28</td>
-<td><blockquote>
+<td>
 <p>Use an item<br />
 If an item has limited uses then deplete one use. </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”useItem”<br />
 <strong>itemId</strong>: the id of the item to deplete</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>29</td>
 <td>Fire an event.<br />
 Trigger an event to run. </td>
-<td><blockquote>
+<td>
 <p><strong>type</strong>=”fireEvent”<br />
 <strong>eventId</strong>: a single specific event<br />
 <strong>eventIds</strong>: a pipe separated list of event IDs,<br />
@@ -1770,95 +1771,95 @@ run timeout game minutes in the future.<br />
 <strong>time</strong>: A time string of the form HH:mm, the event will
 run at the specified time (or as that time passes within the game
 world). </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>30</td>
-<td><blockquote>
+<td>
 <p>Cycle through a list of events.</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”cycleEvent”<br />
 <strong>eventIds</strong>: a pipe separated list of event IDs but this
 time instead of picking an event at random we cycle through each one
 every time the task is executed. Once the end of the list is reached it
 will round robin back to the start.</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>31</td>
-<td><blockquote>
+<td>
 <p>Points</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”points”<br />
 <strong>key: </strong>counter to update (any string)<br />
 <strong>amount</strong>: amount to increment the counter (if the counter
 hadn’t previously been defined it starts off at zero).</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>32</td>
-<td><blockquote>
+<td>
 <p>New game.<br />
 Start a new game. You should probably use this in conjunction with
 waitForKey below.</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”newGame”<br />
 The game data is re-read and a new game started from scratch.<br />
 The player can SAVE at any point and LOAD a game back. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>33</td>
-<td><blockquote>
+<td>
 <p>Pause</p>
 <p>Insert a pause for dramatic purposes. Occasionally useful between two
 messages or when moving a player to a different location. </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”pause”<br />
 <strong>amount</strong>: duration of the pause in seconds. </p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>34</td>
-<td><blockquote>
+<td>
 <p>Wait for a key press</p>
 <p>Specifically, since this is a console application it does have to
 Enter</p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”waitForKey”<br />
 A message can be output using the text in the tags. e.g.
 &lt;<strong>consequence </strong>type=”waitForKey”&gt;Press [Enter] key
 to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>35</td>
-<td><blockquote>
+<td>
 <p>Do Attack</p>
 <p>Used as a hook from a task into the Attack verb. </p>
 <p>See the section on combat for a full description. </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”doAttack”<br />
 <strong>itemId</strong>: (optional) weapon to use<br />
 <strong>npcId</strong>: the NPC to attack</p>
-</blockquote></td>
+</td>
 </tr>
 <tr>
 <td>36</td>
-<td><blockquote>
+<td>
 <p>Apply Damage</p>
 <p>Apply damage points to an actor, either the player or an NPC.</p>
 <p>If the player is killed the players onDeath event will be fired. </p>
 <p>If an NPC is killed their onDeath state will be set (if there is
 one). </p>
-</blockquote></td>
-<td><blockquote>
+</td>
+<td>
 <p><strong>type</strong>=”applyDamage”<br />
 <strong>amount</strong>: amount of hit points to deduct<br />
 <strong>npcId</strong>: (optional) the NPC to apply it to. </p>
@@ -1866,7 +1867,7 @@ one). </p>
 the section on NPCs and combat for a full description. </p>
 <p>If npcId is not specified the damage is applied to the player.<br />
 </p>
-</blockquote></td>
+</td>
 </tr>
 </tbody>
 </table>
