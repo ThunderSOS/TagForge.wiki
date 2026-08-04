@@ -1912,21 +1912,21 @@ Here’s an example of an event that makes use of a **gateway** condition:
 
 <kbd>
 <p>&lt;event id="100002" name="No telescreen" type="UNIVERSAL"&gt;
-<p>  &lt;conditions&gt;
-<p>    &lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;
-<p>    &lt;condition type="checkRoomHasTag" tags="dark" invert="true"/&gt;
-<p>  &lt;/conditions&gt;
-<p>  &lt;onSuccess&gt;
-<p>    &lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence&gt;
-<p>  &lt;/onSuccess&gt;
-<p>  &lt;onFailed&gt;
-<p>  &lt;gateway&gt;
-<p>    &lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;
-<p>    &lt;condition type="checkRoomHasTag" tags="dark"/&gt;
-<p>    &lt;condition type="checkCarrying" tags="light-source-active"/&gt;
-<p>&lt;/gateway&gt;
-<p>    &lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence&gt;\
-<p>  &lt;/onFailed&gt;
+<p>&nbsp;&lt;conditions&gt;
+<p>&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;
+<p>&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="dark" invert="true"/&gt;
+<p>&nbsp;&lt;/conditions&gt;
+<p>&nbsp;&lt;onSuccess&gt;
+<p>&nbsp;&nbsp;&lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence&gt;
+<p>&nbsp;&lt;/onSuccess&gt;
+<p>&nbsp;&lt;onFailed&gt;
+<p>&nbsp;&lt;gateway&gt;
+<p>&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;
+<p>&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="dark"/&gt;
+<p>&nbsp;&nbsp;&lt;condition type="checkCarrying" tags="light-source-active"/&gt;
+<p>&nbsp;&lt;/gateway&gt;
+<p>&nbsp;&nbsp;&lt;consequence type="message"\>You note that there's no telescreen here.&lt;/consequence&gt;\
+<p>&nbsp;&lt;/onFailed&gt;
 <p>&lt;/event&gt;
 </kbd>
 
