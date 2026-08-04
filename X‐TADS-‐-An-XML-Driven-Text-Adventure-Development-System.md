@@ -1890,11 +1890,10 @@ you’ll see either message1 or message2. </p>
 <a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎ </a></li>
 <li id="fn3"><p> - A little care should be taken using the runNpcState
 or setNpcState consequences in an event. </p>
-<br/>
 <p>You should probably <strong>NOT</strong> make an NPC jump to a state
 that attempts to interpret a player response as any player action
 response is unlikely to still be valid in the context of an event or
-task.<br />
+task.\
 Basically don’t jump to a state that contains a ‘response’ action (see
 section on NPCs).</p>
 <p>When using it as an action from within an NPC state this is obviously
@@ -1911,27 +1910,27 @@ not present in the players location! </p>
 
 Here’s an example of an event that makes use of a **gateway** condition:
 
-\<event id="100002" name="No telescreen" type="UNIVERSAL"\>\
-\<conditions\>\
-\<condition type="checkRoomHasTag"
-tags="no-curfew\|telescreen-hidden"/\>\
-\<condition type="checkRoomHasTag" tags="dark" invert="true"/\>\
-\</conditions\>\
-\<onSuccess\>\
-\<consequence type="message"\>You note that there's no telescreen
-here.\</consequence\>\
-\</onSuccess\>\
-\<onFailed\>\
-\<gateway\>\
-\<condition type="checkRoomHasTag"
-tags="no-curfew\|telescreen-hidden"/\>\
-\<condition type="checkRoomHasTag" tags="dark"/\>\
-\<condition type="checkCarrying" tags="light-source-active"/\>\
-\</gateway\>\
-\<consequence type="message"\>You note that there's no telescreen
-here.\</consequence\>\
-\</onFailed\>\
-\</event\>
+<kbd>&lt;event id="100002" name="No telescreen" type="UNIVERSAL">
+<conditions>
+<condition type="checkRoomHasTag"
+tags="no-curfew\|telescreen-hidden"/>
+<condition type="checkRoomHasTag" tags="dark" invert="true"/>
+</conditions>
+<onSuccess>
+<consequence type="message"\>You note that there's no telescreen
+here.</consequence\>
+</onSuccess>
+<onFailed>
+<gateway>
+<condition type="checkRoomHasTag"
+tags="no-curfew|telescreen-hidden"/>
+<condition type="checkRoomHasTag" tags="dark"/>
+<condition type="checkCarrying" tags="light-source-active"/>
+</gateway>
+<consequence type="message"\>You note that there's no telescreen
+here.</consequence>
+</onFailed>
+</event>
 
 So the upshot of this event is either:\
 1, If the room has a **no-telescreen** or **telescreen-hidden** tag then
