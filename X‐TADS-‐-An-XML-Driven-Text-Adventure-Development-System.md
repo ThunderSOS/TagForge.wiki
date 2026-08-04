@@ -2241,13 +2241,13 @@ the file ‘npc\_\[character name\].xml’ and add it to the dev directory.
 Each NPC has an id, a name, some optional local properties and a set of
 states, the general structure is as follows (properties are optional):
 
-<npcs\>\
-<npc id="40" name="Silas" altNames=”SILAS”\>\
-<configuration initialRoom="999" initialState="1"/\>\
-<properties\>\
-<property name="loop_exit" value="false"/\>\
-</properties\>\
-<state id="1" evaluateUnless="loop_exit"\>\
+\<npcs\>\
+\<npc id="40" name="Silas" altNames=”SILAS”\>\
+\<configuration initialRoom="999" initialState="1"/\>\
+\<properties\>\
+\<property name="loop_exit" value="false"/\>\
+\</properties\>\
+\<state id="1" evaluateUnless="loop_exit"\>\
 ... various actions ...\
 \</state\>\
 \
@@ -2501,25 +2501,25 @@ You must first map ASK and/or TELL with their prepositions against the DoTaskHan
 All you need to implement these is a task against the either the ASK or
 TELL verb and the Npc you need to respond:
 
-<task id="32600" name="ASK Gandalf about the Ring"\>\
-<trigger action="ASK" npcId="50000"/\>\
-<conditions\>\
-<condition type="checkNoun" nouns=”RING”/\>\
-</conditions\>\
-<onSuccess\>\
-<consequence type="runNpcState" npcId=”50000” nextState=”20”/\>\
-</onSuccess\>\
-</task\>\
+\<task id="32600" name="ASK Gandalf about the Ring"\>\
+\<trigger action="ASK" npcId="50000"/\>\
+\<conditions\>\
+\<condition type="checkNoun" nouns=”RING”/\>\
+\</conditions\>\
+\<onSuccess\>\
+\<consequence type="runNpcState" npcId=”50000” nextState=”20”/\>\
+\</onSuccess\>\
+\</task\>\
 
 Then the NPC state machine state 20 interprets what is asked:
 
-<state id="20"\>\
-<action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”\>\
-</state\>
-<state id=”21”\>
-<action type=”message”\>Gandalf, urges you not to use it!\</sction\>\
-</state\>\
-<state id=”22”\>\
+\<state id="20"\>\
+\<action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”\>\
+\</state\>
+\<state id=”21”\>
+\<action type=”message”\>Gandalf, urges you not to use it!\</sction\>\
+\</state\>\
+\<state id=”22”\>\
 
 You can add checks for other nouns here and cascade through to support
 knowledge of as many items as you like.\
@@ -2790,46 +2790,46 @@ which are required. Note the game tag has a **debug** attribute which if
 set to true allows you to see extra output which may be useful while
 you’re developing a game.
 
-<?xml version="1.0" encoding="UTF-8"?\>\
-<game **debug**="false"\>
+\<?xml version="1.0" encoding="UTF-8"?\>\
+\<game **debug**="false"\>\
 \
 \<welcome\>\*\*\*\* Welcome to 1984: Eyes of the State
 \*\*\*\*\</welcome\>
 \
-<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
+\<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
 onDeathEvent="500000"/\>
 \
-<currency major="Dollars" minor="Cents" symbol="\$"
+\<currency major="Dollars" minor="Cents" symbol="\$"
 initialBalance="0"/\>
 \
-<gameClock type="24" startTime="13:00"/\>
+\<gameClock type="24" startTime="13:00"/\>
 \
-<renderers package="org.happysoft.games.renderers"\>\
-<renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/\>\
-</renderers\>\
+\<renderers package="org.happysoft.games.renderers"\>\
+\<renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/\>\
+\</renderers\>\
 \
-<verbs defaultPackage="org.happysoft.games.action.handler"\>\
-<verb
+\<verbs defaultPackage="org.happysoft.games.action.handler"\>\
+\<verb
 synonyms="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN"
 handler="DirectionHandler" parameters="1.0"\>\
-<help\>\
+\<help\>\
 Move from the current location in the direction specified
-</help\>\
-</verb\>\
+\</help\>\
+\</verb\>\
 \
-<verb synonyms="LOOK" handler="AdverbHandler" acceptedPrepositions="IN"\>\
-<help\>\
+\<verb synonyms="LOOK" handler="AdverbHandler" acceptedPrepositions="IN"\>\
+\<help\>\
 LOOK; Re-describe the current location
 LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;;
 look something up in an index for example\
-</help\>\
-<adverbs defaultHandler="LookHandler"\>\
-<adverb adverbs="UP" handler="DoTaskHandler"/\>\
-</adverbs\>\
-</verb\>\
+\</help\>\
+\<adverbs defaultHandler="LookHandler"\>\
+\<adverb adverbs="UP" handler="DoTaskHandler"/\>\
+\</adverbs\>\
+\</verb\>\
 ... All the other verbs ...\
-</verbs\>\
-</game\>\
+\</verbs\>\
+\</game\>\
 
 We now describe each of the elements that are valid in the game.xml
 file. There are two further element blocks that aren’t used but are
@@ -2883,7 +2883,7 @@ Hours always have 60 minutes. I should make this configurable but I
 haven’t got around to it yet.\
 Negative hours don’t mean anything.
 
-<gameClock type="24" startTime="13:00"/\>
+\<gameClock type="24" startTime="13:00"/\>
 \
 type – type of clock to use\
 startTime – the time at the beginning of the game.
@@ -2901,9 +2901,9 @@ The renderers as discussed in the main text.
 A block level element defining any number of \<property /\>
 sub-elements, e.g.
 
-<properties\>\
-<property key=”homeDeskUnlocked” value=”true”/\>\
-</properties\>\
+\<properties\>\
+\<property key=”homeDeskUnlocked” value=”true”/\>\
+\</properties\>\
 \
 This can be used to pre-set some game states. Mainly useful for testing
 but you can use it to set any game state if you so need to.
@@ -2911,10 +2911,10 @@ but you can use it to set any game state if you so need to.
 <span id="anchor-59"></span>\<counts\>
 
 Like properties but for game counters. It can contain any number of
-<count\> sub-elements, e.g.
-<counts\>
-<count key=”thoughtPoliceSuspicion” count=”90”/\>
-</counts\>
+\<count\> sub-elements, e.g.
+\<counts\>
+\<count key=”thoughtPoliceSuspicion” count=”90”/\>
+\</counts\>
 \
 Again, certainly useful for testing but can be used to set any counts
 you use in advance.
