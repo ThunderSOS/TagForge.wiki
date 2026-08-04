@@ -326,12 +326,12 @@ QUIT – Give up and start over.
 
 Here’s a typical verb definition found in the game.xml file:\
 
-\<verb synonyms="SWAP\|EXCHANGE\|OFFER" 
-  handler="SwapHandler" 
-  acceptedPrepositions="FOR"\>
-\<help\>SWAP \[adjective\] noun FOR \[adjective\] noun; Ask an NPC to
+\<verb synonyms="SWAP\|EXCHANGE\|OFFER" handler="SwapHandler" acceptedPrepositions="FOR"\>
+\<help\>
+SWAP \[adjective\] noun FOR \[adjective\] noun; Ask an NPC to
 swap something you're carrying for something they are willing to trade.
 \</help\>
+
 \</verb\>
 
 Each of these verbs has it’s own handler (up to synonym), so SwapHandler
