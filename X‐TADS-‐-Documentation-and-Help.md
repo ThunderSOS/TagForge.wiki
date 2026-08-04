@@ -1,1 +1,3522 @@
-Welcome to the 1984 wiki!
+# <span id="anchor"></span>Introduction
+
+Welcome to the XML Text Adventure development system!
+
+I’ve used a few of these in the past, early ones for the old ZX Spectrum
+home computer back in the 80s – I remember The Quill and Graphic
+Adventure Creator! I owe large debt of gratitude to these creations (and
+indeed the many text adventures I played on those platforms way back
+when) for the inspiration to write something like this.
+
+The system is written in the Java programming language. It is my
+intention to make it extensible but for now I may just document a few of
+the key classes. I’ll relegate that to the appendices for later.\
+\
+So let’s start with the basics. Are you familiar with XML? Probably not
+but it’s a simple system, you have HTML-like tags with attributes except
+with XML you can make up your own tags, so they can be pretty much
+anything you like, they don’t have to describe a web page.
+
+There’s no programming in this system; everything can be described using
+various files with some XML. I will endeavour to show you what the
+system expects in terms of room descriptions, items, tasks, events and
+non-player-characters (referred to throughout this document as NPCs).
+
+All you need to create your adventure is an idea for a game!
+
+## <span id="anchor-1"></span>XML – A Very Brief Introduction
+
+This guide is not intended to be a tutorial on XML, suffice to say XML
+is a flexible markup that is pretty good for defining structured data,
+particularly text data. And any text adventure requires a decent amount
+of data – think of all the locations you visit, objects and characters
+you can interact with, events that occur and all the other things that
+you can do in these immersive worlds.\
+All this is data so we need to be able to define this data in a sensible
+and structured way.
+
+<https://aws.amazon.com/what-is/xml/> looks like a reasonable
+introduction.
+
+## <span id="anchor-2"></span>General Syntax 
+
+All the game files need to follow the syntax rules briefly described
+here.
+
+XML allows you to define “**elements**” also referred to as “**tags**”
+that may have “attributes” and use these as a simple markup. The terms
+‘**tag**’ and ‘**element**’ are used interchangeably.
+
+Elements are just names surrounded by angle brackets, e.g. \<room\>. No
+spaces are allowed in these names so you can’t have \<living room\> as
+an element.
+
+Elements can contain ‘attributes’. Attributes sit within the tag as a
+name=”value” pair; value is always in quotes. The attribute name is
+separated from the element name by a space hence why you can’t have a
+space in the element name, that would be interpreted as an attribute.
+For example:
+
+\<room id=”1”\>
+
+room is the element name and id is an attribute.
+
+There can be as many attributes as you like, e.g.
+
+\<room id=”1” name=”Living room” purpose=”relaxing”\>
+
+Every element must be closed with a closing tag so \<room id=”1”\> is
+closed with \</room\> or if there’s nothing else inside it (you can have
+elements within elements, see below) then you can use the shortcut slash
+at the end like this:
+
+\<room id=”1”/\>
+
+An element can contain what is called character data or CDATA for short,
+this is just some text that lives between the open and close tag. For
+example:
+
+\<room id=”1” name=”Living room”\>Description of room goes
+here.\</room\>
+
+Elements can be nested (elements within elements) so
+
+\<garden\>\
+\<furniture\>Table\</furniture\>\
+\</garden\>
+
+is valid and you can have multiples of the same element inside another
+element e,g,
+
+\
+\<garden\>\
+\<furniture\>Table\</furniture\>\
+\<furniture\>Deckchair\</furniture\>\
+\</garden\>\
+
+You can have multiple of the same element inside another element and/or
+multiple different elements inside one another.
+
+In fact every element in the whole document must be nested inside a
+‘root’ element. So for example in a rooms.xml definition file we have:
+
+\<rooms\>\
+\<room id=”1” name=”Living room”\>… \</room\>\
+… more rooms\
+\</rooms\>
+
+One restriction is elements can’t have both text and other elements
+inside so:
+
+\<garden\>Description of garden\
+\<furniture\>Table\</furniture\>\
+\<furniture\>Deckchair\</furniture\>\
+\</garden\>
+
+**is not valid** in *this* system**.** When we need both we just make
+another element containing the text, e.g. a \<description\> inner
+element.
+
+(Actually technically, this kind of thing is legal in XML generally but
+the JAXB system we use doesn’t support it and to be fair, we don’t need
+it so it’s OK).
+
+## <span id="anchor-3"></span>XML Entities 
+
+Lastly, you may wonder what happens if I need to use \< or \> in my
+CDATA text or “ (quotes) in in an attribute value? The answer is
+something called an entity reference. Sounds mysterious and complicated
+but all it is is replacing those characters with a small alternative
+sequence of characters that mean the same thing. There are only five of
+these as follows:
+
+|         |     |                |
+|---------|-----|----------------|
+| \&lt;   | \<  | less than      |
+| \&gt;   | \>  | greater than   |
+| \&amp;  | &   | ampersand      |
+| \&apos; | '   | apostrophe     |
+| \&quot; | "   | quotation mark |
+
+Just use for example \&gt; wherever you want want \> to appear in text.\
+See further down when we describe some verb definitions.
+
+So that’s pretty much all there is to it.
+
+## <span id="anchor-4"></span>XML Header
+
+One last post script, you will notice every file starts with the
+following line:
+
+\<?xml version="1.0" encoding="UTF-8"?\>
+
+Nobody knows why anymore... we just do it. Well, OK – it defines the
+character encoding the XML parser uses; UTF-8 but I can’t remember ever
+using anything else.\
+There’s no real need to go into it here but UTF-8 is a character
+encoding computers understand that includes loads and loads of different
+characters such as Greek and Arabic letters, mathematical symbols,
+basically everything you’ve ever seen written down.
+
+The version number never changes for sure.
+
+## <span id="anchor-5"></span>Last Note
+
+XML is not a programming language so don’t panic if you’re not a
+programmer. It’s just a convenient and flexible way to describe data.
+
+There will be plenty of examples as we go along.
+
+# <span id="anchor-6"></span>Game XML Files
+
+There are a standard set of data files expected for your adventure, each
+one has a .xml suffix. All of these files can be split across multiple
+files of the same type. Multiple rooms\_ files, items files etc.
+
+The files are:\
+\
+**game.xml** – This file gives you startup conditions, the game clock
+definition, wallet and currencies, what items are initially being
+carried, basically all your initial game state.\
+You can also set properties and counts here if you wish:
+
+\<properties\>\
+\<property key=”someName” value=”true\|false”/\>\
+\</properties\>
+
+and these will be used to set game state flags if you wish but this is
+mostly useful for testing. Although see the discussion about gameState
+conditions and consequences later.
+
+The last thing the game.xml file does is give you the definition and
+implementation class of every verb the engine understands.
+
+There’s nothing stopping you defining multiple game.xml files but
+there’s no need. If you do, you run the risk of later files overriding
+information defined earlier.
+
+A full discussion of game.xml is given in the appendices.
+
+The rest of the files the system expects are as follows:
+
+**rooms_xxx.xml** – descriptions for every room. There can be multiple
+of these files all starting with the prefix ‘**rooms**’ and ending with
+**.xml** so you can group rooms logically into areas of your map.
+
+**items.xml** – all the items that can be found or interacted with.
+Again items can be split among multiple files with name starting items\_
+and having a .xml file type.
+
+**synonyms.xml** – supplies synonyms for nouns although arguably a
+better way to achieve this is just to define empty items with the
+synonym you want as its name. Swings and roundabouts. There are
+advantages and disadvantages to each approach.
+
+Then after that we have the files that essentially define puzzles and
+interactions.
+
+**events_xxx.xml** – events that can happen either as a consequence of
+player actions or they are just things that happen randomly in the
+background. These are split into multiple files so you can group them
+logically, each file shout be prefixed ‘**events**’ and ending with
+extension **.xml**
+
+**tasks_xxx.xml** – tasks are essentially the puzzles you solve. Again
+we can split these either logically or simply because you don’t want the
+file to get too big.
+
+**npc_xxx.xml** – Non Player Character state machines (NPCs). Unless you
+have a bunch of NPCs that don’t do anything except say hello I’d
+definitely split these into different files as even two in the same file
+can get quite difficult to read through.
+
+And that’s it! You’ll be amazed with what can be done with minimally
+just seven files. Actually even less if you don’t define any events or
+synonyms.
+
+## <span id="anchor-7"></span>Game Development
+
+When developing your game these .xml files need to live in a folder
+called ‘dev’ under the main folder of your install.\
+If this folder doesn’t exist the engine looks for a gamedata.dat
+resource bundle and will run a pre-defined game from that. You release
+your game by creating one of these resource bundles (using the tools
+provided) and distributing that along with the engine library files (the
+.jar files in the lib directory of your install).\
+So it will check for a dev folder first, if that doesn’t exist it will
+expect a gamedata.dat file to run a game from.
+
+If neither exist your computer will blow up.
+
+gamedata.dat is an encrypted version of all the game xml files found in
+the dev folder. Encrypted because obviously these files contain the
+solutions to all your ingenious puzzles.\
+Of course anyone with enough tenacity and know-how will be able to
+figure out how to decrypt it but it will at least keep your puzzles safe
+from most prying eyes.
+
+A sample folder is provided with a game.xml file providing verb
+definitions and (eventually) a skeleton game. Rename this folder to
+‘dev’ to start building your own game.
+
+# <span id="anchor-8"></span>Verbs
+
+All verbs are also defined in the game.xml resource file. This defines
+the verb, any prepositions or adverbs it understands, any synonyms for
+the verb and it’s implementation class. Plus the help output that shows
+how the verb syntax that should be used by the player.
+
+You can create as many synonyms for any verb as you like, they will all
+automatically point to the same handler class. Synonyms are defined by
+using the \| (pipe) character to create a list.
+
+Technically the parser will only interpret words it knows and should
+there be more than one verb in a sentence only the last verb read will
+matter. So it won’t make any difference if the player types something
+like GO NORTH, GO will be ignored unless you explicitly define it as a
+verb and map it to a handler.
+
+Words the parser doesn’t know as verbs, nouns, adjectives and
+prepositions are actually stored up and if needed it will attempt to
+interpret them as the name of an NPC.
+
+Internally every action requires a handler, e.g. directional movements
+are all handled by the **DirectionHandler** class. Verb handler classes
+are all found in the package **org.happysoft.games.action.handler** in
+the jtextadventure.jar library file for those interested.
+
+There are three categories of verb:
+
+## <span id="anchor-9"></span>General Verbs
+
+The first category is for standard things you can do in any text
+adventure: moving around the map, picking up and dropping items,
+(re-)describing the current location, checking your inventory, fighting,
+etc. These verbs can be used in any location.
+
+All compass directions and up and down, N, S, E, W, NE, NW, SE, SW, U, D
+(plus their fully spelt out versions, NORTHEAST, etc) are actually
+category one verbs mapped to the DirectionHandler class.\
+\
+Other standard category one actions include:\
+\
+ATTACK\|KILL, attack an NPC (optionally WITH a weapon)\
+INVENTORY\|INV, check what items you’re carrying and how much money you
+have.\
+LOOK, re-describe the current location. Locations may change after some
+actions, exits added, removed description has been changed, or NPC has
+arrived or left.\
+EXAMINE\|EXAM, take a closer look at an item.\
+TIME, what time is it? Game time can be disabled, if disabled this
+action will print a message telling you so.\
+WAIT\|WA, wait for a while or until a specific time.\
+SWAP\|EXCHANGE, swap an inventory item for something an NPC is offering
+(item value matters here)\
+BUY – Buy something from an NPC\
+SELL – Sell something to an NPC\
+GET\|TAKE, pick up an item.\
+DROP, drop an item (leave it in the current room).\
+PUT, put an item in a container such as a cupboard or drawer – see below
+for containers.\
+SCORE – show your current score..\
+TIME – show the current game time.\
+SAVE, save your game.\
+LOAD, reload a saved game.\
+QUIT – Give up and start over.
+
+Here’s a typical verb definition found in the game.xml file:\
+
+\<verb synonyms="SWAP\|EXCHANGE\|OFFER" handler="SwapHandler"
+
+acceptedPrepositions="FOR"\>
+
+\<help\>SWAP \[adjective\] noun FOR \[adjective\] noun; Ask an NPC to
+swap something you're carrying for something they are willing to trade.
+
+\</help\>
+
+\</verb\>
+
+Each of these verbs has it’s own handler (up to synonym), so SwapHandler
+above or LookHandler, DirectionHandler etc.
+
+## <span id="anchor-10"></span>Task Verbs
+
+The second category is for completing tasks. These are the actions the
+player needs to use to accomplish any task.
+
+Tasks can be as simple as opening a cupboard.
+
+These verbs can only be used in particular locations or when a specific
+NPC is in the room. There is a full discussion of this class of verb in
+the section below on tasks.
+
+This class of verb often makes use of a preposition so the sentence can
+specify an action object and a target object or an action object and an
+NPC.
+
+Here’s a typical verb definition found in the game.xml file:
+
+\<verb synonyms="JEMMY\|PRISE\|SMASH"
+
+implementation="**DoTaskHandler**"
+
+acceptedPrepositions="WITH\|USING"\>
+
+\<help\>JEMMY \[adjective\] noun WITH\|USING \[adjective\] noun; Jemmy
+or smash something open (e.g. lock, window, door)
+
+\</help\>
+
+\</verb\>
+
+You can add more synonyms or more verbs as needed, the implementation is
+defined by a task in one of the tasks_xxx.xml files. JEMMY, PRISE and
+SMASH all do the same thing.\
+All of these verbs are mapped to the **DoTaskHandler**.
+
+So these verbs are much more general in scope than the first category as
+the consequences of using them are fully scriptable and can affect the
+player, items the player is carrying, items in the current room or any
+room, the room itself (the description can be changed, exits added or
+removed), invoke an NPC or multiple NPCs – basically any object in the
+game world can be manipulated as a consequence of completing a task.
+
+See the section on tasks for full details on how to script tasks.
+
+## <span id="anchor-11"></span>Adverbs
+
+The third type of verb is those that use an adverb. Adverbs can be used
+to make a verb context sensitive.
+
+These verbs can be used anywhere like category one verbs but like
+category two verbs they have a restriction in that they can only be used
+with an **item** that has a particular **tag** – tags will be discussed
+in the section on items later on.
+
+However, if that item is correct for this verb and adverb combination it
+will fire an event that can change world state in a scriptable way like
+a category two verb that deals with tasks.
+
+This event is defined per item so different items can change the world
+in different ways.
+
+Other adverbs may be defined as essentially further synonyms for
+existing verbs.
+
+These verbs have to be defined against the **AdverbHandler** with an
+extra \<**adverbs**\>\</**adverbs**\> element enclosed within the main
+\<**verb**\> element. The \<**adverbs**\> element define each adverb to
+be used and a more specific handler that that adverb invokes. e.g.:
+
+\<verb synonyms="SWITCH\|TURN" implementation="AdverbHandler"
+itemTag="activatable"\>\
+\<adverbs\>\
+\<adverb names=”ON\|OFF” handler=”ItemStateChangeHandler”/\>
+
+\</adverbs\>
+
+\<help\>SWITCH ON\|OFF \[adjective\] noun\</help\>\
+\</verb\>
+
+See the section on Items for more about item tags and how else they can
+be used.
+
+Here’s an example of a verb where the adverb form overrides the original
+use, so the verb performs a different action when it is used with the
+adverb to what it would usually do:
+
+\<verb synonyms="LOOK\|L" handler="AdverbHandler"
+acceptedPrepositions="IN"\>
+
+\<help\>
+
+LOOK Re-describe the current location
+
+LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;;
+look something up in an index for example
+
+\</help\>
+
+\<adverbs **defaultHandler**="LookHandler"\>
+
+\<adverb adverbs="UP" handler="DoTaskHandler"/\>
+
+\</adverbs\>
+
+\</verb\>
+
+The **adverbs** enclosing tag defines the **defaultHandler** which is to
+be used when no adverb is supplied. When the adverb UP is supplied we
+delegate to the task handling system.
+
+Here’s another example of a set of synonyms, this time for each
+direction for use with the verb RUN.\
+Notice here the handler is DirectionHandler but the **parameters** tag
+tells the handler that the time cost of moving to the new location
+should be halved.
+
+\<verb synonyms="RUN" handler="AdverbHandler"\>
+
+\<help\>
+
+RUN somewhere instead of walking, this reduces the time taken to get to
+a destination. e.g. RUN NORTH;
+
+\</help\>
+
+\<adverbs\>
+
+\<adverb
+adverbs="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN"
+handler="DirectionHandler" **parameters**="0.5"/\>
+
+\</adverbs\>
+
+\</verb\>
+
+Most verb handlers don’t require or expect any parameters so the use of
+this attribute is limited.
+
+# <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
+
+All nouns and adjectives the engine understands are extracted from
+objects you define in the **items.xml** file. So the game engine doesn’t
+have a fixed list of nouns that it understands, they are completely
+determined by you, the author.
+
+Items may be split across multiple files each called
+items\_\<something\>.xml so you can split item definitions in whichever
+way you feel appropriate.
+
+\<item id="432" name="ASSEMBLED BOARD" price="15"\>
+
+\<description\>
+
+An assembled circuit board for plugging into (spoilers).
+
+It has a connector along one side that snugly fits into a (spoilers)
+adaptor.
+
+There's a bus alongside one of the chips, you wonder what that adaptor
+is used for.
+
+\</description\>
+
+\</item\>
+
+Nouns and adjectives are extracted from the name attribute, so here the
+noun is BOARD and adjective is ASSEMBLED. Words such as THE, OF, AN, A,
+SOME are ignored internally but will remain when the object name is
+output.
+
+\<item id="410"
+
+name="BOARD GAME"
+
+price="20"
+
+**adjectiveIsAdjunct**="true"\>
+
+\<description\>
+
+Square ivory tiles carved with a black ebony letter and a smaller number
+inlaid on each one. All the tiles are kept in a green baize cloth bag.
+
+The board is of maple or similar hardwood and has curious coloured
+squares in a star pattern proclaiming double points and triple points.
+
+\</description\>
+
+\</item\>
+
+\
+In this case the NOUN in this case is GAME and the adjective is BOARD.
+
+There is a slight complication here – because BOARD is already a noun
+the grammar parser needs a little help to distinguish which one you
+mean, so you need to set attribute **adjectiveIsAdjunct**=”true” to
+overcome this.
+
+Along with the name (adjective and noun) goes an article. The attribute
+(if it’s declared separately) is **article** or it can be declared with
+the name. The article is the part of speech or when the description is
+output.\
+Most of the time this will be THE so this is the default if not
+specified but A, AN, SOME, YOUR, basically anything else can be used if
+and where appropriate. If you need multiple words, such as ‘A FEW’ then
+you’ll have to use the attribute. The parser will lose a word if you
+don’t.
+
+So, the article for any item is ‘THE’, THE ASSEMBLED BOARD, THE DESK,
+THE RUSTY KEY, etc but if you set an **article**=”A” attribute in the
+\<item\> tag or just set the name to “A BOARD GAME” you can override it
+to A or anything else you need. SOME, YOUR, A, AN, A FEW, etc are valid.
+
+The article is used in some output such as when the player lists their
+inventory or when a trader is selling something to you.
+
+Also article are ignored in player input so TAKE WATCH, TAKE THE WATCH.
+
+## <span id="anchor-13"></span>Item Descriptions and Hidden Items
+
+Description is often just an attribute as above but for more detailed or
+extensive descriptions you can enclose it in a
+\<**description**\>\</**description**\> element within the \<**item**\>
+definition. If both happen to be present the (assumed to be) more
+detailed version in the description tag takes precedence.
+
+One other attribute can be set, **hidden**=”true” (default is false).
+This means the item won’t be listed when the room description is output.
+
+Sometimes because an item is listed in the location description as you
+enter a room that can be a clue in itself. Ah what’s that? I must have
+to do something with it. The **hidden** attribute can be used to prevent
+that. If you do use this attribute then the room description really
+should allude heavily to its existence.\
+I’m still debating whether this is fair but it has its uses and equally
+you don’t have to use it.
+
+Example:
+
+\<item id="102"
+
+name="LAMP"
+
+description="The glass will definitely fall if struck with something.
+You're surprised nobody has broken it already."
+
+**fixed**="true"
+
+**hidden**="true"/\>
+
+The room description that the lamp is in alludes to its existence and
+why you might want to use it in some way:
+
+\<room id="104" name="a ruined bandstand." youPrefix="by"\>\
+\<description\>
+
+The remains of a bandstand rise like broken teeth, its roof long
+collapsed. This part of the park feels quieter, as if it's been
+forgotten.
+
+A lamppost stands next to the bandstand, paint peeling and it’s heavily
+rusted beneath. It's been many years since it was last lit.
+
+A pane of cracked glass dangles precariously from the rusted lamp
+housing catching the light. It looks like a stiff breeze would blow it
+down.
+
+To the South lies Freedom Square but the route is blocked by patrols.
+
+\</description\>\
+...\
+\</room\>
+
+The **hidden** attribute also has a second use in conjunction with
+virtual items explained below.
+
+## <span id="anchor-14"></span>Prices and Trading
+
+All items can have a price attribute set. The price is purely numeric,
+the currency being defined for the game as a whole. (Yeah, there’s no
+international or interplanetary trade just yet).
+
+If a price is set then the item can usually be traded with a trading
+enabled NPC (Non Player Character) using the BUY, SELL and SWAP verbs.
+Also SHOW works to get a trader to give you an offer without committing
+to the trade.
+
+We cover NPCs more fully later on.
+
+## <span id="anchor-15"></span>Fixed Items
+
+\<item id="2" name="DESK"
+
+description="It is out of sight of the Telescreen in an alcove. This
+means the drawer could be used to store contraband." **fixed**="true"/\>
+
+The attribute **fixed**=”true” means it can’t be picked up (the default
+for fixed is false).
+
+## <span id="anchor-16"></span>Containers
+
+Some items are naturally used to store other items inside, obvious
+examples being a cupboard or the drawer of a desk.
+
+\<item id="6"
+
+name="THE OPEN DESK"
+
+description="The drawer is open."
+
+container="true"
+
+fixed="true"
+
+prefix="In the drawer of the desk is "\>
+
+\<contains itemId="7"/\>
+
+\<contains itemId="8"/\>
+
+\</item\>
+
+This item is a container item, meaning other items can be placed inside
+it. The item is also **fixed** meaning it can’t be moved (picked up).
+
+The **prefix** attribute is used to make the description flow more
+naturally when the room is described or when the player enters the LOOK
+command.
+
+So in the desk is item 7 (the DIARY); **prefix** is set to “in the
+drawer of the desk is “to list out the items it contains. If a container
+item contains another container item it will be listed but not any items
+it in turn contains. Technically this is known as a recursing – I did
+make it like that for a while but realised it’s a can of worms as you’d
+really have to have a sense of volume or weight to keep putting one
+object inside another and I don’t really want every item to need that
+amount of meta data. You can either it pick it up or you can’t.
+
+Containers enable the player to type PUT X IN Y where Y is a container
+item. Basically you can put anything inside a container, it doesn’t
+check volume or weight or anything.
+
+The upshot of all this is be careful defining containers, I recommend
+the following:\
+a) make them large (in description – cupboards and such things – so the
+player can’t put a sack of coffee beans inside a matchbox.\
+b) make them **fixed** so the player can’t move them and hence they
+won’t be able to put one inside another – you can’t create a situation
+where you can put a sack of coffee beans inside a matchbox.
+
+Ultimately it’s up to you as the game designer which way you go.
+
+## <span id="anchor-17"></span>Item Tags 
+
+Items may have a list of tags.
+
+Tags are used in conjunction with events, the presence of a tag may
+incur consequences. Groups of items can be identified by tag so multiple
+items can be collected together this way.
+
+Tags are specified in the tags attribute if specified along with the
+item or they can be added and removed at runtime by events and tasks. If
+using the attribute multiple tags are specified using a pipe \|
+deliminator, e.g. tags=”stolen\|contraband”.
+
+## <span id="anchor-18"></span>Holders
+
+Other items might require further items to work or to complete them,
+consider the torch and batteries scenario:\
+
+\<item id="23" name="A TORCH" description="A battery powered waterproof
+torch. It requires batteries." price="4"\>
+
+\<accepts itemId="24" eventId="200102"/\>
+
+\</item\>
+
+\<item id="24" article="SOME" name="SOME BATTERIES" description="Some
+standard sized batteries." price="1"/\>
+
+This torch declares it **accepts** item 24, the batteries. This enables
+the player to type\
+PUT BATTERIES IN TORCH without the game thinking the torch is a general
+container or even allowing anything else to be put in it. So, you can’t
+PUT DIARY IN TORCH because TORCH is not a container.
+
+When the player types PUT BATTERIES IN TORCH, the engine runs event
+`200102`, as specified by the `<``accepts``>` element.
+
+Events are covered in detail in the next chapter. For now, simply think
+of an event as a list of actions that the engine performs in response to
+something changing in the world.
+
+The game engine does not assume what adding one item to another should
+do in terms of your game. Different objects may power up, unlock,
+transform, or consume the added item, so the behaviour is defined by the
+event. The event just defines a list of things that happen in response
+to this particular change.
+
+If the added item can later be removed again, the event must associate
+the two items using something called the `combineItems` consequence so
+that we can check the batteries are actually in the torch before
+removing them. This is covered in more detail when we talk about the
+events.
+
+There’s lots that can be done with this mechanism, imagine PUT GEM IN
+STATUE and the statue sinks and a new door opens up behind it, or PUT
+KEYS IN IGNITION and now you can start the engine. Even PUT PASSWORD
+INTO COMPUTER and the computer unlocks allowing you to read previously
+secret information.
+
+You don’t have to use PUT either, you can define a task and other verbs
+against the DoTaskHandler, e.g. ATTACH, CONNECT, INSERT, whatever is
+appropriate. REMOVE is a task handler verb so item removal has to
+scripted.
+
+## <span id="anchor-19"></span>Virtual Items
+
+There’s one last class of item to mention, a virtual item.\
+Virtual items are intangible, they can’t be picked up or dropped so they
+represent ideas or information such as a password.\
+You can only gain these items by being told them, discovering them or by
+trading for them. Like any other item these items can have a price and
+so can also be bought, sold or swapped.\
+Virtual items cannot be added to a room definition either.
+
+You mark an item virtual by setting the attribute **virtual**=”true” in
+the \<**item**\> tag.
+
+If a virtual item is also marked as **hidden** it cannot be traded
+either. It can still be manipulated by task consequences though – if
+it’s appropriate being able to change it.
+
+## <span id="anchor-20"></span>Sub Items
+
+Sub items are items that are part of something else. They’re used when
+something appears in a description so it ought to be examinable in and
+of its own right. For example, take the Telescreen item:
+
+\<item id="2" name="TELESCREEN" fixed="true" onTaken="200001"\>
+
+\<description\>
+
+It's playing brassy music. There's a slot on the side and a camera above
+the main screen.
+
+It is securely fixed to the wall.
+
+\</description\>
+
+\</item\>
+
+The telescreen description makes mention of a slot on the side and a
+camera so you ought to be able to look at these objects too.
+
+\<item id="2" name="TELESCREEN" fixed="true" onTaken="200001"\>
+
+\<description\>
+
+It's playing brassy music. There's a slot on the side and a camera above
+the main screen.
+
+It is securely fixed to the wall.
+
+\</description\>
+
+\<subItems\>
+
+\<subItem name="SLOT"\>
+
+\<description\>It looks like something can be plugged into
+it.\</description\>
+
+\</subItem\>
+
+\<subItem name="CAMERA"\>
+
+\<description\>A tiny camera mounted above the screen. You feel
+self-conscious looking closely at it.\</description\>
+
+\</subItem\>
+
+\</subItems\>
+
+\</item\>
+
+Sub items are the same as normal items in most ways so they become part
+of the vocabulary that your game can handle. They have their own
+description and name (and therefore noun and adjective).
+
+But there are some important differences:
+
+- They always fixed so you can’t pick them up. You pick them up by
+  picking up the parent item.
+- They have no price. That’s part of the parent.
+- They are never virtual.
+- They are never containers.
+- They cannot be weapons or consumable.
+- They can have their own events.\
+  Events (see below) such as **onTaken** and **onExamined** are
+  inherited from the parent but can be overridden.
+
+## <span id="anchor-21"></span>Item Events
+
+The last attributes to mention hook into the event system (see below).
+
+First off are **onTaken** and **onExamined.** These define the id of an
+event which will be run if either of the GET/TAKE or EXAMINE actions are
+performed. This is optional. No onTaken and nothing extra will happen.\
+So use **onTaken**=”1001” in the item definition to run event 1001 when
+this item is picked up.
+
+## <span id="anchor-22"></span>Items and Adverbs
+
+The last attribute that belongs in the item tag itself is
+**onStateChanged**. This works with adverb definitions within the game
+verb in **game.xml** as touched upon above.
+
+The usual practice here is to swap an item for the ‘active’ version of
+it. Or for each state it can exist in. To deactivate an item you swap
+out the item for its inactive version in the active items
+**onStateChanged** event.
+
+Imagine the torch from earlier, now it has batteries it can be switched
+on or off. So we define two versions of the torch:
+
+\<item id="20"
+
+name="TORCH" article="A"
+
+description="A battery powered waterproof torch."
+
+tags="activatable"
+
+**onStateChanged**="200100"/\>\
+
+\<item id="21"
+
+name="TORCH" article="A"
+
+description="A battery powered waterproof torch. It is switched on."
+
+tags="activatable\|light-source-active"
+
+**onStateChanged**="200101"/\>
+
+Note the two different **onStateChanged** events, these events define
+how to swap items 20 and 21,
+
+The tags are used when processing the SWITCH verb with the added ON/OFF
+adverb. Typing SWITCH ON TORCH will run event 200100.
+
+## <span id="anchor-23"></span>Consumable Items
+
+An item may be Consumable, in which case it can have a fixed number of
+uses before it requires replenishing. If the item doesn’t have a limited
+number of uses set uses to -1.
+
+\<item id=”351” name=”FOOD RATIONS” article=”SOME”\>
+
+\<description\>A box of basic rations.\</description\>\
+\<consumable uses=”10” onEmpty=”There is nothing left.”/\>
+
+\</item\>
+
+An item may also be used as a weapon – this will be covered more fully
+in the section on combat discussed later on.
+
+## 
+
+Final Word on Items
+
+This might looks complicated but usually an item is one thing or another
+so the definition is unlikely to get tricky.
+
+The majority of items you define will look like this:
+
+\<item id="16" name="CARETAKERS KEY" description="A heavy, iron key
+stamped with the flats' insignia."/\>
+
+A one-liner definition. Nothing more nothing less.
+
+A few will be containers:
+
+\<item id="13" name="OPEN DESK" description="It is strewn with bits of
+discarded electronics and burned out circuit boards." container="true"
+fixed="true"
+
+prefix="In the drawer of the desk is "\>
+
+\<contains itemId="16"/\>
+
+\<contains itemId="22"/\>
+
+\</item\>
+
+A few will accept other items:
+
+\<item id="23" name="TORCH" article="A" description="A battery powered
+waterproof torch. It requires batteries." price="4"
+tags="plural\|activatable" onStateChanged="200103"\>
+
+\<accepts itemId="24" eventId="200102"/\>
+
+\</item\>
+
+and so on.
+
+It’s very unlikely that one item will be any more that one kind of thing
+at the same time so most if not all definitions will be simple.
+
+This is about as complicated as it gets as this item is a weapon and
+consumable (limited number of uses):
+
+\<item id="409" name="ETCHING ACID" article="SOME" price="14"
+tags="dangerous"\>
+
+\<description\>
+
+A small jar of acid with a rubber stopper. It is very dangerous.
+
+\</description\>
+
+\<consumable uses="2" onEmpty="That was the last of the acid."/\>
+
+\<weapon damage="50"\>
+
+\<hit hitChance="3" probabilitySpace="4"\>You throw the acid at :1 and
+he shrieks in pain as it burns through his skin.\</hit\>
+
+\<miss\>You throw the acid at :1 but miss, it splashes on the floor and
+hisses.\</miss\>
+
+\<empty\>The jar is empty.\</empty\>
+
+\</weapon\>
+
+\</item\>
+
+It’s conceivable a weapon could also have sub items. Imagine a gun with
+six bullets. You might want to be able to examine the bullets.\
+That makes me think of an interesting issue, can you still examine
+Bullets when there are none left? Well, yes you can at the moment –
+that’s probably a bug.
+
+# <span id="anchor-24"></span>Room Definitions
+
+Every adventure game needs a map for the player to explore.
+
+I use the words room and location interchangeably. These are the
+locations the player character can move around among – the world.
+
+Rooms are defined across multiple rooms\_\<something\>.xml files. You
+can use as many of these files as you need to keep the definitions
+logically grouped.
+
+There’s not really that much to it. You need to give each room a unique
+id. The name and **youPrefix** attributes are used by the engine when
+describing you are in the location or describing exits from one location
+to adjoining locations. Here’s an excerpt from a room description:\
+\
+You are **in** ‘the kitchen of your flat’ (name=”the kitchen of your
+flat.” youPrefix=”**in**”)\
+Exits are:\
+NORTH to ‘the living room of your flat.’\
+\
+The telescreen is blaring brassy music loudly.\
+Through the window to the South you can see the four Ministries rising
+far above all other structures in the city.\
+...\
+You can see: THE PLUNGER\
+
+\<?xml version="1.0" encoding="UTF-8"?\>
+
+\<rooms\>
+
+\<room id="1" name="the living room of your flat." youPrefix="in"
+tags="home"\>
+
+\<description\>
+
+There is a sofa, a desk and the ubiquitous telescreen. The flat on the
+whole is dilapidated but not dirty or untidy.
+
+\</description\>
+
+\<exits\>
+
+\<exit room="2" direction="S"/\>
+
+\<exit room="3" direction="N"/\>
+
+\</exits\>
+
+\<roomItems\>
+
+\<roomItem id="2"/\>
+
+\<roomItem id="5"/\>
+
+\</roomItems\>
+
+\</room\>
+
+\<room id="2" name="the kitchen in your flat." youPrefix="in"
+tags="home"\>
+
+\<description\>
+
+The telescreen is blaring brassy music loudly.
+
+Through the window to the South you can see the four Ministries rising
+far above all other structures in the city. Huge gleaming white
+pyramidal structures, a stark contrast to the grey Airstrip One skyline.
+
+The Party slogans, in black lettering large enough to read even at this
+distance, are picked out on the Ministry of Truth:
+
+WAR IS PEACE.
+
+FREEDOM IS SLAVERY.
+
+IGNORANCE IS STRENGTH.
+
+\</description\>
+
+\<exits\>
+
+\<exit room="1" direction="N"/\>
+
+\</exits\>
+
+\<roomItems\>
+
+\<roomItem id="11"/\>
+
+\</roomItems\>
+
+\</room\>
+
+\</rooms\>
+
+\
+Each room has a list of exits which take a compass direction and the id
+of the room that direction takes you to.\
+Each room also has a list of items that are available in that room
+\<**roomItems**\>, each \<**roomItem**\> specifies the id of the item
+(defined in items.xml described above).\
+Each room can have a list of tags (pipe \| separated list of strings
+e.g. tags=”home\|safe”). Later when we come to discuss tasks and events
+you’ll see how you can make use of the tags during play.
+
+A room can optionally have an onEntered event which as you might guess
+runs an event when the player enters that specific location. This event
+(as is almost always the case may be randomized by using a pipe \|
+separated list of event IDs instead of a single event ID).
+
+And that’s all there is to it.
+
+# <span id="anchor-25"></span>Events
+
+<span id="anchor-26"></span>Introduction to Task and Events\
+------------------------------------------------------------
+
+Aside from just exploring the map and picking things up, adventure games
+usually require the player to solve puzzles and things happen in the
+world – changes occur – when the puzzles are solved.
+
+Other things may happen in the world either randomly or according to the
+time of day or other triggers. This gives your world more texture.
+
+Tasks are reactions to something the Player has typed, whereas Events
+are a reaction to something that has happened in the world.
+
+Both require a set of **Conditions** before they can run and both result
+in a set of **Consequences** when they do run.
+
+Events and tasks both have conditions and consequences but difference
+lies in what trigger them.
+
+When developing your own adventure you can create as many tasks and
+events as you like.
+
+This section describes how to script events. After this we will be in a
+position to show you how you can script tasks which you can use to set
+up the core puzzles in your game.
+
+Tasks are very similar to events and share a lot of common XML
+definition so let’s look first at events.
+
+## <span id="anchor-27"></span>Event Definitions
+
+As with other all data files, event definitions can be split across
+multiple .xml files each called events_xxx.xml so you can group them
+logically.
+
+Events are things that occur in the game world and will happen whatever
+the players current situation is.\
+Events occur after any player turn but not necessarily as a consequence
+of that turn – although of course they may be related.
+
+Events can be scripted to occur randomly or in a specific time interval
+or they can even be scheduled to happen at a point X number of game
+minutes in the future or at a specific time.
+
+With both events and tasks there may be one or more conditions that have
+to be satisfied before that event or task can run. Multiple conditions
+are grouped into a \<**conditions**\> block.
+
+Consequences are grouped into \<**onSuccess\>** and \<**onFailed\>**
+blocks that run only if all conditions are satisfied or any one
+condition fails respectively. In my experience tasks make more use of
+the \<**onFailed\>** block.
+
+## <span id="anchor-28"></span>Types of Event
+
+There are three main types of event: **UNIVERSAL** events, **ROOM**
+events and events that happen as a consequence of an action, which are
+labelled **EVENT_TRIGGERED**.
+
+Universal events run after every player action, i.e. after every command
+the player types is processed. They will also run if the player is idle
+for a while and a time out occurs.
+
+Room events run, as you would imagine, when a player enters a specific
+location.
+
+Triggered events can be run from other events, when a task is completed
+or when performing specific actions such as picking up an object or
+examining an object (onTaken, onExamine can trigger an event).
+
+As events can also be scheduled to run in the future a consequence of
+doing something may not be seen immediately.
+
+Here’s an example of a ROOM event that occurs randomly - Mrs Parson’s
+children fire a catapult at you. Notice there’s a 1 in 5 chance of it
+happening, you have to be in one of two rooms (either room 6 or room 7)
+and the checkGameState condition ensures that once it has happened it
+doesn’t happen again.
+
+\<event id="600" name="Mrs Parsons children fire catapult at you"
+roomIds="6\|7"\>
+
+\<conditions\>
+
+\<condition type=”chance” occurs=”1” probabilitySpace=”5”/\>
+
+\<condition type="checkGameState" key="hasCatapultBeenFired"
+invert=”true”/\>
+
+\</conditions\>
+
+\<onSuccess\>
+
+\<consequence type="message"\>
+
+There's a sudden stinging blow on the back of your neck.
+
+You spin round just in time to see one of Mrs Parsons children pocketing
+a catapult.
+
+"Goldstein!" he yells as Mrs Parsons drags him away to a bedroom.
+
+\</consequence\>
+
+\<consequence type="setGameState" key="hasCatapultBeenFired"
+value="true"/\>
+
+\</onSuccess\>
+
+\</event\>
+
+\
+So we see there are two conditions, one is the chance, just 1 in 5 and
+the flag is not set. Only if **both** conditions pass will the
+\<**onSuccess\>** block run.\
+There’s no need for an \<**onFailed\>** block, if either condition fails
+nothing happens.
+
+## <span id="anchor-29"></span>Conditions
+
+As mentioned if an event should run is determined by one or more
+conditions declared in a \<**conditions**\>\</**conditions**\> block.\
+Each condition is declared in a \<**condition**\>\</**condition**\>
+element.
+
+All conditions are evaluated in order. If any one condition fails then
+execution is short-circuited, no further conditions will execute. If
+there is an .\<**onFailed**\> block of consequences execution passes to
+that.
+
+Here’s a list of all conditions you can currently use:
+
+<table>
+<tbody>
+<tr>
+<td></td>
+<td>Condition</td>
+<td><blockquote>
+<p>Attributes</p>
+</blockquote></td>
+</tr>
+<tr>
+<td><p>1</p></td>
+<td>Chance<br />
+- roll a dice</td>
+<td><blockquote>
+<p><strong>type</strong>="chance"<br />
+<strong>probabilitySpace</strong> = total number of outcomes<br />
+<strong>occurs = </strong>chance<br />
+e.g. for a 1 in 6 chance set:<br />
+<strong>occurs</strong>=“1” and <strong>probabilitySpace</strong>=
+“6”</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Check game state<br />
+- has a certain state been set. </td>
+<td><blockquote>
+<p><strong>type</strong>=”checkGameState”<br />
+<strong>key</strong> = the state to check</p>
+<p>Return true if the key is set to true. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check a count<br />
+– check if a counter has reached a certain level.</td>
+<td><blockquote>
+<p><strong>type</strong>=”checkCount”<br />
+<strong>key </strong>= counter to check<br />
+<strong>amount</strong>=the threshold to fire if exceeded</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Check if player is carrying<br />
+– does the player possess a particular item? </td>
+<td><blockquote>
+<p><strong>type</strong>=”checkCarrying”<br />
+<strong>itemIds</strong> = | separated list of id’s of the items to
+check for. Any match returns true. <strong>ItemId</strong> can be used
+for a single item.<br />
+If you need to check multiple items use multiple conditions.<br />
+<strong>tags</strong>=| separated list of item tags to check the players
+inventory for. It will return true if the player is carrying at least
+one item with at least one matching tag. </p>
+<p>Both <strong>itemIds</strong> and <strong>tags</strong> attributes
+can be used, any match will result in a true. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>5</td>
+<td><blockquote>
+<p>Check time<br />
+– check the time of day. Will the event only run at night say? </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”checkTime”<br />
+<strong>startHour</strong>=”HH” – start time (which should accord with
+your clock definition in game.xml, if you use a 12 hour clock keep the
+values in the range 1 - 12)<br />
+<strong>endHour</strong>=”HH” - end time<br />
+The current world time is evaluated against the interval defined by
+<strong>startHour</strong> and <strong>endHour</strong></p>
+</blockquote></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Check an NPC is distracted<br />
+– Is this particular NPC distracted, can you perform the task without
+being seen?<br />
+One of the possible consequences is to mark an NPC as distracted.</td>
+<td><blockquote>
+<p><strong>type</strong>=”checkDistracted”<br />
+<strong>npcId</strong> = id of the NPC to check</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Check NPC alive<br />
+– is the NPC still alive?<br />
+Damage HP is taken automatically during combat. If HP reduces below 0
+then the NPC is marked as dead.</td>
+<td><blockquote>
+<p><strong>type</strong>=”checkAlive”<br />
+<strong>npcId</strong> = id of the NPC to check</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>8</td>
+<td><blockquote>
+<p>Check the players balance<br />
+– does the player have enough money?<br />
+There are task and event consequences available that enable you to
+manipulate the players’ balance. </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”checkBalance”<br />
+<strong>amount</strong> = minimum amount (floating point value
+allowed)</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>9</td>
+<td><blockquote>
+<p>Check uses<br />
+– how many uses left on an item?<br />
+e.g. Guns can run out of bullets. </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”checkUses”<br />
+<strong>itemId</strong> = the item to check.<br />
+</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>10</td>
+<td><blockquote>
+<p>Check item tag<br />
+– does the item have a particular tag? </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”checkItemHasTag”<br />
+<strong>itemId</strong> the item to check.<br />
+t<strong>ags </strong>= | pipe separated list of tags to check for, any
+one match will make the condition pass. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>11</td>
+<td><blockquote>
+<p>Check room tag<br />
+– does the room have the particular tag? </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”checkRoomHasTag”<br />
+<strong>roomId</strong> the id of the room to check<br />
+t<strong>ags </strong>= | pipe separated list of tags to check for, any
+one match will make the condition pass. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>12</td>
+<td><blockquote>
+<p>Check room has an item<br />
+– is an item in the room?<br />
+This doesn’t include carried items.</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”checkRoomHasItem”<br />
+<strong>roomId</strong> = the id of the room to check<br />
+<strong>itemId</strong> or <strong>itemIds</strong> = | separated list
+of items to check, any one match will make the condition pass. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>13</td>
+<td><blockquote>
+<p>Check Noun</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”checkNoun”<br />
+<strong>nouns</strong> = the set of nouns (pipe separated list) to check
+against the last type sentence. Any one match will pass. </p>
+<p>This should <strong>NOT</strong> be used in an event, certainly a
+universal event anyway as you need the current player input for it to
+evaluate properly. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>14</td>
+<td><blockquote>
+<p>Check Adjective</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”checkAdjective”<br />
+<strong>adjectives</strong> = the set of adjectives to check against the
+last sentence typed (pipe separated list). Any one match will pass. </p>
+<p>This should <strong>NOT</strong> be used in an event, certainly a
+universal event anyway as you need the current player input for it to
+evaluate properly. </p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+
+All conditions (one or more) are tied together in a
+\<**conditions**\>\</**conditions**\> block. All conditions in a block
+have to be true for the consequences to fire.
+
+One final point to remember is any condition can be inverted by setting
+**invert**=”**true**” as an attribute.\
+This means you can change **type**=”**checkCarrying**” for example to a
+check that the player does **NOT** have the specific item. Or you can
+invert a **checkGameState** check so it would look for the key to be
+false instead of true or indeed a **checkCount** so instead of amount
+exceeds (or equal) it becomes amount (strictly) less than.
+
+You could also check an item or room does not have a tag or is that NPC
+still alive? Anything if it makes sense to you.
+
+## <span id="anchor-30"></span>Consequences
+
+If all the conditions pass then the event happens or the task succeeds
+and there will inevitably be consequences.
+
+There can be many consequences if an event occurs or a task is
+successfully accomplished. All consequences are of form:
+
+\<consequence type=”...” parameters... /\>
+
+As stated briefly above there may be multiple consequences and all
+consequences are kept in an \<**onSuccess**\>\</**onSuccess**\> block or
+an optional \<**onFailed**\>\</**onFailed**\> block.\
+Which block is executed depends on whether or not all the conditions
+passed.
+
+Further conditions may be placed within a
+\<**gateway**\>\</**gateway**\> block within the \<**onSuccess**\> or
+\<**onFailed**\> blocks. These may be used to concatenate two different
+sets of conditions together to create different circumstance – so for
+example, if a \<**conditions**\> block fails we go to the
+\<**onFailed**\> block but we can then optionally prevent even that from
+running by imposing further more specific conditions at that point. The
+same goes for \<**onSuccess**\> of course.\
+I’ll give an example of this later.
+
+When we do get to the \<**consequences**\> block all consequences are
+executed in the order presented.
+
+There are many possible consequences that all alter the state of the
+game world in some way. Each requires a specific set of parameters
+specified as attributes. The following table summarises all the current
+possible consequences.
+
+<table>
+<tbody>
+<tr>
+<td></td>
+<td>Consequence</td>
+<td><blockquote>
+<p>Parameters</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Add an Exit to a room</td>
+<td><blockquote>
+<p><strong>type</strong>=”addExit”<br />
+<strong>roomId</strong>: the id of the room to add the exit to<br />
+<strong>direction</strong>: the direction this new exit lies in; compass
+directions N, E, S, W will do or if you want to be explicit you can
+spell out NORTH, EAST, etc<br />
+<strong>toRoom</strong>: id of the room the exit leads to</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>2</td>
+<td><blockquote>
+<p>Remove an Exit from a room</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”removeExit”<br />
+<strong>roomId</strong>: the id of the room to remove the exit
+from.<br />
+d<strong>irection</strong>: which exit to remove; use compass direction
+N, E, S, W, etc.</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Add Items to an actors inventory, this may be either the player or
+an NPC.</td>
+<td><blockquote>
+<p><strong>type</strong>=”addItemsToInventory”<br />
+<strong>itemIds</strong>: pipe separated list of ids of the new
+items<br />
+<strong>npcId</strong>: (optional) the NPC to add the items to, if not
+present thn they go to the player. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>4</td>
+<td><p>Remove items from an actors inventory.</p>
+<p>By default this will be the player but you can specify an
+NPC.</p></td>
+<td><blockquote>
+<p><strong>type</strong>=”removeItemsFromInventory”<br />
+<strong>itemIds</strong>: pipe separated list of ids of the items to
+remove</p>
+<p><strong>tags</strong>: | pipe separated list of tags. Remove all
+items with any of the tags specified.<br />
+<strong>toRoom</strong>: (optional) by default items removed do not
+reappear anywhere but if a <strong>toRoom</strong> room id is specified
+the items will be placed there.<br />
+<strong>npcId</strong>: (optional) the NPC to remove the items from. iI
+not present it will be the players inventory.</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Drop items.<br />
+Remove item from an actors inventory and add them to the current
+room.<br />
+By default the player but you can specify an NPC. </td>
+<td><blockquote>
+<p><strong>type</strong>=”dropItems”<br />
+<strong>itemIds</strong>: pipe separated list of IDs of the items to
+drop.<br />
+When dropped the items appear in the current room.<br />
+This is different from using <strong>removeItemsFromInventory</strong>
+and then <strong>addItemsToRoom</strong> in that if you’re not carrying
+some or all of the items, the items you’re not carrying won’t be added
+to the room.<br />
+<strong>npcId</strong>: (optional) the NPC you want to remove the items
+from. If not present it will assume the player. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>6</td>
+<td><blockquote>
+<p>Add new items to the room.</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”addItemsToRoom”<br />
+<strong>itemIds</strong>: pipe separated list of items IDs to add. All
+items are added.<br />
+<strong>roomId</strong>: optional, if not present the current room is
+assumed</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Remove items from a room.</td>
+<td><blockquote>
+<p><strong>type</strong>=”removeRoomItems”<br />
+<strong>itemIds</strong>: pipe separated list of items IDs to
+remove<br />
+<strong>roomId</strong>: optional, if not present the current room is
+assumed</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Add tags to an item. </td>
+<td><blockquote>
+<p><strong>type</strong>=”addItemTags”<br />
+<strong>itemId</strong>: singular – the item to tag.<br />
+<strong>tags</strong>: pipe separated list of tags to add</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>9</td>
+<td><blockquote>
+<p>Remove tags from an item</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”removeItemTags”<br />
+<strong>itemId: </strong>singular – the item to remove tags from.<br />
+<strong>tags: </strong>pipe separated list of tags to add</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Add room tags.</td>
+<td><blockquote>
+<p><strong>type</strong>=”addRoomTags”<br />
+<strong>roomId</strong>: the room to tag (only one room can be
+specified)<br />
+<strong>tags</strong>: pipe separated list of tags to add</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Remove room tags.</td>
+<td><blockquote>
+<p><strong>type</strong>=”removeIRoomTags”<br />
+<strong>roomId</strong>: the room to tag (only one room can be
+specified)<br />
+<strong>tags</strong>: pipe separated list of tags to add</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Add items to container</td>
+<td><blockquote>
+<p><strong>type</strong>=”addItemsToContainer”<br />
+<strong>container</strong>: the container to put them in (can be
+anywhere, not necessarily the current room).<br />
+<strong>itemId</strong> or <strong>itemIds</strong>: the items to
+add</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Remove items from container</td>
+<td><blockquote>
+<p><strong>type</strong>=”removeItemsToContainer”<br />
+<strong>container</strong>: the container to remove items from (can be
+anywhere, not necessarily the current room).<br />
+<strong>itemId</strong> or <strong>itemIds</strong>: the items to ad</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>14</td>
+<td><p>Combine Items </p>
+<p>As alluded to in the section on Holder Items. Used for when two
+objects are combined to make one so we keep a record of which two
+individual items were originally combined. <a href="#fn1"
+class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p></td>
+<td><blockquote>
+<p><strong>type</strong>=”combineItems”<br />
+<strong>container</strong>: the holder item<br />
+<strong>itemId </strong>or<strong> itemIds</strong>: the items to be
+subsumed</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>15</td>
+<td><p>Separate Items</p>
+<p>The opposite of combine items. </p></td>
+<td><blockquote>
+<p><strong>type</strong>=”separateItems”<br />
+<strong>container</strong>: the holder item<br />
+<strong>itemId </strong>or<strong> itemIds</strong>: the items to be
+reconstituted from the holder. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Message.<br />
+Output a message</td>
+<td><blockquote>
+<p><strong>type</strong>=”message”<br />
+The message itself is the CDATA in the tag rather than given as an
+attribute. Multiple messages can be specified separated by | pipe
+characters.<br />
+If there’s more than one a random message is chosen.<a href="#fn2"
+class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
+</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>17</td>
+<td><blockquote>
+<p>Move an actor (player or NPC)</p>
+<p>Move an NPC from its current location to a different location</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”moveActor”<br />
+<strong>type</strong>=”movePlayer” or <strong>type</strong>=”moveNpc” do
+exactly the same thing.<br />
+<strong>npcId</strong>: (optional) id of the NPC to move if not present
+move the player.<br />
+<strong>roomId</strong>: the room to move them to</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Make an NPC give items to another actor</td>
+<td><blockquote>
+<p><strong>type=</strong>”npcGiveItems”<strong><br />
+npcId</strong>: the NPC who’s trading the items<br />
+<strong>toNpc</strong>: (optional) the NPC to receive them. If not
+specified then the player will receive them into their inventory. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Make an NPC take things from a room </td>
+<td><blockquote>
+<p><strong>type</strong>=”npcTakeItemsFromRoom”<br />
+<strong>tags</strong>: (optional) specifying the type of item you want
+them to take.<br />
+<strong>itemIds</strong>: (optional) specify specific items to
+take.<br />
+Both lists are optional but I suppose you ought to define one or the
+other at least. </p>
+<p>It’s probably more useful to use <strong>tags</strong> to specify the
+‘type’ off thing to take. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Set a game state flag.<br />
+e.g. homeDeskIsOpen = true or false</td>
+<td><blockquote>
+<p><strong>type</strong>=”setGameState”<br />
+<strong>key</strong>: the flag to set (any string)<br />
+<strong>value</strong>: true or false</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Set a new time.<br />
+Unlike time cost below we can set a specific time of day. </td>
+<td><blockquote>
+<p><strong>type</strong>=”setNewTime”<br />
+<strong>time</strong>: Time string of the form HH:mm<br />
+HH must be appropriate to the number of hours in a day defined in
+game.xml.<br />
+(Note that minutes in an hour is currently always 60 but hours in a day
+can be anything, if you set 12 then am/pm will be used and the day will
+start at hour 12 otherwise there’s no suffix and the day starts at hour
+0). </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>22</td>
+<td><blockquote>
+<p>Set an NPC state machine state.<br />
+Set the next state for an NPC. This is often used in conjunction with
+runNpcState</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”setNpcState” also type=”setNextState”<br />
+<strong>npcId</strong>: the id of the Npc<br />
+<strong>nextState</strong>: the id of the state to set</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>23</td>
+<td><blockquote>
+<p>Run an NPC state.<br />
+Invoke the state machine for an NPC for whatever state it’s currently in
+or set and run the state.<br />
+</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”runNpcState”<br />
+<strong>npcId</strong>: the id of the NPC to invoke<br />
+<strong>nextState</strong>: optional if not specified use the state set
+in the NPC’s current context otherwise set the state specified and run
+that. <a href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a></p>
+</blockquote></td>
+</tr>
+<tr>
+<td>24</td>
+<td><blockquote>
+<p>Time cost.<br />
+There can be a time cost involved in performing this action or because
+of this event.<br />
+This will advance the world clock by a number of minutes. </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”timeCost”<br />
+<strong>timeCost</strong>: the number of minutes to advance the clock.
+</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>25</td>
+<td><blockquote>
+<p>Update an item description</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”updateItemDescription”<br />
+<strong>itemId</strong>: the item id of the item to update</p>
+<p>The description itself is set as the CDATA in the tag rather than
+being an attribute. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>26</td>
+<td><blockquote>
+<p>Update a room description.</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”updateRoomDescription”<br />
+<strong>roomId</strong>: the ID of the room to update the description
+for</p>
+<p>The description itself is set as the CDATA in the tag rather than
+being an attribute. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>27</td>
+<td><blockquote>
+<p>Update balance.<br />
+Update the players’ balance.</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”updateBalance”<br />
+<strong>amount</strong>: a floating point amount, may be negative. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>28</td>
+<td><blockquote>
+<p>Use an item<br />
+If an item has limited uses then deplete one use. </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”useItem”<br />
+<strong>itemId</strong>: the id of the item to deplete</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>29</td>
+<td>Fire an event.<br />
+Trigger an event to run. </td>
+<td><blockquote>
+<p><strong>type</strong>=”fireEvent”<br />
+<strong>eventId</strong>: a single specific event<br />
+<strong>eventIds</strong>: a pipe separated list of event IDs,<br />
+e.g. eventIds=”1|2|3|4”. If more than one event is given then which
+event to run is chosen at random.<br />
+<strong>timeout</strong>: If timeout is specified then the event will
+run timeout game minutes in the future.<br />
+<strong>time</strong>: A time string of the form HH:mm, the event will
+run at the specified time (or as that time passes within the game
+world). </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>30</td>
+<td><blockquote>
+<p>Cycle through a list of events.</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”cycleEvent”<br />
+<strong>eventIds</strong>: a pipe separated list of event IDs but this
+time instead of picking an event at random we cycle through each one
+every time the task is executed. Once the end of the list is reached it
+will round robin back to the start.</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>31</td>
+<td><blockquote>
+<p>Points</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”points”<br />
+<strong>key: </strong>counter to update (any string)<br />
+<strong>amount</strong>: amount to increment the counter (if the counter
+hadn’t previously been defined it starts off at zero).</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>32</td>
+<td><blockquote>
+<p>New game.<br />
+Start a new game. You should probably use this in conjunction with
+waitForKey below.</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”newGame”<br />
+The game data is re-read and a new game started from scratch.<br />
+The player can SAVE at any point and LOAD a game back. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>33</td>
+<td><blockquote>
+<p>Pause</p>
+<p>Insert a pause for dramatic purposes. Occasionally useful between two
+messages or when moving a player to a different location. </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”pause”<br />
+<strong>amount</strong>: duration of the pause in seconds. </p>
+</blockquote></td>
+</tr>
+<tr>
+<td>34</td>
+<td><blockquote>
+<p>Wait for a key press</p>
+<p>Specifically, since this is a console application it does have to
+Enter</p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”waitForKey”<br />
+A message can be output using the text in the tags. e.g.
+&lt;<strong>consequence </strong>type=”waitForKey”&gt;Press [Enter] key
+to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>35</td>
+<td><blockquote>
+<p>Do Attack</p>
+<p>Used as a hook from a task into the Attack verb. </p>
+<p>See the section on combat for a full description. </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”doAttack”<br />
+<strong>itemId</strong>: (optional) weapon to use<br />
+<strong>npcId</strong>: the NPC to attack</p>
+</blockquote></td>
+</tr>
+<tr>
+<td>36</td>
+<td><blockquote>
+<p>Apply Damage</p>
+<p>Apply damage points to an actor, either the player or an NPC.</p>
+<p>If the player is killed the players onDeath event will be fired. </p>
+<p>If an NPC is killed their onDeath state will be set (if there is
+one). </p>
+</blockquote></td>
+<td><blockquote>
+<p><strong>type</strong>=”applyDamage”<br />
+<strong>amount</strong>: amount of hit points to deduct<br />
+<strong>npcId</strong>: (optional) the NPC to apply it to. </p>
+<p>Using applyDamage with an NPC will also result in retaliation. See
+the section on NPCs and combat for a full description. </p>
+<p>If npcId is not specified the damage is applied to the player.<br />
+</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p> This is required only if it it’s intended for the items
+to be pulled apart again. A “REMOVE BATTERIES FROM TORCH” task will not
+work without this.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><blockquote>
+<p> - When using pipe separated messages some can be empty so you don’t
+have to have a message appear after every turn. To set this up you just
+need empty pipes like so: ‘message1 | message2| | | | |‘ but you must
+keep a space between them otherwise they won’t be used. So in this
+example 4 times out of 6 there will be no message and 1/3 of the time
+you’ll see either message1 or message2. </p>
+</blockquote>
+<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></li>
+<li id="fn3"><p> - A little care should be taken using the runNpcState
+or setNpcState consequences in an event. </p>
+<blockquote>
+<p>You should probably <strong>NOT</strong> make an NPC jump to a state
+that attempts to interpret a player response as any player action
+response is unlikely to still be valid in the context of an event or
+task.<br />
+Basically don’t jump to a state that contains a ‘response’ action (see
+section on NPCs).</p>
+<p>When using it as an action from within an NPC state this is obviously
+fine, and in fact expected.</p>
+<p>Also bear in mind this can be used on any NPC anywhere in your world,
+if the new state has any text output it will be shown even if the NPC is
+not present in the players location! </p>
+</blockquote>
+<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></li>
+</ol>
+</section>
+
+## <span id="anchor-31"></span>Events and Gateways
+
+Here’s an example of an event that makes use of a **gateway** condition:
+
+\<event id="100002" name="No telescreen" type="UNIVERSAL"\>
+
+\<conditions\>
+
+\<condition type="checkRoomHasTag"
+tags="no-curfew\|telescreen-hidden"/\>
+
+\<condition type="checkRoomHasTag" tags="dark" invert="true"/\>
+
+\</conditions\>
+
+\<onSuccess\>
+
+\<consequence type="message"\>You note that there's no telescreen
+here.\</consequence\>
+
+\</onSuccess\>
+
+\<onFailed\>
+
+\<gateway\>
+
+\<condition type="checkRoomHasTag"
+tags="no-curfew\|telescreen-hidden"/\>
+
+\<condition type="checkRoomHasTag" tags="dark"/\>
+
+\<condition type="checkCarrying" tags="light-source-active"/\>
+
+\</gateway\>
+
+\<consequence type="message"\>You note that there's no telescreen
+here.\</consequence\>
+
+\</onFailed\>
+
+\</event\>
+
+So the upshot of this event is either:\
+1, If the room has a **no-telescreen** or **telescreen-hidden** tag then
+by default the player sees the No telescreen here message unless it also
+has the tag ‘**dark’** in which case we we fall through to the
+**onFailed** block.
+
+Or:
+
+2, We reach the **onFailed** section. We have to repeat the first check
+since the initial condition block can fail for one of two reasons. Now
+if the room is in darkness then the player won’t see the message unless
+they happen to be carrying an active light source, e.g. a switched on
+torch which overrides the darkness.
+
+The event is marked as UNIVERSAL so it runs after every player action
+and therefore applies to any room with these tags.
+
+Note that the actual tag, dark and no-telescreen used here are just part
+of the room definition. They don’t have any special meaning within the
+engine.
+
+# <span id="anchor-32"></span>Tasks
+
+Now we’ve covered events, we can have a look at tasks.
+
+## <span id="anchor-33"></span>Tasks and Verbs
+
+As mentioned above there are three categories of verb the engine
+understands. The second category is for performing specific tasks.
+Multiple synonyms are supported for any verb here too.
+
+Internally all tasks are handled by the specialised **DoTaskHandler**
+class – this is important to know if you wish to extend the language and
+add tasks supported by new verbs.
+
+Tasks can only happen in a certain location or when interacting with a
+particular NPC so they all specify either roomId or npcId.
+
+## <span id="anchor-34"></span>Triggers, Conditions and Consequences
+
+All tasks consist of three parts:
+
+A trigger: what the player needs to do to trigger the action? Basically
+what do they need to type. Minimally which verb and noun are typed and
+which room you have to be in or NPC you are interacting with.
+
+You may need to specify what object you are directing the action to and
+which object you are acting with (an action object and a target object).
+
+Optionally a task can be directed towards an NPC. One of either room or
+an NPC has to be defined.\
+Which prepositions are accepted are defined by the verb. They are
+(currently) mandatory for the player to type. A preposition implies
+there will be two objects involved or an object and an NPC.
+
+You do something WITH something else, or do something WITH someone.
+
+Second and third there’s the conditions and consequences blocks exactly
+as with events.
+
+A minor difference is some optional CDATA text may be included in each
+condition tag which will be used, if present, as an output message if
+that particular condition fails.
+
+This feature makes sense for tasks but not so much for events.
+
+Events can run randomly and often run in the background unbeknownst to
+the player so if you use condition messages for event conditions the
+game could well show a message appearing for no particular reason.
+
+There’s nothing stopping you using this feature of course but I’d say be
+careful with it.
+
+## <span id="anchor-35"></span>A First Task Example – Open The Desk
+
+Here’s a simple task, let’s OPEN the caretakers’ desk (the room with id
+= 13 is where the Caretaker NPC is and more importantly for this task
+where the DESK object has been added.
+
+\<task id="13000" name="Open Caretakers Desk"\>
+
+\<trigger
+
+> action="OPEN"
+>
+> actionObject="DESK"
+>
+> actionAdjective="CARETAKERS"
+>
+> roomId="13"/\>
+
+\<conditions\>
+
+\<condition type="checkGameState" key="isCaretakersDeskOpen"
+value="true"\>It's already open.\</condition\>
+
+\<condition type="checkDistracted" npcId="13"\>
+
+The Caretaker barks at you, "Don't touch that!"
+
+\</condition\>
+
+\</conditions\>
+
+\<onSuccess\>\
+\<consequence type="setGameState" key="isCaretakersDeskOpen"
+value="true"/\>\
+\<consequence type="message"\>\
+You open the desk drawer.\</consequence\>
+
+\<consequence type="addItemToRoom" itemId="13"/\>
+
+\<consequence type="removeItemFromRoom" itemId="12"/\>
+
+\</onSuccess\>
+
+\</task\>\
+
+The trigger specifies the **action** attribute which is the verb the
+player must type, the **actionObject** which is the item to interact
+with (noun) and the **roomId** where the interaction takes place. The
+**actionAdjective** is also specified but is optional in the player
+command.
+
+So for this task the player must be in room 13 and type OPEN DESK or
+OPEN CARETAKERS DESK for the trigger to fire.
+
+## <span id="anchor-36"></span>An Aside On Game States, Flags and Conditions
+
+Many tasks, events and even actions that NPCs take depend on other
+things having been accomplished first or not having already been done.
+In order to keep track of what has been accomplished you can set a flag
+in the task consequences block and have a condition on another task,
+event or even an NPC action check this flag.
+
+All game state flags are global and start off with value **false
+(**because we don’t want to have to define every flag in advance)**.**
+
+The condition checks the value of the flag so say we’re faced with the
+puzzle of trying to unlock the service door, you could use:
+
+\<condition type="checkGameState" key="isServiceDoorLocked"\>
+
+The door is locked.
+
+\</condition\>\
+
+So that reads easily enough but there’s a couple of pitfalls here:\
+1) The message is only printed if the condition fails so either the key
+should be ‘serviceDoorUnlocked’ or the message should be ‘The door is
+unlocked’ which you wouldn’t warn anyone about.\
+2) Secondly all flags start off as false but remember the game engine
+can only check if the flag is set (i.e. has value **true**), so naming
+in the negative makes sense. Use isServiceDoorUnlocked over
+isServiceDoorLocked.
+
+So actually you really need:
+
+\<condition type="checkGameState" key="isServiceDoorUnlocked"\>
+
+The door is locked.
+
+\</condition\>
+
+I could suggest a few simple rules of play:\
+\
+First off, I suggest using ‘**is**’ and ‘**has**’ as prefixes for the
+key names.\
+‘**is**’ should be used for states that are reversible such as
+locked/unlocked doors.\
+‘**has**’ is used for irreversible actions such as if you smash a lock
+to get a door open. The lock will remain permanently smashed (unless you
+can somehow fix it).\
+\
+Secondly since all game states start off as false, name the condition
+appropriately. You could use **isDeskUnlocked** = false meaning the desk
+is locked.
+
+There is a third option though – remember that you can invert **any**
+condition, so you can rewrite the condition in the positive if you like
+but you have to use **invert=”true”**:
+
+\<condition type="checkGameState" key="isServiceDoorLocked"
+invert="true"\>The door is locked.\</condition\>
+
+\
+So that’s another option. Use whichever you’re comfortable with. I tend
+to use invert and keep things in the positive.\
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+
+So going back to the discussion of the above task, the conditions block
+checks that the desk isn’t already open (**isCaretakersDeskOpen** flag)
+and ensures you can only open it and steal its contents if you’ve
+managed to distract the Caretaker first.
+
+The consequences ‘**addItemToRoom**’ and ‘**removeItemFromRoom**’ swap
+the DESK item for a different item that represents the open version of
+the desk. Rather than having an isOpen flag on every item or having lots
+of item specific flags we just define two items and swap them.\
+The ‘**setGameState**’ consequence simply sets the
+‘**isCaretakersDeskOpen**’ flag to true to say the desk is now open.
+It’s not especially necessary in this case, a bit nit-picky perhaps as
+nothing bad would happen if you open it twice but it’s good practice to
+do it anyway, and it provides a bit of feedback to the player.
+
+In other situations doing something twice may have more severe or even
+nonsensical consequences.
+
+## <span id="anchor-37"></span>Second Task Example – Throw A Rock 
+
+Here’s a task that requires you to specify both action and target
+objects, let’s throw a rock at the lamp by the bandstand and smash the
+glass thus distracting the guards:
+
+\<task id="10400" name="Distract patrols with rock"\>
+
+\<trigger action="THROW" actionObject="ROCK\|STONE"
+actionAdjective="LOOSE" targetObject="LAMP\|LANTERN\|LAMPPOST"
+roomId="104" useTarget="true"/\>
+
+\<conditions\>
+
+\<condition type="carrying" itemId="101"\>You need something to throw at
+the lamp.\</condition\>
+
+\<condition type="roomHasItem" itemId="102"\>The glass is already
+broken.\</condition\>
+
+\</conditions\>
+
+\<onSuccess\>
+
+\<consequence type="message"\>
+
+You hurl the rock at the lantern and the glass shatters loudly, echoing
+across the park.
+
+The patrols shout and rush toward the noise, leaving the southern path
+clear.
+
+\</consequence\>
+
+...More consequences...
+
+\</onSuccess\>
+
+\</task\>
+
+Any synonyms defined for lamp are all understood in place of the
+canonical noun. You can also define these synonyms in the synonyms.xml
+file and they’ll be general synonyms but if defined here the local
+synonyms will be accepted.
+
+The preposition AT is defined by the THROW verb so it will be expected.
+
+The sentence the player needs to type in this case would be THROW ROCK
+AT LAMP – the adjective LOOSE is optional, specificity is only needed if
+there two or more objects with a matching noun, maybe two different keys
+or something.
+
+## <span id="anchor-38"></span>More on Task Triggers
+
+There are a few options in the trigger aside from verb/noun/adjective
+matching, you can also specify some quoted text but most importantly you
+need to specify either which room the task is completed in or with which
+NPC you are conversing with using roomId or npcId respectively.
+
+Here’s a task that involves interacting with an NPC, note there are
+multiple options for the NPC name that is understood. At least one of
+the names should be the official NPC name as defined in an npc_xxx.xml
+file. Others can be shortened versions, anything natural that the player
+may type instead of spelling out the full name.
+
+\<task id="11000" name="Show flyer to prole"\>
+
+\<trigger action="SHOW" actionObject="LEAFLET" npcId="11000"/\>
+
+\<conditions\>
+
+\<condition type="carrying" itemId="412"\>
+
+> The prole tuts and says, "Don't waste my time, comrade."
+>
+> \</condition\>
+
+\</conditions\>
+
+\<onSuccess\>
+
+\<consequence type="message"\>The prole says, "OK, wait a minute."/\>
+
+\<consequence type="message"\>
+
+You watch as he leaves by an alley beside the National Gallery North
+towards Charing Cross Road.
+
+...A few minutes pass...
+
+There's a tap on your shoulder and your blood runs cold, not the Thought
+Police already?
+
+But a gaunt man with sharp eyes steps forward, "I'm Silas."
+
+\</consequence\>
+
+\<consequence type="runNpcState" npcId="110" newState="8"/\>
+
+\<!-- Bring Silas out of limbo and trigger his first state --\>
+
+\<consequence type="moveNpc" npcId="111" roomId="110"/\>
+
+\<consequence type="moveNpc" npcId="110" roomId="999"/\>
+
+\<consequence type="runNpcState" npcId="111" newState="0"/\>
+
+\<consequence type="timeCost" timeCost="10"/\>
+
+\</onSuccess\>
+
+\</task\>
+
+The trigger for this task translates to the player typing SHOW LEAFLET
+TO \[PROLE\|LOITERING PROLE\|PROLE LOITERER\]
+
+So, the above task is not room specific but the NPC has to be present
+for the player to be able to trigger it.
+
+Here’s a task where you say a password in a location to open up a new
+location:
+
+\<task id="32600" name="Say Harry sent me"\>
+
+\<trigger action="SAY" quote="HARRY SENT ME" roomId="326"/\>
+
+\<conditions\>
+
+\<condition type="checkGameState" key="passwordHarrySet" value="true"\>\
+Maybe a drink first? Check out the Victory Arms pub.\
+\</condition\>
+
+\</conditions\>
+
+\<onSuccess\>
+
+\<consequence type="message"\>
+
+Someone looks over the top of the gate and eyes your blue overalls
+suspiciously.
+
+He disappears for a minute or two but then returns and the gate is
+unlocked.\</consequence\>
+
+\<consequence type="addExit" roomId="326" direction="NE" toRoom="355"
+timeCost="2"/\>
+
+\</onSuccess\>
+
+\</task\>
+
+Quoted text must match exactly and is in quotes when the player types it
+– SAY “HARRY SENT ME” so it must be clear what to type.
+
+## <span id="anchor-39"></span>Triggers and Adjectives
+
+Any trigger can specify the actionObjectAdjective and
+targetObjectAdjective but these are only really useful if there’s more
+than one item with a matching noun in the players inventory or in the
+current location.
+
+You can make the action item adjective non-optional by specifying a
+checkAdjective condition in the \<conditions\> block of the trigger.
+This also has the advantage of being able to provide specific feedback
+to the player if the adjective they typed doesn’t match:
+
+\<condition type=”checkAdjective” adjective=”BLUE”\>
+
+You’ve cut the wrong wire! A countdown timer starts...
+
+\</condition\>
+
+# <span id="anchor-40"></span>Non-Player Characters (NPCs)
+
+NPCs can of course also be split among multiple XML definition files:
+
+npc\_\*\*\*\*.xml\
+
+You can have as many NPCs as you like. Unless you're a masochist you'll
+probably want to keep all the definitions in separate files, just call
+the file ‘npc\_\[character name\].xml’ and add it to the dev directory.
+
+Each NPC has an id, a name, some optional local properties and a set of
+states, the general structure is as follows (properties are optional):
+
+\<npcs\>
+
+\<npc id="40" name="Silas" altNames=”SILAS”\>
+
+\<configuration initialRoom="999" initialState="1"/\>
+
+\<properties\>
+
+\<property name="loop_exit" value="false"/\>
+
+\</properties\>
+
+\<state id="1" evaluateUnless="loop_exit"\>
+
+... various actions ...
+
+\</state\>
+
+...More states...
+
+\<!-- idle state is empty --\>
+
+\<state id="7"/\>
+
+\</npc\>
+
+\</npcs\>
+
+Each state can be optionally evaluated using the evaluateUnless
+attribute, if the local property named is set to true the state will be
+skipped. This is useful to stop an NPC repeating the same action every
+time you perform another action in the same location but haven’t yet
+done what you’re required to do yet.
+
+Each state has a unique id but this is per NPC so state id="1" can be
+used again on a different NPC – it’d be a nightmare otherwise wouldn’t
+it?
+
+Each state consists of a sequence of actions. All actions are run in
+order.
+
+Tip: use an XML comment to keep track of what states do, e.g.
+
+\<!-- comment goes here --\>
+
+That’s a left angle bracket, exclamation mark and two dashes to start
+your comment and then two dashes and a right angle bracket to close it.\
+
+## <span id="anchor-41"></span>NPC Actions
+
+Actions are analogous to consequences for Tasks and Events. In fact all
+consequence types defined above are possible actions.
+
+Each \<**state**\>\</**state**\> block can contain zero or more actions
+– yes, a state may be have no actions at all and thus the NPC will
+remain completely inert whilst in that state.
+
+Each action is defined as follows:
+
+\<action type=”xxx” parameters...\>(Optional message)\</action\>
+
+within a **\<state\>\</state\>** block.
+
+There are several different types of action. As with events and tasks
+each action has a specific set of attributes.
+
+Listed below are the specific actions that only NPCs can use do but
+remember that any event consequence may also be used as an action. You
+still use \<action type=”\[consequence type\]”… \> even if you’re
+reusing a consequence.
+
+Any condition defined above may also be used as a branching action but
+you have to define both **onSuccess** and **onFail** parameters in
+addition to the existing parameters the condition already expects. These
+two parameters define the states to jump to should the condition pass or
+fail.
+
+This does mean you can use the fireEvent consequence to run an
+EVENT_TRIGGERED event but there’s not much need as anything you can do
+there should more or less work directly as an action.\
+It might help with code reuse of course.\
+
+<table>
+<tbody>
+<tr>
+<td></td>
+<td>Action</td>
+<td>Parameters</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Choice – the NPC offers the player a choice.<br />
+Choices should be formatted as numbered options in the CDATA text.<br />
+When a choice is presented to the player the input prompt will change
+from ‘What next? ’ to ‘Choose an option: ‘ and only numeric input is
+accepted.<br />
+The player cannot enter a normal verb/noun style command (well, they can
+type it in but it won’t accepted). </td>
+<td><strong>type</strong>=”choice”<br />
+<strong>validResponses</strong>: a pipe separated list of accepted
+responses, e.g. “1|2|3” for three choices.<br />
+<strong>prompt:</strong> The text to show before the choices are
+presented, by default it will be ‘Choose: ‘</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Response – Interpret the response from a choice action.<br />
+– the player input to a choice is interpreted. Further states can be run
+according to that choice.<br />
+The same response state can be re-used for more than one input from the
+choice. </td>
+<td><strong>type</strong>=”response”<br />
+<strong>response</strong>: the response to match the player input<br />
+<strong>nextState</strong>: A pipe separated list of NPC states (this
+NPC only).<br />
+As usual, if more than one is provided then a random one will be picked
+so you can randomize outcomes. </td>
+</tr>
+<tr>
+<td>3</td>
+<td>Run NPC State – Run the whatever NPC state is currently set (so you
+need to set a different state first otherwise you could end up in an
+infinite loop).<br />
+This often goes hand in hand with the response handler action to
+auto-run the next state.</td>
+<td><strong>type</strong>=”runNpcState”<br />
+<strong>npcId</strong>: the id of which NPC you wish to run (optional if
+not set the current NPC is assumed, so this can be used to summon other
+NPCs and invoke them).<br />
+<strong>nextState</strong>: optional, the state to run – if not set then
+whatever is current in the context.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><p>Set Next State.</p>
+<p>Set the next state for any NPC.<br />
+You can set which state an NPC should move to at any point, not just
+after a response. </p></td>
+<td><strong>type</strong>=”setNextState”<br />
+<strong>npcId</strong>: (optional) the id of the NPC whose state you
+wish to update. If left out the NPC from the current context is
+inferred.<br />
+<strong>nextState</strong>: (optional) a | pipe separated list of NPC
+states. As usual, if more than one is provided then a random one is
+chosen.<br />
+If the attribute is not present whatever the current state (set by a
+previous action such as response or a checkXXX onSuccess/onFail) is run.
+</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Display Offers<br />
+– an NPC can offer you something to buy or exchange for something
+else.<br />
+Once an item has been offered control returns to player to take up the
+offer with the BUY or SWAP verbs or indeed walk away.<br />
+If the NPC is a trader the player may also be able to sell items to them
+for cash. </td>
+<td><p><strong>type</strong>=”displayOffers”<br />
+The initial offer set is defined in the
+&lt;<strong>configuration</strong>&gt;&lt;/<strong>configuration</strong>&gt;
+block under &lt;<strong>trading</strong>&gt;</p>
+<p>Further offers may be added from items the players sells or
+swaps.</p></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Set a local property.<br />
+– set a local property for use with the evaluateUnless attribute. </td>
+<td><strong>type</strong>=”setProperty”<br />
+<strong>key</strong>: the key of the property to set<br />
+<strong>value</strong>: boolean true or false.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Set NPC Distracted</td>
+<td><p><strong>type</strong>=”setDistracted”<br />
+<strong>npcId</strong>: (optional) the Npc to set as distracted. If not
+present the current Npc from the context is inferred.<br />
+<strong>value</strong>: true or false</p>
+<p>Use <strong>checkDistracted</strong> in an action, task or event to
+check this condition. </p></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Set NPC Status<br />
+Most NPCs will start their life in STATE_MODE which means they follow
+the usual state scripting but patrolling NPCs need to be AUTONOMOUS to
+continue their patrol.<br />
+A patrolling NPC will switch to STATE_MODE automatically on encountering
+the player. You script should switch them back to ACTIVE when the
+encounter is finished.<br />
+DEAD is really for use when an NPC is in combat mode. </td>
+<td><strong>status</strong>=must be one of (with exact spelling and
+capitalisation):<br />
+AUTONOMOUS,<br />
+DEAD,<br />
+STATE_MODE.<br />
+<br />
+</td>
+</tr>
+</tbody>
+</table>
+
+\<state id="1" value="PASSIVE" evaluateUnless="loop_exit"\>\
+\<action type="message"\>\
+Mrs Parsons says, "Sorry to bother you comrade but could you help me
+with my sink? It's all blocked up ain't it."\
+\</action\>\
+\<action type="choice" validResponses="1\|2"\>1) Yes 2) I'm sorry but I
+can't at the moment\</action\>\
+\<action type="setNextState" nextState="4"/\>\
+\</state\>\
+\<state id="4" value="WAITING FOR ACCEPT"\>\
+\<action type="response" response="1" nextState="2"\>\
+Mrs Parsons says, "Thanks, comrade."\</action\>\
+\<action type="response" response="2" nextState="1"\>\
+Mrs Parsons says, "I'll tell thems in the telescreen on you! Goldstein!"
+
+\</action\>\
+\<action type="setProperty" key="loop_exit" value="true"/\>\
+\<action type="timeCost" timeCost="2"/\>\
+\<action type="runNpcState"/\>\
+\</state\>
+
+\
+Upon executing the choice action the game will show:
+
+Choose: 1) Yes, 2) I’m sorry but I can’t at the moment
+
+\
+then jump to a state 4 to await and then interpret the player response.
+State 4 is not run until the player responds to the initial choice
+presented.
+
+Control is returned to the player but the prompt changes to ‘Choose an
+option: ‘ (by default) and the player must enter 1 or 2. If the player
+enters anything else it is rejected and the ‘Choose an option: ‘ prompt
+is displayed again.
+
+Once the player has entered an option state 4 is run to interpret it.
+State 1 or 2 is chosen depending on which option the player chose and
+that state is jumped to and executed immediately because of the
+**runNpcState** action.
+
+Note that the property ‘**loop_exit**’ is set before jumping so if state
+1 is jumped to again it will actually be skipped this time so we don’t
+end up in a loop of being given the same choice again and again. The
+player can back out or do something else.
+
+## <span id="anchor-42"></span>NPC Configuration
+
+The NPC configuration sets up the initial values for an NPC. Which room
+it starts in and which state to start with too.\
+I’ve found it useful to define a “limbo” room which is not part of the
+main map. This is somewhere you can place all NPCs that you don’t yet
+need and put NPCs that you’ve finished with. You summon them into
+existence or dismiss using the **moveNpc** action.
+
+The \<configuration\> block is also where you can define if the NPC is a
+trader, combat parameters and patrol circuits.
+
+I’ll cover these situations further in the relevant sections below.
+
+## <span id="anchor-43"></span>The Classic ASK and TELL Verbs
+
+These are now easy to implement for your game.\
+All you need to implement these is a task against the either the ASK or
+TELL verb and the Npc you need to respond:
+
+\<task id="32600" name="ASK Gandalf about the Ring"\>
+
+\<trigger action="ASK" npcId="50000"/\>
+
+\<conditions\>
+
+\<condition type="checkNoun" nouns=”RING”/\>
+
+\</conditions\>
+
+\<onSuccess\>
+
+\<consequence type="runNpcState" npcId=”50000” nextState=”20”/\>
+
+\</onSuccess\>
+
+\</task\>
+
+Then the NPC state machine state 20 interprets what is asked:
+
+\<state id="20"\>\
+\<action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”\>\
+\</state\>
+
+\<state id=”21”\>
+
+\<action type=”message”\>Gandalf, urges you not to use it!\</sction\>
+
+\</state\>
+
+\<state id=”22”\>
+
+You can add checks for other nouns here and cascade through to support
+knowledge of as many items as you like.\
+Finish with the default ‘I don’t know what you’re talking about’ or
+whatever is appropriate.
+
+\</state\>
+
+Note that the **nouns** attribute is plural – it can take a pipe
+separated list of nouns to recognize so the Npc can respond to multiple
+requests in the same way.
+
+Each noun does have to be a known Item within the items.xml file but
+those items can be virtual so you can ask about a password or even ME.
+
+# <span id="anchor-44"></span>Verbs and Adverbs
+
+\
+Now we’ve discussed events we can discuss further one form of adverb
+augmented verb which allows an event to be fired.
+
+We talked about the verb SWITCH which can be used to switch on or off a
+torch or a light, maybe other things like a piece of equipment, a TV,
+computer console anything your game requires.
+
+When something like this happens it is likely the world state will
+change, perhaps significantly. This leads us naturally back to events,
+we need to fire an event. So let’s look at how this mechanism works.
+
+First of all here’s a reminder of the verb and adverb definition.
+
+\<verb synonyms="SWITCH\|TURN" implementation="AdverbHandler"
+itemTag="switchable"\>
+
+\<adverbs\>\
+\<adverb names=”ON\|OFF” handler=”ItemStateChangeHandler”/\>
+
+\</adverbs\>
+
+\<help\>SWITCH ON\|OFF \[adjective\] noun\</help\>\
+\</verb\>
+
+Recall the itemTag attribute that was declared. This is the missing link
+and bridge to the event system via the item declarations.\
+Any item that has the switchable tag can be used as a target of the
+SWITCH verb with the ON or OFF adverb. The ItemStateChangedHandler
+checks the item for this tag and then fires the event defined in the
+onStateChanged attribute in the item.
+
+\<item id="20" name="TORCH" description="A battery powered waterproof
+torch." tags="switchable" onStateChanged="200100" /\>
+
+\
+\<item id="21" name="TORCH" description="A battery powered waterproof
+torch. It is switched on and emits a bright beam cutting easily through
+the dark." tags="switchable\|light-source-active"
+onStateChanged="200101"/\>
+
+Two versions of the torch exist, one for when it is switched off and one
+for when it is on. The event defined by the onStateChanged attribute
+swaps the two.
+
+\<!-- event fired from item.onStateChanged – so the item must either be
+present in the room or is being carried --\>
+
+\<event id="200100" name="Switch on Torch" type="EVENT_TRIGGERED"\>
+
+\<conditions\>
+
+\<condition type="checkCarrying" itemIds="20"/\>
+
+\</conditions\>
+
+\<onSuccess\>
+
+\<consequence type="message"\>You switch on the torch.\
+\</consequence\>
+
+\<consequence type="removeItemsFromInventory" itemIds="20"/\>
+
+\<consequence type="addItemsToInventory" itemIds="21"/\>
+
+\<consequence type="describeRoom"/\>
+
+\</onSuccess\>
+
+\<!-- we know the item is in the room, just not being carried --\>
+
+\<onFailed\>
+
+\<consequence type="message"\>You switch on the torch.\
+\</consequence\>
+
+\<consequence type="removeItemsFromRoom" itemIds="20"/\>
+
+\<consequence type="addItemsToRoom" itemIds="21"/\>
+
+\<consequence type="describeRoom"/\>
+
+\</onFailed\>
+
+\</event\>
+
+So the adverb enhanced verbs are a halfway between a Task (which is
+specific to a room or NPC) and the first level generic verbs which
+perform a specific action anywhere. Adverbs allow you to define generic
+verbs that invoke specific outcomes but the action isn’t necessarily
+hardcoded. However it is instead limited in that it has to be performed
+against a specific type of object.
+
+Note, there are restrictions at the moment on use of adverbs – CLIMB UP
+or DOWN can’t yet be supported as there’s nowhere to specify which room
+you would go to like the roomExits block in a room definition. Similarly
+with CLIMB THROUGH, say you want to climb through a window.
+
+Adverbs can specify any handler including the generic DoTaskHandler and
+can specify a default to fall back on if no adverb is provided to
+augment the verb.
+
+When specifying an adverb enhanced verb for use in a task you only need
+to specify the verb part in the trigger action, e.g. the following
+trigger specifies LOOK as a supported verb but it is only the LOOK UP
+adverb enhanced form that is actually supported:
+
+\<trigger action="COMPARE\|MATCH\|LOOK" actionObject="FILE\|FOLDER"
+targetObject="CARD\|INDEX" targetObjectAdjective="REFERENCE"
+roomId="546"/\>
+
+\
+Here’s the verb definition in game.xml:
+
+\<verb synonyms="LOOK" implementation="**AdverbHandler**"
+acceptedPrepositions="IN"\>
+
+\<help\>\
+LOOK: Re-describe the current location or\
+LOOK UP \[adjective\] \<noun\> IN \[adjective\] \<noun\>; do a
+comparison of one object with another, look something up in an index,
+etc\
+\</help\>
+
+\<adverbs defaultHandler="LookHandler"\>
+
+\<adverb adverbs="UP" handler="DoTaskHandler"/\>
+
+\</adverbs\>
+
+\</verb\>
+
+\
+The main handler is **AdverbHandler** which acts to delegate processing
+to a matching subsystem. The **defaultHandler** specified in the
+\<**adverbs**\> tag is what to do when there’s no adverb typed, i.e. a
+standard LOOK is performed and the current room is re-described.\
+The only adverb understood for LOOK is UP and when UP is added the
+action delegates to the task handling system using **DoTaskHandler**.
+
+The prepositions specified in this case are only used in the augmented
+adverb form of the verb.
+
+So you can use:\
+LOOK UP FILE IN INDEX instead of or as well as COMPARE FILE WITH INDEX
+or even COMPARE FILE AGAINST INDEX.\
+LOOK on its own will still re-describe the room.
+
+# 
+
+# <span id="anchor-45"></span>Room Renderers
+
+Classically in old school Text Adventures you would end up somewhere in
+darkness, this would mean you can’t see anything so the usual room
+description output wouldn’t appear. All the player sees is some text
+saying ‘It’s dark’ or something similar.
+
+This can be achieved by selecting the dark room renderer instead of the
+default renderer. In practice this simply means adding a tag to the room
+and mapping the dark room renderer to that tag.
+
+game.xml again provides the definitions for the renderers.
+
+\<renderers package="org.happysoft.games.renderers"\>
+
+\<renderer type="DarkRoomRenderer"
+
+roomTag="dark"
+
+itemTagsNotPresent="light-source-active"/\>
+
+\</renderers\>
+
+\
+The DarkRoomRenderer and the default renderer are the only renderers
+available at the moment.
+
+The DarkRoomRenderer is used on any room that has the tag ‘dark’ unless
+you are carrying an item or there is an item in the room or being
+carried that has the tag ‘light-source-active’.\
+These tags are configurable of course, you can use whatever you like.
+
+Why not have the tag ‘light-source-active’ on the room I hear you ask?\
+You can do it if you like, it’s up to you. You can manage all of this
+manually if really want to and dynamically change the room description.
+This approach is best if you have lots of rooms that need to be treated
+this way otherwise it’s a lot of scripting to keep everything up to
+date.\
+Also if the light source is portable there’s no especially easy way of
+noticing you’ve left a room so how do you update it’s no longer lit?
+
+At some point you’ll be able to add further renderers of your own
+devising. I can’t think of many more that would be needed at the
+moment.\
+Maybe you could add some flavour renderers that add extra flavour to the
+default description at night or in bad weather or something?\
+You can do this via universal events already of course, I’ll provide an
+example in the appendix, but a renderer might be a cleaner solution as
+it is with ‘dark’.
+
+# <span id="anchor-46"></span>More About NPCs
+
+We learned earlier about the \<configuration\> tag in an NPC definition.
+This is where specific types of NPC behaviour can defined
+
+## <span id="anchor-47"></span>Trade
+
+Trade is conducted through three main verbs, BUY, SELL and
+EXCHANGE\|SWAP.
+
+These verbs take the form:
+
+BUY x FROM y,\
+SELL x TO y and\
+SWAP x FOR y.
+
+You can also SHOW x TO y and if the NPC is a trader he will make you an
+offer.
+
+## <span id="anchor-48"></span>Combat
+
+## <span id="anchor-49"></span>Patrols
+
+NPCs may patrol back and forth along specific routes. If they encounter
+the player they will move out of patrol mode to state driven mode and
+it’s up to the author to put them back to patrol mode once the
+interaction is finished.
+
+Within the \<npc\>\<configuration\> tag you need to add the \<patrol\>
+tag to define a patrol.
+
+\<configuration\>
+
+\<patrol\>
+
+\<rooms\>1\|2\|3\|2\</rooms\>
+
+\<states\>20\</states\>
+
+\</patrol\>
+
+\<proximityHints\>
+
+You notice the sweep of a flashlight :1; the night guard is near! \|
+
+You hear footsteps :1; somebody is nearby! \|
+
+You hear the jangle of keys :1; the night guard is nearby!
+
+\</proximityHints\>
+
+\</configuration\>
+
+The \<rooms \> tag simply defines a list of rooms to proceed through,
+one per turn or on player timeout if they don’t make a move. The cycle
+is round-robin so once the end is reached it starts again from the
+beginning, hence the route wil be 1 → 2 → 3 → 2 then back to 1 again.\
+If the player is encountered the NPC will automatically switch to
+STATE_MODE and its current or initial state will start execute.\
+The state machine should put the NPC back to its AUTONOMOUS mode using
+the setNpcStatus action when the encounter is finished.
+
+The \<states\> tag above defines a list of states to run at each stop on
+its route. This can check a room for items and pick things up or do
+whatever you need.
+
+This does mean you may need to be careful when scripting, you could
+leave the NPC not motionless in a room somewhere.
+
+## <span id="anchor-50"></span>Proximity Hints
+
+The proximity hints above aren’t part of the patrol configuration, they
+are optional and can apply to any NPC (think a market trader yelling his
+wares) but the engine is aware of the NPCs location in relation to the
+player and can generate a hint if they are in an adjacent room. The :1
+placeholder is used to dynamically generate the direction where the NPC
+is in the hint text. So the player will something like:\
+
+You can hear a traders’ banter along the road to the WEST.\
+You hear footsteps to the NORTHEAST; somebody is nearby!
+
+# <span id="anchor-51"></span>Appendix A 
+
+## <span id="anchor-52"></span>games.xml 
+
+Here’s an abridged version of the full games.xml definition file. The
+only thing missing is some verb definitions which you don’t really need
+all of.\
+There are currently eight sections in the mains \<**game**\> tag, six of
+which are required. Note the game tag has a **debug** attribute which if
+set to true allows you to see extra output which may be useful while
+you’re developing a game.
+
+\<?xml version="1.0" encoding="UTF-8"?\>\
+\<game **debug**="false"\>
+
+\<welcome\>\*\*\*\* Welcome to 1984: Eyes of the State
+\*\*\*\*\</welcome\>
+
+\<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
+onDeathEvent="500000"/\>\
+
+\<currency major="Dollars" minor="Cents" symbol="\$"
+initialBalance="0"/\>\
+
+\<gameClock type="24" startTime="13:00"/\>
+
+\<renderers package="org.happysoft.games.renderers"\>
+
+\<renderer type="DarkRoomRenderer" roomTag="dark"
+itemTagsNotPresent="light-source-active"/\>
+
+\</renderers\>
+
+\<verbs defaultPackage="org.happysoft.games.action.handler"\>
+
+\<verb
+synonyms="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN"
+handler="DirectionHandler" parameters="1.0"\>
+
+\<help\>
+
+Move from the current location in the direction specified
+
+\</help\>
+
+\</verb\>
+
+\<verb synonyms="LOOK" handler="AdverbHandler"
+acceptedPrepositions="IN"\>
+
+\<help\>
+
+LOOK; Re-describe the current location
+
+LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;;
+look something up in an index for example
+
+\</help\>
+
+\<adverbs defaultHandler="LookHandler"\>
+
+\<adverb adverbs="UP" handler="DoTaskHandler"/\>
+
+\</adverbs\>
+
+\</verb\>
+
+... All the other verbs ...
+
+\</verbs\>
+
+\</game\>
+
+We now describe each of the elements that are valid in the game/xml
+file. There are two further element blocks that aren’t used but are
+valid which are \<properties\> and \<counts\>. These are usefult for
+testing and debugging puzzles whilst developing.
+
+<span id="anchor-53"></span>\<welcome\>Text\</welcome\>\
+
+Pretty much what it says on the tin – just defines some text that you
+see at the beginning of the game.
+
+<span id="anchor-54"></span>\<player/\>\
+
+Defines the initial player conditions.
+
+\<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
+onDeathEvent="500000"/\>
+
+inventory – pipe \| separated list of items the player is initially
+carrying.\
+startRoom – the room to start the game in\
+timeout – amount of real world time that passes before a Time passes…
+message is output when you don’t type anything.\
+skipTime – the amount of game time that passes when timeout occurs.\
+hp – the players initial hit points\
+onDeathEvent – should the player die in battle this event is fired.
+
+<span id="anchor-55"></span>\<currency /\>\
+
+Definition of the currency for your world.
+
+\<currency major="Dollars" minor="Cents" symbol="\$"
+initialBalance="0"/\>
+
+major – the main unit\
+minor – the minor unit\
+symbol – currency symbol, being a text adventure this is pretty well
+restricted to usual printable characters but UTF-8 should be OK to use.\
+InitialBalance – the players starting wallet. Fractions are supported.
+
+<span id="anchor-56"></span>\<gameClock/\>
+
+The type of clock to be used in your game and the initial time when the
+game first starts. Usually this will be a 12 or 24 hour clock but you
+can define any number of hours for your games’ day.\
+If you set hours as zero then the clock is disabled. If you set hours as
+12 then an am/pm suffix is used and the hours run from 1 to 12.
+Otherwise hours run from 0 to hours-1.
+
+Hours always have 60 minutes. I should make this configurable but I
+haven’t got around to it yet.\
+Negative hours don’t mean anything.
+
+\<gameClock type="24" startTime="13:00"/\>
+
+type – type of clock to use\
+startTime – the time at the beginning of the game.
+
+Note even though granularity is minutes, game events are timed only to
+the nearest hour, so you can only specify a startHour and endHour for an
+interval. But actions are timed in minutes.
+
+<span id="anchor-57"></span>\<renderers\>
+
+The renderers as discussed in the main text.
+
+<span id="anchor-58"></span>\<properties\>
+
+A block level element defining any number of \<property /\>
+sub-elements, e.g.
+
+\<properties\>
+
+\<property key=”homeDeskUnlocked” value=”true”/\>
+
+\</properties\>
+
+\
+This can be used to pre-set some game states. Mainly useful for testing
+but you can use it to set any game state if you so need to.
+
+<span id="anchor-59"></span>\<counts\>
+
+Like properties but for game counters. It can contain any number of
+\<count\> sub-elements, e.g.
+
+\<counts\>
+
+\<count key=”thoughtPoliceSuspicion” count=”90”/\>
+
+\</count\>
+
+\
+Again, certainly useful for testing but can be used to set any counts
+you use in advance.
+
+<span id="anchor-60"></span>\<verbs\>
+
+All verb definitions as discussed throughout the text.
+
+# <span id="anchor-61"></span>Appendix B
+
+## <span id="anchor-62"></span>Verbs and Verb Handlers
+
+Following is a list of verbs the engine currently understands and the
+handlers used to implement them.
+
+Any handler may be reused for a new verb or with an adverb augmented
+verb. Just define it in game.xml and it will be available for your game.
+
+<table>
+<tbody>
+<tr>
+<td>Verb</td>
+<td>Handler Class</td>
+</tr>
+<tr>
+<td>N|E|S|W<br />
+NE|NW|SE|SW<br />
+NORTH|SOUTH|EAST|WEST<br />
+NORTHEAST|NORTHWEST<br />
+SOUTHEAST|SOUTHWEST<br />
+U|D<br />
+UP|DOWN</td>
+<td><p>DirectionHandler</p>
+<p>DirectionHandler moves the player to a new location in the given
+compass direction and increments the game clock by the amount of time
+indicated by the room definitions exit list.<br />
+Only the exits available are allowed. </p></td>
+</tr>
+<tr>
+<td>LOOK</td>
+<td>AdverbHandler<br />
+where<br />
+LOOK → LookHandler<br />
+LOOK UP → DoTaskHandler </td>
+</tr>
+<tr>
+<td>ATTACK|KILL</td>
+<td><p>AttackHandler</p>
+<p>AttackHandler instigates an attack on an NPC optionally with a weapon
+(if no weapon specified it is assumed you’re attacking with your bare
+hands).<br />
+For a full description see the section on combat.</p></td>
+</tr>
+<tr>
+<td>EXAMINE|EXAM</td>
+<td><p>ExamineHandler</p>
+<p>ExamineHandler describes an object in more detail and may invoke an
+onExamined event if one is defined on the object. </p></td>
+</tr>
+<tr>
+<td>INVENTORY|INV</td>
+<td><p>InventoryHandler</p>
+<p>InventoryHandler lists all items the player is carrying along with
+their value. </p></td>
+</tr>
+<tr>
+<td>GET|TAKE</td>
+<td><p>TakeHandler</p>
+<p>Pick up an object and may invoke an onTaken event if one is defined
+on the item. </p></td>
+</tr>
+<tr>
+<td>DROP</td>
+<td><p>DropHandler</p>
+<p>Drop the given item if the player is carrying it. </p></td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><p>PutHandler</p>
+<p>PutHandler specifically places an item in or on another item. The
+‘target’ item must be a container. </p></td>
+</tr>
+<tr>
+<td>SELL</td>
+<td><p>SellHandler</p>
+<p>SellHandler initiates a sale with a trader NPC.</p></td>
+</tr>
+<tr>
+<td>BUY</td>
+<td><p>BuyHandler</p>
+<p>BuyHandler initiates a transaction with a trader NPC. </p></td>
+</tr>
+<tr>
+<td>SWAP|EXCHANGE|OFFER</td>
+<td>SwapHandler</td>
+</tr>
+<tr>
+<td>WAIT|WA</td>
+<td>WaitHandler</td>
+</tr>
+<tr>
+<td>TIME</td>
+<td>TimeHandler</td>
+</tr>
+<tr>
+<td>SAVE</td>
+<td>SaveHandler</td>
+</tr>
+<tr>
+<td>LOAD</td>
+<td>LoadHandler</td>
+</tr>
+<tr>
+<td>HELP</td>
+<td>HelpHandler</td>
+</tr>
+<tr>
+<td>ATTACH</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>DETACH</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>CALL</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>OPEN</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>CLOSE</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>COMPARE|MATCH</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>GIVE</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>JEMMY|PRISE|SMASH</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>LOCK</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>UNLOCK</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>PAY</td>
+<td>DoTaskHandler &lt;NPC&gt;</td>
+</tr>
+<tr>
+<td>PICK|PICK UP</td>
+<td>AdverbHandler (UP)<br />
+where<br />
+PICK UP→ TakeHandler<br />
+PICK → DoTaskHandler </td>
+</tr>
+<tr>
+<td>PLUG</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>UNPLUG</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>PRESS</td>
+<td>DoTaskHandler<br />
+</td>
+</tr>
+<tr>
+<td>RUN</td>
+<td>AdverbHandler<br />
+RUN &lt;direction&gt; → DirectionHandler with a parameter</td>
+</tr>
+<tr>
+<td>SAY</td>
+<td><p>DoTaskHandler<br />
+At some point I need to support SAY TO &lt;npc&gt; “quote”, where quote
+could be another Sentence object that instructs the NPC to do something.
+</p>
+<p>The Hobbit did it back in 1983 so I should do it! e.g. SAY TO THORIN
+“CARRY ME” and Thorin picks you up so you can reach a Window. </p></td>
+</tr>
+<tr>
+<td>SHOW</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>SWITCH</td>
+<td>AdverbHandler<br />
+SWITCH ON|OFF &lt;item&gt; → ItemStateCangeHandler (with the restriction
+that the item must have an<br />
+‘activateable’ tag or whatever tag you define in the<br />
+adverb)</td>
+</tr>
+<tr>
+<td>THROW</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>UNBLOCK</td>
+<td>DoTaskHandler</td>
+</tr>
+<tr>
+<td>UNBOLT</td>
+<td>DoTaskHandler</td>
+</tr>
+</tbody>
+</table>
+
+# <span id="anchor-63"></span>Appendix C – Internationalisation
+
+Internationalisation is built in via the messages.properties files.
+
+Clearly you can define whatever messages you like within the xml files,
+so tasks will output whatever messages you wish but there are certain
+system level messages for when you perform (and maybe fail to perform)
+an action. Say you wish to TAKE BOTTLE but there’s no BOTTLE available
+anywhere to take, you need an error message saying that the system can’t
+find such an item.
+
+This is where the messages.properties file in the distribution comes in.
+
+By default messages.properties is used (where I’ve provided standard UK
+English versions of most of the system messages – some are yet to be
+done admittedly) but if you provide a locale specific version such as
+messages_en_GB.properties that will be used if the players JVM matches
+it so your game can run in French or German or even US English.
+
+The naming follows the standard Java internationalisation rules, we
+start with\
+messages.properties - then we can become language specific with\
+messages_en.properties - and finally we can become country specific
+with\
+messages_en_GB.properties
+
+You may define any locale you wish and the player JVM will pick it up.\
+If the players locale doesn’t match the one you define the Java runtime
+will pick the best match it can find.
+
+Following is the current set of standard system messages:
+
+DIRECTIONS_NONE = "None."\
+DIRECTIONS_TO = " to "\
+\
+ITEM_PRICE = "It is worth :1."\
+ITEM_NO_PRICE = "It is of little value."\
+ITEM_NOT_WEAPON = "You can't use that as a weapon."\
+\
+ITEMS_CARRYING = "You are carrying: "\
+ITEMS_NOTHING = "Nothing."\
+ITEMS_NOT_CARRYING = "You are not carrying the :1."\
+ITEMS_YOU_CANT_TAKE_THAT = "You can't take that!"\
+ITEMS_MAYBE_OPEN_IT_FIRST = "It needs to be opened first."\
+ITEMS_YOU_CANT_SEE_THAT_ITEM = "You can't see that item here."\
+ITEMS_YOU_CANT_SEE_ADJECTIVE_NOUN = "You can't see :1 :2."\
+ITEMS_WHAT_DO_YOU_WANT_TO = "What do you want to :1?"\
+ITEMS_THATS_THE_WRONG = "That's the wrong :1."\
+ITEMS_SPECIFY_WHICH = "Specify which :1 to use."\
+ITEMS_YOU_DONT_HAVE_THE_CORRECT = "You don't have the correct :1."\
+ITEM_YOU_CANT_DO_THAT = "You can't do that with :1."\
+\
+TRADE_ITEM_NOT_OFFERED = "The :1 :2 not offered for sale or trade."\
+TRADE_SPECIFY_WHAT_TO_TRADE = "You need to specify what you need and
+what you are willing to trade for it."\
+TRADE_WHAT_DO_YOU_WANT_TO_TRADE = "I'm not sure what it is you want to
+trade."\
+TRADE_INSUFFICIENT_FUNDS = "You don't have enough money to buy that."\
+TRADE_REJECTED = "Nah, it ain't worth it for that."\
+TRADE_ZERO_VALUE = "You kidding me? That's a worthless piece of junk."\
+TRADE_OFFER = ":1 offers you: :2."\
+\
+NPCS_NPC_NOT_A_TRADER = ":1 is not interested in trading."\
+NPCS_NPC_NOT_HERE = ":1 is not here."\
+NPCS_NO_NPC_HERE = "There's nobody here."\
+NPCS_NO_TRADER_HERE = "There's no trader present."\
+NPCS_SPECIFY_WHO_YOU_ARE_INTERACTING_WITH = "Specify who you are
+interacting with."\
+NPCS_NPC_IS_DEAD = ":1 is dead."\
+NPCS_NPC_NO_COMBAT = "There's no point in attacking :1."\
+NPCS_PRESENT_DARK = "You can sense someone is here.\|You think you can
+hear someone in the dark.\|You can feel a presence, is there somebody
+nearby?"\
+\
+USAGE = "Use: :1"\
+TIME_PASSES = "... Time passes ..."\
+GAME_SAVED = "Game saved."\
+SAVE_GAME_FAILED = "Save game failed: :1"\
+LOAD_GAME_FAILED = "Load game failed: :1"\
+I_DONT_UNDERSTAND = "I don't understand ':1'"\
+I_DONT_UNDERSTAND_USE = "I don't understand that use of :1."\
+THERES_NO_POINT_IN_DOING_THAT = "There's no point in doing that."\
+NOBODY_IS_INTERESTED_IN_WHAT_YOU_SAY = "Nobody is interested in what you
+say."\
+SPECIFY_AN_ACTION = "Specify an action with :1."\
+CLOCK_DISABLED = "Game clock is disabled."\
+\
+YOU_CANT_GO_THAT_WAY = "You can't go that way!"\
+YOU_CAN_SEE = "You can see: "\
+IT_IS_DARK = "It is dark, you can't see anything."\
+YOU_ARE = "You are "\
+YOU_CAN_ALSO_SEE = "You can also see: "\
+EXITS_ARE = "Exits are: "\
+EXITS_PRESENT_DARK = "You can sense exits around but it is difficult to
+discern anything clearly.\|There must be some exits but it's too dark to
+see."\
+MOVE_IN_DARK = "You grope your way :1.\|You feel your way :1.\|You
+cautiously edge your way to the :1."\
+YOUR_CURRENT_BALANCE = "Your current balance is :1"\
+CURRENT_TIME = "The current time is :1"\
+\
+COMBAT_NO_WEAPON = "You attack :1."\
+COMBAT_WITH_WEAPON = "You attack :1 with :2."\
+COMBAT_WITH_WEAPON_MISS = "You attack :1 with :2 but they dodge."\
+\
+PRESS_ANY_KEY = "Press any key to continue..."\
+WHAT_NEXT = "What next? "\
+CHOOSE_AN_OPTION = "Choose an option: "
+
