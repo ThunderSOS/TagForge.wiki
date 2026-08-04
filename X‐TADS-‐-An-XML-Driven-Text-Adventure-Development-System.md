@@ -259,6 +259,12 @@ A sample folder is provided with a game.xml file providing verb
 definitions and (eventually) a skeleton game. Rename this folder to
 ‘dev’ to start building your own game.
 
+XML is very readable but don't worry about giving away all your carefully crafted puzzles. 
+When you release your game you release a gamedata.dat file instead of the folder of XML. 
+gamedata.dat is encrypted and therefore not human readable. I'm not going to say it's crack proof
+but it will keep all but the most determined prying eyes away. 
+When you SAVE your game the save files are also encrypted. 
+
 # <span id="anchor-8"></span>Verbs
 
 All verbs are also defined in the game.xml resource file. This defines
