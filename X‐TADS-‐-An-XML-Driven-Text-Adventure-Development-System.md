@@ -57,7 +57,7 @@ separated from the element name by a space hence why you can’t have a
 space in the element name, that would be interpreted as an attribute.
 For example:
 
-\<room id=”1”\>
+<samp><room id=”1”\></samp>
 
 room is the element name and id is an attribute.
 
