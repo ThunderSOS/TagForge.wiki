@@ -2792,22 +2792,21 @@ you’re developing a game.
 
 \<?xml version="1.0" encoding="UTF-8"?\>\
 \<game **debug**="false"\>\
-\
-\<welcome\>\*\*\*\* Welcome to 1984: Eyes of the State
-\*\*\*\*\</welcome\>
-\
+
+\<welcome\>\*\*\*\* Welcome to 1984: Eyes of the State\*\*\*\*\</welcome\>
+
 \<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
 onDeathEvent="500000"/\>
-\
+
 \<currency major="Dollars" minor="Cents" symbol="\$"
 initialBalance="0"/\>
-\
+
 \<gameClock type="24" startTime="13:00"/\>
-\
+
 \<renderers package="org.happysoft.games.renderers"\>\
 \<renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/\>\
 \</renderers\>\
-\
+
 \<verbs defaultPackage="org.happysoft.games.action.handler"\>\
 \<verb
 synonyms="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN"
@@ -2816,7 +2815,7 @@ handler="DirectionHandler" parameters="1.0"\>\
 Move from the current location in the direction specified
 \</help\>\
 \</verb\>\
-\
+
 \<verb synonyms="LOOK" handler="AdverbHandler" acceptedPrepositions="IN"\>\
 \<help\>\
 LOOK; Re-describe the current location
@@ -2827,7 +2826,7 @@ look something up in an index for example\
 \<adverb adverbs="UP" handler="DoTaskHandler"/\>\
 \</adverbs\>\
 \</verb\>\
-... All the other verbs ...\
+... All the other verbs ...\ 
 \</verbs\>\
 \</game\>\
 
