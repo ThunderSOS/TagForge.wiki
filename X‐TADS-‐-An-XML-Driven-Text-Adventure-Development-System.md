@@ -155,7 +155,9 @@ So that’s pretty much all there is to it.
 One last post script, you will notice every file starts with the
 following line:
 
-\<?xml version="1.0" encoding="UTF-8"?\>
+```xml
+<?xml version="1.0" encoding="UTF-8"?\>
+```
 
 Nobody knows why anymore... we just do it. Well, OK – it defines the
 character encoding the XML parser uses; UTF-8 but I can’t remember ever
@@ -491,17 +493,17 @@ noun is BOARD and adjective is ASSEMBLED. Words such as THE, OF, AN, A,
 SOME are ignored internally but will remain when the object name is
 output.
 
-\<item id="410" name="BOARD GAME" price="20" **adjectiveIsAdjunct**="true"\>
-\<description\>
-Square ivory tiles carved with a black ebony letter and a smaller number
-inlaid on each one. All the tiles are kept in a green baize cloth bag.
+```xml
+<item id="410" name="BOARD GAME" price="20" **adjectiveIsAdjunct**="true">
+  <description>
+Square ivory tiles carved with a black ebony letter and a smaller number inlaid on each one. All the tiles are kept in a green baize cloth bag.
 
 The board is of maple or similar hardwood and has curious coloured
 squares in a star pattern proclaiming double points and triple points.
+</description>
+</item>
+```
 
-\</description\>
-\</item\>
-\
 In this case the NOUN in this case is GAME and the adjective is BOARD.
 
 There is a slight complication here – because BOARD is already a noun
@@ -550,22 +552,19 @@ you don’t have to use it.
 
 Example:
 
-\<item id="102"
-
-name="LAMP"
-
-description="The glass will definitely fall if struck with something.
-You're surprised nobody has broken it already."
-
-**fixed**="true"
-
-**hidden**="true"/\>
+```xml
+<item id="102" name="LAMP" 
+  description="The glass will definitely fall if struck with something. You're surprised nobody has broken it already." 
+  fixed="true" 
+  hidden="true"/>
+```
 
 The room description that the lamp is in alludes to its existence and
 why you might want to use it in some way:
 
-\<room id="104" name="a ruined bandstand." youPrefix="by"\>\
-\<description\>
+```xml
+<room id="104" name="a ruined bandstand." youPrefix="by"> <description>
+```
 
 The remains of a bandstand rise like broken teeth, its roof long
 collapsed. This part of the park feels quieter, as if it's been
@@ -579,10 +578,6 @@ housing catching the light. It looks like a stiff breeze would blow it
 down.
 
 To the South lies Freedom Square but the route is blocked by patrols.
-
-\</description\>\
-...\
-\</room\>
 
 The **hidden** attribute also has a second use in conjunction with
 virtual items explained below.
@@ -602,27 +597,28 @@ We cover NPCs more fully later on.
 
 ## <span id="anchor-15"></span>Fixed Items
 
-\<item id="2" name="DESK"
-
-description="It is out of sight of the Telescreen in an alcove. This
-means the drawer could be used to store contraband." **fixed**="true"/\>
-
-The attribute **fixed**=”true” means it can’t be picked up (the default
-for fixed is false).
+```xml
+<item id="2" 
+  name="DESK" 
+  description="It is out of sight of the Telescreen in an alcove. This means the drawer could be used to store contraband." 
+  fixed="true"/\>
+```
+The attribute **fixed**=”true” means it can’t be picked up (the default for fixed is false).
 
 ## <span id="anchor-16"></span>Containers
 
 Some items are naturally used to store other items inside, obvious
 examples being a cupboard or the drawer of a desk.
 
-\<item id="6" name="THE OPEN DESK"
-description="The drawer is open."\
-container="true"\
-fixed="true"\
-prefix="In the drawer of the desk is "\>\
-\<contains itemId="7"/\>\
-\<contains itemId="8"/\>\
-\</item\>
+```xml
+<item id="6" name="THE OPEN DESK" 
+  description="The drawer is open." 
+  container="true" fixed="true" 
+  prefix="In the drawer of the desk is ">
+  <contains itemId="7"/>
+  <contains itemId="8"/>
+</item>
+```
 
 This item is a container item, meaning other items can be placed inside
 it. The item is also **fixed** meaning it can’t be moved (picked up).
@@ -665,20 +661,25 @@ items can be collected together this way.
 Tags are specified in the tags attribute if specified along with the
 item or they can be added and removed at runtime by events and tasks. If
 using the attribute multiple tags are specified using a pipe |
-deliminator, e.g. tags=”stolen\|contraband”.
+deliminator, e.g. tags=”stolen|contraband”.
 
 ## <span id="anchor-18"></span>Holders
 
 Other items might require further items to work or to complete them,
 consider the torch and batteries scenario:
 
-\<item id="23" name="A TORCH" description="A battery powered waterproof
-torch. It requires batteries." price="4"\>\
-\<accepts itemId="24" eventId="200102"/\>\
-\</item\>
+```xml
+<item id="23" name="A TORCH" 
+  description="A battery powered waterproof torch. It requires batteries." 
+  price="4">
+  <accepts itemId="24" eventId="200102"/>
+</item>
 
-\<item id="24" article="SOME" name="SOME BATTERIES" description="Some
-standard sized batteries." price="1"/\>
+<item id="24" article="SOME" 
+  name="SOME BATTERIES" 
+  description="Some standard sized batteries." 
+  price="1"/>
+```
 
 This torch declares it **accepts** item 24, the batteries. This enables
 the player to type\
@@ -739,43 +740,41 @@ Sub items are items that are part of something else. They’re used when
 something appears in a description so it ought to be examinable in and
 of its own right. For example, take the Telescreen item:
 
-\<item id="2" name="TELESCREEN" fixed="true" onTaken="200001"\>\
-\<description\>\
-It's playing brassy music. There's a slot on the side and a camera above
-the main screen.
-It is securely fixed to the wall.
-\</description\>\
-\</item\>\
+```xml
+<item id="2" name="TELESCREEN" fixed="true" onTaken="200001">
+  <description>
+    It's playing brassy music. There's a slot on the side and a camera above the main screen.
+    It is securely fixed to the wall.
+  </description>
+</item>
+```
 
 The telescreen description makes mention of a slot on the side and a
 camera so you ought to be able to look at these objects too.
 
-\<item id="2" name="TELESCREEN" fixed="true" onTaken="200001"\>
-
-\<description\>
-
+```xml
+<item id="2" name="TELESCREEN" fixed="true" onTaken="200001">
+  <description>
 It's playing brassy music. There's a slot on the side and a camera above
 the main screen.
 It is securely fixed to the wall.
-\</description\>\
-\<subItems\>\
-\<subItem name="SLOT"\>\
-\<description\>It looks like something can be plugged into
-it.\</description\>\
-\</subItem\>\
-\<subItem name="CAMERA"\>\
-\<description\>A tiny camera mounted above the screen. You feel
-self-conscious looking closely at it.\</description\>
-\</subItem\>\
-\</subItems\>\
-\</item\>
+  </description>
+  <subItems>
+    <subItem name="SLOT">
+      <description\>It looks like something can be plugged into it.</description>
+    </subItem>
+    <subItem name="CAMERA">
+      <description\>A tiny camera mounted above the screen. You feel self-conscious looking closely at it.</description>
+    </subItem>
+  </subItems>
+</item>
+```
 
 Sub items are the same as normal items in most ways so they become part
 of the vocabulary that your game can handle. They have their own
 description and name (and therefore noun and adjective).
 
 But there are some important differences:
-
 - They always fixed so you can’t pick them up. You pick them up by
   picking up the parent item.
 - They have no price. That’s part of the parent.
@@ -810,17 +809,16 @@ out the item for its inactive version in the active items
 Imagine the torch from earlier, now it has batteries it can be switched
 on or off. So we define two versions of the torch:
 
-\<item id="20"\
-name="TORCH" article="A"\
-description="A battery powered waterproof torch."\
-tags="activatable"\
-**onStateChanged**="200100"/\>\
+```xml
+<item id="20" name="TORCH" article="A" description="A battery powered waterproof torch." 
+  tags="activatable"
+  onStateChanged="200100"/>
 
-\<item id="21"\
-name="TORCH" article="A"\
-description="A battery powered waterproof torch. It is switched on."\
-tags="activatable\|light-source-active"\
-**onStateChanged**="200101"/\>
+<item id="21" name="TORCH" article="A" 
+  description="A battery powered waterproof torch. It is switched on."
+  tags="activatable|light-source-active" 
+  onStateChanged="200101"/>
+```
 
 Note the two different **onStateChanged** events, these events define
 how to swap items 20 and 21,
@@ -834,10 +832,12 @@ An item may be Consumable, in which case it can have a fixed number of
 uses before it requires replenishing. If the item doesn’t have a limited
 number of uses set uses to -1.
 
-\<item id=”351” name=”FOOD RATIONS” article=”SOME”\>
-\<description\>A box of basic rations.\</description\>\
-\<consumable uses=”10” onEmpty=”There is nothing left.”/\>
-\</item\>
+```xml
+<item id=”351” name=”FOOD RATIONS” article=”SOME”>
+  <description>A box of basic rations.</description>
+  <consumable uses=”10” onEmpty=”There is nothing left.”/>
+</item>
+```
 
 An item may also be used as a weapon – this will be covered more fully
 in the section on combat discussed later on.
@@ -851,56 +851,62 @@ so the definition is unlikely to get tricky.
 
 The majority of items you define will look like this:
 
-\<item id="16" name="CARETAKERS KEY" description="A heavy, iron key
-stamped with the flats' insignia."/\>
+```xml
+<item id="16" name="CARETAKERS KEY" description="A heavy, iron keystamped with the flats' insignia."/>
+```
 
 A one-liner definition. Nothing more nothing less.
 
 A few will be containers:
 
-\<item id="13" name="OPEN DESK" \
-description="It is strewn with bits of\
-discarded electronics and burned out circuit boards."\ 
-container="true"\
-fixed="true"\
-prefix="In the drawer of the desk is "\>\
-\<contains itemId="16"/\>\
-\<contains itemId="22"/\>\
-\</item\>\
+```xml
+<item id="13" name="OPEN DESK" 
+  description="It is strewn with bits of discarded electronics and burned out circuit boards."
+  container="true" 
+  fixed="true"
+  prefix="In the drawer of the desk is ">
+  <contains itemId="16"/>
+  <contains itemId="22"/>
+</item>
+```
 
-A few will accept other items:
+A few items will accept other items:
 
-\<item id="23" name="TORCH" article="A" description="A battery powered
-waterproof torch. It requires batteries."\
-price="4"\
-tags="plural\|activatable" onStateChanged="200103"\>\
-\<accepts itemId="24" eventId="200102"/\>\
-\</item\>\
+```xml
+<item id="23" name="TORCH" article="A" 
+  description="A battery powered waterproof torch. It requires batteries."
+  price="4"
+  tags="plural|activatable" onStateChanged="200103">
+  <accepts itemId="24" eventId="200102"/>
+</item>
+```
 
 and so on.
 
-It’s very unlikely that one item will be any more that one kind of thing
+It’s very unlikely that one item will be any more than one kind of thing
 at the same time so most if not all definitions will be simple.
 
 This is about as complicated as it gets as this item is a weapon and
 consumable (limited number of uses):
 
-\<item id="409" name="ETCHING ACID" article="SOME" price="14"
-tags="dangerous"\>\
-&nbsp;\<description\>\
-A small jar of acid with a rubber stopper. It is very dangerous.\
-\</description\>\
-\<consumable uses="2" onEmpty="That was the last of the acid."/\>\
-\<weapon damage="50"\>\
-\<hit hitChance="3" probabilitySpace="4"\>You throw the acid at :1 and
-he shrieks in pain as it burns through his skin.\
-</hit\>\
-\<miss\>You throw the acid at :1 but miss, it splashes on the floor and
-hisses.\
-</miss\>\
-\<empty\>The jar is empty.\</empty\>\
-\</weapon\>\
-\</item\>\
+```xml
+<item id="409" name="ETCHING ACID" article="SOME" price="14" tags="dangerous">
+&nbsp;
+  <description>
+    A small jar of acid with a rubber stopper. It is very dangerous. 
+  </description>
+  <consumable uses="2" onEmpty="That was the last of the acid."/>
+  <weapon damage="50"> 
+    <hit hitChance="3" probabilitySpace="4">
+       You throw the acid at :1 and he shrieks in pain as it burns through his skin.
+    </hit>
+    <miss>
+      You throw the acid at :1 but miss, it splashes on the floor and hisses. 
+    </miss>
+    <empty>The jar is empty.</empty>
+  </weapon>
+</item>
+```
 
 It’s conceivable a weapon could also have sub items. Imagine a gun with
 six bullets. You might want to be able to examine the bullets.\
@@ -924,58 +930,61 @@ id. The name and **youPrefix** attributes are used by the engine when
 describing you are in the location or describing exits from one location
 to adjoining locations. Here’s an excerpt from a room description:\
 \
-You are **in** ‘the kitchen of your flat’ (name=”the kitchen of your
-flat.” youPrefix=”**in**”)\
-Exits are:\
-NORTH to ‘the living room of your flat.’\
-\
-The telescreen is blaring brassy music loudly.\
-Through the window to the South you can see the four Ministries rising
-far above all other structures in the city.\
-...\
-You can see: THE PLUNGER\
+```
+You are in ‘the kitchen of your flat’
+``` 
+name=”the kitchen of your flat.” youPrefix=”**in**”)
 
-\<?xml version="1.0" encoding="UTF-8"?\>
-\<rooms\>\
-\<room id="1" name="the living room of your flat." youPrefix="in"
-tags="home"\>\
-\<description\>\
-There is a sofa, a desk and the ubiquitous telescreen. The flat on the
-whole is dilapidated but not dirty or untidy.\
-</description\>\
-<exits\>\
-<exit room="2" direction="S"/\>\
-<exit room="3" direction="N"/\>\
-</exits\>\
-<roomItems\>\
-<roomItem id="2"/\>\
-<roomItem id="5"/\>\
-</roomItems\>\
-</room\>\
-<room id="2" name="the kitchen in your flat." youPrefix="in"
-tags="home"\>\
-<description\>\
-The telescreen is blaring brassy music loudly.\
-\
+```
+Exits are:
+NORTH to ‘the living room of your flat.’
+
+The telescreen is blaring brassy music loudly.
 Through the window to the South you can see the four Ministries rising
-far above all other structures in the city. Huge gleaming white
-pyramidal structures, a stark contrast to the grey Airstrip One skyline.\
-\
-The Party slogans, in black lettering large enough to read even at this
-distance, are picked out on the Ministry of Truth:\
-\
-WAR IS PEACE.\
-FREEDOM IS SLAVERY.\
-IGNORANCE IS STRENGTH.\
-\</description\>\
-\<exits\>\
-\<exit room="1" direction="N"/\>\
-\</exits\>\
-\<roomItems\>\
-\<roomItem id="11"/\>\
-\</roomItems\>\
-\</room\>\
-\</rooms\>
+far above all other structures in the city.
+...
+You can see: THE PLUNGER
+```
+The XML that produces this: 
+```xml 
+<?xml version="1.0" encoding="UTF-8"?\>
+<rooms>
+  <room id="1" name="the living room of your flat." youPrefix="in" tags="home">
+    <description>
+      There is a sofa, a desk and the ubiquitous telescreen. The flat on the whole is dilapidated but not dirty or untidy.
+    </description>
+    <exits>
+      <exit room="2" direction="S"/\>\
+      <exit room="3" direction="N"/\>\
+    </exits>
+    <roomItems>
+      <roomItem id="2"/>
+      <roomItem id="5"/>
+    </roomItems>
+  </room>
+
+  <room id="2" name="the kitchen in your flat." youPrefix="in" tags="home">
+    <description>
+      The telescreen is blaring brassy music loudly.
+
+      Through the window to the South you can see the four Ministries rising far above all other structures in the city. 
+Huge gleaming white pyramdal structures, a stark contrast to the grey Airstrip One skyline.
+
+      The Party slogans, in black lettering large enough to read even at this distance, are picked out on the Ministry of Truth:
+
+      WAR IS PEACE.
+      FREEDOM IS SLAVERY.
+      IGNORANCE IS STRENGTH.
+    </description>
+    <exits>
+      <exit room="1" direction="N"/>
+    </exits>
+    <roomItems>
+      <roomItem id="11"/>
+    </roomItems>
+  </room>
+</rooms>
+```
 
 Each room has a list of exits which take a compass direction and the id
 of the room that direction takes you to.\
@@ -1074,24 +1083,22 @@ happening, you have to be in one of two rooms (either room 6 or room 7)
 and the checkGameState condition ensures that once it has happened it
 doesn’t happen again.
 
-\<event id="600" name="Mrs Parsons children fire catapult at you"
-roomIds="6\|7"\>\
-\<conditions\>\
-\<condition type=”chance” occurs=”1” probabilitySpace=”5”/\>\
-\<condition type="checkGameState" key="hasCatapultBeenFired"
-invert=”true”/\>\
-\</conditions\>
-\<onSuccess\>
-\<consequence type="message"\>
-There's a sudden stinging blow on the back of your neck.
-You spin round just in time to see one of Mrs Parsons children pocketing
-a catapult.
-"Goldstein!" he yells as Mrs Parsons drags him away to a bedroom.
-\</consequence\>\
-\<consequence type="setGameState" key="hasCatapultBeenFired"
-value="true"/\>\
-\</onSuccess\>\
-\</event\>\
+```xml
+<event id="600" name="Mrs Parsons children fire catapult at you" roomIds="6|7">
+  <conditions>
+    <condition type=”chance” occurs=”1” probabilitySpace=”5”/>
+    <condition type="checkGameState" key="hasCatapultBeenFired" invert=”true”/>
+  </conditions>
+  <onSuccess>
+    <consequence type="message">
+      There's a sudden stinging blow on the back of your neck.
+      You spin round just in time to see one of Mrs Parsons children pocketing a catapult.
+      "Goldstein!" he yells as Mrs Parsons drags him away to a bedroom.
+    </consequence>
+    <consequence type="setGameState" key="hasCatapultBeenFired" value="true"/>
+  </onSuccess>
+</event>
+```
 \
 So we see there are two conditions, one is the chance, just 1 in 5 and
 the flag is not set. Only if **both** conditions pass will the
@@ -1940,42 +1947,44 @@ All tasks consist of three parts:
 A trigger: what the player needs to do to trigger the action? Basically
 what do they need to type. Minimally which verb and noun are typed and
 which room you have to be in or NPC you are interacting with.
-
+\
 You may need to specify what object you are directing the action to and
 which object you are acting with (an action object and a target object).
-
-Optionally a task can be directed towards an NPC. One of either room or
-an NPC has to be defined.\
+\
+Optionally a task can be directed towards an NPC. One of either room, an NPC or item has to be defined.
+But item only in very particular circumstances. 
+\
 Which prepositions are accepted are defined by the verb. They are
 (currently) mandatory for the player to type. A preposition implies
 there will be two objects involved or an object and an NPC.
-
+\
 You do something WITH something else, or do something WITH someone.
-
+\
 Second and third there’s the conditions and consequences blocks exactly
 as with events.
-
+\
 A minor difference is some optional CDATA text may be included in each
 condition tag which will be used, if present, as an output message if
 that particular condition fails.
 
 This feature makes sense for tasks but not so much for events.
 
-Events can run randomly and often run in the background unbeknownst to
-the player so if you use condition messages for event conditions the
-game could well show a message appearing for no particular reason.
-
+Since events can run randomly and often run in the background unbeknownst to
+the player if you use condition messages for event conditions the
+game could well appear to show a message appearing for no particular reason.
+\
 There’s nothing stopping you using this feature of course but I’d say be
 careful with it.
-
+\
 ## <span id="anchor-35"></span>A First Task Example – Open The Desk
 
 Here’s a simple task, let’s OPEN the caretakers’ desk (the room with id
 = 13 is where the Caretaker NPC is and more importantly for this task
 where the DESK object has been added.
 
-\<task id="13000" name="Open Caretakers Desk"\>\
-\<trigger action="OPEN" actionObject="DESK" actionAdjective="CARETAKERS" roomId="13"/\>\
+```xml
+<task id="13000" name="Open Caretakers Desk">
+  <trigger action="OPEN" actionObject="DESK" actionAdjective="CARETAKERS" roomId="13"/>
 \<conditions\>\
 \<condition type="checkGameState" key="isCaretakersDeskOpen" value="true"\>It's already open.\</condition\>\
 \<condition type="checkDistracted" npcId="13"\>The Caretaker barks at you, "Don't touch that!"\</condition\>\
