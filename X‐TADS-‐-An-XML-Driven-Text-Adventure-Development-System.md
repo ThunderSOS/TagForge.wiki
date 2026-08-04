@@ -1911,10 +1911,9 @@ not present in the players location! </p>
 Here’s an example of an event that makes use of a **gateway** condition:
 
 <kbd>
-<p>&lt;event id="100002" name="No telescreen" type="UNIVERSAL"&gt;\\
-
-&nbsp;&lt;conditions&gt;
-<p>&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;
+<p>&lt;event id="100002" name="No telescreen" type="UNIVERSAL"&gt;<space>
+&nbsp;&lt;conditions&gt;<space>
+&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/&gt;
 <p>&nbsp;&nbsp;&lt;condition type="checkRoomHasTag" tags="dark" invert="true"/&gt;
 <p>&nbsp;&lt;/conditions&gt;
 <p>&nbsp;&lt;onSuccess&gt;
