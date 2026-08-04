@@ -3053,44 +3053,29 @@ initialBalance="0"/\>\
 \<gameClock type="24" startTime="13:00"/\>
 
 \<renderers package="org.happysoft.games.renderers"\>
-
 \<renderer type="DarkRoomRenderer" roomTag="dark"
 itemTagsNotPresent="light-source-active"/\>
-
 \</renderers\>
 
 \<verbs defaultPackage="org.happysoft.games.action.handler"\>
-
 \<verb
 synonyms="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN"
 handler="DirectionHandler" parameters="1.0"\>
-
 \<help\>
-
 Move from the current location in the direction specified
-
 \</help\>
-
 \</verb\>
 
 \<verb synonyms="LOOK" handler="AdverbHandler"
 acceptedPrepositions="IN"\>
-
 \<help\>
-
 LOOK; Re-describe the current location
-
 LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;;
 look something up in an index for example
-
 \</help\>
-
 \<adverbs defaultHandler="LookHandler"\>
-
 \<adverb adverbs="UP" handler="DoTaskHandler"/\>
-
 \</adverbs\>
-
 \</verb\>
 
 ... All the other verbs ...
@@ -3170,9 +3155,7 @@ A block level element defining any number of \<property /\>
 sub-elements, e.g.
 
 \<properties\>
-
 \<property key=”homeDeskUnlocked” value=”true”/\>
-
 \</properties\>
 
 \
@@ -3185,9 +3168,7 @@ Like properties but for game counters. It can contain any number of
 \<count\> sub-elements, e.g.
 
 \<counts\>
-
 \<count key=”thoughtPoliceSuspicion” count=”90”/\>
-
 \</count\>
 
 \
