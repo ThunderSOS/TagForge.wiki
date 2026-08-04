@@ -187,9 +187,11 @@ definition, wallet and currencies, what items are initially being
 carried, basically all your initial game state.\
 You can also set properties and counts here if you wish:
 
-\<properties\>\
-\<property key=”someName” value=”true\|false”/\>\
-\</properties\>
+```xml
+<properties>
+  <property key=”someName” value=”true|false”/>
+</properties>
+```
 
 and these will be used to set game state flags if you wish but this is
 mostly useful for testing. Although see the discussion about gameState
@@ -367,7 +369,7 @@ NPC.
 
 Here’s a typical verb definition found in the game.xml file:
 ```xml
-<verb synonyms="JEMMY\|PRISE\|SMASH" implementation="**DoTaskHandler**" acceptedPrepositions="WITH\|USING"\>
+<verb synonyms="JEMMY|PRISE|SMASH" implementation="**DoTaskHandler**" acceptedPrepositions="WITH|USING"\>
   <help>
     JEMMY [adjective] noun WITH|USING [adjective] noun; Jemmy or smash something open (e.g. lock, window, door)
   </help>
@@ -413,9 +415,9 @@ extra \<**adverbs**\>\</**adverbs**\> element enclosed within the main
 \<**verb**\> element. The \<**adverbs**\> element define each adverb to
 be used and a more specific handler that that adverb invokes. e.g.:
 ```xml
-<verb synonyms="SWITCH\|TURN" implementation="AdverbHandler" itemTag="activatable">
+<verb synonyms="SWITCH|TURN" implementation="AdverbHandler" itemTag="activatable">
   <adverbs>
-    <adverb names=”ON\|OFF” handler=”ItemStateChangeHandler”/\>
+    <adverb names=”ON|OFF” handler=”ItemStateChangeHandler”/>
   </adverbs>
   <help>SWITCH ON|OFF [adjective] noun</help>
 </verb>
@@ -428,10 +430,10 @@ Here’s an example of a verb where the adverb form overrides the original
 use, so the verb performs a different action when it is used with the
 adverb to what it would usually do:
 ```xml
-<verb synonyms="LOOK\|L" handler="AdverbHandler" acceptedPrepositions="IN"\>
+<verb synonyms="LOOK|L" handler="AdverbHandler" acceptedPrepositions="IN">
   <help>
     LOOK Re-describe the current location
-    LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;; look something up in an index for example
+    LOOK UP [adjective] &lt;;noun\&gt; IN [adjective] &lt;noun&gt;; look something up in an index for example
   </help>
   <adverbs **defaultHandler**="LookHandler">
     <adverb adverbs="UP" handler="DoTaskHandler">
@@ -455,7 +457,7 @@ should be halved.
     RUN somewhere instead of walking, this reduces the time taken to get to a destination. e.g. RUN NORTH;
   </help> 
   <adverbs>
-    <adverb adverbs="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN" handler="DirectionHandler" **parameters**="0.5"/>
+    <adverb adverbs="N|E|S|W|NE|NW|SE|SW|NORTH|SOUTH|EAST|WEST|NORTHEAST|NORTHWEST|SOUTHEAST|SOUTHWEST|U|D|UP|DOWN" handler="DirectionHandler" **parameters**="0.5"/>
   </adverbs>
 </verb>
 ```
