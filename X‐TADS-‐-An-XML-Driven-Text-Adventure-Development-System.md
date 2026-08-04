@@ -437,7 +437,8 @@ adverb to what it would usually do:
     <adverb adverbs="UP" handler="DoTaskHandler">
   </adverbs>
 </verb>
-
+```
+\
 The **adverbs** enclosing tag defines the **defaultHandler** which is to
 be used when no adverb is supplied. When the adverb UP is supplied we
 delegate to the task handling system.
@@ -447,6 +448,7 @@ direction for use with the verb RUN.\
 Notice here the handler is DirectionHandler but the **parameters** tag
 tells the handler that the time cost of moving to the new location
 should be halved.
+\
 ```xml
 <verb synonyms="RUN" handler="AdverbHandler"\>
   <help>
@@ -457,7 +459,7 @@ should be halved.
   </adverbs>
 </verb>
 ```
-
+\
 Most verb handlers don’t require or expect any parameters so the use of
 this attribute is limited.
 
