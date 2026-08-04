@@ -1912,21 +1912,21 @@ Here’s an example of an event that makes use of a **gateway** condition:
 
 ```xml
 <event id="100002" name="No telescreen" type="UNIVERSAL">
-<conditions>
-<condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/>
-<condition type="checkRoomHasTag" tags="dark" invert="true"/>
-</conditions>
-<onSuccess>
-<consequence type="message"\>You note that there's no telescreen here.</consequence>
-<onSuccess>
-<onFailed>
-<gateway>
-<condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden">
-<condition type="checkRoomHasTag" tags="dark">
-<condition type="checkCarrying" tags="light-source-active">
-</gateway>
-<consequence type="message"\>You note that there's no telescreen here.</consequence>
-</onFailed>
+  <conditions>
+    <condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden"/>
+    <condition type="checkRoomHasTag" tags="dark" invert="true"/>
+  </conditions>
+  <onSuccess>
+    <consequence type="message"\>You note that there's no telescreen here.</consequence>
+  <onSuccess>
+  <onFailed>
+    <gateway>
+      <condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden">
+      <condition type="checkRoomHasTag" tags="dark">
+      <condition type="checkCarrying" tags="light-source-active">
+    </gateway>
+    <consequence type="message"\>You note that there's no telescreen here.</consequence>
+  </onFailed>
 </event>
 ```
 \
