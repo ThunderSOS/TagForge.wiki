@@ -2790,20 +2790,20 @@ which are required. Note the game tag has a **debug** attribute which if
 set to true allows you to see extra output which may be useful while
 you’re developing a game.
 
-\<?xml version="1.0" encoding="UTF-8"?\>\
-\<game **debug**="false"\>
-
+<?xml version="1.0" encoding="UTF-8"?\>\
+<game **debug**="false"\>
+\
 \<welcome\>\*\*\*\* Welcome to 1984: Eyes of the State
 \*\*\*\*\</welcome\>
-
+\
 <player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
-onDeathEvent="500000"/\>\
-
+onDeathEvent="500000"/\>
+\
 <currency major="Dollars" minor="Cents" symbol="\$"
-initialBalance="0"/\>\
-
-<gameClock type="24" startTime="13:00"/\>\
-
+initialBalance="0"/\>
+\
+<gameClock type="24" startTime="13:00"/\>
+\
 <renderers package="org.happysoft.games.renderers"\>\
 <renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/\>\
 </renderers\>\
@@ -2831,7 +2831,7 @@ look something up in an index for example\
 </verbs\>\
 </game\>\
 
-We now describe each of the elements that are valid in the game/xml
+We now describe each of the elements that are valid in the game.xml
 file. There are two further element blocks that aren’t used but are
 valid which are \<properties\> and \<counts\>. These are usefult for
 testing and debugging puzzles whilst developing.
@@ -2883,8 +2883,8 @@ Hours always have 60 minutes. I should make this configurable but I
 haven’t got around to it yet.\
 Negative hours don’t mean anything.
 
-\<gameClock type="24" startTime="13:00"/\>
-
+<gameClock type="24" startTime="13:00"/\>
+\
 type – type of clock to use\
 startTime – the time at the beginning of the game.
 
@@ -2901,10 +2901,9 @@ The renderers as discussed in the main text.
 A block level element defining any number of \<property /\>
 sub-elements, e.g.
 
-\<properties\>
-\<property key=”homeDeskUnlocked” value=”true”/\>
-\</properties\>
-
+<properties\>\
+<property key=”homeDeskUnlocked” value=”true”/\>\
+</properties\>\
 \
 This can be used to pre-set some game states. Mainly useful for testing
 but you can use it to set any game state if you so need to.
@@ -2912,12 +2911,10 @@ but you can use it to set any game state if you so need to.
 <span id="anchor-59"></span>\<counts\>
 
 Like properties but for game counters. It can contain any number of
-\<count\> sub-elements, e.g.
-
-\<counts\>
-\<count key=”thoughtPoliceSuspicion” count=”90”/\>
-\</count\>
-
+<count\> sub-elements, e.g.
+<counts\>
+<count key=”thoughtPoliceSuspicion” count=”90”/\>
+</counts\>
 \
 Again, certainly useful for testing but can be used to set any counts
 you use in advance.
