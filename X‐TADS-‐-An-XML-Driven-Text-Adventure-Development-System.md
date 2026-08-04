@@ -57,64 +57,68 @@ separated from the element name by a space hence why you can’t have a
 space in the element name, that would be interpreted as an attribute.
 For example:
 
-<kbd>&lt;room id=”1"&gt;</kbd>
-
+```xml
+<room id=”1">
+```
 room is the element name and id is an attribute.
 
 There can be as many attributes as you like, e.g.
-
-<kbd>
-&lt;room id=”1” name=”Living room” purpose=”relaxing”&gt;
-</kbd>
+```xml
+<room id=”1” name=”Living room” purpose=”relaxing”>
+```
 
 Every element must be closed with a closing tag so \<room id=”1”\> is
 closed with \</room\> or if there’s nothing else inside it (you can have
 elements within elements, see below) then you can use the shortcut slash
 at the end like this:
-
-<kbd>&lt;room id=”1”/></kbd>
+```xml
+<room id=”1”/></kbd>
+```
 
 An element can contain what is called character data or CDATA for short,
 this is just some text that lives between the open and close tag. For
 example:
-
-<kbd>&lt;room id=”1” name=”Living room”>Description of room can go here.</room&gt;
+```xml
+<room id=”1” name=”Living room”>Description of room can go here.</room>
+```
 
 Elements can be nested (elements within elements) so
 
-\<garden\>\
-\<furniture\>Table\</furniture\>\
-\</garden\>
+```xml
+<garden>
+<furniture\>Table</furniture>
+</garden>
+```
 
 is valid and you can have multiples of the same element inside another
 element e,g,
-
-\
-\<garden\>\
-\<furniture\>Table\</furniture\>\
-\<furniture\>Deckchair\</furniture\>\
-\</garden\>\
-
-***
+```xml
+<garden>
+<furniture>Table</furnitur\>
+<furniture>Deckchair</furniture>
+</garden>
+```
 
 You can have multiple of the same element inside another element and/or
 multiple different elements inside one another.
 
 In fact every element in the whole document must be nested inside a
 ‘root’ element. So for example in a rooms.xml definition file we have:
-
-\<rooms\>\
-\<room id=”1” name=”Living room”\>… \</room\>\
-… more rooms\
-\</rooms\>
+```xml
+<rooms>
+<room id=”1” name=”Living room”>… </room\>
+… more rooms
+</rooms>
+```
 
 One restriction is elements can’t have both text and other elements
 inside so:
-
-\<garden\>Description of garden\
-\<furniture\>Table\</furniture\>\
-\<furniture\>Deckchair\</furniture\>\
-\</garden\>
+```xml
+<garden>Description of garden
+<furniture>Table</furniture\>
+<furniture>Deckchair</furniture>
+</garden>
+```
 
 **is not valid** in **this** system. When we need both we just make
 another element containing the text, e.g. a \<description\> inner
@@ -309,8 +313,8 @@ category one verbs mapped to the DirectionHandler class.\
 \
 Other standard category one actions include:\
 \
-ATTACK\|KILL, attack an NPC (optionally WITH a weapon)\
-INVENTORY\|INV, check what items you’re carrying and how much money you
+ATTACK|KILL, attack an NPC (optionally WITH a weapon)\
+INVENTORY|INV, check what items you’re carrying and how much money you
 have.\
 LOOK, re-describe the current location. Locations may change after some
 actions, exits added, removed description has been changed, or NPC has
@@ -318,12 +322,12 @@ arrived or left.\
 EXAMINE\|EXAM, take a closer look at an item.\
 TIME, what time is it? Game time can be disabled, if disabled this
 action will print a message telling you so.\
-WAIT\|WA, wait for a while or until a specific time.\
-SWAP\|EXCHANGE, swap an inventory item for something an NPC is offering
+WAIT|WA, wait for a while or until a specific time.\
+SWAP|EXCHANGE, swap an inventory item for something an NPC is offering
 (item value matters here)\
 BUY – Buy something from an NPC\
 SELL – Sell something to an NPC\
-GET\|TAKE, pick up an item.\
+GET|TAKE, pick up an item.\
 DROP, drop an item (leave it in the current room).\
 PUT, put an item in a container such as a cupboard or drawer – see below
 for containers.\
@@ -335,13 +339,13 @@ QUIT – Give up and start over.
 
 Here’s a typical verb definition found in the game.xml file:\
 
-\<verb synonyms="SWAP\|EXCHANGE\|OFFER" handler="SwapHandler" acceptedPrepositions="FOR"\>
-\<help\>
-SWAP \[adjective\] noun FOR \[adjective\] noun; Ask an NPC to
-swap something you're carrying for something they are willing to trade.
-\</help\>
-
-\</verb\>
+```xml
+<verb synonyms="SWAP|EXCHANGE|OFFER" handler="SwapHandler" acceptedPrepositions="FOR">
+  <help>
+    SWAP [adjective\] noun FOR [adjective] noun; Ask an NPC to swap something you're carrying for something they are willing to trade.
+  </help>
+</verb>
+```
 
 Each of these verbs has it’s own handler (up to synonym), so SwapHandler
 above or LookHandler, DirectionHandler etc.
@@ -362,19 +366,13 @@ specify an action object and a target object or an action object and an
 NPC.
 
 Here’s a typical verb definition found in the game.xml file:
-
-\<verb synonyms="JEMMY\|PRISE\|SMASH"
-
-implementation="**DoTaskHandler**"
-
-acceptedPrepositions="WITH\|USING"\>
-
-\<help\>JEMMY \[adjective\] noun WITH\|USING \[adjective\] noun; Jemmy
-or smash something open (e.g. lock, window, door)
-
-\</help\>
-
-\</verb\>
+```xml
+<verb synonyms="JEMMY\|PRISE\|SMASH" implementation="**DoTaskHandler**" acceptedPrepositions="WITH\|USING"\>
+  <help>
+    JEMMY [adjective] noun WITH|USING [adjective] noun; Jemmy or smash something open (e.g. lock, window, door)
+  </help>
+</verb>
+```
 
 You can add more synonyms or more verbs as needed, the implementation is
 defined by a task in one of the tasks_xxx.xml files. JEMMY, PRISE and
@@ -414,16 +412,14 @@ These verbs have to be defined against the **AdverbHandler** with an
 extra \<**adverbs**\>\</**adverbs**\> element enclosed within the main
 \<**verb**\> element. The \<**adverbs**\> element define each adverb to
 be used and a more specific handler that that adverb invokes. e.g.:
-
-\<verb synonyms="SWITCH\|TURN" implementation="AdverbHandler"
-itemTag="activatable"\>\
-\<adverbs\>\
-\<adverb names=”ON\|OFF” handler=”ItemStateChangeHandler”/\>
-
-\</adverbs\>
-
-\<help\>SWITCH ON\|OFF \[adjective\] noun\</help\>\
-\</verb\>
+```xml
+<verb synonyms="SWITCH\|TURN" implementation="AdverbHandler" itemTag="activatable">
+  <adverbs>
+    <adverb names=”ON\|OFF” handler=”ItemStateChangeHandler”/\>
+  </adverbs>
+  <help>SWITCH ON|OFF [adjective] noun</help>
+</verb>
+```
 
 See the section on Items for more about item tags and how else they can
 be used.
@@ -431,26 +427,16 @@ be used.
 Here’s an example of a verb where the adverb form overrides the original
 use, so the verb performs a different action when it is used with the
 adverb to what it would usually do:
-
-\<verb synonyms="LOOK\|L" handler="AdverbHandler"
-acceptedPrepositions="IN"\>
-
-\<help\>
-
-LOOK Re-describe the current location
-
-LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;;
-look something up in an index for example
-
-\</help\>
-
-\<adverbs **defaultHandler**="LookHandler"\>
-
-\<adverb adverbs="UP" handler="DoTaskHandler"/\>
-
-\</adverbs\>
-
-\</verb\>
+```xml
+<verb synonyms="LOOK\|L" handler="AdverbHandler" acceptedPrepositions="IN"\>
+  <help>
+    LOOK Re-describe the current location
+    LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;; look something up in an index for example
+  </help>
+  <adverbs **defaultHandler**="LookHandler">
+    <adverb adverbs="UP" handler="DoTaskHandler">
+  </adverbs>
+</verb>
 
 The **adverbs** enclosing tag defines the **defaultHandler** which is to
 be used when no adverb is supplied. When the adverb UP is supplied we
@@ -461,25 +447,16 @@ direction for use with the verb RUN.\
 Notice here the handler is DirectionHandler but the **parameters** tag
 tells the handler that the time cost of moving to the new location
 should be halved.
-
-\<verb synonyms="RUN" handler="AdverbHandler"\>
-
-\<help\>
-
-RUN somewhere instead of walking, this reduces the time taken to get to
-a destination. e.g. RUN NORTH;
-
-\</help\>
-
-\<adverbs\>
-
-\<adverb
-adverbs="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN"
-handler="DirectionHandler" **parameters**="0.5"/\>
-
-\</adverbs\>
-
-\</verb\>
+```xml
+<verb synonyms="RUN" handler="AdverbHandler"\>
+  <help>
+    RUN somewhere instead of walking, this reduces the time taken to get to a destination. e.g. RUN NORTH;
+  </help> 
+  <adverbs>
+    <adverb adverbs="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN" handler="DirectionHandler" **parameters**="0.5"/>
+  </adverbs>
+</verb>
+```
 
 Most verb handlers don’t require or expect any parameters so the use of
 this attribute is limited.
@@ -495,37 +472,23 @@ Items may be split across multiple files each called
 items\_\<something\>.xml so you can split item definitions in whichever
 way you feel appropriate.
 
-\<item id="432" name="ASSEMBLED BOARD" price="15"\>
-
-\<description\>
-
-An assembled circuit board for plugging into (spoilers).
-
-It has a connector along one side that snugly fits into a (spoilers)
-adaptor.
-
-There's a bus alongside one of the chips, you wonder what that adaptor
-is used for.
-
-\</description\>
-
-\</item\>
-
+```xml
+<item id="432" name="ASSEMBLED BOARD" price="15"\>
+  <description\>
+    An assembled circuit board for plugging into (spoilers).
+    It has a connector along one side that snugly fits into a (spoilers) adaptor.
+    There's a bus alongside one of the chips, you wonder what that adaptor is used for.
+  </description>
+</item>
+```
+\
 Nouns and adjectives are extracted from the name attribute, so here the
 noun is BOARD and adjective is ASSEMBLED. Words such as THE, OF, AN, A,
 SOME are ignored internally but will remain when the object name is
 output.
 
-\<item id="410"
-
-name="BOARD GAME"
-
-price="20"
-
-**adjectiveIsAdjunct**="true"\>
-
+\<item id="410" name="BOARD GAME" price="20" **adjectiveIsAdjunct**="true"\>
 \<description\>
-
 Square ivory tiles carved with a black ebony letter and a smaller number
 inlaid on each one. All the tiles are kept in a green baize cloth bag.
 
@@ -533,9 +496,7 @@ The board is of maple or similar hardwood and has curious coloured
 squares in a star pattern proclaiming double points and triple points.
 
 \</description\>
-
 \</item\>
-
 \
 In this case the NOUN in this case is GAME and the adjective is BOARD.
 
