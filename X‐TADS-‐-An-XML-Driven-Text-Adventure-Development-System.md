@@ -268,7 +268,7 @@ how the verb syntax that should be used by the player.
 
 You can create as many synonyms for any verb as you like, they will all
 automatically point to the same handler class. Synonyms are defined by
-using the \| (pipe) character to create a list.
+using the | (pipe) character to create a list.
 
 Technically the parser will only interpret words it knows and should
 there be more than one verb in a sentence only the last verb read will
@@ -690,7 +690,7 @@ items can be collected together this way.
 
 Tags are specified in the tags attribute if specified along with the
 item or they can be added and removed at runtime by events and tasks. If
-using the attribute multiple tags are specified using a pipe \|
+using the attribute multiple tags are specified using a pipe |
 deliminator, e.g. tags=”stolen\|contraband”.
 
 ## <span id="anchor-18"></span>Holders
@@ -1008,13 +1008,13 @@ of the room that direction takes you to.\
 Each room also has a list of items that are available in that room
 \<**roomItems**\>, each \<**roomItem**\> specifies the id of the item
 (defined in items.xml described above).\
-Each room can have a list of tags (pipe \| separated list of strings
+Each room can have a list of tags (pipe | separated list of strings
 e.g. tags=”home\|safe”). Later when we come to discuss tasks and events
 you’ll see how you can make use of the tags during play.
 
 A room can optionally have an onEntered event which as you might guess
 runs an event when the player enters that specific location. This event
-(as is almost always the case may be randomized by using a pipe \|
+(as is almost always the case may be randomized by using a pipe |
 separated list of event IDs instead of a single event ID).
 
 And that’s all there is to it.
@@ -1191,7 +1191,7 @@ e.g. for a 1 in 6 chance set:<br />
 check for. Any match returns true. <strong>ItemId</strong> can be used
 for a single item.<br />
 If you need to check multiple items use multiple conditions.<br />
-<strong>tags</strong>=\| separated list of item tags to check the players
+<strong>tags</strong>=| separated list of item tags to check the players
 inventory for. It will return true if the player is carrying at least
 one item with at least one matching tag. </p>
 <p>Both <strong>itemIds</strong> and <strong>tags</strong> attributes
@@ -1299,7 +1299,7 @@ This doesn’t include carried items.</p>
 <td><blockquote>
 <p><strong>type</strong>=”checkRoomHasItem”<br />
 <strong>roomId</strong> = the id of the room to check<br />
-<strong>itemId</strong> or <strong>itemIds</strong> = \| separated list
+<strong>itemId</strong> or <strong>itemIds</strong> = | separated list
 of items to check, any one match will make the condition pass. </p>
 </blockquote></td>
 </tr>
@@ -1423,7 +1423,7 @@ N, E, S, W, etc.</p>
 an NPC.</td>
 <td><blockquote>
 <p><strong>type</strong>=”addItemsToInventory”<br />
-<strong>itemIds</strong>: \| pipe separated list of ids of the new
+<strong>itemIds</strong>: | pipe separated list of ids of the new
 items<br />
 <strong>npcId</strong>: (optional) the NPC to add the items to, if not
 present thn they go to the player. </p>
@@ -1436,9 +1436,9 @@ present thn they go to the player. </p>
 NPC.</p></td>
 <td><blockquote>
 <p><strong>type</strong>=”removeItemsFromInventory”<br />
-<strong>itemIds</strong>: \| pipe separated list of ids of the items to
+<strong>itemIds</strong>: | pipe separated list of ids of the items to
 remove</p>
-<p><strong>tags</strong>: \| pipe separated list of tags. Remove all
+<p><strong>tags</strong>: | pipe separated list of tags. Remove all
 items with any of the tags specified.<br />
 <strong>toRoom</strong>: (optional) by default items removed do not
 reappear anywhere but if a <strong>toRoom</strong> room id is specified
@@ -1455,7 +1455,7 @@ room.<br />
 By default the player but you can specify an NPC. </td>
 <td><blockquote>
 <p><strong>type</strong>=”dropItems”<br />
-<strong>itemIds</strong>: \| pipe separated list of IDs of the items to
+<strong>itemIds</strong>: | pipe separated list of IDs of the items to
 drop.<br />
 When dropped the items appear in the current room.<br />
 This is different from using <strong>removeItemsFromInventory</strong>
@@ -1473,7 +1473,7 @@ from. If not present it will assume the player. </p>
 </blockquote></td>
 <td><blockquote>
 <p><strong>type</strong>=”addItemsToRoom”<br />
-<strong>itemIds</strong>: \| pipe separated list of items IDs to add. All
+<strong>itemIds</strong>: | pipe separated list of items IDs to add. All
 items are added.<br />
 <strong>roomId</strong>: optional, if not present the current room is
 assumed</p>
@@ -1484,7 +1484,7 @@ assumed</p>
 <td>Remove items from a room.</td>
 <td><blockquote>
 <p><strong>type</strong>=”removeRoomItems”<br />
-<strong>itemIds</strong>: \| pipe separated list of items IDs to
+<strong>itemIds</strong>: | pipe separated list of items IDs to
 remove<br />
 <strong>roomId</strong>: optional, if not present the current room is
 assumed</p>
@@ -1496,7 +1496,7 @@ assumed</p>
 <td><blockquote>
 <p><strong>type</strong>=”addItemTags”<br />
 <strong>itemId</strong>: singular – the item to tag.<br />
-<strong>tags</strong>: \| pipe separated list of tags to add</p>
+<strong>tags</strong>: | pipe separated list of tags to add</p>
 </blockquote></td>
 </tr>
 <tr>
@@ -1517,7 +1517,7 @@ assumed</p>
 <p><strong>type</strong>=”addRoomTags”<br />
 <strong>roomId</strong>: the room to tag (only one room can be
 specified)<br />
-<strong>tags</strong>: \| pipe separated list of tags to add</p>
+<strong>tags</strong>: | pipe separated list of tags to add</p>
 </blockquote></td>
 </tr>
 <tr>
@@ -1527,7 +1527,7 @@ specified)<br />
 <p><strong>type</strong>=”removeIRoomTags”<br />
 <strong>roomId</strong>: the room to tag (only one room can be
 specified)<br />
-<strong>tags</strong>: \| pipe separated list of tags to add</p>
+<strong>tags</strong>: | pipe separated list of tags to add</p>
 </blockquote></td>
 </tr>
 <tr>
@@ -1584,7 +1584,7 @@ Output a message</td>
 <td><blockquote>
 <p><strong>type</strong>=”message”<br />
 The message itself is the CDATA in the tag rather than given as an
-attribute. Multiple messages can be specified separated by \| pipe
+attribute. Multiple messages can be specified separated by | pipe
 characters.<br />
 If there’s more than one a random message is chosen.<a href="#fn2"
 class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
@@ -2744,11 +2744,11 @@ tag to define a patrol.
 \<states\>20\</states\>\
 \</patrol\>\
 \<proximityHints\>\
-You notice the sweep of a flashlight :1; the night guard is near! \|
-You hear footsteps :1; somebody is nearby! \|
+You notice the sweep of a flashlight :1; the night guard is near! |\
+You hear footsteps :1; somebody is nearby! |\
 You hear the jangle of keys :1; the night guard is nearby!
-\</proximityHints\>
-\</configuration\>
+\</proximityHints\>\
+\</configuration\>\
 
 The \<rooms \> tag simply defines a list of rooms to proceed through,
 one per turn or on player timeout if they don’t make a move. The cycle
@@ -2796,45 +2796,40 @@ you’re developing a game.
 \<welcome\>\*\*\*\* Welcome to 1984: Eyes of the State
 \*\*\*\*\</welcome\>
 
-\<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
+<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
 onDeathEvent="500000"/\>\
 
-\<currency major="Dollars" minor="Cents" symbol="\$"
+<currency major="Dollars" minor="Cents" symbol="\$"
 initialBalance="0"/\>\
 
-\<gameClock type="24" startTime="13:00"/\>\
+<gameClock type="24" startTime="13:00"/\>\
 
-\<renderers package="org.happysoft.games.renderers"\>\
-\<renderer type="DarkRoomRenderer" roomTag="dark"
-itemTagsNotPresent="light-source-active"/\>
-\</renderers\>\
-
-\<verbs defaultPackage="org.happysoft.games.action.handler"\>
-\<verb
+<renderers package="org.happysoft.games.renderers"\>\
+<renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/\>\
+</renderers\>\
+\
+<verbs defaultPackage="org.happysoft.games.action.handler"\>\
+<verb
 synonyms="N\|E\|S\|W\|NE\|NW\|SE\|SW\|NORTH\|SOUTH\|EAST\|WEST\|NORTHEAST\|NORTHWEST\|SOUTHEAST\|SOUTHWEST\|U\|D\|UP\|DOWN"
-handler="DirectionHandler" parameters="1.0"\>
-\<help\>
+handler="DirectionHandler" parameters="1.0"\>\
+<help\>\
 Move from the current location in the direction specified
-\</help\>
-\</verb\>
-
-\<verb synonyms="LOOK" handler="AdverbHandler"
-acceptedPrepositions="IN"\>
-\<help\>
+</help\>\
+</verb\>\
+\
+<verb synonyms="LOOK" handler="AdverbHandler" acceptedPrepositions="IN"\>\
+<help\>\
 LOOK; Re-describe the current location
 LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;;
-look something up in an index for example
-\</help\>
-\<adverbs defaultHandler="LookHandler"\>
-\<adverb adverbs="UP" handler="DoTaskHandler"/\>
-\</adverbs\>
-\</verb\>
-
-... All the other verbs ...
-
-\</verbs\>
-
-\</game\>
+look something up in an index for example\
+</help\>\
+<adverbs defaultHandler="LookHandler"\>\
+<adverb adverbs="UP" handler="DoTaskHandler"/\>\
+</adverbs\>\
+</verb\>\
+... All the other verbs ...\
+</verbs\>\
+</game\>\
 
 We now describe each of the elements that are valid in the game/xml
 file. There are two further element blocks that aren’t used but are
@@ -2853,7 +2848,7 @@ Defines the initial player conditions.
 \<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100"
 onDeathEvent="500000"/\>
 
-inventory – pipe \| separated list of items the player is initially
+inventory – pipe | separated list of items the player is initially
 carrying.\
 startRoom – the room to start the game in\
 timeout – amount of real world time that passes before a Time passes…
