@@ -2275,15 +2275,15 @@ your comment and then two dashes and a right angle bracket to close it.\
 ## <span id="anchor-42"></span>NPC Configuration
 
 The NPC configuration sets up the initial values for an NPC. Which room
-it starts in and which state to start with too.\
+it starts in and which state to start with too.
 
 Most important of these is the initial room where the NPC starts off and 
-the initial state that they start in. \
+the initial state that they start in. 
 
 I’ve found it useful to define a “limbo” room which is not part of the
 main map (but does exist as a room somewhere). \
 This is somewhere you can place all NPCs that you don’t yet need and put NPCs that you’ve finished with. 
-You summon them into existence or dismiss using the **moveNpc** action.\
+You summon them into existence or dismiss using the **moveNpc** action.
 
 The \<configuration\> block is also where you can define if the NPC is a
 trader, combat parameters and patrol circuits but we'll get to that later. 
@@ -2344,27 +2344,27 @@ It might help with code reuse of course.\
     <action type="setNextState" nextState="4"/>
   </state>
         
-   <state id="2" value="TASK ACCEPTED">
-     <action type="addExit" roomId="5" direction="S" toRoom="6" timeCost="0"/> 
-     <action type="message">Mrs Parsons says, "It's through there in me kitchen."</action>
-     <action type="moveActor" npcId="500" roomId="7"/> 
-     <action type="setNextState" nextState="5"/>    
-     <action type="timeCost" timeCost="1"/>
-     <action type="runNpcState"/>
-   </state>
+  <state id="2" value="TASK ACCEPTED">
+    <action type="addExit" roomId="5" direction="S" toRoom="6" timeCost="0"/> 
+    <action type="message">Mrs Parsons says, "It's through there in me kitchen."</action>
+    <action type="moveActor" npcId="500" roomId="7"/> 
+    <action type="setNextState" nextState="5"/>    
+    <action type="timeCost" timeCost="1"/>
+    <action type="runNpcState"/>
+  </state>
                
-   <state id="3" value="COMPLETE"> 
-     <action type="message">Mrs Parsons says, "Thanks for unblocking the sink, comrade."</action>
-   </state>
+  <state id="3" value="COMPLETE"> 
+    <action type="message">Mrs Parsons says, "Thanks for unblocking the sink, comrade."</action>
+  </state>
         
-   <state id="4" value="WAITING FOR ACCEPT">
-     <action type="response" response="1" nextState="2">Mrs Parsons says, "Thanks, comrade."</action>
-     <action type="response" response="2" nextState="1">
-       Mrs Parsons says, "I'll tell thems in the telescreen on you! Goldstein!"
-     </action>
-     <action type="setProperty" key="loop_exit" value="true"/>
-     <action type="timeCost" timeCost="1"/>
-     <action type="runNpcState"/>
+  <state id="4" value="WAITING FOR ACCEPT">
+    <action type="response" response="1" nextState="2">Mrs Parsons says, "Thanks, comrade."</action>
+    <action type="response" response="2" nextState="1">
+      Mrs Parsons says, "I'll tell thems in the telescreen on you! Goldstein!"
+    </action>
+    <action type="setProperty" key="loop_exit" value="true"/>
+    <action type="timeCost" timeCost="1"/>
+    <action type="runNpcState"/>
   </state>
         
   <state id="5" value="WAITING IN KITCHEN"/>
