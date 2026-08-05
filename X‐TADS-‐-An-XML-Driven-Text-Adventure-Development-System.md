@@ -2215,6 +2215,11 @@ You’ve cut the wrong wire! A countdown timer starts...
 
 # <span id="anchor-40"></span>Non-Player Characters (NPCs)
 
+Non-Player Charaacters are all other characters that feature in your game. 
+This could people, animals or beasts that attack or inanimate objects that 
+benefit from having a state machine. In the 1984 demo game, I model a lift as an NPC. \
+Also see appendix A for how the Quit Game function works. \
+\
 NPCs can of course also be split among multiple XML definition files:
 
 npc_*.xml
@@ -2249,7 +2254,7 @@ Each state can be optionally evaluated using the evaluateUnless
 attribute, if the local property named is set to true the state will be
 skipped. This is useful to stop an NPC repeating the same action every
 time you perform another action in the same location but haven’t yet
-done what you’re required to do yet.
+done what you’re required to do.
 
 Each state has a unique id but this is per NPC so state id="1" can be
 used again on a different NPC – it’d be a nightmare otherwise wouldn’t
@@ -2796,7 +2801,7 @@ you’re developing a game.
 <game **debug**="false">
   <welcome>*** Welcome to 1984: Eyes of the State****</welcome>
 
-  <player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000"\>
+  <player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"\>
 
   <currency major="Dollars" minor="Cents" symbol="$" initialBalance="0"/>
 
@@ -2842,7 +2847,7 @@ see at the beginning of the game.
 Defines the initial player conditions.
 
 ```xml
-<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000"/>
+<player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"/>
 ```
 
 inventory – pipe | separated list of items the player is initially
@@ -2852,7 +2857,8 @@ timeout – amount of real world time that passes before a Time passes…
 message is output when you don’t type anything.\
 skipTime – the amount of game time that passes when timeout occurs.\
 hp – the players initial hit points\
-onDeathEvent – should the player die in battle this event is fired.
+onDeathEvent – should the player die in battle this event is fired.\
+quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question. \
 
 <span id="anchor-55"></span>\<currency /\>\
 
@@ -2924,6 +2930,46 @@ you use in advance.
 <span id="anchor-60"></span>\<verbs\>
 
 All verb definitions as discussed throughout the text.
+
+##<spam id="anchor-60a"></span>The Quit Game NPC
+```xml
+?xml version="1.0" encoding="UTF-8"?>
+<npcs>     
+    <npc id="99999" name="Quit Game">  
+        
+        <configuration initialRoom="999" initialState="1"/>       
+        
+        <state id="1" value="PASSIVE">
+            <action type="message">Really quit?</action>
+            <action type="choice" validResponses="Y|N">Y) Yes N) No</action>
+            <action type="setNextState" nextState="2"/>            
+        </state>
+        
+        <state id="2">
+            <action type="response" response="Y" nextState="4"/>   
+            <action type="response" response="N" nextState="3"/>
+            <action type="runNpcState" npcId="99999"/>
+        </state>
+        
+        <state id="3">
+            <action type="message">OK</action>
+            <action type="setNextState" nextState="1"/>
+            <action type="moveActor" npcId="99999" roomId="999"/>
+        </state>
+        
+        <state id="4">
+            <action type="message">
+                 You look up to the telescreen and realise with sudden tears in your eyes, you love Big Brother!
+            </action>
+            <action type="setNextState" npcId="99999" nextState="1"/>
+            <action type="moveActor" npcId="99999" roomId="999"/>
+            <action type="pause" amount="2.5"/>
+            <action type="waitForKey">...Press [Enter] to continue...</action>
+            <action type="newGame"/>
+        </state>       
+    </npc>
+</npcs>
+```
 
 # <span id="anchor-61"></span>Appendix B
 
