@@ -2931,7 +2931,8 @@ you use in advance.
 
 All verb definitions as discussed throughout the text.
 
-##<spam id="anchor-60a"></span>The Quit Game NPC
+##<span id="anchor-60a"></span>The Quit Game NPC
+
 ```xml
 ?xml version="1.0" encoding="UTF-8"?>
 <npcs>     
