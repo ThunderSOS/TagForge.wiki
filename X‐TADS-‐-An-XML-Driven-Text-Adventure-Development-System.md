@@ -2272,6 +2272,21 @@ Tip: use an XML comment to keep track of what states do, e.g.
 That’s a left angle bracket, exclamation mark and two dashes to start
 your comment and then two dashes and a right angle bracket to close it.\
 
+## <span id="anchor-42"></span>NPC Configuration
+
+The NPC configuration sets up the initial values for an NPC. Which room
+it starts in and which state to start with too.\
+Most important of these is the initial room where the NPC starts off and 
+the initial state that they start in. \
+
+I’ve found it useful to define a “limbo” room which is not part of the
+main map (but does exist as a room somewhere). \
+This is somewhere you can place all NPCs that you don’t yet need and put NPCs that you’ve finished with. 
+You summon them into existence or dismiss using the **moveNpc** action.\
+
+The \<configuration\> block is also where you can define if the NPC is a
+trader, combat parameters and patrol circuits but we'll get to that later. 
+
 ## <span id="anchor-41"></span>NPC Actions
 
 Actions are analogous to consequences for Tasks and Events. In fact all
@@ -2506,21 +2521,6 @@ STATE_MODE.<br />
 </tr>
 </tbody>
 </table>
-
-
-## <span id="anchor-42"></span>NPC Configuration
-
-The NPC configuration sets up the initial values for an NPC. Which room
-it starts in and which state to start with too.\
-I’ve found it useful to define a “limbo” room which is not part of the
-main map. This is somewhere you can place all NPCs that you don’t yet
-need and put NPCs that you’ve finished with. You summon them into
-existence or dismiss using the **moveNpc** action.
-
-The \<configuration\> block is also where you can define if the NPC is a
-trader, combat parameters and patrol circuits.
-
-I’ll cover these situations further in the relevant sections below.
 
 ## <span id="anchor-60a"></span> The Quit Game NPC
 
