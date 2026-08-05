@@ -761,10 +761,10 @@ It is securely fixed to the wall.
   </description>
   <subItems>
     <subItem name="SLOT">
-      <description\>It looks like something can be plugged into it.</description>
+      <description>It looks like something can be plugged into it.</description>
     </subItem>
     <subItem name="CAMERA">
-      <description\>A tiny camera mounted above the screen. You feel self-conscious looking closely at it.</description>
+      <description>A tiny camera mounted above the screen. You feel self-conscious looking closely at it.</description>
     </subItem>
   </subItems>
 </item>
