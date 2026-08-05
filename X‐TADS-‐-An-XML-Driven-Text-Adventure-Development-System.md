@@ -1989,17 +1989,18 @@ where the DESK object has been added.
 ```xml
 <task id="13000" name="Open Caretakers Desk">
   <trigger action="OPEN" actionObject="DESK" actionAdjective="CARETAKERS" roomId="13"/>
-\<conditions\>\
-\<condition type="checkGameState" key="isCaretakersDeskOpen" value="true"\>It's already open.\</condition\>\
-\<condition type="checkDistracted" npcId="13"\>The Caretaker barks at you, "Don't touch that!"\</condition\>\
-\</conditions\>
-\<onSuccess\>\
-\<consequence type="setGameState" key="isCaretakersDeskOpen" value="true"/\>\
-\<consequence type="message"\>You open the desk drawer.</consequence\>\
-\<consequence type="addItemToRoom" itemId="13"/\>\
-\<consequence type="removeItemFromRoom" itemId="12"/\>\
-\</onSuccess\>\
-\</task\>\
+  <conditions>
+    <condition type="checkGameState" key="isCaretakersDeskOpen" value="true"\>It's already open.</condition>
+    <condition type="checkDistracted" npcId="13"\>The Caretaker barks at you, "Don't touch that!"</condition>
+  </conditions>
+  <onSuccess>
+    <consequence type="setGameState" key="isCaretakersDeskOpen" value="true"/>
+    <consequence type="message"\>You open the desk drawer.</consequence>
+    <consequence type="addItemToRoom" itemId="13"/>
+    <consequence type="removeItemFromRoom" itemId="12"/>
+  </onSuccess>
+</task>
+```
 
 The trigger specifies the **action** attribute which is the verb the
 player must type, the **actionObject** which is the item to interact
@@ -2024,7 +2025,9 @@ All game state flags are global and start off with value **false
 The condition checks the value of the flag so say we’re faced with the
 puzzle of trying to unlock the service door, you could use:
 
-\<condition type="checkGameState" key="isServiceDoorLocked"\>The door is locked.\</condition\>\
+```xml
+<condition type="checkGameState" key="isServiceDoorLocked">The door is locked.</condition>
+```
 
 So that reads easily enough but there’s a couple of pitfalls here:\
 1) The message is only printed if the condition fails so either the key
@@ -2037,7 +2040,9 @@ isServiceDoorLocked.
 
 So actually you really need:
 
-\<condition type="checkGameState" key="isServiceDoorUnlocked"\>The door is locked.\</condition\>\
+```xml
+<condition type="checkGameState" key="isServiceDoorUnlocked"\>The door is locked.</condition>
+```
 
 I could suggest a few simple rules of play:\
 \
@@ -2090,27 +2095,23 @@ Here’s a task that requires you to specify both action and target
 objects, let’s throw a rock at the lamp by the bandstand and smash the
 glass thus distracting the guards:
 
-\<task id="10400" name="Distract patrols with rock"\>\
-\<trigger action="THROW" actionObject="ROCK\|STONE" actionAdjective="LOOSE" targetObject="LAMP\|LANTERN\|LAMPPOST"
-roomId="104" useTarget="true"/\>\
-\<conditions\>\
-\<condition type="carrying" itemId="101"\>You need something to throw at
-the lamp.\</condition\>\
-\<condition type="roomHasItem" itemId="102"\>The glass is already
-broken.\</condition\>\
-\</conditions\>\
-\<onSuccess\>\
-\<consequence type="message"\>\
-You hurl the rock at the lantern and the glass shatters loudly, echoing
-across the park.
-The patrols shout and rush toward the noise, leaving the southern path
-clear.
-\</consequence\>\
-\
+```xml
+<task id="10400" name="Distract patrols with rock">
+  <trigger action="THROW" actionObject="ROCK|STONE" actionAdjective="LOOSE" targetObject="LAMP|LANTERN|LAMPPOST"
+roomId="104" useTarget="true"/>
+  <conditions>
+    <condition type="carrying" itemId="101"\>You need something to throw at the lamp.</condition>
+    <condition type="roomHasItem" itemId="102"\>The glass is already broken.</condition>
+  </conditions>
+  <onSuccess>
+    <consequence type="message">You hurl the rock at the lantern and the glass shatters loudly, echoing across the park.
+    The patrols shout and rush toward the noise, leaving the southern path clear.
+    </consequence>
+
 ...More consequences...
-\
-\</onSuccess\>\
-\</task\>\
+  </onSuccess>
+</task>
+```
 
 Any synonyms defined for lamp are all understood in place of the
 canonical noun. You can also define these synonyms in the synonyms.xml
@@ -2137,34 +2138,32 @@ the names should be the official NPC name as defined in an npc_xxx.xml
 file. Others can be shortened versions, anything natural that the player
 may type instead of spelling out the full name.
 
-\<task id="11000" name="Show flyer to prole"\>\
-\<trigger action="SHOW" actionObject="LEAFLET" npcId="11000"/\>\
-\<conditions\>\
-\<condition type="carrying" itemId="412"\>\
-The prole tuts and says, "Don't waste my time, comrade."
-\</condition\>\
-\</conditions\>\
-\<onSuccess\>\
-\<consequence type="message"\>The prole says, "OK, wait a minute."/\>\
-\<consequence type="message"\>\
-You watch as he leaves by an alley beside the National Gallery North
-towards Charing Cross Road.
+```xml
+<task id="11000" name="Show flyer to prole">
+  <trigger action="SHOW" actionObject="LEAFLET" npcId="11000"/>
+  <conditions>
+    <condition type="carrying" itemId="412">The prole tuts and says, "Don't waste my time, comrade."</condition>
+  </conditions>
+  <onSuccess>
+    <consequence type="message">The prole says, "OK, wait a minute."/>
+    <consequence type="message">
+    You watch as he leaves by an alley beside the National Gallery North towards Charing Cross Road.
 
-...A few minutes pass...
+    ...A few minutes pass...
 
-There's a tap on your shoulder and your blood runs cold, not the Thought
-Police already?
+    There's a tap on your shoulder and your blood runs cold, not the Thought Police already?
 
-But a gaunt man with sharp eyes steps forward, "I'm Silas."
-\</consequence\>\
-\<consequence type="runNpcState" npcId="110" newState="8"/\>\
-\<!-- Bring Silas out of limbo and trigger his first state --\>
-\<consequence type="moveNpc" npcId="111" roomId="110"/\>\
-\<consequence type="moveNpc" npcId="110" roomId="999"/\>\
-\<consequence type="runNpcState" npcId="111" newState="0"/\>\
-\<consequence type="timeCost" timeCost="10"/\>\
-\</onSuccess\>\
-\</task\>\
+    But a gaunt man with sharp eyes steps forward, "I'm Silas."
+    </consequence>
+    <consequence type="runNpcState" npcId="110" newState="8"/>
+    <!-- Bring Silas out of limbo and trigger his first state -->
+    <consequence type="moveNpc" npcId="111" roomId="110"/\>
+    <consequence type="moveNpc" npcId="110" roomId="999"/>
+    <consequence type="runNpcState" npcId="111" newState="0"/>
+    <consequence type="timeCost" timeCost="10"/>
+  </onSuccess>
+</task>
+```
 
 The trigger for this task translates to the player typing SHOW LEAFLET
 TO \[PROLE\|LOITERING PROLE\|PROLE LOITERER\]
@@ -2175,26 +2174,26 @@ for the player to be able to trigger it.
 Here’s a task where you say a password in a location to open up a new
 location:
 
-\<task id="32600" name="Say Harry sent me"\>\
-\<trigger action="SAY" quote="HARRY SENT ME" roomId="326"/\>\
-\<conditions\>\
-\<condition type="checkGameState" key="passwordHarrySet" value="true"\>Maybe a drink first? Check out the Victory Arms pub.</condition\>\
-\</conditions\>\
-\<onSuccess\>\
-\<consequence type="message"\>
-Someone looks over the top of the gate and eyes your blue overalls
-suspiciously.
+```xml
+<task id="32600" name="Say Harry sent me">
+  <trigger action="SAY" quote="HARRY SENT ME" roomId="326"/>
+  <conditions>
+    <condition type="checkGameState" key="passwordHarrySet" value="true"\>Maybe a drink first? Check out the Victory Arms pub.
+    </condition>
+  </conditions>
+  <onSuccess>
+    <consequence type="message">
+    Someone looks over the top of the gate and eyes your blue overalls suspiciously.
 
-He disappears for a minute or two but then returns and the gate is
-unlocked.\
-</consequence\>\
-<consequence type="addExit" roomId="326" direction="NE" toRoom="355"
-timeCost="2"/\>\
-</onSuccess\>\
-</task\>\
+    He disappears for a minute or two but then returns and the gate is unlocked.
+    </consequence>
+    <consequence type="addExit" roomId="326" direction="NE" toRoom="355" timeCost="2"/>
+  </onSuccess>
+</task>
+```
 
-Quoted text must match exactly and is in quotes when the player types it
-– SAY “HARRY SENT ME” so it must be clear what to type.
+Quoted text must match exactly and is in quotes when the player types it – SAY “HARRY SENT ME” 
+so it must be clear exactly what to type.
 
 ## <span id="anchor-39"></span>Triggers and Adjectives
 
@@ -2204,43 +2203,47 @@ than one item with a matching noun in the players inventory or in the
 current location.
 
 You can make the action item adjective non-optional by specifying a
-checkAdjective condition in the \<conditions\> block of the trigger.
+checkAdjective condition in the **<conditions>** block of the trigger.
 This also has the advantage of being able to provide specific feedback
 to the player if the adjective they typed doesn’t match:
 
-<condition type=”checkAdjective” adjective=”BLUE”\>
+```xml
+<condition type=”checkAdjective” adjective=”BLUE”>
 You’ve cut the wrong wire! A countdown timer starts...
-</condition\>\
+</condition>
+```
 
 # <span id="anchor-40"></span>Non-Player Characters (NPCs)
 
 NPCs can of course also be split among multiple XML definition files:
 
-npc\_\*.xml\
+npc_*.xml
 
 You can have as many NPCs as you like. Unless you're a masochist you'll
 probably want to keep all the definitions in separate files, just call
-the file ‘npc\_\[character name\].xml’ and add it to the dev directory.
+the file ‘npc_[character name].xml’ and add it to the dev directory.
 
 Each NPC has an id, a name, some optional local properties and a set of
 states, the general structure is as follows (properties are optional):
 
-\<npcs\>\
-\<npc id="40" name="Silas" altNames=”SILAS”\>\
-\<configuration initialRoom="999" initialState="1"/\>\
-\<properties\>\
-\<property name="loop_exit" value="false"/\>\
-\</properties\>\
-\<state id="1" evaluateUnless="loop_exit"\>\
-... various actions ...\
-\</state\>\
-\
-\...More states...\
-\
-\<!-- idle state is empty --\>
-<state id="7"/\>
-</npc\>\
-</npcs\>\
+```xml
+<npcs>
+  <npc id="40" name="Silas" altNames=”SILAS”>
+    <configuration initialRoom="999" initialState="1"/>
+    <properties>
+      <property name="loop_exit" value="false"/>
+    </properties>
+    <state id="1" evaluateUnless="loop_exit"\>\
+    ... various actions ...
+    </state>
+
+    ...More states...
+
+    <!-- idle state is empty --\>
+    <state id="7"/\>
+  </npc>
+</npcs>
+```
 
 Each state can be optionally evaluated using the evaluateUnless
 attribute, if the local property named is set to true the state will be
@@ -2257,7 +2260,9 @@ order.
 
 Tip: use an XML comment to keep track of what states do, e.g.
 
-\<!-- comment goes here --\>
+```xml
+<!-- comment goes here -->
+```
 
 That’s a left angle bracket, exclamation mark and two dashes to start
 your comment and then two dashes and a right angle bracket to close it.\
@@ -2273,7 +2278,9 @@ remain completely inert whilst in that state.
 
 Each action is defined as follows:
 
-\<action type=”xxx” parameters...\>(Optional message)\</action\>\
+```xml
+<action type=”xxx” parameters...>(Optional message)</action>
+```
 
 within a **\<state\>\</state\>** block.
 
@@ -2399,7 +2406,7 @@ check this condition. </p></td>
 </tr>
 <tr>
 <td>8</td>
-<td>Set NPC Status<br />
+<td>Set NPC Status<br/>
 Most NPCs will start their life in STATE_MODE which means they follow
 the usual state scripting but patrolling NPCs need to be AUTONOMOUS to
 continue their patrol.<br />
@@ -2418,32 +2425,29 @@ STATE_MODE.<br />
 </tbody>
 </table>
 
-\<state id="1" value="PASSIVE" evaluateUnless="loop_exit"\>\
-\<action type="message"\>\
-Mrs Parsons says, "Sorry to bother you comrade but could you help me
-with my sink? It's all blocked up ain't it."\
-\</action\>\
-\<action type="choice" validResponses="1\|2"\>1) Yes 2) I'm sorry but I
-can't at the moment\</action\>\
-\<action type="setNextState" nextState="4"/\>\
-\</state\>\
-\<state id="4" value="WAITING FOR ACCEPT"\>\
-\<action type="response" response="1" nextState="2"\>\
-Mrs Parsons says, "Thanks, comrade."\</action\>\
-\<action type="response" response="2" nextState="1"\>\
-Mrs Parsons says, "I'll tell thems in the telescreen on you! Goldstein!"
 
-\</action\>\
-\<action type="setProperty" key="loop_exit" value="true"/\>\
-\<action type="timeCost" timeCost="2"/\>\
-\<action type="runNpcState"/\>\
-\</state\>
-
+```xml
+<state id="1" value="PASSIVE" evaluateUnless="loop_exit">
+  <action type="message">
+  Mrs Parsons says, "Sorry to bother you comrade but could you help me with my sink? It's all blocked up ain't it."
+  </action>
+  <action type="choice" validResponses="1|2">1) Yes 2) I'm sorry but I can't at the moment</action>
+  <action type="setNextState" nextState="4"/>
+</state>
+<state id="4" value="WAITING FOR ACCEPT">
+  <action type="response" response="1" nextState="2">Mrs Parsons says, "Thanks, comrade."\</action>
+  <action type="response" response="2" nextState="1">
+    Mrs Parsons says, "I'll tell thems in the telescreen on you! Goldstein!"
+  </action>
+  <action type="setProperty" key="loop_exit" value="true"/>
+  <action type="timeCost" timeCost="2"/>
+  <action type="runNpcState"/>
+</state>
+```
 \
 Upon executing the choice action the game will show:
 
 Choose: 1) Yes, 2) I’m sorry but I can’t at the moment
-
 \
 then jump to a state 4 to await and then interpret the player response.
 State 4 is not run until the player responds to the initial choice
@@ -2485,36 +2489,40 @@ You must first map ASK and/or TELL with their prepositions against the DoTaskHan
 All you need to implement these is a task against the either the ASK or
 TELL verb and the Npc you need to respond:
 
-\<task id="32600" name="ASK Gandalf about the Ring"\>\
-\<trigger action="ASK" npcId="50000"/\>\
-\<conditions\>\
-\<condition type="checkNoun" nouns=”RING”/\>\
-\</conditions\>\
-\<onSuccess\>\
-\<consequence type="runNpcState" npcId=”50000” nextState=”20”/\>\
-\</onSuccess\>\
-\</task\>\
+```xml
+<task id="32600" name="ASK Gandalf about the Ring">
+  <trigger action="ASK" npcId="50000"/>
+  <conditions>
+    <condition type="checkNoun" nouns=”RING”/\>
+  </conditions>
+  <onSuccess\>
+    <consequence type="runNpcState" npcId=”50000” nextState=”20”/>
+  </onSuccess>
+</task>
+```
 
 Then the NPC state machine state 20 interprets what is asked:
 
-\<state id="20"\>\
-\<action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”\>\
-\</state\>
-\<state id=”21”\>
-\<action type=”message”\>Gandalf, urges you not to use it!\</sction\>\
-\</state\>\
-\<state id=”22”\>\
+```xml
+<state id="20">
+  <action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”>
+</state>
+<state id=”21”\>
+  <action type=”message”>Gandalf, urges you not to use it!\</sction>
+</state>
+<state id=”22”>
 
 You can add checks for other nouns here and cascade through to support
 knowledge of as many items as you like.\
 Finish with the default ‘I don’t know what you’re talking about’ or
 whatever is appropriate.
 
-\</state\>
+</state>
+```
 
 Note that the **nouns** attribute is plural – it can take a pipe
 separated list of nouns to recognize so the Npc can respond to multiple
-requests in the same way.
+different requests in the same way.
 
 Each noun does have to be a known Item within the items.xml file but
 those items can be virtual so you can ask about a password or even ME.
@@ -2535,65 +2543,67 @@ we need to fire an event. So let’s look at how this mechanism works.
 
 First of all here’s a reminder of the verb and adverb definition.
 
-\<verb synonyms="SWITCH\|TURN" implementation="AdverbHandler"
-itemTag="switchable"\>
+```xml
+<verb synonyms="SWITCH|TURN" implementation="AdverbHandler" itemTag="switchable">
+  <adverbs>
+    <adverb names=”ON|OFF” handler=”ItemStateChangeHandler”/>
+  </adverbs>
+  <help>SWITCH ON|OFF [adjective] noun</help>
+</verb>
+```
 
-\<adverbs\>\
-\<adverb names=”ON\|OFF” handler=”ItemStateChangeHandler”/\>\
-\</adverbs\>\
-\<help\>SWITCH ON\|OFF \[adjective\] noun\</help\>\
-\</verb\>\
-
-Recall the itemTag attribute that was declared. This is the missing link
+Note the **itemTag** attribute that was declared. This is the missing link
 and bridge to the event system via the item declarations.\
 Any item that has the switchable tag can be used as a target of the
 SWITCH verb with the ON or OFF adverb. The ItemStateChangedHandler
 checks the item for this tag and then fires the event defined in the
 onStateChanged attribute in the item.
-
-\<item id="20" name="TORCH" description="A battery powered waterproof
-torch." tags="switchable" onStateChanged="200100" /\>\
-
 \
-\<item id="21" name="TORCH" description="A battery powered waterproof
+The tag itself has no specific meaning in the engine, it's just declared here as the link. 
+
+```xml
+<item id="20" name="TORCH" description="A battery powered waterproof
+torch." tags="switchable" onStateChanged="200100" />
+
+<item id="21" name="TORCH" description="A battery powered waterproof
 torch. It is switched on and emits a bright beam cutting easily through
-the dark." tags="switchable\|light-source-active"
-onStateChanged="200101"/\>\
+the dark." tags="switchable|light-source-active" onStateChanged="200101"/>
+```
 
 Two versions of the torch exist, one for when it is switched off and one
-for when it is on. The event defined by the onStateChanged attribute
+for when it is on. The event defined by the **onStateChanged** attribute
 swaps the two.
 
-\<!-- event fired from item.onStateChanged – so the item must either be
-present in the room or is being carried --\>
+<!-- event fired from item.onStateChanged – so the item must either be
+present in the room or is being carried -->
 
-\<event id="200100" name="Switch on Torch" type="EVENT_TRIGGERED"\>\
-\<conditions\>\
-\<condition type="checkCarrying" itemIds="20"/\>\
-\</conditions\>\
-\<onSuccess\>\
-\<consequence type="message"\>You switch on the torch.\
-\</consequence\>\
-\<consequence type="removeItemsFromInventory" itemIds="20"/\>\
-\<consequence type="addItemsToInventory" itemIds="21"/\>\
-\<consequence type="describeRoom"/\>\
-\</onSuccess\>\
-\<!-- we know the item is in the room, just not being carried --\>\
-\<onFailed\>\
-\<consequence type="message"\>You switch on the torch.\
-\</consequence\>\
-\<consequence type="removeItemsFromRoom" itemIds="20"/\>\
-\<consequence type="addItemsToRoom" itemIds="21"/\>\
-\<consequence type="describeRoom"/\>\
-\</onFailed\>\
-\</event\>\
+```xml
+<event id="200100" name="Switch on Torch" type="EVENT_TRIGGERED">
+  <conditions>
+    <condition type="checkCarrying" itemIds="20"/>
+  </conditions>
+  <onSuccess>
+    <consequence type="message">You switch on the torch.</consequence>
+    <consequence type="removeItemsFromInventory" itemIds="20"/>
+    <consequence type="addItemsToInventory" itemIds="21"/>
+    <consequence type="describeRoom"/>
+  </onSuccess>
+  <!-- we know the item is in the room, just not being carried -->
+  <onFailed>
+    <consequence type="message">You switch on the torch.</consequence>
+    <consequence type="removeItemsFromRoom" itemIds="20"/>
+    <consequence type="addItemsToRoom" itemIds="21"/>
+    <consequence type="describeRoom"/>
+  </onFailed>
+</event>
+```
 
 So the adverb enhanced verbs are a halfway between a Task (which is
 specific to a room or NPC) and the first level generic verbs which
 perform a specific action anywhere. Adverbs allow you to define generic
 verbs that invoke specific outcomes but the action isn’t necessarily
 hardcoded. However it is instead limited in that it has to be performed
-against a specific type of object.
+against a specific type of object (specified by its tags)
 
 Note, there are restrictions at the moment on use of adverbs – CLIMB UP
 or DOWN can’t yet be supported as there’s nowhere to specify which room
