@@ -3017,12 +3017,12 @@ Here's a full NPC implementation that does this:
 </npc>
 ```
 
-Here all I've done is offer continual choices and randomize the outcome until you either give up and run, win or lose and end up in Hospital.\
+Here, all I've done is offer continual choices and randomize the outcome until you either give up and run, win or lose and end up in Hospital.\
 Note that you can make it so the player or NPC take damage on each round and either one could potentially die.\
 
-Probably more interesting is the ATTACK verb and using weapons. 
+Probably more interesting is the ATTACK verb and using weapons but the nice thing is these system aren't mutually exclusive so you can mix tradition combat with a choice based system. 
 
-TBD.
+To be defined. 
 
 
 ## <span id="anchor-49"></span>Patrols
