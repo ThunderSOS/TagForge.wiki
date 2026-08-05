@@ -2776,9 +2776,253 @@ SWAP x FOR y.\
 You can also SHOW x TO y and if the NPC is a trader he will make you an
 offer.
 
+Perhaps the best way to start explaining the configuration for trading NPCs is with a complete example: \
+
+```xml
+<npc id="35000" name="The Market Trader" altNames="TRADER|MARKET TRADER">                
+  <configuration initialRoom="350" initialState="2">
+  <proximityHints>You can hear a market trader :1.| Someone along the road :1 is shouting a sales pitch.</proximityHints>
+  <trading enabled="true">
+    <onTrade onBuy="3" onSell="4" onSwap="4">
+      <tag name="contraband" onSell="5" onShow="5" refuse="true">Sorry guv, I don't touch inner party stuff.</tag>
+      <tag name="rare" priceModifier="-1" markup="2">I thought the party detroyed all this stuff. I'll give you :1.</tag>
+      <tag name="damaged" priceModifier="-1" markup="1">It's seen better days, how's about :1.</tag>
+      <noPrice>The trader says, "Sorry guv, there's no value in that."</noPrice>
+      <default>The trader says, "Yeah alright, I'll give you :1 for it."</default>
+    </onTrade>
+    <offer itemId="433" price="7">                     
+      Keep this secret but I reckon someone of your calibre, you'll find a use for it. 
+      The price is :1.
+    </offer>
+    <offer itemId="421" price="5">
+      You look like the type who'll find this an interesting read. 
+      The price is :1.
+    </offer>
+    <offer itemId="20" price="3">
+      Let it be a light to you in dark places. For :1 of course. 
+    </offer>
+  </trading>
+  </configuration>
+    
+  <state id="1" value="INTRODUCTION">
+    <action type="message">"Afternoon, comrade. Buy, sell or exchange?"</action>            
+    <action type="setNextState" nextState="2"/>
+  </state>
+    
+  <state id="2" value="OFFER">
+    <action type="displayOffers"/>
+    <action type="setNextState" nextState="7"/>
+  </state>
+        
+  <state id="3" value="BOUGHT">  
+    <action type="message">Don't tell anyone you got it from me, right.</action>
+    <action type="setNextState" nextState="2"/>
+  </state>
+       
+  <state id="4" value="SWAPPED OR SOLD">  
+    <action type="message">OK done. Let's do business again!</action>
+    <action type="setNextState" nextState="2"/>
+  </state>
+        
+  <state id="5" value="CHECK PASSWORD">  
+    <action type="checkGameState" key="passwordHarrySet" onSuccess="7" onFail="6"/>            
+  </state>   
+        
+  <state id="6" value="NO-SALE CONTRABAND">  
+    <action type="message">
+      The trader looks around then lowers his voice and leans over to you, 
+      "There's too many bleedin' telescreens around here", he gestures slightly towards a telescreen mounted high on a pole at the the end of the market. 
+      "But if you go to the passageway between the tenements north and east of here and say 'Harry sent me' - they'll let you in and my mate'll take it off your hands."
+    </action>
+    <action type="setNextState" nextState="7"/>
+    <action type="setGameState" key="passwordHarrySet" value="true"/>
+    <action type="runNpcState"/>
+  </state>  
+        
+  <state id="7" value="BANTER">
+    <action type="message">
+      The trader whistles cheerfully. | 
+      The trader hawks his wares. | 
+      The trader watches you with interest. | 
+      The trader promises the best prices around. |
+      The trader eyes your blue overalls suspiciously. |
+      | | |
+    </action>
+  </state> 
+</npc>
+```
+There's lots going on here, let's break it down piece by piece. \
+First off in the \<configuration\> section we have the \<trading\> blocking and set **enabled** to true. 
+This enables trading. \
+
+\
+The second thing to notice before we get to the dynamic sales is the list of \<offer\> elements. \
+These define the list of goods the trader originally has to sell to you. \
+The displayOffers action will list the goods currently on offer as seen in state 2. \
+
+## <span id="anchor-47"></span>Dynamic Pricing and Item Refusal
+
+So this is where we tackle the more complex looking \<onTrade\> block: 
+
+```xml
+<onTrade onBuy="3" onSell="4" onSwap="4">
+  <tag name="contraband" onSell="5" onShow="5" refuse="true">Sorry guv, I don't touch inner party stuff.</tag>
+  <tag name="rare" priceModifier="-1" markup="2">I thought the party detroyed all this stuff. I'll give you :1.</tag>
+  <tag name="damaged" priceModifier="-1" markup="1">It's seen better days, how's about :1.</tag>
+  <noPrice>The trader says, "Sorry guv, there's no value in that."</noPrice>
+  <default>The trader says, "Yeah alright, I'll give you :1 for it."</default>
+</onTrade>
+
+If you don't define at least the \<noPrice\> and \<default\> text then your trader will remain curiously silent when you show something for valuation. \
+
+(more to come, there's more to defaults and explain the tag elements).
+
 ## <span id="anchor-48"></span>Combat
 
-Combat configuration
+There a few different ways to implement combat, the simplest way is to script the entire thing in NPC states. \
+Here's a full NPC implementation that does this: 
+
+```xml
+<npc id="361" name="The Drunken Prole" initialRoom="361" initialState="1" altNames="PROLE|DRUNK PROLE">
+        
+  <configuration initialRoom="361" initialState="1"/>
+
+  <state id="1" value="PASSIVE">
+    <action type="message">
+      A ruddy-faced prole stares into his mug, then looks up at you blearily.  
+      "Buy us a pint, guv?", he says, hopefully.
+    </action>
+    <action type="choice" validResponses="1|2">1) Buy him a beer. 2) Refuse.</action>
+    <action type="setNextState" nextState="2"/>
+  </state>
+
+  <state id="2" value="CHOICE">
+    <action type="response" response="1" nextState="6"/>
+    <action type="response" response="2" nextState="100">
+      He grumbles into his mug saying something about the bleedin' Party. You can see he's turning angry...
+      Suddenly he lunges at you.
+    </action>
+    <action type="setProperty" key="beer_loop_exit" value="true"/>
+    <action type="runNpcState"/>
+  </state>
+
+  <state id="3" value="HAPPY">            
+    <action type="message">
+      He drains the remainder of his drink greedily and pulls up the fresh one. 
+      "You're all right, comrade. 'ere you heard about the other market?" 
+      "You ever need proper goods, just go to the passage between the tenements, north of here and say 'Harry sent me'."
+    </action>            
+    <action type="setNextState" nextState="4"/>
+    <action type="timeCost" timeCost="2"/>
+    <action type="runNpcState"/>
+  </state>
+
+  <state id="4" value="DONE"/>
+        
+  <state id="5" value="DESPAIR">
+    <action type="message">Nobody's got any bleedin' money these days. He drains the remainder of his beer and stomps out.</action>
+    <action type="setNextState" nextState="4"/> 
+    <action type="timeCost" timeCost="2"/>
+    <action type="moveActor" npcId="361" roomId="999"/>
+  </state>
+
+  <state id="6" value="DESPAIR">
+    <action type="fireEvent" eventId="36100"/>         
+  </state>
+        
+  <state id="100" value="FIGHT LOOP">
+    <action type="message">The prole squares up to you and takes a swing.</action>
+    <!-- Randomly branch into one of several outcomes -->
+    <action type="setNextState" nextState="101|101|102|102|103|103|104|105|106|106"/>
+    <action type="timeCost" timeCost="1"/>
+    <action type="runNpcState"/>
+  </state>
+
+  <!-- Outcome: Player takes damage -->
+  <state id="101" value="FIGHT OUTCOME">
+    <action type="message">He lands a heavy blow! You stagger back.</action>
+    <action type="choice" validResponses="1|2">1) Fight back. 2) Get out of there!</action>
+    <action type="setNextState" nextState="120"/>
+    <action type="runNpcState"/>
+    <action type="timeCost" timeCost="1"/>
+  </state>
+
+  <!-- Outcome: Opponent misses -->
+  <state id="102" value="FIGHT OUTCOME">
+    <action type="message">He swings wildly but in his drunkenness misses you completely!</action>
+    <action type="choice" validResponses="1|2">1) Counter-attack. 2) Slip away.</action>
+    <action type="setNextState" nextState="120"/>
+    <action type="runNpcState"/>
+    <action type="timeCost" timeCost="1"/>
+  </state>
+
+  <!-- Outcome: Opponent stumbles -->
+  <state id="103" value="FIGHT_OUTCOME">
+    <action type="message">He stumbles drunkenly, leaving himself open.</action>
+    <action type="choice" validResponses="1|2">1) Go for the win! 2) Escape while you can.</action>
+    <action type="setNextState" nextState="120"/>
+    <action type="runNpcState"/>
+    <action type="timeCost" timeCost="1"/>
+  </state>
+
+  <!-- Outcome: Mutual struggle -->
+  <state id="104">
+    <action type="message">You lock arms in a desperate struggle!</action>
+    <action type="choice" validResponses="1|2">1) Keep fighting 2) Try to flee.</action>
+    <action type="setNextState" nextState="120"/>
+    <action type="runNpcState"/>     
+    <action type="timeCost" timeCost="1"/>     
+  </state>
+                
+  <!-- Lose -->
+  <state id="105" value="FIGHT LOSE">
+    <action type="message">
+      He beats you to the ground. Darkness closes in...
+	
+      ... Time passes ...
+                
+      Finally you wake up again, feeling whoozy. Your head aches. 
+    </action>
+    <action type="moveActor" roomId="391"/> <!-- hospital -->
+    <action type="setNextState" nextState="1"/>
+    <action type="timeCost" timeCost="60"/>
+  </state>
+
+  <!-- Win -->
+  <state id="106" value="FIGHT WIN">
+    <action type="message">With your return volley you manage to overpower him and knock him to the ground.</action>
+    <action type="message">
+       "Alright, alright. You put up a decent fight, comrade."
+       He picks himself up and returns to the bar.
+    </action>
+    <action type="setNextState" nextState="3"/>
+    <action type="runNpcState"/>
+    <action type="timeCost" timeCost="1"/>
+  </state>
+        
+  <!-- RUN -->
+  <state id="110" value="FIGHT ESCAPE">
+    <action type="message">You break away and flee the scene!</action>
+    <action type="moveActor" roomId="360"/> <!-- outside pub -->
+    <action type="setNextState" nextState="1"/>
+    <action type="timeCost" timeCost="2"/>
+  </state>
+		
+  <state id="120" value="INTERPRET FIGHT RESPONSE">
+    <action type="response" response="1" nextState="100"/>
+    <action type="response" response="2" nextState="110"/>
+    <action type="runNpcState"/>
+  </state>
+</npc>
+```
+
+Here all I've done is offer continual choices and randomize the outcome until you either give up and run, win or lose and end up in Hospital.\
+Note that you can make it so the player or NPC take damage on each round and either one could potentially die.\
+
+Probably more interesting is the ATTACK verb and using weapons. 
+
+TBD.
+
 
 ## <span id="anchor-49"></span>Patrols
 
