@@ -844,22 +844,6 @@ how to swap items 20 and 21,
 The tags are used when processing the SWITCH verb with the added ON/OFF
 adverb. Typing SWITCH ON TORCH will run event 200100.
 
-## <span id="anchor-23"></span>Consumable Items
-
-An item may be Consumable, in which case it can have a fixed number of
-uses before it requires replenishing. If the item doesn’t have a limited
-number of uses set uses to -1.
-
-```xml
-<item id=”351” name=”FOOD RATIONS” article=”SOME”>
-  <description>A box of basic rations.</description>
-  <consumable uses=”10” onEmpty=”There is nothing left.”/>
-</item>
-```
-
-An item may also be used as a weapon – this will be covered more fully
-in the section on combat discussed later on.
-
 ## 
 
 Final Word on Items
