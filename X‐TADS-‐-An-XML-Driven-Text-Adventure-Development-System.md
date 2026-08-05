@@ -2837,11 +2837,11 @@ file. There are two further element blocks that aren’t used but are
 valid which are \<properties\> and \<counts\>. These are usefult for
 testing and debugging puzzles whilst developing.
 
-## <span id="anchor-53"></span>The <welcome> Element
+## <span id="anchor-53"></span>The \<welcome\> Element
 Pretty much what it says on the tin – just defines some text that you
 see at the beginning of the game.
 
-## <span id="anchor-54"></span>The <player/> Element
+## <span id="anchor-54"></span>The \<player\> Element
 
 Defines the initial player conditions.
 
@@ -2859,7 +2859,7 @@ hp – the players initial hit points\
 onDeathEvent – should the player die in battle this event is fired.\
 quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question. \
 
-## <span id="anchor-55"></span> The <currency /> element
+## <span id="anchor-55"></span> The \<currency /\> element
 
 Definition of the currency for your world.
 
@@ -2873,7 +2873,7 @@ symbol – currency symbol, being a text adventure this is pretty well
 restricted to usual printable characters but UTF-8 should be OK to use.\
 InitialBalance – the players starting wallet. Deimals are supported but only two decimal places will be shown. 
 
-## <span id="anchor-56"></span>The <gameClock/> Element
+## <span id="anchor-56"></span>The \<gameClock\> Element
 
 The type of clock to be used in your game and the initial time when the
 game first starts. Usually this will be a 12 or 24 hour clock but you
@@ -2901,9 +2901,9 @@ interval. But actions are timed in minutes.
 
 The renderers as discussed in the main text.
 
-## <span id="anchor-58"></span> The <properties\> Element
+## <span id="anchor-58"></span> The \<properties\> Element
 
-A block level element defining any number of <property/>
+A block level element defining any number of \<property/\>
 sub-elements, e.g.
 
 ```xml 
@@ -2915,7 +2915,7 @@ sub-elements, e.g.
 This can be used to pre-set some game states. Mainly useful for testing
 but you can use it to set any game state if you so need to.
 
-## <span id="anchor-59"></span> The <counts\> Element 
+## <span id="anchor-59"></span> The \<counts\> Element 
 
 Like properties but for game counters. It can contain any number of
 \<count\> sub-elements, e.g.
@@ -2929,7 +2929,7 @@ Like properties but for game counters. It can contain any number of
 Again, certainly useful for testing but can be used to set any counts
 you use in advance.
 
-## <span id="anchor-60"></span> The <verbs/> Element
+## <span id="anchor-60"></span> The \<verbs\> Element
 
 This contains all the verb definitions with their prepositions and adverb forms 
 as discussed throughout the text.
