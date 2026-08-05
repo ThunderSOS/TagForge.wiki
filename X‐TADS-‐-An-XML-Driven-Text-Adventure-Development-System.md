@@ -2872,6 +2872,7 @@ So this is where we tackle the more complex looking \<onTrade\> block:
   <noPrice>The trader says, "Sorry guv, there's no value in that."</noPrice>
   <default>The trader says, "Yeah alright, I'll give you :1 for it."</default>
 </onTrade>
+```
 
 If you don't define at least the \<noPrice\> and \<default\> text then your trader will remain curiously silent when you show something for valuation. \
 
