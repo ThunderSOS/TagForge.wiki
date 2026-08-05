@@ -2842,7 +2842,7 @@ testing and debugging puzzles whilst developing.
 Pretty much what it says on the tin – just defines some text that you
 see at the beginning of the game.
 
-<span id="anchor-54"></span>\<player/\>\
+<span id="anchor-54"></span>The <player/> Element
 
 Defines the initial player conditions.
 
@@ -2860,7 +2860,7 @@ hp – the players initial hit points\
 onDeathEvent – should the player die in battle this event is fired.\
 quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question. \
 
-<span id="anchor-55"></span>\<currency /\>\
+<span id="anchor-55"></span> The <currency /> element
 
 Definition of the currency for your world.
 
@@ -2897,14 +2897,15 @@ Note even though granularity is minutes, game events are timed only to
 the nearest hour, so you can only specify a startHour and endHour for an
 interval. But actions are timed in minutes.
 
-<span id="anchor-57"></span>\<renderers\>
+<span id="anchor-57"></span> Room Renderers
 
 The renderers as discussed in the main text.
 
-<span id="anchor-58"></span>\<properties\>
+<span id="anchor-58"></span> The <properties\> Element
 
-A block level element defining any number of \<property /\>
+A block level element defining any number of <property/>
 sub-elements, e.g.
+
 ```xml 
 <properties>
   <property key=”homeDeskUnlocked” value=”true”/>
@@ -2914,7 +2915,7 @@ sub-elements, e.g.
 This can be used to pre-set some game states. Mainly useful for testing
 but you can use it to set any game state if you so need to.
 
-<span id="anchor-59"></span>\<counts\>
+<span id="anchor-59"></span> The <counts\> Element 
 
 Like properties but for game counters. It can contain any number of
 \<count\> sub-elements, e.g.
@@ -2927,11 +2928,12 @@ Like properties but for game counters. It can contain any number of
 Again, certainly useful for testing but can be used to set any counts
 you use in advance.
 
-<span id="anchor-60"></span>\<verbs\>
+<span id="anchor-60"></span> The <verbs/> Element
 
-All verb definitions as discussed throughout the text.
+This contains all the verb definitions with their prepositions and adverb forms 
+as discussed throughout the text.
 
-##<span id="anchor-60a"></span>The Quit Game NPC
+## <span id="anchor-60a"></span> The Quit Game NPC
 
 ```xml
 ?xml version="1.0" encoding="UTF-8"?>
