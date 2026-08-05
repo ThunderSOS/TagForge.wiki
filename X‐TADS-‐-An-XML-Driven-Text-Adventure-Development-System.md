@@ -2487,6 +2487,53 @@ trader, combat parameters and patrol circuits.
 
 I’ll cover these situations further in the relevant sections below.
 
+## <span id="anchor-60a"></span> The Quit Game NPC
+
+The Quit Game verb is in fact handled as an NPC. The NPC is brought from the limbo room 
+to the players current room and the initial state invoked. \
+From there on the NPCs state machine handles the actual quit function.\
+So even quit can be tailored to your game. \
+\
+```xml
+?xml version="1.0" encoding="UTF-8"?>
+<npcs>     
+    <npc id="99999" name="Quit Game">  
+        
+        <configuration initialRoom="999" initialState="1"/>       
+        
+        <state id="1" value="PASSIVE">
+            <action type="message">Really quit?</action>
+            <action type="choice" validResponses="Y|N">Y) Yes N) No</action>
+            <action type="setNextState" nextState="2"/>            
+        </state>
+        
+        <state id="2">
+            <action type="response" response="Y" nextState="4"/>   
+            <action type="response" response="N" nextState="3"/>
+            <action type="runNpcState" npcId="99999"/>
+        </state>
+        
+        <state id="3">
+            <action type="message">OK</action>
+            <action type="setNextState" nextState="1"/>
+            <action type="moveActor" npcId="99999" roomId="999"/>
+        </state>
+        
+        <state id="4">
+            <action type="message">
+                 You look up to the telescreen and realise with sudden tears in your eyes, you love Big Brother!
+            </action>
+            <action type="setNextState" npcId="99999" nextState="1"/>
+            <action type="moveActor" npcId="99999" roomId="999"/>
+            <action type="pause" amount="2.5"/>
+            <action type="waitForKey">...Press [Enter] to continue...</action>
+            <action type="newGame"/>
+        </state>       
+    </npc>
+</npcs>
+```
+
+
 ## <span id="anchor-43"></span>The Classic ASK and TELL Verbs
 
 These are now easy to implement for your game.\
@@ -2897,9 +2944,9 @@ Note even though granularity is minutes, game events are timed only to
 the nearest hour, so you can only specify a startHour and endHour for an
 interval. But actions are timed in minutes.
 
-## <span id="anchor-57"></span> Room Renderers
+## <span id="anchor-57"></span> The \<renderers\> Element
 
-The renderers as discussed in the main text.
+The room renderers as discussed in the main text.
 
 ## <span id="anchor-58"></span> The \<properties\> Element
 
@@ -2933,52 +2980,6 @@ you use in advance.
 
 This contains all the verb definitions with their prepositions and adverb forms 
 as discussed throughout the text.
-
-## <span id="anchor-60a"></span> The Quit Game NPC
-
-The Quit Game verb is in fact handled as an NPC. The NPC is brought from the limbo room 
-to the players current room and the initial state invoked. \
-From there on the NPCs state machine handles the actual quit function.\
-So even quit can be tailored to your game. \
-\
-```xml
-?xml version="1.0" encoding="UTF-8"?>
-<npcs>     
-    <npc id="99999" name="Quit Game">  
-        
-        <configuration initialRoom="999" initialState="1"/>       
-        
-        <state id="1" value="PASSIVE">
-            <action type="message">Really quit?</action>
-            <action type="choice" validResponses="Y|N">Y) Yes N) No</action>
-            <action type="setNextState" nextState="2"/>            
-        </state>
-        
-        <state id="2">
-            <action type="response" response="Y" nextState="4"/>   
-            <action type="response" response="N" nextState="3"/>
-            <action type="runNpcState" npcId="99999"/>
-        </state>
-        
-        <state id="3">
-            <action type="message">OK</action>
-            <action type="setNextState" nextState="1"/>
-            <action type="moveActor" npcId="99999" roomId="999"/>
-        </state>
-        
-        <state id="4">
-            <action type="message">
-                 You look up to the telescreen and realise with sudden tears in your eyes, you love Big Brother!
-            </action>
-            <action type="setNextState" npcId="99999" nextState="1"/>
-            <action type="moveActor" npcId="99999" roomId="999"/>
-            <action type="pause" amount="2.5"/>
-            <action type="waitForKey">...Press [Enter] to continue...</action>
-            <action type="newGame"/>
-        </state>       
-    </npc>
-</npcs>
-```
 
 # <span id="anchor-61"></span>Appendix B
 
