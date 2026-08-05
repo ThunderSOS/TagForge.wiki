@@ -2354,7 +2354,7 @@ It might help with code reuse of course.\
   <state id="5" value="WAITING IN KITCHEN"/>
 </npc>   
 ```
-\
+So on encountering Mrs Parsons she will imediately ask you for help. This is the **choice** action defined.\
 Upon executing the choice action the game will show:
 
 Choose: 1) Yes, 2) I’m sorry but I can’t at the moment
@@ -2378,13 +2378,13 @@ Note that the property ‘**loop_exit**’ is set before jumping so if state
 end up in a loop of being given the same choice again and again. The
 player can back out or do something else.\
 \
-Remember that some states will only be invoked by a task or event. Not every state needs to lead to another. 
-\
+Remember that some states will only be invoked by a task or other event. Not every state needs to lead to another. 
+
 ## <span id="anchor-41b"></span>All NPC Actions 
 
 Below is a list of all NPC specific actions - these are the actions that only NPCs can do 
-rather than being a general task or event consequence. \
-\
+rather than being a general task or event consequence.
+
 <table>
 <tbody>
 <tr>
