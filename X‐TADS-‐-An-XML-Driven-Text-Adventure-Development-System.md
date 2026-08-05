@@ -2276,6 +2276,7 @@ your comment and then two dashes and a right angle bracket to close it.\
 
 The NPC configuration sets up the initial values for an NPC. Which room
 it starts in and which state to start with too.\
+
 Most important of these is the initial room where the NPC starts off and 
 the initial state that they start in. \
 
