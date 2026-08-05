@@ -785,6 +785,24 @@ But there are some important differences:
   Events (see below) such as **onTaken** and **onExamined** are
   inherited from the parent but can be overridden.
 
+
+## <span id="anchor-23"></span>Consumable Items
+
+An item may be Consumable, in which case it can have a fixed number of
+uses before it requires replenishing. If the item doesn’t have a limited
+number of uses set uses to -1.
+
+```xml
+<item id=”351” name=”FOOD RATIONS” article=”SOME”>
+  <description>A box of basic rations.</description>
+  <consumable uses=”10” onEmpty=”There is nothing left.”/>
+</item>
+```
+
+An item may also be used as a weapon – this will be covered more fully
+in the section on combat discussed later on.
+
+
 ## <span id="anchor-21"></span>Item Events
 
 The last attributes to mention hook into the event system (see below).
