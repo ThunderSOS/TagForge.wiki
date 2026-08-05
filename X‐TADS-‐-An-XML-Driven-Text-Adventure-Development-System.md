@@ -805,13 +805,15 @@ in the section on combat discussed later on.
 
 ## <span id="anchor-21"></span>Item Events
 
-The last attributes to mention hook into the event system (see below).
+The final attributes to discuss hook into the event system (see below).
 
 First off are **onTaken** and **onExamined.** These define the id of an
-event which will be run if either of the GET/TAKE or EXAMINE actions are
-performed. This is optional. No onTaken and nothing extra will happen.\
+event which will be run when GET|TAKE or EXAMINE actions are
+performed. This is optional. No **onTaken** ir **onExamined** and nothing extra 
+will happen.\
 So use **onTaken**=”1001” in the item definition to run event 1001 when
-this item is picked up.
+this item is picked up.\
+These attributes sit inside the item tag.
 
 ## <span id="anchor-22"></span>Items and Adverbs
 
@@ -821,7 +823,7 @@ verb in **game.xml** as touched upon above.
 
 The usual practice here is to swap an item for the ‘active’ version of
 it. Or for each state it can exist in. To deactivate an item you swap
-out the item for its inactive version in the active items
+out the item for its inactive version using the active items
 **onStateChanged** event.
 
 Imagine the torch from earlier, now it has batteries it can be switched
@@ -841,7 +843,7 @@ on or off. So we define two versions of the torch:
 Note the two different **onStateChanged** events, these events define
 how to swap items 20 and 21,
 
-The tags are used when processing the SWITCH verb with the added ON/OFF
+The tags are used when processing the SWITCH verb with the added ON|OFF
 adverb. Typing SWITCH ON TORCH will run event 200100.
 
 ## 
@@ -849,12 +851,12 @@ adverb. Typing SWITCH ON TORCH will run event 200100.
 Final Word on Items
 
 This might looks complicated but usually an item is one thing or another
-so the definition is unlikely to get tricky.
+so the definition is unlikely to get unwieldy.
 
 The majority of items you define will look like this:
 
 ```xml
-<item id="16" name="CARETAKERS KEY" description="A heavy, iron keystamped with the flats' insignia."/>
+<item id="16" name="CARETAKERS KEY" description="A heavy, iron key stamped with the flats' insignia."/>
 ```
 
 A one-liner definition. Nothing more nothing less.
