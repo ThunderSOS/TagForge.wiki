@@ -2432,22 +2432,48 @@ STATE_MODE.<br />
 
 
 ```xml
-<state id="1" value="PASSIVE" evaluateUnless="loop_exit">
-  <action type="message">
-  Mrs Parsons says, "Sorry to bother you comrade but could you help me with my sink? It's all blocked up ain't it."
-  </action>
-  <action type="choice" validResponses="1|2">1) Yes 2) I'm sorry but I can't at the moment</action>
-  <action type="setNextState" nextState="4"/>
-</state>
-<state id="4" value="WAITING FOR ACCEPT">
-  <action type="response" response="1" nextState="2">Mrs Parsons says, "Thanks, comrade."\</action>
-  <action type="response" response="2" nextState="1">
-    Mrs Parsons says, "I'll tell thems in the telescreen on you! Goldstein!"
-  </action>
-  <action type="setProperty" key="loop_exit" value="true"/>
-  <action type="timeCost" timeCost="2"/>
-  <action type="runNpcState"/>
-</state>
+<npc id="500" name="Mrs Parsons" altNames="PARSONS|MRS PARSONS" gender="she">     
+        
+  <configuration initialRoom="5" initialState="1">
+    <proximityHints>You can hear Mrs Parsons whistling a tune :1.| | | |</proximityHints>
+  </configuration>
+        
+  <properties>
+    <property name="loop_exit" value="false"/>
+  </properties>
+        
+  <state id="1" value="PASSIVE" evaluateUnless="loop_exit">
+    <action type="message">Mrs Parsons says, "Sorry to bother you comrade but could you help me with my sink? It's all blocked up ain't it."
+    </action>  
+    <action type="choice" validResponses="1|2">1) Yes, 2) I'm sorry but I can't at the moment</action>
+    <action type="setNextState" nextState="4"/>
+  </state>
+        
+   <state id="2" value="TASK ACCEPTED">
+     <action type="addExit" roomId="5" direction="S" toRoom="6" timeCost="0"/> 
+     <action type="message">Mrs Parsons says, "It's through there in me kitchen."</action>
+     <action type="moveActor" npcId="500" roomId="7"/> 
+     <action type="setNextState" nextState="5"/>    
+     <action type="timeCost" timeCost="1"/>
+     <action type="runNpcState"/>
+   </state>
+               
+   <state id="3" value="COMPLETE"> 
+     <action type="message">Mrs Parsons says, "Thanks for unblocking the sink, comrade."</action>
+   </state>
+        
+   <state id="4" value="WAITING FOR ACCEPT">
+     <action type="response" response="1" nextState="2">Mrs Parsons says, "Thanks, comrade."</action>
+     <action type="response" response="2" nextState="1">
+       Mrs Parsons says, "I'll tell thems in the telescreen on you! Goldstein!"
+     </action>
+     <action type="setProperty" key="loop_exit" value="true"/>
+     <action type="timeCost" timeCost="1"/>
+     <action type="runNpcState"/>
+  </state>
+        
+  <state id="5" value="WAITING IN KITCHEN"/>
+</npc>   
 ```
 \
 Upon executing the choice action the game will show:
@@ -2456,13 +2482,13 @@ Choose: 1) Yes, 2) I’m sorry but I can’t at the moment
 \
 then jump to a state 4 to await and then interpret the player response.
 State 4 is not run until the player responds to the initial choice
-presented.
-
+presented.\
+\
 Control is returned to the player but the prompt changes to ‘Choose an
-option: ‘ (by default) and the player must enter 1 or 2. If the player
-enters anything else it is rejected and the ‘Choose an option: ‘ prompt
-is displayed again.
-
+option: ‘ (by default) and the player must enter 1 or 2. \
+If the player enters anything else it is rejected and the ‘Choose an option: ‘ prompt
+is displayed again.\
+\
 Once the player has entered an option state 4 is run to interpret it.
 State 1 or 2 is chosen depending on which option the player chose and
 that state is jumped to and executed immediately because of the
