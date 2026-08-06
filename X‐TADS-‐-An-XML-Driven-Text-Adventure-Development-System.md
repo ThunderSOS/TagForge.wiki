@@ -3086,12 +3086,134 @@ Here's a full NPC implementation that does this:
 ```
 
 Here, all I've done is offer continual choices and randomize the outcome until you either give up and run, win or lose and end up in Hospital.\
-Note that you can make it so the player or NPC take damage on each round and either one could potentially die.\
+Note that you can make it so the player or NPC take damage on each round and either one could potentially die.
 
 Probably more interesting is the ATTACK verb and using weapons but the nice thing is these system aren't mutually exclusive so you can mix tradition combat with a choice based system. 
 
-To be defined. 
+## <span id="anchor-49"></span>Combat With ATTACK or from a Task
+Consider the following XML:\
 
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<npcs>     
+  <npc id="50000" name="The Security Guard" altNames="GUARD|SECURITY GUARD"> 
+       
+  <configuration initialRoom="500" initialState="1">
+    <combat hp="100" onAttack="30|30|30|31" onDeath="40"/>            
+  </configuration>        
+        
+  <properties>
+    <property name="loop_exit" value="false"/>
+  </properties>
+         
+  <state id="1" value="PASSIVE" evaluateUnless="loop_exit">
+    <action type="message">A guard steps forward, gun pointed. "Where's your pass?"</action>
+    <action type="setNextState" nextState="1"/>  
+    <action type="setProperty" key="loop_exit" value="true"/>       
+  </state>
+       
+  <state id="2">
+    <action type="message">OK, you can go through.</action>
+    <action type="setNextState" nextState="9"/>   
+    <action type="addExit" roomId="500" toRoom="501" direction="W" timeCost="5"/>
+  </state>
+
+  <state id="9" value="DONE"/>        
+                   
+  <state id="10">
+    <action type="message">The guard inspects your pass closely.</action>
+    <action type="checkCarrying" itemId="1" onFail="11" onSuccess="4"/>
+  </state>
+                                                
+  <state id="11" value="Puts you in Hospital">
+    <action type="message">
+      No Minitrue pass? So what are you doing here?
+               
+      The guard clubs you with the butt of his gun and savagely beats you to the the ground. You have no chance of fighting back. 
+      Darkness closes in...
+               
+      ... Time passes ... 		
+    </action>
+    <action type="waitForKey">...Press [Enter] to continue...</action>                
+    <action type="message">Finally you wake up again, feeling whoozy. Your head aches.</action>
+    <action type="moveActor" roomId="391"/> <!-- hospital -->
+    <action type="setNextState" nextState="1"/>
+    <action type="timeCost" timeCost="90"/>
+  </state>
+        
+  <state id="20" value="ARRESTED">
+    <action type="message">
+      More guards arrive even though you saw no sign of anyone being summoned. 
+      You are roughly handcuffed and transported to the windowless Ministry of Love. 
+    </action>
+    <action type="moveActor" roomId="900"/> <!-- Ministry of Love -->
+    <action type="setNextState" nextState="1"/>
+    <action type="timeCost" timeCost="90"/>
+  </state>
+       
+  <state id="30">
+    <action type="message">
+      The guard is angered by your attack and raises his iron baton to attack. |
+      The guard retaliates and swings for you angrily. |
+      The guard raises his baton and lunges at you.
+    </action>
+    <action type="chance" occurs="7" probabilitySpace="10" onSuccess="32" onFail="33"/>      
+  </state>
+        
+  <state id="31">
+    <action type="message">
+      The guard levels at you, I'm going to report this Comrade. Desist or you'll be arrested immediately. 
+    </action>
+    <action type="points" key="thoughtPolice" amount="20"/>  
+    <action type="setNextState" nextState="50"/>          
+  </state>
+        
+  <state id="32">
+    <action type="applyDamage" amount="25"/>
+    <action type="message">
+      His heavy baton smashes into your face; your nose might be broken, you stagger back your face swelling. | 
+      The blow connects and you are pushed back violently with the force. Blood streams from your nose. 
+    </action>
+    <action type="setNextState" nextState="50"/>
+  </state>
+        
+  <state id="33">
+    <action type="message">
+      In his angry haste he misses! | 
+      You jump out of the way and the guard is thrown off balance by his swing.|
+      You manage to dodge aside before his blow connects. 
+    </action>
+    <action type="setNpcState" nextState="50"/>
+  </state>
+        
+  <state id="40">
+    <action type="message">
+      The Guard slumps to the floor.
+      You look up at the Telescreen, you know you've crossed a line.
+    </action>
+    <action type="points" key="thoughtPolice" amount="101"/>
+    <action type="setNextState" nextState="9"/>
+  </state>
+        
+  <state id="50">
+    <action type="message">
+      The guard snarls. | 
+      The guard looks at you angrily. | 
+      The guard warns you. | 
+      The guard smmiles and taps his truncheon. 
+    </action>
+  </state>               
+</npc>
+</npcs>
+```
+
+The only real difference is the presence of the \<combat\> tag: 
+```xml 
+<combat hp="100" onAttack="30|30|30|31" onDeath="40"/>  
+```
+
+We define hit points - so that the protagonist can suffer damage, and onAttack and onDeath states.\
+The onAttack state is a weighted random, so 3 out 4 times we'll jump to state 30 and 1 in 4 we jump to state 31. 
 
 ## <span id="anchor-49"></span>Patrols
 
