@@ -2243,8 +2243,8 @@ You’ve cut the wrong wire! A countdown timer starts...
 Non-Player Charaacters are all other characters that feature in your game. 
 This could people, animals or beasts that attack or inanimate objects that 
 benefit from having a state machine. In the 1984 demo game, I model a lift as an NPC. \
-Also see appendix A for how the Quit Game function works. \
-\
+Also see appendix A for how the Quit Game function works. 
+
 NPCs can of course also be split among multiple XML definition files:
 
 npc_*.xml
@@ -2277,9 +2277,9 @@ states, the general structure is as follows (properties are optional):
 Every NPC definition starts off with the **name** and **altNames** attributes. \
 The name attribute is used as the display name for room descriptions, the altNames 
 attribute is what the grammar parser recognizes. \
-There can be multiple names specified in altName | separated as usual. \
+There can be multiple names specified in altName | separated as usual. 
 
-\Each state can be optionally evaluated using the evaluateUnless
+Each state can be optionally evaluated using the evaluateUnless
 attribute, if the local property named is set to true the state will be
 skipped. This is useful to stop an NPC repeating the same action every
 time you perform another action in the same location but haven’t yet
@@ -2310,7 +2310,7 @@ Most important of these is the initial room where the NPC starts off and
 the initial state that they start in. 
 
 I’ve found it useful to define a “limbo” room which is not part of the
-main map (but does exist as a room somewhere). \
+main map (but does exist as a room somewhere). 
 This is somewhere you can place all NPCs that you don’t yet need and put NPCs that you’ve finished with. 
 You summon them into existence or dismiss using the **moveNpc** action.
 
