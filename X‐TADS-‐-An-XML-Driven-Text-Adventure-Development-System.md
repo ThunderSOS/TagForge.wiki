@@ -2614,7 +2614,7 @@ TELL verb and the Npc you need to respond:
 <task id="32600" name="ASK Gandalf about the Ring">
   <trigger action="ASK" npcId="50000"/>
   <conditions>
-    <condition type="checkNoun" nouns=”RING”/\>
+    <condition type="checkNoun" nouns=”RING”/>
   </conditions>
   <onSuccess\>
     <consequence type="runNpcState" npcId=”50000” nextState=”20”/>
@@ -2628,18 +2628,17 @@ Then the NPC state machine state 20 interprets what is asked:
 <state id="20">
   <action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”>
 </state>
-<state id=”21”\>
-  <action type=”message”>Gandalf, urges you not to use it!\</sction>
+<state id=”21”>
+  <action type=”message”>Gandalf, urges you not to use it!</sction>
 </state>
 <state id=”22”>
-
-You can add checks for other nouns here and cascade through to support
+  ... more actions....
+</state>
+```
+You can add checks for other nouns in state 22 and cascade through to support
 knowledge of as many items as you like.\
 Finish with the default ‘I don’t know what you’re talking about’ or
 whatever is appropriate.
-
-</state>
-```
 
 Note that the **nouns** attribute is plural – it can take a pipe
 separated list of nouns to recognize so the Npc can respond to multiple
