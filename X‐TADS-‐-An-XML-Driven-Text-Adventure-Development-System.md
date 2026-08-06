@@ -665,11 +665,12 @@ deliminator, e.g. tags=”stolen|contraband”.
 
 ## <span id="anchor-17a"></span>Weapons
 
-Items may be weapons. You define a weapon inside the \<weapon\> element inside the item tag. \
+Items may be weapons. \
+You define a weapon inside the \<weapon\> element inside the item tag. \
 Weapons need to define 2 sub elements, \<**hit**\> and \<**miss**\> and may define one further element \<**onEmpty**\> for when it runs out (see consumable items below).\
 The \<hit\> tag defines the chance and some connect text to be shown if the attack is successful.\
 The \<miss\> tag just defines text for when you miss.\
-You may have | delimited alternatives for these text blocks and the system will choose a random one on each turn.\
+You may have | delimited alternatives for these text blocks and the system will choose a random one on each turn. \
 
 ```xml
 <item id="400" name="A CROWBAR" price="7">
