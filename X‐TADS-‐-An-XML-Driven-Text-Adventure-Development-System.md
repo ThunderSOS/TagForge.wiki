@@ -687,7 +687,9 @@ task to support other verbs. \
 For example you probably don't want THROW to be a full synonym for ATTACK so you can create a task to 
 cover THROW ACID AT \<npc\>. When using scripting an attack this was you'd use the **doAttack** action 
 which hooks back directly to the ATTACK verb handler and this way the THROW ACID task becomes an attack 
-as opposed to just THROW BALL AT NET. 
+as opposed to just THROW BALL AT NET. \
+
+See the section on combat for how to get your \<npc\> to retaliate to an attack. 
 
 ## <span id="anchor-18"></span>Holders
 
