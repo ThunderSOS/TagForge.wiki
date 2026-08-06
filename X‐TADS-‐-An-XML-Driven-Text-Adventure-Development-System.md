@@ -650,7 +650,7 @@ where you can put a sack of coffee beans inside a matchbox.
 
 Ultimately it’s up to you as the game designer which way you go.
 
-## <span id="anchor-17"></span>Item Tags 
+## <span id="anchor-17"></span>Tags 
 
 Items may have a list of tags.
 
@@ -662,6 +662,30 @@ Tags are specified in the tags attribute if specified along with the
 item or they can be added and removed at runtime by events and tasks. If
 using the attribute multiple tags are specified using a pipe |
 deliminator, e.g. tags=”stolen|contraband”.
+
+## <span id="anchor-17a"></span>Weapons
+
+Items may be weapons. You define a weapon inside the \<weapon\> element inside the item tag. \
+Weapons need to define 2 sub elements, \<**hit**\> and \<**miss**\> and may define one further element \<**onEmpty**\> for when it runs out (see consumable items below).\
+The \<hit\> tag defines the chance and some connect text to be shown if the attack is successful.\
+The \<miss\> tag just defines text for when you miss.\
+You may have | delimited alternatives for these text blocks and the system will choose a random one on each turn.\
+
+```xml
+<item id="400" name="A CROWBAR" price="7">
+  <description>A solid iron jemmy, a bit rusty but definitely still useful.</description>
+  <weapon damage="15">
+    <hit chance="6" probabilitySpace="10">You swing the crowbar at :1, it connects and they stagger back.</hit>
+    <miss>You swing the crowbar at :1 but they nimbly dodge aside.</miss>
+  </weapon>
+</item>
+```
+
+You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted as a 
+task to support other verbs, e.g. the acid can be thrown using THROW ACID AT \<npc\>.\
+
+You don't want THROW to be a full synonym for ATTACK so you can script it as a task to 
+cover a few specific situations. \
 
 ## <span id="anchor-18"></span>Holders
 
@@ -887,15 +911,11 @@ A few items will accept other items:
 
 and so on.
 
-It’s very unlikely that one item will be any more than one kind of thing
-at the same time so most if not all definitions will be simple.
-
-This is about as complicated as it gets as this item is a weapon and
+This next example is about as complicated as it gets - this item is both a weapon and
 consumable (limited number of uses):
 
 ```xml
 <item id="409" name="ETCHING ACID" article="SOME" price="14" tags="dangerous">
-&nbsp;
   <description>
     A small jar of acid with a rubber stopper. It is very dangerous. 
   </description>
@@ -915,8 +935,9 @@ consumable (limited number of uses):
 It’s conceivable a weapon could also have sub items. Imagine a gun with
 six bullets. You might want to be able to examine the bullets.\
 That makes me think of an interesting issue, can you still examine
-Bullets when there are none left? Well, yes you can at the moment –
+Bullets when there are none left? Well, I think yes you can at the moment –
 that’s probably a bug.
+
 
 # <span id="anchor-24"></span>Room Definitions
 
