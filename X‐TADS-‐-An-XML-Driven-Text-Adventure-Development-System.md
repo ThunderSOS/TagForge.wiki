@@ -3090,8 +3090,8 @@ Note that you can make it so the player or NPC take damage on each round and eit
 
 Probably more interesting is the ATTACK verb and using weapons but the nice thing is these system aren't mutually exclusive so you can mix tradition combat with a choice based system. 
 
-## <span id="anchor-49"></span>Combat With ATTACK or from a Task
-Consider the following XML:\
+## <span id="anchor-48a"></span>Combat from the ATTACK Verb or from a Task
+Consider the following XML:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
