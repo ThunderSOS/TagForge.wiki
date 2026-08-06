@@ -2274,8 +2274,12 @@ states, the general structure is as follows (properties are optional):
   </npc>
 </npcs>
 ```
+Every NPC definition starts off with the **name** and **altNames** attributes. \
+The name attribute is used as the display name for room descriptions, the altNames 
+attribute is what the grammar parser recognizes. \
+There can be multiple names specified in altName | separated as usual. \
 
-Each state can be optionally evaluated using the evaluateUnless
+\Each state can be optionally evaluated using the evaluateUnless
 attribute, if the local property named is set to true the state will be
 skipped. This is useful to stop an NPC repeating the same action every
 time you perform another action in the same location but haven’t yet
