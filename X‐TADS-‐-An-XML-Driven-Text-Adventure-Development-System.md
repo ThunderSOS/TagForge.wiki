@@ -3159,7 +3159,7 @@ you’re developing a game.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<game **debug**="false">
+<game debug="false">
   <welcome>*** Welcome to 1984: Eyes of the State****</welcome>
 
   <player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"\>
@@ -3177,16 +3177,16 @@ you’re developing a game.
     synonyms="N|E|S|W|NE|NW|SE|SW|NORTH|SOUTH|EAST|WEST|NORTHEAST|NORTHWEST|SOUTHEAST|SOUTHWEST|U|D|UP|DOWN" handler="DirectionHandler" parameters="1.0">
     <help>
       Move from the current location in the direction specified
-    </help\>
+    </help>
   </verb>
   <verb synonyms="LOOK" handler="AdverbHandler" acceptedPrepositions="IN">
     <help>
       LOOK; Re-describe the current location
-      LOOK UP \[adjective\] \&lt;noun\&gt; IN \[adjective\] \&lt;noun\&gt;;look something up in an index for example 
+      LOOK UP [adjective] &lt;noun&gt; IN [adjective] &lt;noun&gt;;look something up in an index for example 
     </help>
     <adverbs defaultHandler="LookHandler">
       <adverb adverbs="UP" handler="DoTaskHandler"/>
-    </adverbs\>
+    </adverbs>
   </verb>
   ... All the other verbs ...  
  </verbs>
