@@ -2418,6 +2418,10 @@ State 1 or 2 is chosen depending on which option the player chose and
 that state is jumped to and executed immediately because of the
 **runNpcState** action.\
 \
+If Yes is chosen state 2 is run. State 2 dynamically adds a new exit from the hallway into Mrs Parsons flat,
+you can't just go in without being invited. We move Mrs Parsons to her kitchen (roomId="7") and set her state 
+to waiting. 
+\
 Note that the property ‘**loop_exit**’ is set before jumping so if state
 1 is jumped to again it will actually be skipped this time so we don’t
 end up in a loop of being given the same choice again and again. The
