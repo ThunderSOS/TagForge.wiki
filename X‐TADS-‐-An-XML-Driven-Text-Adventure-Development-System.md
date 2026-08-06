@@ -670,7 +670,7 @@ You define a weapon inside the \<weapon\> element inside the item tag. \
 Weapons need to define 2 sub elements, \<**hit**\> and \<**miss**\> and may define one further element \<**onEmpty**\> for when it runs out (see consumable items below).\
 The \<hit\> tag defines the chance and some connect text to be shown if the attack is successful.\
 The \<miss\> tag just defines text for when you miss.\
-You may have | delimited alternatives for these text blocks and the system will choose a random one on each turn. \
+You may have | delimited alternatives for these text blocks and the system will choose a random one on each turn. 
 
 ```xml
 <item id="400" name="A CROWBAR" price="7">
@@ -683,10 +683,11 @@ You may have | delimited alternatives for these text blocks and the system will 
 ```
 
 You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted as a 
-task to support other verbs, e.g. the acid can be thrown using THROW ACID AT \<npc\>.\
-
-You don't want THROW to be a full synonym for ATTACK so you can script it as a task to 
-cover a few specific situations. \
+task to support other verbs. \
+For example you probably don't want THROW to be a full synonym for ATTACK so you can create a task to 
+cover THROW ACID AT \<npc\>. When using scripting an attack this was you'd use the **doAttack** action 
+which hooks back directly to the ATTACK verb handler and this way the THROW ACID task becomes an attack 
+as opposed to just THROW BALL AT NET. 
 
 ## <span id="anchor-18"></span>Holders
 
