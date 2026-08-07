@@ -2616,7 +2616,7 @@ TELL verb and the Npc you need to respond:
   <conditions>
     <condition type="checkNoun" nouns=”RING”/>
   </conditions>
-  <onSuccess\>
+  <onSuccess>
     <consequence type="runNpcState" npcId=”50000” nextState=”20”/>
   </onSuccess>
 </task>
