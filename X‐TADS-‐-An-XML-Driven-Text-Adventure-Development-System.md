@@ -2538,15 +2538,18 @@ check this condition. </p></td>
 <td>Set NPC Status<br/>
 Most NPCs will start their life in STATE_MODE which means they follow
 the usual state scripting but patrolling NPCs need to be AUTONOMOUS to
-continue their patrol.<br />
+continue their patrol.<br/>
 A patrolling NPC will switch to STATE_MODE automatically on encountering
 the player. You script should switch them back to ACTIVE when the
-encounter is finished.<br />
-DEAD is really for use when an NPC is in combat mode. </td>
-<td><strong>status</strong>=must be one of (with exact spelling and
+encounter is finished.<br/>
+DEAD is mostly for use when an NPC is in combat mode and will be set 
+automatically if their HP value falls to 0.<br/>
+HOSTILE will be used when NPCs gain the ability to respond to orders. </td>
+<td><strong>status</strong> must be one of (with exact spelling and
 capitalisation):<br />
 AUTONOMOUS,<br />
 DEAD,<br />
+HOSTILE,<br/>
 STATE_MODE.<br />
 <br />
 </td>
@@ -2643,9 +2646,10 @@ separated list of nouns to recognize so the Npc can respond to multiple
 different requests in the same way.
 
 Each noun does have to be a known Item within the items.xml file but
-those items can be virtual so you can ask about a password or even ME.\
+those items can be virtual so you can ask about a password or even ME.
 
-Note that at the moment TELL can only be used to implement \
+Note that at the moment TELL can only be used to implement
+
 TELL \<npc\> ABOUT \<object\>\
 
 Giving an order to an NPC is not yet possible - but is planned for a future release 
