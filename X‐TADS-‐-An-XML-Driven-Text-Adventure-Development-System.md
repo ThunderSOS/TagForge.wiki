@@ -2643,7 +2643,14 @@ separated list of nouns to recognize so the Npc can respond to multiple
 different requests in the same way.
 
 Each noun does have to be a known Item within the items.xml file but
-those items can be virtual so you can ask about a password or even ME.
+those items can be virtual so you can ask about a password or even ME.\
+
+Note that at the moment TELL can only be used to implement \
+TELL \<npc\> ABOUT \<object\>\
+
+Giving an order to an NPC is not yet possible - but is planned for a future release 
+probably using the SAY verb, SAY TO \<npc\> "quoted text".
+
 
 # <span id="anchor-44"></span>Verbs and Adverbs
 
