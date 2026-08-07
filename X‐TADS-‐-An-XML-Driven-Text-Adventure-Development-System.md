@@ -1024,16 +1024,16 @@ Each room can have a list of tags (pipe | separated list of strings
 e.g. tags=”home\|safe”). Later when we come to discuss tasks and events
 you’ll see how you can make use of the tags during play.
 
-A room can optionally have an onEntered event which as you might guess
+A room can optionally have an **onEntered** event which as you might guess
 runs an event when the player enters that specific location. This event
-(as is almost always the case may be randomized by using a pipe |
-separated list of event IDs instead of a single event ID).
+(as is almost always the case) may be randomized by using a pipe |
+separated list of event IDs instead of a single event ID.
 
 And that’s all there is to it.
 
 # <span id="anchor-25"></span>Events
 
-<span id="anchor-26"></span>Introduction to Task and Events\
+<span id="anchor-26"></span>Introduction to Tasks and Events
 ------------------------------------------------------------
 
 Aside from just exploring the map and picking things up, adventure games
