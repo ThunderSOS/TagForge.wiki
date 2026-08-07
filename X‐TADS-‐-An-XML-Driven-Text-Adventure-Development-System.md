@@ -2807,9 +2807,8 @@ game.xml again provides the definitions for the renderers.
 The DarkRoomRenderer and the default renderer are the only renderers
 available at the moment.
 
-The DarkRoomRenderer is used on any room that has the tag ‘dark’ unless
-you are carrying an item or there is an item in the room or being
-carried that has the tag ‘light-source-active’.\
+The DarkRoomRenderer is used on any room that has the tag ‘**dark**’ unless
+you are carrying an item or there is an item in the room that has the tag ‘**light-source-active**’.\
 These tags are configurable of course, you can use whatever you like.
 
 Why not have the tag ‘light-source-active’ on the room I hear you ask?\
@@ -2819,7 +2818,7 @@ This approach is best if you have lots of rooms that need to be treated
 this way otherwise it’s a lot of scripting to keep everything up to
 date.\
 Also if the light source is portable there’s no especially easy way of
-noticing you’ve left a room so how do you update it’s no longer lit?
+noticing you’ve left a room so how do you update that it’s no longer lit?
 
 At some point you’ll be able to add further renderers of your own
 devising. I can’t think of many more that would be needed at the
