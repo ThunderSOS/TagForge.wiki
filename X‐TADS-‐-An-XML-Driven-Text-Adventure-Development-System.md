@@ -2539,13 +2539,19 @@ check this condition. </p></td>
 Most NPCs will start their life in STATE_MODE which means they follow
 the usual state scripting but patrolling NPCs need to be AUTONOMOUS to
 continue their patrol.<br/>
+<br/>
 A patrolling NPC will switch to STATE_MODE automatically on encountering
-the player. You script should switch them back to ACTIVE when the
+the player. 
+Your script should switch them back to AUTONOMOUS when the
 encounter is finished.<br/>
+<br/>
 DEAD is mostly for use when an NPC is in combat mode and will be set 
 automatically if their HP value falls to 0.<br/>
+<br/>
 HOSTILE will be used when NPCs gain the ability to respond to orders. </td>
-<td><strong>status</strong> must be one of (with exact spelling and
+<td>
+<strong>type</strong> =\"setNpcStatus\" <br/>
+<strong>status</strong>: must be one of (with exact spelling and
 capitalisation):<br />
 AUTONOMOUS,<br />
 DEAD,<br />
