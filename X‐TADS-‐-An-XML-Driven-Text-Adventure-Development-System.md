@@ -2326,10 +2326,10 @@ it starts in and which state to start with too.
 Most important of these is the initial room where the NPC starts off and 
 the initial state that they start in. 
 
-I’ve found it useful to define a “limbo” room which is not part of the
-main map (but does exist as a room somewhere). 
+It's been mentioned a few times already but I’ve found it useful to define a limbo room 
+which is not part of the main map. 
 This is somewhere you can place all NPCs that you don’t yet need and put NPCs that you’ve finished with. 
-You summon them into existence or dismiss using the **moveNpc** action.
+You summon them into existence or dismiss or banish them using the **moveNpc** action.
 
 The \<configuration\> block is also where you can define if the NPC is a
 trader, combat parameters and patrol circuits but we'll get to that later. 
