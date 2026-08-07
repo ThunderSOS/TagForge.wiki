@@ -20,7 +20,7 @@ anything you like, they don’t have to describe a web page.
 There’s no programming in this system; everything can be described using
 various files with some XML. I will endeavour to show you what the
 system expects in terms of room descriptions, items, tasks, events and
-non-player-characters (referred to throughout this document as NPCs).
+non-player characters (referred to throughout this document as NPCs).
 
 All you need to create your adventure is an idea for a game!
 
