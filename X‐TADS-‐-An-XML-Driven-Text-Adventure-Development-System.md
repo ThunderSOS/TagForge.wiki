@@ -2550,7 +2550,7 @@ automatically if their HP value falls to 0.<br/>
 <br/>
 HOSTILE will be used when NPCs gain the ability to respond to orders. </td>
 <td>
-<strong>type</strong> =\"setNpcStatus\" <br/>
+<strong>type</strong>="setNpcStatus" <br/>
 <strong>status</strong>: must be one of (with exact spelling and
 capitalisation):<br />
 AUTONOMOUS,<br />
