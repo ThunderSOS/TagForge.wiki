@@ -2180,8 +2180,10 @@ may type instead of spelling out the full name.
     </consequence>
     <consequence type="runNpcState" npcId="110" newState="8"/>
     <!-- Bring Silas out of limbo and trigger his first state -->
-    <consequence type="moveNpc" npcId="111" roomId="110"/\>
+    <consequence type="moveNpc" npcId="111" roomId="110"/>
+    <!-- Move the Victory Square Prole into limbo -->
     <consequence type="moveNpc" npcId="110" roomId="999"/>
+    <!-- run Silas initial state --> 
     <consequence type="runNpcState" npcId="111" newState="0"/>
     <consequence type="timeCost" timeCost="10"/>
   </onSuccess>
@@ -2239,9 +2241,9 @@ You’ve cut the wrong wire! A countdown timer starts...
 # <span id="anchor-40"></span>Non-Player Characters (NPCs)
 
 Non-Player Charaacters are all other characters that feature in your game. 
-This could people, animals or beasts that attack or inanimate objects that 
+This could people, animals or beasts that attack or even inanimate objects that 
 benefit from having a state machine. In the 1984 demo game, I model a lift as an NPC. \
-Also see appendix A for how the Quit Game function works. 
+Also see the appendix for how the Quit Game function works. 
 
 NPCs can of course also be split among multiple XML definition files:
 
@@ -2252,7 +2254,22 @@ probably want to keep all the definitions in separate files, just call
 the file ‘npc_[character name].xml’ and add it to the dev directory.
 
 Each NPC has an id, a name, some optional local properties and a set of
-states, the general structure is as follows (properties are optional):
+states. Each state consists of zero or more actions. 
+
+NPCs run whatever their current state is per turn after the player command has completed. 
+If you need more than one state to run you can hook two or more states together using the 
+**runNpcState** action. 
+The states start with the initialState from the configuration and continue from there. 
+
+Only NPCs in the current room are executed. You can update the states of other NPCs using 
+the **setNpcState** or **runNpcState** actions. 
+
+You will often want to bring an NPC into play as a consequence of some other action (a task or event)
+so you can configure the NPC initial room to be a limbo room (a room definition on its own, not part of 
+the world map) and then bring them into play using the **moveNpc** action to move them to a particular room.
+See the **Show flyer to prole** task example above. 
+
+The general structure is as follows (properties are optional):
 
 ```xml
 <npcs>
@@ -2261,17 +2278,19 @@ states, the general structure is as follows (properties are optional):
     <properties>
       <property name="loop_exit" value="false"/>
     </properties>
-    <state id="1" evaluateUnless="loop_exit"\>\
-    ... various actions ...
+    <state id="1" evaluateUnless="loop_exit">
+      ... various actions ...
     </state>
+      ...more states...
 
-    ...More states...
+    <!-- idle state is empty -->
+    <state id="7"/>
 
-    <!-- idle state is empty --\>
-    <state id="7"/\>
   </npc>
+
 </npcs>
 ```
+
 Every NPC definition starts off with the **name** and **altNames** attributes. \
 The name attribute is used as the display name for room descriptions, the altNames 
 attribute is what the grammar parser recognizes. \
@@ -2297,7 +2316,7 @@ Tip: use an XML comment to keep track of what states do, e.g.
 ```
 
 That’s a left angle bracket, exclamation mark and two dashes to start
-your comment and then two dashes and a right angle bracket to close it.\
+your comment and then two dashes and a right angle bracket to close it.
 
 ## <span id="anchor-42"></span>NPC Configuration
 
