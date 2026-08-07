@@ -45,16 +45,17 @@ here.
 
 XML allows you to define “**elements**” also referred to as “**tags**”
 that may have “attributes” and use these as a simple markup. The terms
-‘**tag**’ and ‘**element**’ are used interchangeably.
+‘**tag**’ and ‘**element**’ do have specific meanings but are often are 
+used interchangeably.
 
 Elements are just names surrounded by angle brackets, e.g. \<room\>. No
 spaces are allowed in these names so you can’t have \<living room\> as
-an element.
+an element but you could have \<living-room\>.
 
 Elements can contain ‘attributes’. Attributes sit within the tag as a
 name=”value” pair; value is always in quotes. The attribute name is
 separated from the element name by a space hence why you can’t have a
-space in the element name, that would be interpreted as an attribute.
+space in the element name, that would be interpreted as an attribute.\
 For example:
 
 ```xml
@@ -72,12 +73,13 @@ closed with \</room\> or if there’s nothing else inside it (you can have
 elements within elements, see below) then you can use the shortcut slash
 at the end like this:
 ```xml
-<room id=”1”/></kbd>
+<room id=”1”/>
 ```
 
 An element can contain what is called character data or CDATA for short,
 this is just some text that lives between the open and close tag. For
 example:
+
 ```xml
 <room id=”1” name=”Living room”>Description of room can go here.</room>
 ```
@@ -86,16 +88,17 @@ Elements can be nested (elements within elements) so
 
 ```xml
 <garden>
-<furniture\>Table</furniture>
+  <furniture>Table</furniture>
 </garden>
 ```
 
 is valid and you can have multiples of the same element inside another
-element e,g,
+element e.g.
+
 ```xml
 <garden>
-<furniture>Table</furnitur\>
-<furniture>Deckchair</furniture>
+  <furniture>Table</furniture>
+  <furniture>Deckchair</furniture>
 </garden>
 ```
 
@@ -104,19 +107,21 @@ multiple different elements inside one another.
 
 In fact every element in the whole document must be nested inside a
 ‘root’ element. So for example in a rooms.xml definition file we have:
+
 ```xml
 <rooms>
-<room id=”1” name=”Living room”>… </room\>
-… more rooms
+  <room id=”1” name=”Living room”>… </room>
+  ... more rooms ...
 </rooms>
 ```
 
 One restriction is elements can’t have both text and other elements
 inside so:
+
 ```xml
 <garden>Description of garden
-<furniture>Table</furniture\>
-<furniture>Deckchair</furniture>
+  <furniture>Table</furniture>
+  <furniture>Deckchair</furniture>
 </garden>
 ```
 
@@ -124,18 +129,18 @@ inside so:
 another element containing the text, e.g. a \<description\> inner
 element.
 
-(Actually technically, this kind of thing is legal in XML generally but
-the JAXB system we use doesn’t support it and to be fair, we don’t need
-it so it’s OK).
+(Technically, this kind of thing is legal in XML generally but the 
+JAXB system I'm using to parse it doesn’t support this and to be fair, 
+we don’t need it so it’s OK).
 
 ## <span id="anchor-3"></span>XML Entities 
 
-Lastly, you may wonder what happens if I need to use \< or \> in my
-CDATA text or “ (quotes) in in an attribute value? The answer is
-something called an entity reference. Sounds mysterious and complicated
-but all it is is replacing those characters with a small alternative
-sequence of characters that mean the same thing. There are only five of
-these as follows:
+Lastly, you may wonder what happens if you need to use \< or \> in your
+CDATA text or " (quotes) in in an attribute value?\
+The answer is something called an entity reference. Sounds mysterious and 
+complicated but all it is is replacing those characters with a small 
+alternative sequence of characters that mean the same thing. There are only 
+five of these as follows:
 
 | Entity  |     | Meaning        |
 |---------|-----|----------------|
@@ -156,7 +161,7 @@ One last post script, you will notice every file starts with the
 following line:
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?\>
+<?xml version="1.0" encoding="UTF-8"?>
 ```
 
 Nobody knows why anymore... we just do it. Well, OK – it defines the
@@ -167,12 +172,15 @@ encoding computers understand that includes loads and loads of different
 characters such as Greek and Arabic letters, mathematical symbols,
 basically everything you’ve ever seen written down.
 
-The version number never changes for sure.
+You'll never need to change the version number.
 
 ## <span id="anchor-5"></span>Last Note
 
 XML is not a programming language so don’t panic if you’re not a
-programmer. It’s just a convenient and flexible way to describe data.
+programmer. It’s just a convenient and flexible way to describe data.\
+If you make a mistake when typing something in the game will show an 
+error when you try to start it up and often it will give you a line number 
+and position where the error is. 
 
 There will be plenty of examples as we go along.
 
@@ -185,25 +193,15 @@ files of the same type. Multiple rooms\_ files, items files etc.
 The files are:\
 \
 **game.xml** – This file gives you startup conditions, the game clock
-definition, wallet and currencies, what items are initially being
-carried, basically all your initial game state.\
+definition, wallet and currencies, the player - what items are initially being
+carried, hit points, etc. Basically all your initial game state.\
 You can also set properties and counts here if you wish:
-
-```xml
-<properties>
-  <property key=”someName” value=”true|false”/>
-</properties>
-```
-
-and these will be used to set game state flags if you wish but this is
-mostly useful for testing. Although see the discussion about gameState
-conditions and consequences later.
 
 The last thing the game.xml file does is give you the definition and
 implementation class of every verb the engine understands.
 
 There’s nothing stopping you defining multiple game.xml files but
-there’s no need. If you do, you run the risk of later files overriding
+there’s no need. If you do, you run the risk of later files overwriting 
 information defined earlier.
 
 A full discussion of game.xml is given in the appendices.
@@ -215,8 +213,8 @@ of these files all starting with the prefix ‘**rooms**’ and ending with
 **.xml** so you can group rooms logically into areas of your map.
 
 **items.xml** – all the items that can be found or interacted with.
-Again items can be split among multiple files with name starting items\_
-and having a .xml file type.
+Again items can be split among multiple files with name starting **items**
+and having a **.xml** file type.
 
 **synonyms.xml** – supplies synonyms for nouns although arguably a
 better way to achieve this is just to define empty items with the
@@ -238,7 +236,7 @@ file to get too big.
 
 **npc_xxx.xml** – Non Player Character state machines (NPCs). Unless you
 have a bunch of NPCs that don’t do anything except say hello I’d
-definitely split these into different files as even two in the same file
+definitely split these into different files as even two MPCs in the same file
 can get quite difficult to read through.
 
 And that’s it! You’ll be amazed with what can be done with minimally
