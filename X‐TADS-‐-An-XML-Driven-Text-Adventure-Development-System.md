@@ -2452,14 +2452,22 @@ So every event/task consequence above can be used as an action, instead of writi
 
 ```xml
 <consequence type="xxx" ...> 
+
+or 
+
+<condition type="xxx" ...> 
 ```
 
 You instead write:  
 ```xml
 <action type="xxx" ...>
+
+or if you want a condition: 
+
+<action type="xxx" onSuccess="s1" onFail="s2"> 
 ```
 
-Below is a list of all NPC specific actions - these are the actions that only NPCs can do 
+Below is a list of all **NPC specific** actions - these are the actions that only NPCs can do 
 rather than being a general task or event consequence from above. 
 
 <table>
