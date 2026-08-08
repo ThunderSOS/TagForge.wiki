@@ -2336,8 +2336,7 @@ trader, combat parameters and patrol circuits but we'll get to that later.
 
 ## <span id="anchor-41"></span>NPC Actions
 
-Actions are analogous to consequences for Tasks and Events. In fact all
-consequence types defined above are possible actions.
+Actions are analogous to consequences for Tasks and Events. 
 
 Each \<**state**\>\</**state**\> block can contain zero or more actions
 – yes, a state may be have no actions at all and thus the NPC will
@@ -2448,8 +2447,20 @@ Remember that some states will only be invoked by a task or other event. Not eve
 
 ## <span id="anchor-41b"></span>All NPC Actions 
 
+Note on NPC Actions: NPCs do not have a separate action language. They completely reuse the existing Task and Event Consequences and Conditions defined in the system. The only difference is that when used inside an NPC state, conditions require an **onSuccess** and **onFail** attribute to cleanly branch the NPC's state machine. \
+So every event/task consequence above can be used as an action, instead of writing
+
+```xml
+<consequence type="xxx" ...> 
+```
+
+You instead write:  
+```xml
+<action type="xxx" ...>
+```
+
 Below is a list of all NPC specific actions - these are the actions that only NPCs can do 
-rather than being a general task or event consequence.
+rather than being a general task or event consequence from above. 
 
 <table>
 <tbody>
