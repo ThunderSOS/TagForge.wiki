@@ -843,6 +843,10 @@ These attributes sit inside the item tag.
 
 ## <span id="anchor-22"></span>Items and Adverbs
 
+**This section is currently under review.\ 
+There's some restrictions here in that it can only work with a single verb 
+so the final offering may differ drastically from what is exaplained below.** \
+
 The last attribute that belongs in the item tag itself is
 **onStateChanged**. This works with adverb definitions within the game
 verb in **game.xml** as touched upon above.
