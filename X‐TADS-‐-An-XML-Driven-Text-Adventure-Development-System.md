@@ -843,10 +843,6 @@ These attributes sit inside the item tag.
 
 ## <span id="anchor-22"></span>Items and Adverbs
 
-**This section is currently under review.\ 
-There's some restrictions here in that it can only work with a single verb 
-so the final offering may differ drastically from what is exaplained below.** \
-
 The last attribute that belongs in the item tag itself is
 **onStateChanged**. This works with adverb definitions within the game
 verb in **game.xml** as touched upon above.
@@ -870,18 +866,86 @@ on or off. So we define two versions of the torch:
   onStateChanged="200101"/>
 ```
 
-Note the two different **onStateChanged** events, these events define
-how to swap items 20 and 21,
+Note the two different **onStateChanged** events on the different versions of the item, 
+these events define how to swap items 20 and 21 and back again. 
 
 The tags are used when processing the SWITCH verb with the added ON|OFF
 adverb. Typing SWITCH ON TORCH will run event 200100.
+
+So, the above is great for SWITCH ON and SWITCH OFF the **onStateChanged** okus the adverb 
+definition is all you need to swap one item for the other but what if the verbs are asymmetric?
+i.e. you need a different verb to perform the reverse operation, for example we could tag an
+item as wearable and have a WEAR verb to put it on and REMOVE or TAKE OFF (adverb definition on TAKE)
+to take it off again. 
+
+Well, you can set up stateChangeListeners per verb too: 
+
+```xml
+<item id="2" name="VELVET CLOAK" tags="wearable" onTaken="202">  
+  <description>
+    A handsome cloak, of velvet trimmed with satin, and slightly spattered with
+    raindrops. Its blackness is so deep that it almost seems to suck light from the
+    room.
+  </description>
+  <stateChangeListeners>
+    <stateChangeListener verb="TAKE" onStateChanged="200"/>
+    <stateChangeListener verb="WEAR" onStateChanged="201"/>
+  </stateChangeListeners> 
+</item>
+
+<item id="3" name="VELVET CLOAK" tags="wearable"> 
+  <description>
+    A handsome cloak, of velvet trimmed with satin, and slightly spattered with
+    raindrops. Its blackness is so deep that it almost seems to suck light from the
+    room.
+    You are wearing it.
+  </description>
+  <stateChangeListeners>
+    <stateChangeListener verb="TAKE" onStateChanged="200"/>
+    <stateChangeListener verb="WEAR" onStateChanged="201"/>
+  </stateChangeListeners>     
+</item>
+
+```
+
+So we've set up two versions of the item, not worn (item 2) and worn (item 3) and 
+eaach one maps a different event to fire when the verb is TAKE or for when the verb 
+is WEAR. 
+These are the same events for both items but it could have been four different ones. 
+
+Let's just go over the verb definitions in game.xml so you can see how the two are linked 
+together.
+
+```xml
+<verb synonyms="TAKE" handler="AdverbHandler" acceptedPrepositions="OUT" itemTag="wearable">
+  <help>
+    TAKE 
+    TAKE [adjective] &lt;noun&gt; OUT OF &lt;container&gt;
+    TAKE OFF [adjective] &lt;noun&gt;; TAKE OFF an item of clothing.
+  </help>
+  <adverbs defaultHandler="TakeHandler">
+    <adverb adverbs="OFF" handler="ItemStateChangeHandler"/>
+  </adverbs>
+</verb> 
+<verb synonyms="WEAR" handler="ItemStateChangeHandler" itemTag="wearable">
+  <help>
+    WEAR [adjective] &lt;noun&gt;; WEAR an item of clothing.
+  </help>
+</verb>
+```
+
+TAKE defines an adverb for when TAKE OFF is used as TAKE on its own performs the default action
+of picking up an object. TAKE is mapped to the AdverbHandler, the adverb OFF is mapped to the 
+ItemStateChangeHandler and we default to TakeHandler is no adverb is supplied.  
+
+WEAR maps directly to the ItemStateChangedHandler. 
 
 ## 
 
 Final Word on Items
 
-This might looks complicated but usually an item is one thing or another
-so the definition is unlikely to get unwieldy.
+There are a lot of variations on how you can define an item but usually an item is one thing or another
+so the definition is unlikely to get too unwieldy.
 
 The majority of items you define will look like this:
 
@@ -939,10 +1003,11 @@ consumable (limited number of uses):
 ```
 
 It’s conceivable a weapon could also have sub items. Imagine a gun with
-six bullets. You might want to be able to examine the bullets.\
+six bullets. You might want to be able to examine the bullets.
 That makes me think of an interesting issue, can you still examine
 Bullets when there are none left? Well, I think yes you can at the moment –
 that’s probably a bug.
+I'll get to that. 
 
 
 # <span id="anchor-24"></span>Room Definitions
