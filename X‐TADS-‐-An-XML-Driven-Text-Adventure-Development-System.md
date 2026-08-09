@@ -477,8 +477,8 @@ items\_\<something\>.xml so you can split item definitions in whichever
 way you feel appropriate.
 
 ```xml
-<item id="432" name="ASSEMBLED BOARD" price="15"\>
-  <description\>
+<item id="432" name="ASSEMBLED BOARD" price="15">
+  <description>
     An assembled circuit board for plugging into (spoilers).
     It has a connector along one side that snugly fits into a (spoilers) adaptor.
     There's a bus alongside one of the chips, you wonder what that adaptor is used for.
