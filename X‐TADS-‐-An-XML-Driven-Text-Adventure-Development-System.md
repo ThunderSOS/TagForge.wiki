@@ -681,11 +681,11 @@ You may have | delimited alternatives for these text blocks and the system will 
 ```
 
 You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted as a 
-task to support other verbs. \
+task to support other verbs. 
 For example you probably don't want THROW to be a full synonym for ATTACK so you can create a task to 
 cover THROW ACID AT \<npc\>. When using scripting an attack this was you'd use the **doAttack** action 
 which hooks back directly to the ATTACK verb handler and this way the THROW ACID task becomes an attack 
-as opposed to just THROW BALL AT NET. \
+as opposed to just THROW BALL AT NET. 
 
 See the section on combat for how to get your \<npc\> to retaliate to an attack. 
 
@@ -866,19 +866,37 @@ on or off. So we define two versions of the torch:
   onStateChanged="200101"/>
 ```
 
-Note the two different **onStateChanged** events on the different versions of the item, 
+```xml
+<verb synonyms="SWITCH|TURN" handler="AdverbHandler" itemTag="activatable">
+  <help>
+    SWITCH ON|OFF [adjective] &lt;noun&gt;; SWITCH an object ON or OFF
+  </help>
+  <adverbs>
+    <adverb adverbs="ON|OFF" handler="ItemStateChangeHandler"/>
+  </adverbs>
+</verb>    
+```
+
+The SWITCH ON and SWITCH OFF variants are mapped to the ItemStateChangeHandler. 
+Note the itemTag defined on the verb is **activatable** and each version of the torch 
+item is also tagged as **activatable**. 
+
+The tags are the glue holding the two pieves together. 
+
+Also note the two different **onStateChanged** events on the different versions of the item, 
 these events define how to swap items 20 and 21 and back again. 
 
-The tags are used when processing the SWITCH verb with the added ON|OFF
-adverb. Typing SWITCH ON TORCH will run event 200100.
+So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101.
 
-So, the above is great for SWITCH ON and SWITCH OFF the **onStateChanged** okus the adverb 
-definition is all you need to swap one item for the other but what if the verbs are asymmetric?
-i.e. you need a different verb to perform the reverse operation, for example we could tag an
-item as wearable and have a WEAR verb to put it on and REMOVE or TAKE OFF (adverb definition on TAKE)
-to take it off again. 
+The above is great for SWITCH ON and SWITCH OFF since the verb is the same for the action and 
+opposite action. The **onStateChanged** plus the adverb definition is all you need to swap one 
+item for the other but what if the verbs are not symmetric?
 
-Well, you can set up stateChangeListeners per verb too: 
+What happens if you need a different verb to perform the reverse operation, for example we could 
+tag an item as **wearable** and we would need a WEAR verb to put it on and REMOVE or TAKE OFF 
+(adverb definition on TAKE) to take it off again. 
+
+Well, you can set up \<stateChangeListeners\> inside the item per verb too: 
 
 ```xml
 <item id="2" name="VELVET CLOAK" tags="wearable" onTaken="202">  
@@ -905,11 +923,10 @@ Well, you can set up stateChangeListeners per verb too:
     <stateChangeListener verb="WEAR" onStateChanged="201"/>
   </stateChangeListeners>     
 </item>
-
 ```
 
 So we've set up two versions of the item, not worn (item 2) and worn (item 3) and 
-eaach one maps a different event to fire when the verb is TAKE or for when the verb 
+each one maps a different event to fire when the verb is TAKE or for when the verb 
 is WEAR. 
 These are the same events for both items but it could have been four different ones. 
 
@@ -933,22 +950,23 @@ together.
   </help>
 </verb>
 ```
+TAKE and TAKE OUT are both handled natively inside the TakeHandler but TAKE also defines an 
+adverb for when TAKE OFF is used. 
+TAKE on its own performs the default action of picking up an object, so TAKE is mapped to the 
+**AdverbHandler**, the adverb OFF is mapped to the **ItemStateChangeHandler** and we default to 
+the standar **TakeHandler** if no adverb is supplied.  
 
-TAKE defines an adverb for when TAKE OFF is used as TAKE on its own performs the default action
-of picking up an object. TAKE is mapped to the AdverbHandler, the adverb OFF is mapped to the 
-ItemStateChangeHandler and we default to TakeHandler is no adverb is supplied.  
+WEAR maps directly to the **ItemStateChangedHandler**. 
 
-WEAR maps directly to the ItemStateChangedHandler. 
-
-If you also define an onStateChanged event in the item tag this event will be used a fallback if 
-the verb isn't explictly defined. 
+If you also define an **onStateChanged** event in the item tag this event will be used a fallback if 
+the verb isn't explicitly defined. 
 
 ## 
 
 Final Word on Items
 
 There are a lot of variations on how you can define an item but usually an item is one thing or another
-so the definition is unlikely to get too unwieldy.
+so a single item definition is unlikely to get too unwieldy.
 
 The majority of items you define will look like this:
 
