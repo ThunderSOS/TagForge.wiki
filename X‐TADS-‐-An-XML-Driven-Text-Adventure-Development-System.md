@@ -881,7 +881,7 @@ The SWITCH ON and SWITCH OFF variants are mapped to the ItemStateChangeHandler.
 Note the itemTag defined on the verb is **activatable** and each version of the torch 
 item is also tagged as **activatable**. 
 
-The tags are the glue holding the two pieves together. 
+The tags are the glue holding the two pieces together. 
 
 Also note the two different **onStateChanged** events on the different versions of the item, 
 these events define how to swap items 20 and 21 and back again. 
