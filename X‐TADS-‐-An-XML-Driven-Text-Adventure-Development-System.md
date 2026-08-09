@@ -836,9 +836,9 @@ The final attributes to discuss hook into the event system (see below).
 First off are **onTaken** and **onExamined.** These define the id of an
 event which will be run when GET|TAKE or EXAMINE actions are
 performed. This is optional. No **onTaken** ir **onExamined** and nothing extra 
-will happen.\
+will happen.
 So use **onTaken**=”1001” in the item definition to run event 1001 when
-this item is picked up.\
+this item is picked up.
 These attributes sit inside the item tag.
 
 ## <span id="anchor-22"></span>Items and Adverbs
@@ -939,6 +939,9 @@ of picking up an object. TAKE is mapped to the AdverbHandler, the adverb OFF is 
 ItemStateChangeHandler and we default to TakeHandler is no adverb is supplied.  
 
 WEAR maps directly to the ItemStateChangedHandler. 
+
+If you also define an onStateChanged event in the item tag this event will be used a fallback if 
+the verb isn't explictly defined. 
 
 ## 
 
