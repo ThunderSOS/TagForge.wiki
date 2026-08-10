@@ -11,7 +11,7 @@ when) for the inspiration to write something like this.
 The system is written in the Java programming language. It is my
 intention to make it extensible but for now I may just document a few of
 the key classes. I’ll relegate that to the appendices for later.\
-\
+
 So let’s start with the basics. Are you familiar with XML? Probably not
 but it’s a simple system, you have HTML-like tags with attributes except
 with XML you can make up your own tags, so they can be pretty much
@@ -45,14 +45,14 @@ here.
 
 XML allows you to define “**elements**” also referred to as “**tags**”
 that may have “attributes” and use these as a simple markup. The terms
-‘**tag**’ and ‘**element**’ do have specific meanings but are often are 
+‘**tag**’ and ‘**element**’ do have specific meanings but are often 
 used interchangeably.
 
 Elements are just names surrounded by angle brackets, e.g. \<room\>. No
 spaces are allowed in these names so you can’t have \<living room\> as
-an element but you could have \<living-room\>.
+an element but you could have \<living-room\> (with a hyphen).
 
-Elements can contain ‘attributes’. Attributes sit within the tag as a
+Elements can contain **attributes**. Attributes sit within the tag as a
 name=”value” pair; value is always in quotes. The attribute name is
 separated from the element name by a space hence why you can’t have a
 space in the element name, that would be interpreted as an attribute.\
