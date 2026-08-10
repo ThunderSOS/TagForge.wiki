@@ -544,7 +544,7 @@ Sometimes because an item is listed in the location description as you
 enter a room that can be a clue in itself. Ah what’s that? I must have
 to do something with it. The **hidden** attribute can be used to prevent
 that. If you do use this attribute then the room description really
-should allude heavily to its existence.\
+should allude heavily to its existence.
 I’m still debating whether this is fair but it has its uses and equally
 you don’t have to use it.
 
@@ -639,7 +639,7 @@ item. Basically you can put anything inside a container, it doesn’t
 check volume or weight or anything.
 
 The upshot of all this is be careful defining containers, I recommend
-the following:\
+the following:
 a) make them large (in description – cupboards and such things – so the
 player can’t put a sack of coffee beans inside a matchbox.\
 b) make them **fixed** so the player can’t move them and hence they
@@ -1064,15 +1064,15 @@ You can see: THE PLUNGER
 ```
 The XML that produces this: 
 ```xml 
-<?xml version="1.0" encoding="UTF-8"?\>
+<?xml version="1.0" encoding="UTF-8"?>
 <rooms>
   <room id="1" name="the living room of your flat." youPrefix="in" tags="home">
     <description>
       There is a sofa, a desk and the ubiquitous telescreen. The flat on the whole is dilapidated but not dirty or untidy.
     </description>
     <exits>
-      <exit room="2" direction="S"/\>\
-      <exit room="3" direction="N"/\>\
+      <exit room="2" direction="S"/>
+      <exit room="3" direction="N"/>
     </exits>
     <roomItems>
       <roomItem id="2"/>
@@ -1085,7 +1085,7 @@ The XML that produces this:
       The telescreen is blaring brassy music loudly.
 
       Through the window to the South you can see the four Ministries rising far above all other structures in the city. 
-Huge gleaming white pyramdal structures, a stark contrast to the grey Airstrip One skyline.
+Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip One skyline.
 
       The Party slogans, in black lettering large enough to read even at this distance, are picked out on the Ministry of Truth:
 
@@ -1104,18 +1104,23 @@ Huge gleaming white pyramdal structures, a stark contrast to the grey Airstrip O
 ```
 
 Each room has a list of exits which take a compass direction and the id
-of the room that direction takes you to.\
+of the room that direction takes you to.
 Each room also has a list of items that are available in that room
 \<**roomItems**\>, each \<**roomItem**\> specifies the id of the item
-(defined in items.xml described above).\
+(defined in items.xml described above).
 Each room can have a list of tags (pipe | separated list of strings
-e.g. tags=”home\|safe”). Later when we come to discuss tasks and events
+e.g. tags=”home|safe”). Later when we come to discuss tasks and events
 you’ll see how you can make use of the tags during play.
 
 A room can optionally have an **onEntered** event which as you might guess
 runs an event when the player enters that specific location. This event
 (as is almost always the case) may be randomized by using a pipe |
 separated list of event IDs instead of a single event ID.
+
+Exits work like you think, you declare direction=\<compass_direction\> and 
+the room the exit leads to. You may also optionally declare some text to print 
+if the exit is blocked using the **exitBlockedText** attribute. The presence of
+this tag means the exit is blocked and can't be used.
 
 And that’s all there is to it.
 
