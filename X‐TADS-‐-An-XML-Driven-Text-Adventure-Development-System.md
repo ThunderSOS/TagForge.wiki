@@ -2108,14 +2108,14 @@ where the DESK object has been added.
 <task id="13000" name="Open Caretakers Desk">
   <trigger action="OPEN" actionObject="DESK" actionAdjective="CARETAKERS" roomId="13"/>
   <conditions>
-    <condition type="checkGameState" key="isCaretakersDeskOpen" value="true"\>It's already open.</condition>
+    <condition type="checkGameState" key="isCaretakersDeskOpen" value="true">It's already open.</condition>
     <condition type="checkDistracted" npcId="13"\>The Caretaker barks at you, "Don't touch that!"</condition>
   </conditions>
   <onSuccess>
     <consequence type="setGameState" key="isCaretakersDeskOpen" value="true"/>
-    <consequence type="message"\>You open the desk drawer.</consequence>
-    <consequence type="addItemToRoom" itemId="13"/>
-    <consequence type="removeItemFromRoom" itemId="12"/>
+    <consequence type="message">You open the desk drawer.</consequence>
+    <consequence type="addItemToRoom" itemId="13">
+    <consequence type="removeItemFromRoom" itemId="12">
   </onSuccess>
 </task>
 ```
@@ -2137,8 +2137,8 @@ In order to keep track of what has been accomplished you can set a flag
 in the task consequences block and have a condition on another task,
 event or even an NPC action check this flag.
 
-All game state flags are global and start off with value **false
-(**because we don’t want to have to define every flag in advance)**.**
+All game state flags are global and start off with value **false**
+(because we don’t want to have to define every flag in advance).
 
 The condition checks the value of the flag so say we’re faced with the
 puzzle of trying to unlock the service door, you could use:
@@ -2147,10 +2147,11 @@ puzzle of trying to unlock the service door, you could use:
 <condition type="checkGameState" key="isServiceDoorLocked">The door is locked.</condition>
 ```
 
-So that reads easily enough but there’s a couple of pitfalls here:\
+So that reads easily enough but there’s a couple of pitfalls here:
 1) The message is only printed if the condition fails so either the key
 should be ‘serviceDoorUnlocked’ or the message should be ‘The door is
-unlocked’ which you wouldn’t warn anyone about.\
+unlocked’ which you wouldn’t warn anyone about.
+
 2) Secondly all flags start off as false but remember the game engine
 can only check if the flag is set (i.e. has value **true**), so naming
 in the negative makes sense. Use isServiceDoorUnlocked over
@@ -2159,19 +2160,19 @@ isServiceDoorLocked.
 So actually you really need:
 
 ```xml
-<condition type="checkGameState" key="isServiceDoorUnlocked"\>The door is locked.</condition>
+<condition type="checkGameState" key="isServiceDoorUnlocked">The door is locked.</condition>
 ```
 
-I could suggest a few simple rules of play:\
-\
+I could suggest a few simple rules of play:
+
 First off, I suggest using ‘**is**’ and ‘**has**’ as prefixes for the
-key names.\
+key names.
 ‘**is**’ should be used for states that are reversible such as
-locked/unlocked doors.\
+locked/unlocked doors.
 ‘**has**’ is used for irreversible actions such as if you smash a lock
 to get a door open. The lock will remain permanently smashed (unless you
-can somehow fix it).\
-\
+can somehow fix it).
+
 Secondly since all game states start off as false, name the condition
 appropriately. You could use **isDeskUnlocked** = false meaning the desk
 is locked.
@@ -2180,12 +2181,13 @@ There is a third option though – remember that you can invert **any**
 condition, so you can rewrite the condition in the positive if you like
 but you have to use **invert=”true”**:
 
-\<condition type="checkGameState" key="isServiceDoorLocked"
-invert="true"\>The door is locked.\</condition\>
+```xml
+<condition type="checkGameState" key="isServiceDoorLocked"
+invert="true">The door is locked.</condition>
+```
 
-\
 So that’s another option. Use whichever you’re comfortable with. I tend
-to use invert and keep things in the positive.\
+to use invert and keep things in the positive.
 
 <hr/>
 
@@ -2194,11 +2196,12 @@ checks that the desk isn’t already open (**isCaretakersDeskOpen** flag)
 and ensures you can only open it and steal its contents if you’ve
 managed to distract the Caretaker first.
 
-The consequences ‘**addItemToRoom**’ and ‘**removeItemFromRoom**’ swap
+The consequences **addItemToRoom** and **removeItemFromRoom** swap
 the DESK item for a different item that represents the open version of
 the desk. Rather than having an isOpen flag on every item or having lots
-of item specific flags we just define two items and swap them.\
-The ‘**setGameState**’ consequence simply sets the
+of item specific flags we just define two items and swap them.
+
+The **setGameState** consequence simply sets the
 ‘**isCaretakersDeskOpen**’ flag to true to say the desk is now open.
 It’s not especially necessary in this case, a bit nit-picky perhaps as
 nothing bad would happen if you open it twice but it’s good practice to
@@ -2218,15 +2221,15 @@ glass thus distracting the guards:
   <trigger action="THROW" actionObject="ROCK|STONE" actionAdjective="LOOSE" targetObject="LAMP|LANTERN|LAMPPOST"
 roomId="104" useTarget="true"/>
   <conditions>
-    <condition type="carrying" itemId="101"\>You need something to throw at the lamp.</condition>
-    <condition type="roomHasItem" itemId="102"\>The glass is already broken.</condition>
+    <condition type="carrying" itemId="101">You need something to throw at the lamp.</condition>
+    <condition type="roomHasItem" itemId="102">The glass is already broken.</condition>
   </conditions>
   <onSuccess>
     <consequence type="message">You hurl the rock at the lantern and the glass shatters loudly, echoing across the park.
     The patrols shout and rush toward the noise, leaving the southern path clear.
     </consequence>
 
-...More consequences...
+    ...More consequences...
   </onSuccess>
 </task>
 ```
@@ -2386,9 +2389,9 @@ The general structure is as follows (properties are optional):
 </npcs>
 ```
 
-Every NPC definition starts off with the **name** and **altNames** attributes. \
+Every NPC definition starts off with the **name** and **altNames** attributes. 
 The name attribute is used as the display name for room descriptions, the altNames 
-attribute is what the grammar parser recognizes. \
+attribute is what the grammar parser recognizes. 
 There can be multiple names specified in altName | separated as usual. 
 
 Each state can be optionally evaluated using the evaluateUnless
@@ -2461,8 +2464,8 @@ fail.
 
 This does mean you can use the fireEvent consequence to run an
 EVENT_TRIGGERED event but there’s not much need as anything you can do
-there should more or less work directly as an action.\
-It might help with code reuse of course.\
+there should more or less work directly as an action.
+It might help with code reuse of course.
 
 ## <span id="anchor-41a"></span>Mrs Parsons - A Full Example 
 
@@ -2514,30 +2517,30 @@ So on encountering Mrs Parsons she will imediately ask you for help. This is the
 Upon executing the choice action the game will show:
 
 Choose: 1) Yes, 2) I’m sorry but I can’t at the moment
-\
+
 then jump to a state 4 to await and then interpret the player response.
 State 4 is not run until the player responds to the initial choice
-presented.\
-\
+presented.
+
 Control is returned to the player but the prompt changes to ‘Choose an
-option: ‘ (by default) and the player must enter 1 or 2. \
+option: ‘ (by default) and the player must enter 1 or 2. 
 If the player enters anything else it is rejected and the ‘Choose an option: ‘ prompt
-is displayed again.\
-\
+is displayed again.
+
 Once the player has entered an option state 4 is run to interpret it.
 State 1 or 2 is chosen depending on which option the player chose and
 that state is jumped to and executed immediately because of the
-**runNpcState** action.\
-\
+**runNpcState** action.
+
 If Yes is chosen state 2 is run. State 2 dynamically adds a new exit from the hallway into Mrs Parsons flat,
 you can't just go in without being invited. We move Mrs Parsons to her kitchen (roomId="7") and set her state 
 to waiting. 
-\
+
 Note that the property ‘**loop_exit**’ is set before jumping so if state
 1 is jumped to again it will actually be skipped this time so we don’t
 end up in a loop of being given the same choice again and again. The
-player can back out or do something else.\
-\
+player can back out or do something else.
+
 Remember that some states will only be invoked by a task or other event. Not every state needs to lead to another. 
 
 ## <span id="anchor-41b"></span>All NPC Actions 
@@ -2699,12 +2702,12 @@ STATE_MODE.<br />
 ## <span id="anchor-60a"></span> The Quit Game NPC
 
 The Quit Game verb is in fact handled as an NPC. The NPC is brought from the limbo room 
-to the players current room and the initial state invoked. \
-From there on the NPCs state machine handles the actual quit function.\
-So even quit can be tailored to your game. \
-\
+to the players current room and the initial state invoked. 
+From there on the NPCs state machine handles the actual quit function.
+So even quit can be tailored to your game. 
+
 ```xml
-?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <npcs>     
     <npc id="99999" name="Quit Game">  
         
@@ -2745,19 +2748,19 @@ So even quit can be tailored to your game. \
 
 ## <span id="anchor-43"></span>The Classic ASK and TELL Verbs
 
-These are now easy to implement for your game.\
+These are now easy to implement for your game.
 You must first map ASK and/or TELL with their prepositions against the DoTaskHandler in game.xml
 All you need to implement these is a task against the either the ASK or
 TELL verb and the Npc you need to respond:
 
 ```xml
 <task id="32600" name="ASK Gandalf about the Ring">
-  <trigger action="ASK" npcId="50000"/>
+  <trigger action="ASK" npcId="50000">
   <conditions>
-    <condition type="checkNoun" nouns=”RING”/>
+    <condition type="checkNoun" nouns=”RING”>
   </conditions>
   <onSuccess>
-    <consequence type="runNpcState" npcId=”50000” nextState=”20”/>
+    <consequence type="runNpcState" npcId=”50000” nextState=”20”>
   </onSuccess>
 </task>
 ```
@@ -2776,7 +2779,7 @@ Then the NPC state machine state 20 interprets what is asked:
 </state>
 ```
 You can add checks for other nouns in state 22 and cascade through to support
-knowledge of as many items as you like.\
+knowledge of as many items as you like.
 Finish with the default ‘I don’t know what you’re talking about’ or
 whatever is appropriate.
 
@@ -2789,7 +2792,7 @@ those items can be virtual so you can ask about a password or even ME.
 
 Note that at the moment TELL can only be used to implement
 
-TELL \<npc\> ABOUT \<object\>\
+TELL \<npc\> ABOUT \<object\>
 
 Giving an order to an NPC is not yet possible - but is planned for a future release 
 probably using the SAY verb, SAY TO \<npc\> "quoted text".
@@ -2797,7 +2800,7 @@ probably using the SAY verb, SAY TO \<npc\> "quoted text".
 
 # <span id="anchor-44"></span>Verbs and Adverbs
 
-\
+
 Now we’ve discussed events we can discuss further one form of adverb, an
 augmented verb which allows an event to be fired.
 
@@ -2821,12 +2824,12 @@ First of all here’s a reminder of the verb and adverb definition.
 ```
 
 Note the **itemTag** attribute that was declared. This is the missing link
-and bridge to the event system via the item declarations.\
+and bridge to the event system via the item declarations.
 Any item that has the switchable tag can be used as a target of the
 SWITCH verb with the ON or OFF adverb. The ItemStateChangedHandler
 checks the item for this tag and then fires the event defined in the
 onStateChanged attribute in the item.
-\
+
 The tag itself has no specific meaning in the engine, it's just declared here as the link. 
 
 ```xml
@@ -2895,22 +2898,22 @@ adverb enhanced form that is actually supported:
   targetObjectAdjective="REFERENCE"
 roomId="546"/>
 ```
-\
+
 Here’s the verb definition in game.xml:
 
 ```xml
 <verb synonyms="LOOK" implementation="AdverbHandler" acceptedPrepositions="IN">
   <help>
-LOOK: Re-describe the current location or 
-LOOK UP [adjective] <noun> IN [adjective] <noun>; do a comparison of one object with another, look something up in an index,
+    LOOK: Re-describe the current location or 
+    LOOK UP [adjective] <noun> IN [adjective] <noun>; do a comparison of one object with another, look something up in an index,
 etc
   </help>
   <adverbs defaultHandler="LookHandler">
-    <adverb adverbs="UP" handler="DoTaskHandler"/>
+    <adverb adverbs="UP" handler="DoTaskHandler">
   </adverbs>
 </verb>
 ```
-\
+
 The main handler is **AdverbHandler** which acts to delegate processing
 to a matching subsystem. The **defaultHandler** specified in the
 \<**adverbs**\> tag is what to do when there’s no adverb typed, i.e. a
@@ -2921,9 +2924,9 @@ action delegates to the task handling system using **DoTaskHandler**.
 The prepositions specified in this case are only used in the augmented
 adverb form of the verb.
 
-So you can use:\
+So you can use:
 LOOK UP FILE IN INDEX instead of or as well as COMPARE FILE WITH INDEX
-or even COMPARE FILE AGAINST INDEX.\
+or even COMPARE FILE AGAINST INDEX.
 LOOK on its own will still re-describe the room.
 
 # 
@@ -2946,28 +2949,28 @@ game.xml again provides the definitions for the renderers.
   <renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/>
 </renderers>
 ```
-\
+
 The DarkRoomRenderer and the default renderer are the only renderers
 available at the moment.
 
 The DarkRoomRenderer is used on any room that has the tag ‘**dark**’ unless
-you are carrying an item or there is an item in the room that has the tag ‘**light-source-active**’.\
+you are carrying an item or there is an item in the room that has the tag ‘**light-source-active**’.
 These tags are configurable of course, you can use whatever you like.
 
-Why not have the tag ‘light-source-active’ on the room I hear you ask?\
+Why not have the tag ‘light-source-active’ on the room I hear you ask?
 You can do it if you like, it’s up to you. You can manage all of this
 manually if really want to and dynamically change the room description.
 This approach is best if you have lots of rooms that need to be treated
 this way otherwise it’s a lot of scripting to keep everything up to
-date.\
+date.
 Also if the light source is portable there’s no especially easy way of
 noticing you’ve left a room so how do you update that it’s no longer lit?
 
 At some point you’ll be able to add further renderers of your own
 devising. I can’t think of many more that would be needed at the
-moment.\
+moment.
 Maybe you could add some flavour renderers that add extra flavour to the
-default description at night or in bad weather or something?\
+default description at night or in bad weather or something?
 You can do this via universal events already of course, I’ll provide an
 example in the appendix, but a renderer might be a cleaner solution as
 it is with ‘dark’.
@@ -2984,14 +2987,14 @@ EXCHANGE|SWAP.
 
 These verbs take the form:
 
-BUY x FROM y,\
-SELL x TO y and\
-SWAP x FOR y.\
+BUY x FROM y,
+SELL x TO y and
+SWAP x FOR y.
 
 You can also SHOW x TO y and if the NPC is a trader he will make you an
 offer.
 
-Perhaps the best way to start explaining the configuration for trading NPCs is with a complete example: \
+Perhaps the best way to start explaining the configuration for trading NPCs is with a complete example: 
 
 ```xml
 <npc id="35000" name="The Market Trader" altNames="TRADER|MARKET TRADER">                
@@ -3066,14 +3069,14 @@ Perhaps the best way to start explaining the configuration for trading NPCs is w
   </state> 
 </npc>
 ```
-There's lots going on here, let's break it down piece by piece. \
+There's lots going on here, let's break it down piece by piece. 
 First off in the \<configuration\> section we have the \<trading\> blocking and set **enabled** to true. 
-This enables trading. \
+This enables trading. 
 
-\
-The second thing to notice before we get to the dynamic sales is the list of \<offer\> elements. \
-These define the list of goods the trader originally has to sell to you. \
-The displayOffers action will list the goods currently on offer as seen in state 2. \
+
+The second thing to notice before we get to the dynamic sales is the list of \<offer\> elements. 
+These define the list of goods the trader originally has to sell to you. 
+The displayOffers action will list the goods currently on offer as seen in state 2. 
 
 ## <span id="anchor-47"></span>Dynamic Pricing and Item Refusal
 
@@ -3089,13 +3092,13 @@ So this is where we tackle the more complex looking \<onTrade\> block:
 </onTrade>
 ```
 
-If you don't define at least the \<noPrice\> and \<default\> text then your trader will remain curiously silent when you show something for valuation. \
+If you don't define at least the \<noPrice\> and \<default\> text then your trader will remain curiously silent when you show something for valuation. 
 
 (more to come, there's more to defaults and explain the tag elements).
 
 ## <span id="anchor-48"></span>Combat
 
-There a few different ways to implement combat, the simplest way is to script the entire thing in NPC states. \
+There a few different ways to implement combat, the simplest way is to script the entire thing in NPC states. 
 Here's a full NPC implementation that does this: 
 
 ```xml
@@ -3232,7 +3235,7 @@ Here's a full NPC implementation that does this:
 </npc>
 ```
 
-Here, all I've done is offer continual choices and randomize the outcome until you either give up and run, win or lose and end up in Hospital.\
+Here, all I've done is offer continual choices and randomize the outcome until you either give up and run, win or lose and end up in Hospital.
 Note that you can make it so the player or NPC take damage on each round and either one could potentially die.
 
 Probably more interesting is the ATTACK verb and using weapons but the nice thing is these system aren't mutually exclusive so you can mix tradition combat with a choice based system. 
@@ -3359,7 +3362,7 @@ The only real difference is the presence of the \<combat\> tag:
 <combat hp="100" onAttack="30|30|30|31" onDeath="40"/>  
 ```
 
-We define hit points - so that the protagonist can suffer damage, and onAttack and onDeath states.\
+We define hit points - so that the protagonist can suffer damage, and onAttack and onDeath states.
 The onAttack state is a weighted random, so 3 out 4 times we'll jump to state 30 and 1 in 4 we jump to state 31. 
 
 ## <span id="anchor-49"></span>Patrols
@@ -3389,9 +3392,11 @@ tag to define a patrol.
 The \<rooms\> tag simply defines a list of rooms to proceed through,
 one per turn or on player timeout if they don’t make a move. The cycle
 is round-robin so once the end is reached it starts again from the
-beginning, hence the route wil be 1 → 2 → 3 → 2 then back to 1 again.\
+beginning, hence the route wil be 1 → 2 → 3 → 2 then it loops back to 1 again.
+
 If the player is encountered the NPC will automatically switch to
-STATE_MODE and its current or initial state will start execute.\
+STATE_MODE and its current or initial state will start execute.
+
 The state machine should put the NPC back to its AUTONOMOUS mode using
 the setNpcStatus action when the encounter is finished.
 
@@ -3409,9 +3414,9 @@ are optional and can apply to any NPC (think a market trader yelling his
 wares) but the engine is aware of the NPCs location in relation to the
 player and can generate a hint if they are in an adjacent room. The :1
 placeholder is used to dynamically generate the direction where the NPC
-is in the hint text. So the player will something like:\
+is in the hint text. So the player will something like:
 
-You can hear a traders’ banter along the road to the WEST.\
+You can hear a traders’ banter along the road to the WEST.
 You hear footsteps to the NORTHEAST; somebody is nearby!
 
 # <span id="anchor-51"></span>Appendix A 
@@ -3420,7 +3425,7 @@ You hear footsteps to the NORTHEAST; somebody is nearby!
 
 Here’s an abridged version of the full games.xml definition file. The
 only thing missing is some verb definitions which you don’t really need
-all of.\
+all of.
 Note the game tag has a **debug** attribute which if
 set to true allows you to see extra output which may be useful while
 you’re developing a game.
@@ -3460,7 +3465,7 @@ you’re developing a game.
  </verbs>
 </game>
 ```
-\
+
 We now describe each of the elements that are valid in the game.xml
 file. There are two further element blocks that aren’t used but are
 valid which are \<properties\> and \<counts\>. These are usefult for
@@ -3479,14 +3484,14 @@ Defines the initial player conditions.
 ```
 
 inventory – pipe | separated list of items the player is initially
-carrying.\
-startRoom – the room to start the game in\
+carrying.
+startRoom – the room to start the game in 
 timeout – amount of real world time that passes before a Time passes…
-message is output when you don’t type anything.\
-skipTime – the amount of game time that passes when timeout occurs.\
-hp – the players initial hit points\
-onDeathEvent – should the player die in battle this event is fired.\
-quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question. \
+message is output when you don’t type anything.
+skipTime – the amount of game time that passes when timeout occurs.
+hp – the players initial hit points
+onDeathEvent – should the player die in battle this event is fired.
+quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question. 
 
 ## <span id="anchor-55"></span> The \<currency /\> element
 
@@ -3496,8 +3501,8 @@ Definition of the currency for your world.
 <currency major="Dollars" minor="Cents" symbol="$" initialBalance="0"/>
 ```
 
-major – the main unit\
-minor – the minor unit\
+major – the main unit
+minor – the minor unit
 symbol – currency symbol, being a text adventure this is pretty well
 restricted to usual printable characters but UTF-8 should be OK to use.\
 InitialBalance – the players starting wallet. Deimals are supported but only two decimal places will be shown. 
