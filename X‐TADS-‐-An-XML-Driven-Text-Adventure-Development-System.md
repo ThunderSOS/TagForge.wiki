@@ -3469,7 +3469,7 @@ you’re developing a game.
 We now describe each of the elements that are valid in the game.xml
 file. There are two further element blocks that aren’t used but are
 valid which are \<properties\> and \<counts\>. These are usefult for
-testing and debugging puzzles whilst developing.
+testing and debugging puzzles whilst developing.\
 
 ## <span id="anchor-53"></span>The \<welcome\> Element
 Pretty much what it says on the tin – just defines some text that you
@@ -3483,15 +3483,14 @@ Defines the initial player conditions.
 <player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"/>
 ```
 
-inventory – pipe | separated list of items the player is initially
-carrying.
-startRoom – the room to start the game in 
-timeout – amount of real world time that passes before a Time passes…
-message is output when you don’t type anything.
-skipTime – the amount of game time that passes when timeout occurs.
-hp – the players initial hit points
-onDeathEvent – should the player die in battle this event is fired.
-quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question. 
+inventory – pipe | separated list of items the player is initially carrying.\
+startRoom – the room to start the game in \
+timeout – amount of real world time that passes before a Time passes...\
+message is output when you don’t type anything.\
+skipTime – the amount of game time that passes when timeout occurs.\
+hp – the players initial hit points\
+onDeathEvent – should the player die in battle this event is fired.\
+quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question.\ 
 
 ## <span id="anchor-55"></span> The \<currency /\> element
 
@@ -3501,11 +3500,11 @@ Definition of the currency for your world.
 <currency major="Dollars" minor="Cents" symbol="$" initialBalance="0"/>
 ```
 
-major – the main unit
-minor – the minor unit
+major – the main unit\
+minor – the minor unit\
 symbol – currency symbol, being a text adventure this is pretty well
 restricted to usual printable characters but UTF-8 should be OK to use.\
-InitialBalance – the players starting wallet. Deimals are supported but only two decimal places will be shown. 
+InitialBalance – the players starting wallet. Decimals are supported but only two decimal places will be shown. 
 
 ## <span id="anchor-56"></span>The \<gameClock\> Element
 
