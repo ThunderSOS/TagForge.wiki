@@ -2069,7 +2069,7 @@ All tasks consist of three parts:
 A trigger: what the player needs to do to trigger the action? Basically
 what do they need to type. Minimally which verb and noun are typed and
 which room you have to be in or NPC you are interacting with.\
-
+\
 You may need to specify what object you are directing the action to and
 which object you are acting with (an action object and a target object).\
 \
@@ -2080,7 +2080,8 @@ Which prepositions are accepted are defined by the verb. They are
 (currently) mandatory for the player to type. A preposition implies
 there will be two objects involved or an object and an NPC.
 \
-You do something WITH something else, or do something WITH someone.
+So, you do something WITH something else, or do something WITH someone.
+
 \
 Second and third there’s the conditions and consequences blocks exactly
 as with events.
