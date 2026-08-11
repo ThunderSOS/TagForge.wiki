@@ -2064,8 +2064,8 @@ particular NPC so they all specify either roomId or npcId.
 
 ## <span id="anchor-34"></span>Triggers, Conditions and Consequences
 
-All tasks consist of three parts:
-
+All tasks consist of three parts:\
+\
 A trigger: what the player needs to do to trigger the action? Basically
 what do they need to type. Minimally which verb and noun are typed and
 which room you have to be in or NPC you are interacting with.\
@@ -2074,11 +2074,12 @@ You may need to specify what object you are directing the action to and
 which object you are acting with (an action object and a target object).\
 \
 Optionally a task can be directed towards an NPC.\
-One of either room or an NPC has to be defined.
+\
+One of either room or an NPC has to be defined.\
 \
 Which prepositions are accepted are defined by the verb. They are
-(currently) mandatory for the player to type. A preposition implies
-there will be two objects involved or an object and an NPC.
+(currently) mandatory for the player to type. \
+A preposition implies there will be two objects involved or an object and an NPC.\
 \
 So, you do something WITH something else, or do something WITH someone.
 
@@ -2094,11 +2095,12 @@ This feature makes sense for tasks but not so much for events.
 
 Since events can run randomly and often run in the background unbeknownst to
 the player if you use condition messages for event conditions the
-game could well appear to show a message appearing for no particular reason.
+game could well appear to show a message appearing for no particular reason.\
 \
 There’s nothing stopping you using this feature of course but I’d say be
-careful with it.
-\
+careful with it.\
+
+
 ## <span id="anchor-35"></span>A First Task Example – Open The Desk
 
 Here’s a simple task, let’s OPEN the caretakers’ desk (the room with id
