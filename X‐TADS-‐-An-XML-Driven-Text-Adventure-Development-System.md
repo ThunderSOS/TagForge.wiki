@@ -2196,14 +2196,15 @@ glass thus distracting the guards:
 ```xml
 <task id="10400" name="Distract patrols with rock">
   <trigger action="THROW" actionObject="ROCK|STONE" actionAdjective="LOOSE" targetObject="LAMP|LANTERN|LAMPPOST"
-roomId="104" useTarget="true"/>
+roomId="104"/>
   <conditions>
     <condition type="carrying" itemId="101">You need something to throw at the lamp.</condition>
     <condition type="roomHasItem" itemId="102">The glass is already broken.</condition>
   </conditions>
   <onSuccess>
-    <consequence type="message">You hurl the rock at the lantern and the glass shatters loudly, echoing across the park.
-    The patrols shout and rush toward the noise, leaving the southern path clear.
+    <consequence type="message">
+      You hurl the rock at the lantern and the glass shatters loudly, echoing across the park.
+      The patrols shout and rush toward the noise, leaving the southern path clear.
     </consequence>
 
     ...More consequences...
