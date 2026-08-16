@@ -2095,11 +2095,10 @@ This feature makes sense for tasks but not so much for events.
 
 Since events can run randomly and often run in the background unbeknownst to
 the player if you use condition messages for event conditions the
-game could well appear to show a message appearing for no particular reason.\
-\
-There’s nothing stopping you using this feature of course but I’d say be
-careful with it.\
+game could well appear to show a message appearing for no particular reason.
 
+There’s nothing stopping you using this feature of course but I’d say be
+careful with it.
 
 ## <span id="anchor-35"></span>A First Task Example – Open The Desk
 
@@ -2127,77 +2126,14 @@ The trigger specifies the **action** attribute which is the verb the
 player must type, the **actionObject** which is the item to interact
 with (noun) and the **roomId** where the interaction takes place. The
 **actionAdjective** is also specified but is optional in the player
-command.
+command.\
 
 So for this task the player must be in room 13 and type OPEN DESK or
-OPEN CARETAKERS DESK for the trigger to fire.
+OPEN CARETAKERS DESK for the trigger to fire.\
 
-## <span id="anchor-36"></span>An Aside On Game States, Flags and Conditions
-
-Many tasks, events and even actions that NPCs take depend on other
-things having been accomplished first or not having already been done.
-In order to keep track of what has been accomplished you can set a flag
-in the task consequences block and have a condition on another task,
-event or even an NPC action check this flag.
-
-All game state flags are global and start off with value **false**
-(because we don’t want to have to define every flag in advance).
-
-The condition checks the value of the flag so say we’re faced with the
-puzzle of trying to unlock the service door, you could use:
-
-```xml
-<condition type="checkGameState" key="isServiceDoorLocked">The door is locked.</condition>
-```
-
-So that reads easily enough but there’s a couple of pitfalls here:
-1) The message is only printed if the condition fails so either the key
-should be ‘serviceDoorUnlocked’ or the message should be ‘The door is
-unlocked’ which you wouldn’t warn anyone about.
-
-2) Secondly all flags start off as false but remember the game engine
-can only check if the flag is set (i.e. has value **true**), so naming
-in the negative makes sense. Use isServiceDoorUnlocked over
-isServiceDoorLocked.
-
-So actually you really need:
-
-```xml
-<condition type="checkGameState" key="isServiceDoorUnlocked">The door is locked.</condition>
-```
-
-I could suggest a few simple rules of play:
-
-First off, I suggest using ‘**is**’ and ‘**has**’ as prefixes for the
-key names.
-‘**is**’ should be used for states that are reversible such as
-locked/unlocked doors.
-‘**has**’ is used for irreversible actions such as if you smash a lock
-to get a door open. The lock will remain permanently smashed (unless you
-can somehow fix it).
-
-Secondly since all game states start off as false, name the condition
-appropriately. You could use **isDeskUnlocked** = false meaning the desk
-is locked.
-
-There is a third option though – remember that you can invert **any**
-condition, so you can rewrite the condition in the positive if you like
-but you have to use **invert=”true”**:
-
-```xml
-<condition type="checkGameState" key="isServiceDoorLocked"
-invert="true">The door is locked.</condition>
-```
-
-So that’s another option. Use whichever you’re comfortable with. I tend
-to use invert and keep things in the positive.
-
-<hr/>
-
-So going back to the discussion of the above task, the conditions block
-checks that the desk isn’t already open (**isCaretakersDeskOpen** flag)
-and ensures you can only open it and steal its contents if you’ve
-managed to distract the Caretaker first.
+The conditions block checks that the desk isn’t already open 
+(**isCaretakersDeskOpen** flag) and ensures you can only open it and steal 
+its contents if you’ve managed to distract the Caretaker first.
 
 The consequences **addItemToRoom** and **removeItemFromRoom** swap
 the DESK item for a different item that represents the open version of
@@ -2212,6 +2148,42 @@ do it anyway, and it provides a bit of feedback to the player.
 
 In other situations doing something twice may have more severe or even
 nonsensical consequences.
+
+## <span id="anchor-36"></span>Task Types 
+There are three distinct task types which are identified in the trigger. 
+When you specify roomId the task is room specific. \
+If you specify npcId then the task will apply to the NPC specified (by id 
+not name, so it doesn't matter what room - the name will be matched with any
+ NPCs present). \
+The most interesting one is when you don't specify either roomId or npcId.\
+This becomes an item specific task - so it has to handled carefully. \
+\
+It's mostly common sense - use a room level task when you're expecting the player
+to interact with an item in a particular room. These items can be fairly generic, e.g
+OPEN DESK. There's likely to be more than one desk that can be opened so script this 
+to a particular room and then the engine can distinguish this OPEN DESK task from all the
+others. \
+
+Where it gets interesting is the item level tasks. When you specify neither roomId nor
+npcId then the task becomes generalised and the player can run it wherever they are. \
+
+Consider REMOVE BATTERIES FROM TORCH: 
+
+```xml
+<task id="200104" name="Remove batteries from torch">
+  <trigger action="TAKE|REMOVE" actionObject="BATTERIES" targetObject="TORCH"/>
+  <conditions>
+     <condition type="checkCombinedItem" container="23" itemId="24">The torch doesn't have batteries.</condition>
+  </conditions>
+  <onSuccess>
+    <consequence type="fireEvent" eventIds="200104"/>
+  </onSuccess>
+</task>
+```
+
+Putting the batteries into the torch is handled differently because it's handled by the PUT verb and has
+been special cased.\ 
+
 
 ## <span id="anchor-37"></span>Second Task Example – Throw A Rock 
 
