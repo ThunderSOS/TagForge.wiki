@@ -2154,19 +2154,19 @@ There are three distinct task types which are identified in the trigger.
 When you specify roomId the task is room specific. \
 If you specify npcId then the task will apply to the NPC specified (by id 
 not name, so it doesn't matter what room - the name will be matched with any
- NPCs present). 
+ NPCs present).\
 
-The most interesting case is when you don't specify either roomId or npcId.\
-This becomes an item specific task - so it has to handled carefully. \
+The most interesting case is when you don't specify either roomId or npcId.
+This becomes an item specific task - so it has to handled carefully. 
 
 It's mostly common sense - use a room level task when you're expecting the player
 to interact with an item in a particular room. These items can be fairly generic, e.g
 OPEN DESK. There's likely to be more than one desk that can be opened so script this 
 to a particular room and then the engine can distinguish this OPEN DESK task from all the
-others. \
+others. 
 
 Where it gets interesting is the item level tasks. When you specify neither roomId nor
-npcId then the task becomes generalised and the player can run it wherever they are. \
+npcId then the task becomes generalised and the player can run it wherever they are. 
 
 Consider REMOVE BATTERIES FROM TORCH: 
 
