@@ -2111,7 +2111,7 @@ where the DESK object has been added.
   <trigger action="OPEN" actionObject="DESK" actionAdjective="CARETAKERS" roomId="13"/>
   <conditions>
     <condition type="checkGameState" key="isCaretakersDeskOpen" value="true">It's already open.</condition>
-    <condition type="checkDistracted" npcId="13"\>The Caretaker barks at you, "Don't touch that!"</condition>
+    <condition type="checkDistracted" npcId="13">The Caretaker barks at you, "Don't touch that!"</condition>
   </conditions>
   <onSuccess>
     <consequence type="setGameState" key="isCaretakersDeskOpen" value="true"/>
@@ -2126,10 +2126,10 @@ The trigger specifies the **action** attribute which is the verb the
 player must type, the **actionObject** which is the item to interact
 with (noun) and the **roomId** where the interaction takes place. The
 **actionAdjective** is also specified but is optional in the player
-command.\
+command.
 
 So for this task the player must be in room 13 and type OPEN DESK or
-OPEN CARETAKERS DESK for the trigger to fire.\
+OPEN CARETAKERS DESK for the trigger to fire.
 
 The conditions block checks that the desk isn’t already open 
 (**isCaretakersDeskOpen** flag) and ensures you can only open it and steal 
@@ -2154,10 +2154,11 @@ There are three distinct task types which are identified in the trigger.
 When you specify roomId the task is room specific. \
 If you specify npcId then the task will apply to the NPC specified (by id 
 not name, so it doesn't matter what room - the name will be matched with any
- NPCs present). \
-The most interesting one is when you don't specify either roomId or npcId.\
+ NPCs present). 
+
+The most interesting case is when you don't specify either roomId or npcId.\
 This becomes an item specific task - so it has to handled carefully. \
-\
+
 It's mostly common sense - use a room level task when you're expecting the player
 to interact with an item in a particular room. These items can be fairly generic, e.g
 OPEN DESK. There's likely to be more than one desk that can be opened so script this 
