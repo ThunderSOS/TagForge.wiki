@@ -2151,10 +2151,11 @@ nonsensical consequences.
 
 ## <span id="anchor-36"></span>Task Types 
 There are three distinct task types which are identified in the trigger. 
-When you specify roomId the task is room specific. \
+When you specify roomId the task is room specific. 
+
 If you specify npcId then the task will apply to the NPC specified (by id 
 not name, so it doesn't matter what room - the name will be matched with any
- NPCs present).\
+NPCs present).
 
 The most interesting case is when you don't specify either roomId or npcId.
 This becomes an item specific task - so it has to handled carefully. 
@@ -2183,7 +2184,7 @@ Consider REMOVE BATTERIES FROM TORCH:
 ```
 
 Putting the batteries into the torch is handled differently because it's handled by the PUT verb and has
-been special cased.\ 
+been special cased.
 
 
 ## <span id="anchor-37"></span>Second Task Example – Throw A Rock 
