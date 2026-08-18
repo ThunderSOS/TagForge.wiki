@@ -3342,8 +3342,9 @@ These states deal the the Guards retaliation, either he attacks back or backs of
 \
 State 30 deals with with the attack and you'll notice an \<action type=\"chance\"\> action. This defines 
 a 70% chance of a successful attack - we branch again to states 32 or 33 depending on if the chance comes 
-up trumps.\ 
+up trumps.
 \
+  
 In all cases we finish with **setNextState** to state 50 which defines a passive state that just prints 
 randomized I'm still fighting type message.
 
