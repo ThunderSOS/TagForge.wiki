@@ -3337,15 +3337,16 @@ The only real difference is the presence of the \<**combat**\> tag:
 
 We define hit points - so that the protagonist can suffer damage, and onAttack and onDeath states.
 The **onAttack** state is a weighted random, so after an attack 3 out 4 times we'll jump to state 30 
-and 1 in 4 we jump to state 31.
-These states deal the the Guards retaliation, either he attacks back or backs off. 
+and 1 in 4 we jump to state 31.\
+These states deal the the Guards retaliation, either he attacks back or backs off.\
 \
 State 30 deals with with the attack and you'll notice an \<action type=\"chance\"\> action. This defines 
 a 70% chance of a successful attack - we branch again to states 32 or 33 depending on if the chance comes 
-up trumps. 
+up trumps.\ 
 \
 In all cases we finish with **setNextState** to state 50 which defines a passive state that just prints 
-randomized I'm still fighting type message. 
+randomized I'm still fighting type message.
+
 
 ## <span id="anchor-49"></span>Patrols
 
