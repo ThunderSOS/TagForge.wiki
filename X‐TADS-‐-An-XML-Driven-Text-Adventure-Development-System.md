@@ -2854,11 +2854,6 @@ verbs that invoke specific outcomes but the action isn’t necessarily
 hardcoded. However it is instead limited in that it has to be performed
 against a specific type of object (specified by its tags)
 
-Note, there are restrictions at the moment on use of adverbs – CLIMB UP
-or DOWN can’t yet be supported as there’s nowhere to specify which room
-you would go to like the roomExits block in a room definition. Similarly
-with CLIMB THROUGH, say you want to climb through a window.
-
 Adverbs can specify any handler including the generic DoTaskHandler and
 can specify a default to fall back on if no adverb is provided to
 augment the verb.
@@ -2870,11 +2865,9 @@ adverb enhanced form that is actually supported:
 
 ```xml
 <trigger 
-  action="COMPARE|MATCH|LOOK" 
-  actionObject="FILE|FOLDER" 
-  targetObject="CARD|INDEX" 
-  targetObjectAdjective="REFERENCE"
-roomId="546"/>
+  action="COMPARE|MATCH|LOOK" actionObject="FILE|FOLDER" 
+  targetObject="CARD|INDEX" targetObjectAdjective="REFERENCE"
+  roomId="546"/>
 ```
 
 Here’s the verb definition in game.xml:
@@ -2907,7 +2900,6 @@ LOOK UP FILE IN INDEX instead of or as well as COMPARE FILE WITH INDEX
 or even COMPARE FILE AGAINST INDEX.
 LOOK on its own will still re-describe the room.
 
-# 
 
 # <span id="anchor-45"></span>Room Renderers
 
@@ -3048,11 +3040,11 @@ Perhaps the best way to start explaining the configuration for trading NPCs is w
 </npc>
 ```
 There's lots going on here, let's break it down piece by piece. 
-First off in the \<configuration\> section we have the \<trading\> blocking and set **enabled** to true. 
-This enables trading. 
+First off in the \<configuration\> section we have the \<**trading**\> block and set **enabled** to true. 
+This enables trading for this NPC. 
 
 
-The second thing to notice before we get to the dynamic sales is the list of \<offer\> elements. 
+The second thing to notice before we get to the dynamic sales is the list of \<**offer**\> elements. 
 These define the list of goods the trader originally has to sell to you. 
 The displayOffers action will list the goods currently on offer as seen in state 2. 
 
@@ -3070,6 +3062,8 @@ So this is where we tackle the more complex looking \<onTrade\> block:
 </onTrade>
 ```
 
+Again everything is driven from item tags. 
+\
 If you don't define at least the \<noPrice\> and \<default\> text then your trader will remain curiously silent when you show something for valuation. 
 
 (more to come, there's more to defaults and explain the tag elements).
@@ -3123,7 +3117,7 @@ Here's a full NPC implementation that does this:
     <action type="moveActor" npcId="361" roomId="999"/>
   </state>
 
-  <state id="6" value="DESPAIR">
+  <state id="6">
     <action type="fireEvent" eventId="36100"/>         
   </state>
         
@@ -3216,7 +3210,7 @@ Here's a full NPC implementation that does this:
 Here, all I've done is offer continual choices and randomize the outcome until you either give up and run, win or lose and end up in Hospital.
 Note that you can make it so the player or NPC take damage on each round and either one could potentially die.
 
-Probably more interesting is the ATTACK verb and using weapons but the nice thing is these system aren't mutually exclusive so you can mix tradition combat with a choice based system. 
+Probably more interesting is the ATTACK verb and using weapons but the nice thing is these system aren't mutually exclusive so you can mix traditional combat with the choice based system. 
 
 ## <span id="anchor-48a"></span>Combat from the ATTACK Verb or from a Task
 Consider the following XML:
@@ -3335,13 +3329,23 @@ Consider the following XML:
 </npcs>
 ```
 
-The only real difference is the presence of the \<combat\> tag: 
+The only real difference is the presence of the \<**combat**\> tag: 
+
 ```xml 
 <combat hp="100" onAttack="30|30|30|31" onDeath="40"/>  
 ```
 
 We define hit points - so that the protagonist can suffer damage, and onAttack and onDeath states.
-The onAttack state is a weighted random, so 3 out 4 times we'll jump to state 30 and 1 in 4 we jump to state 31. 
+The **onAttack** state is a weighted random, so after an attack 3 out 4 times we'll jump to state 30 
+and 1 in 4 we jump to state 31.
+These states deal the the Guards retaliation, either he attacks back or backs off. 
+\
+State 30 deals with with the attack and you'll notice an \<action type=\"chance\"\> action. This defines 
+a 70% chance of a successful attack - we branch again to states 32 or 33 depending on if the chance comes 
+up trumps. 
+\
+In all cases we finish with **setNextState** to state 50 which defines a passive state that just prints 
+randomized I'm still fighting type message. 
 
 ## <span id="anchor-49"></span>Patrols
 
