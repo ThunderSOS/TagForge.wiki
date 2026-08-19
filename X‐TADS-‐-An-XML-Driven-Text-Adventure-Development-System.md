@@ -278,12 +278,13 @@ When you SAVE your game the save files are also encrypted.
 
 All verbs are also defined in the game.xml resource file. This defines
 the verb, any prepositions or adverbs it understands, any synonyms for
-the verb and it’s implementation class. Plus the help output that shows
-how the verb syntax that should be used by the player.
+the verb and it’s implementation class.\
+You also define the help output that shows verb syntax that should be used 
+by the player.
 
 You can create as many synonyms for any verb as you like, they will all
-automatically point to the same handler class. Synonyms are defined by
-using the | (pipe) character to create a list.
+automatically point to the same handler. Synonyms are defined by using 
+the | (pipe) character to create a list.
 
 Technically the parser will only interpret words it knows and should
 there be more than one verb in a sentence only the last verb read will
@@ -291,18 +292,20 @@ matter. So it won’t make any difference if the player types something
 like GO NORTH, GO will be ignored unless you explicitly define it as a
 verb and map it to a handler.
 
-Words the parser doesn’t know as verbs, nouns, adjectives and
+Words the parser doesn’t know as verbs, adverbs, nouns, adjectives and
 prepositions are actually stored up and if needed it will attempt to
 interpret them as the name of an NPC.
 
+As an aside: \
 Internally every action requires a handler, e.g. directional movements
-are all handled by the **DirectionHandler** class. Verb handler classes
-are all found in the package **org.happysoft.games.action.handler** in
-the jtextadventure.jar library file for those interested.
-
-There are three categories of verb:
+are all handled by the **DirectionHandler** class.\
+The verb handler classes are all found in the java package 
+**org.happysoft.games.action.handler** 
+in the jtextadventure.jar library file for those interested.
 
 ## <span id="anchor-9"></span>General Verbs
+
+There are three categories of verb.
 
 The first category is for standard things you can do in any text
 adventure: moving around the map, picking up and dropping items,
@@ -339,12 +342,12 @@ SAVE, save your game.\
 LOAD, reload a saved game.\
 QUIT – Give up and start over.
 
-Here’s a typical verb definition found in the game.xml file:\
+Here’s a typical verb definition found in the game.xml file:
 
 ```xml
 <verb synonyms="SWAP|EXCHANGE|OFFER" handler="SwapHandler" acceptedPrepositions="FOR">
   <help>
-    SWAP [adjective\] noun FOR [adjective] noun; Ask an NPC to swap something you're carrying for something they are willing to trade.
+    SWAP [adjective] noun FOR [adjective] noun; Ask an NPC to swap something you're carrying for something they are willing to trade.
   </help>
 </verb>
 ```
@@ -360,8 +363,8 @@ player needs to use to accomplish any task.
 Tasks can be as simple as opening a cupboard.
 
 These verbs can only be used in particular locations or when a specific
-NPC is in the room. There is a full discussion of this class of verb in
-the section below on tasks.
+NPC is in the room or with a particular item. There is a full discussion 
+of this class of verb in the section below on tasks.
 
 This class of verb often makes use of a preposition so the sentence can
 specify an action object and a target object or an action object and an
@@ -395,17 +398,15 @@ See the section on tasks for full details on how to script tasks.
 The third type of verb is those that use an adverb. Adverbs can be used
 to make a verb context sensitive.
 
-These verbs can be used anywhere like category one verbs but like
-category two verbs they have a restriction in that they can only be used
-with an **item** that has a particular **tag** – tags will be discussed
-in the section on items later on.
+These verbs can be used anywhere like category one verbs or like
+category two verbs they can only be mapped to the DoTaskHandler or a 
+special **ItemActionHandler** which maps certain classes of item 
+(items with a particular **tag**) to an event.
 
-However, if that item is correct for this verb and adverb combination it
-will fire an event that can change world state in a scriptable way like
-a category two verb that deals with tasks.
+A full discussion of this form is given later in the section on Events. 
 
-This event is defined per item so different items can change the world
-in different ways.
+Suffice to say the event is defined per item and verb so different items can 
+change the world in different ways.
 
 Other adverbs may be defined as essentially further synonyms for
 existing verbs.
@@ -414,21 +415,23 @@ These verbs have to be defined against the **AdverbHandler** with an
 extra \<**adverbs**\>\</**adverbs**\> element enclosed within the main
 \<**verb**\> element. The \<**adverbs**\> element define each adverb to
 be used and a more specific handler that that adverb invokes. e.g.:
+
 ```xml
 <verb synonyms="SWITCH|TURN" implementation="AdverbHandler" itemTag="activatable">
   <adverbs>
-    <adverb names=”ON|OFF” handler=”ItemStateChangeHandler”/>
+    <adverb names=”ON|OFF” handler=”ItemActionHandler”/>
   </adverbs>
   <help>SWITCH ON|OFF [adjective] noun</help>
 </verb>
 ```
 
-See the section on Items for more about item tags and how else they can
+See also the section on Items for more about item tags and how else they can
 be used.
 
 Here’s an example of a verb where the adverb form overrides the original
 use, so the verb performs a different action when it is used with the
 adverb to what it would usually do:
+
 ```xml
 <verb synonyms="LOOK|L" handler="AdverbHandler" acceptedPrepositions="IN">
   <help>
@@ -440,7 +443,7 @@ adverb to what it would usually do:
   </adverbs>
 </verb>
 ```
-\
+
 The **adverbs** enclosing tag defines the **defaultHandler** which is to
 be used when no adverb is supplied. When the adverb UP is supplied we
 delegate to the task handling system.
@@ -450,7 +453,7 @@ direction for use with the verb RUN.\
 Notice here the handler is DirectionHandler but the **parameters** tag
 tells the handler that the time cost of moving to the new location
 should be halved.
-\
+
 ```xml
 <verb synonyms="RUN" handler="AdverbHandler"\>
   <help>
@@ -461,9 +464,9 @@ should be halved.
   </adverbs>
 </verb>
 ```
-\
+
 Most verb handlers don’t require or expect any parameters so the use of
-this attribute is limited.
+this attribute is limited (and to be honest it feels like a hack).
 
 # <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
 
@@ -473,7 +476,7 @@ have a fixed list of nouns that it understands, they are completely
 determined by you, the author.
 
 Items may be split across multiple files each called
-items\_\<something\>.xml so you can split item definitions in whichever
+items_\<something\>.xml so you can split item definitions in whichever
 way you feel appropriate.
 
 ```xml
@@ -485,7 +488,7 @@ way you feel appropriate.
   </description>
 </item>
 ```
-\
+
 Nouns and adjectives are extracted from the name attribute, so here the
 noun is BOARD and adjective is ASSEMBLED. Words such as THE, OF, AN, A,
 SOME are ignored internally but will remain when the object name is
@@ -494,11 +497,11 @@ output.
 ```xml
 <item id="410" name="BOARD GAME" price="20" **adjectiveIsAdjunct**="true">
   <description>
-Square ivory tiles carved with a black ebony letter and a smaller number inlaid on each one. All the tiles are kept in a green baize cloth bag.
+    Square ivory tiles carved with a black ebony letter and a smaller number inlaid on each one. All the tiles are kept in a green baize cloth bag.
 
-The board is of maple or similar hardwood and has curious coloured
-squares in a star pattern proclaiming double points and triple points.
-</description>
+    The board is of maple or similar hardwood and has curious coloured
+    squares in a star pattern proclaiming double points and triple points.
+  </description>
 </item>
 ```
 
@@ -512,8 +515,8 @@ overcome this.
 Along with the name (adjective and noun) goes an article. The attribute
 (if it’s declared separately) is **article** or it can be declared with
 the name. The article is the part of speech or when the description is
-output.\
-Most of the time this will be THE so this is the default if not
+output.
+Most of the time the article will be THE so this is the default if not
 specified but A, AN, SOME, YOUR, basically anything else can be used if
 and where appropriate. If you need multiple words, such as ‘A FEW’ then
 you’ll have to use the attribute. The parser will lose a word if you
@@ -522,20 +525,22 @@ don’t.
 So, the article for any item is ‘THE’, THE ASSEMBLED BOARD, THE DESK,
 THE RUSTY KEY, etc but if you set an **article**=”A” attribute in the
 \<item\> tag or just set the name to “A BOARD GAME” you can override it
-to A or anything else you need. SOME, YOUR, A, AN, A FEW, etc are valid.
+to A or anything else you need. 
 
 The article is used in some output such as when the player lists their
 inventory or when a trader is selling something to you.
 
-Also article are ignored in player input so TAKE WATCH, TAKE THE WATCH.
+Also article are ignored in player input so TAKE WATCH, TAKE THE WATCH
+are treated in exactly the same way. 
 
 ## <span id="anchor-13"></span>Item Descriptions and Hidden Items
 
-Description is often just an attribute as above but for more detailed or
-extensive descriptions you can enclose it in a
-\<**description**\>\</**description**\> element within the \<**item**\>
-definition. If both happen to be present the (assumed to be) more
-detailed version in the description tag takes precedence.
+Description is often just a **description** attribute in the item tag but 
+for more detailed or extensive descriptions you can enclose it in a
+\<**description**\>\</**description**\> element within the full \<**item**\>
+definition.
+If both happen to be present the (assumed to be) more detailed version in 
+the description tag takes precedence.
 
 One other attribute can be set, **hidden**=”true” (default is false).
 This means the item won’t be listed when the room description is output.
@@ -565,10 +570,8 @@ why you might want to use it in some way:
   <description>
     The remains of a bandstand rise like broken teeth, its roof long collapsed. This part of the park feels quieter, as if it's been
 forgotten.
-
     A lamppost stands next to the bandstand, paint peeling and it’s heavily rusted beneath. 
     It's been many years since it was last lit.
-
     A pane of cracked glass dangles precariously from the rusted lamp housing catching the light. 
     It looks like a stiff breeze would blow it down.
 
@@ -599,8 +602,9 @@ We cover NPCs more fully later on.
 <item id="2" 
   name="DESK" 
   description="It is out of sight of the Telescreen in an alcove. This means the drawer could be used to store contraband." 
-  fixed="true"/\>
+  fixed="true"/>
 ```
+
 The attribute **fixed**=”true” means it can’t be picked up (the default for fixed is false).
 
 ## <span id="anchor-16"></span>Containers
@@ -617,6 +621,7 @@ examples being a cupboard or the drawer of a desk.
   <contains itemId="8"/>
 </item>
 ```
+(NB, I keep meaning to change the syntax to \<contains itemIds="7|8"/\>. 
 
 This item is a container item, meaning other items can be placed inside
 it. The item is also **fixed** meaning it can’t be moved (picked up).
@@ -652,14 +657,14 @@ Ultimately it’s up to you as the game designer which way you go.
 
 Items may have a list of tags.
 
-Tags are used in conjunction with events, the presence of a tag may
+Tags are mostly used in conjunction with events, the presence of a tag may
 incur consequences. Groups of items can be identified by tag so multiple
 items can be collected together this way.
 
 Tags are specified in the tags attribute if specified along with the
 item or they can be added and removed at runtime by events and tasks. If
 using the attribute multiple tags are specified using a pipe |
-deliminator, e.g. tags=”stolen|contraband”.
+delimiter, e.g. tags=”stolen|contraband”.
 
 ## <span id="anchor-17a"></span>Weapons
 
@@ -680,10 +685,10 @@ You may have | delimited alternatives for these text blocks and the system will 
 </item>
 ```
 
-You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted as a 
+You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted from a 
 task to support other verbs. 
 For example you probably don't want THROW to be a full synonym for ATTACK so you can create a task to 
-cover THROW ACID AT \<npc\>. When using scripting an attack this was you'd use the **doAttack** action 
+cover THROW ACID AT \<npc\>. When scripting an attack this way you'd use the **doAttack** action 
 which hooks back directly to the ATTACK verb handler and this way the THROW ACID task becomes an attack 
 as opposed to just THROW BALL AT NET. 
 
@@ -696,8 +701,7 @@ consider the torch and batteries scenario:
 
 ```xml
 <item id="23" name="A TORCH" 
-  description="A battery powered waterproof torch. It requires batteries." 
-  price="4">
+  description="A battery powered waterproof torch. It requires batteries." price="4">
   <accepts itemId="24" eventId="200102"/>
 </item>
 
@@ -709,7 +713,8 @@ consider the torch and batteries scenario:
 
 This torch declares it **accepts** item 24, the batteries. This enables
 the player to type\
-PUT BATTERIES IN TORCH without the game thinking the torch is a general
+PUT BATTERIES IN TORCH\
+without the game thinking the torch is a general
 container or even allowing anything else to be put in it. So, you can’t
 PUT DIARY IN TORCH because TORCH is not a container.
 
@@ -727,7 +732,7 @@ event. The event just defines a list of things that happen in response
 to this particular change.
 
 If the added item can later be removed again, the event must associate
-the two items using something called the **combineItemsK** consequence so
+the two items using something called the **combineItems** consequence so
 that we can check the batteries are actually in the torch before
 removing them. This is covered in more detail when we talk about the
 events.
@@ -742,6 +747,8 @@ You don’t have to use PUT either, you can define a task and other verbs
 against the DoTaskHandler, e.g. ATTACH, CONNECT, INSERT, whatever is
 appropriate. REMOVE is a task handler verb so item removal has to
 scripted.
+i.e. REMOVE BATTERIES FROM TORCH\
+has to be scripted. 
 
 ## <span id="anchor-19"></span>Virtual Items
 
