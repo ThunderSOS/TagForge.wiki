@@ -932,22 +932,7 @@ number of uses set uses to -1.
 An item may also be used as a weapon – this will be covered more fully
 in the section on combat discussed later on.
 
-
-## <span id="anchor-21"></span>Item Events
-
-The final attributes to discuss hook into the event system (see below).
-
-First off are **onTaken**, **onDropped** and **onExamined.** These define the id of an
-event which will be run when GET|TAKE, DROP or EXAMINE actions are
-performed. This is optional. No **onTaken**, **onDropped** or **onExamined** and nothing 
-extra will happen.
-So use **onTaken**=”1001” in the item definition to run event 1001 when
-this item is picked up.
-These attributes sit inside the item tag.
-
-## 
-
-Final Word on Items
+## <span id="anchor-21b"></span>Final Word On Items (nearly)
 
 There are a lot of variations on how you can define an item but usually an item is one thing or another
 so a single item definition is unlikely to get too unwieldy.
@@ -1939,12 +1924,25 @@ of the room definition. They don’t have any special meaning within the
 engine.
 
 
+
+## <span id="anchor-21"></span>Item Events
+
+Now we've properly discussed events, it seems like a good time to introduce item events. 
+
+The item tag can take four more attributes that hook directly into the event system.
+
+First off are **onTaken**, **onDropped** and **onExamined.** These define the id of an
+event which will be run when GET|TAKE, DROP or EXAMINE actions are
+performed. This is optional. No **onTaken**, **onDropped** or **onExamined** and nothing 
+extra will happen.\
+
+So using **onTaken**=”1001” in the item definition to run event 1001 when
+this item is picked up.
+
+
 ## <span id="anchor-22"></span>Items and Adverbs
 
-Now we've properly discussed events, it seems like a good time to introduce 
-adverb related item events. 
-
-The item tag can take one further attribute called **onAction**.\
+The last attribute the item tag can take is called **onAction**.\
 This attribute works with adverb definitions within the game verb in 
 **game.xml** as touched upon above.
 
@@ -2032,6 +2030,8 @@ Well, you can set up \<actionListeners\> inside the item per verb too:
 </item>
 ```
 
+Note here we've moved the **onAction** attribute to the **actionListener**.\
+
 So we've set up two versions of the item, not worn (item 2) and worn (item 3) and 
 each one maps a different event to fire when the verb is TAKE or for when the verb 
 is WEAR. 
@@ -2068,9 +2068,9 @@ the standard **TakeHandler** if no adverb is supplied.
 WEAR maps directly to the **ItemActionListener**. 
 
 Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.
-This is fine, the adverb level will override the verb level if both are defined but more usefully
-you can provide different tags if needed per adverb. One for ON and one for OFF as shown above 
-for SWITCH.\
+This is fine, if it's at the adverb level it will override the verb level if both happen to be defined 
+but more usefully you can provide different tags if needed per adverb. One for ON and one for OFF 
+as shown above for SWITCH.\
 If you don't need different tags per adverb then don't bother, just the verb level definition will do. 
 
 If you also define an **onAction** event in the item tag this event will be used a fallback if 
