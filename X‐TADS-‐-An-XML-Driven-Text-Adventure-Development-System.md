@@ -473,6 +473,98 @@ should be halved.
 Most verb handlers don’t require or expect any parameters so the use of
 this attribute is limited (and to be honest it feels like a hack).
 
+
+# <span id="anchor-24"></span>Room Definitions
+
+Every adventure game needs a map for the player to explore.
+
+I use the words room and location interchangeably. These are the
+locations the player character can move around among – the world.
+
+Rooms are defined across multiple rooms\_\<something\>.xml files. You
+can use as many of these files as you need to keep the definitions
+logically grouped.
+
+There’s not really that much to it. You need to give each room a unique
+id. The name and **youPrefix** attributes are used by the engine when
+describing you are in the location or describing exits from one location
+to adjoining locations. Here’s an excerpt from a room description:\
+
+```
+You are in ‘the kitchen of your flat’
+``` 
+name=”the kitchen of your flat.” youPrefix=”**in**”)
+
+```
+Exits are:
+NORTH to ‘the living room of your flat.’
+
+The telescreen is blaring brassy music loudly.
+Through the window to the South you can see the four Ministries rising
+far above all other structures in the city.
+
+You can see: THE PLUNGER
+```
+
+The XML that produces this: 
+```xml 
+<?xml version="1.0" encoding="UTF-8"?>
+<rooms>
+  <room id="1" name="the living room of your flat." youPrefix="in" tags="home">
+    <description>
+      There is a sofa, a desk and the ubiquitous telescreen. The flat on the whole is dilapidated but not dirty or untidy.
+    </description>
+    <exits>
+      <exit room="2" direction="S"/>
+      <exit room="3" direction="N"/>
+    </exits>
+    <roomItems ids="2|5"/>
+  </room>
+
+  <room id="2" name="the kitchen in your flat." youPrefix="in" tags="home">
+    <description>
+      The telescreen is blaring brassy music loudly.
+
+      Through the window to the South you can see the four Ministries rising far above all other structures in the city. 
+Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip One skyline.
+
+      The Party slogans, in black lettering large enough to read even at this distance, are picked out on the Ministry of Truth:
+
+      WAR IS PEACE.
+      FREEDOM IS SLAVERY.
+      IGNORANCE IS STRENGTH.
+    </description>
+    <exits>
+      <exit room="1" direction="N"/>
+    </exits>
+    <roomItems ids="11"/>
+  </room>
+</rooms>
+```
+
+Each room has a list of exits which take a compass direction and the id
+of the room that direction takes you to.
+
+Each room also has a pipe | separated list of items that are available in 
+that room \<**roomItems**\> specifies the list of the items (defined in 
+items.xml described above).
+
+Each room can also have a list of tags (pipe | separated list of strings
+e.g. tags=”home|safe”). Later when we come to discuss tasks and events
+you’ll see how you can make use of the tags during play.
+
+A room can optionally have an **onEntered** event which as you might guess
+runs an event when the player enters that specific location. This event
+(as is almost always the case) may be randomized by using a pipe | separated 
+list of event IDs instead of a single event ID.
+
+Exits work like you think, you declare direction=\<compass_direction\> and 
+the room the exit leads to. You may also optionally declare some text to print 
+if the exit is blocked using the **exitBlockedText** attribute. The presence of
+this tag means the exit is blocked and can't be used.
+
+And that’s all there is to it.
+
 # <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
 
 All nouns and adjectives the engine understands are extracted from
@@ -845,143 +937,13 @@ in the section on combat discussed later on.
 
 The final attributes to discuss hook into the event system (see below).
 
-First off are **onTaken** and **onExamined.** These define the id of an
-event which will be run when GET|TAKE or EXAMINE actions are
-performed. This is optional. No **onTaken** ir **onExamined** and nothing extra 
-will happen.
+First off are **onTaken**, **onDropped** and **onExamined.** These define the id of an
+event which will be run when GET|TAKE, DROP or EXAMINE actions are
+performed. This is optional. No **onTaken**, **onDropped** or **onExamined** and nothing 
+extra will happen.
 So use **onTaken**=”1001” in the item definition to run event 1001 when
 this item is picked up.
 These attributes sit inside the item tag.
-
-## <span id="anchor-22"></span>Items and Adverbs
-
-The last attribute that belongs in the item tag itself is
-**onAction**. This works with adverb definitions within the game
-verb in **game.xml** as touched upon above.
-
-The usual practice here is to swap an item for the ‘active’ version of
-it. Or for each state it can exist in. To deactivate an item you swap
-out the item for its inactive version using the active items
-**onAction** event.
-
-Imagine the torch from earlier, now it has batteries it can be switched
-on or off. So we define two versions of the torch:
-
-```xml
-<item id="20" name="TORCH" article="A" description="A battery powered waterproof torch." 
-  tags="activatable"
-  onAction="200100"/>
-
-<item id="21" name="TORCH" article="A" 
-  description="A battery powered waterproof torch. It is switched on."
-  tags="deactivatable|light-source-active" 
-  onAction="200101"/>
-```
-
-```xml
-<verb synonyms="SWITCH|TURN" handler="AdverbHandler">
-  <help>
-    SWITCH ON|OFF [adjective] &lt;noun&gt;; SWITCH an object ON or OFF
-  </help>
-  <adverbs>
-    <adverb adverbs="ON" handler="ItemActionListener" itemTag="activatable" itemTagFailureText="Is it on already?"/>
-    <adverb adverbs="OFF" handler="ItemActionListener" itemTag="deactivatable" itemTagFailureText="Is it currently off?"/>
-  </adverbs>
-</verb>    
-```
-
-The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener. 
-Note the itemTag defined on each adverb is **activatable** or **deactivatable** and each version 
-of the torch item is also tagged as **activatable** or **deactivatable**. 
-
-The tags are the glue holding the two pieces together. 
-
-Also note the two different **onAction** events on the different versions of the item, 
-these events define how to swap items 20 and 21 and back again. 
-
-So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101 if the 
-player is carrying the correct version of the torch (and so the tags match).  
-
-The above is great for SWITCH ON and SWITCH OFF since the verb is the same for the action and 
-opposite action. The **onAction** plus the adverb definition is all you need to swap one 
-item for the other but what if the verbs are not symmetric?
-
-What happens if you need a different verb to perform the reverse operation, for example we could 
-tag an item as **wearable** and we would need a WEAR verb to put it on and REMOVE or TAKE OFF 
-(adverb definition on TAKE) to take it off again. 
-
-Well, you can set up \<actionListeners\> inside the item per verb too: 
-
-```xml
-<item id="2" name="VELVET CLOAK" tags="wearable" onTaken="202">  
-  <description>
-    A handsome cloak, of velvet trimmed with satin, and slightly spattered with
-    raindrops. Its blackness is so deep that it almost seems to suck light from the
-    room.
-  </description>
-  <actionListeners>
-    <actionListener verb="TAKE" onAction="200"/>
-    <actionListener verb="WEAR" onAction="201"/>
-  </actionListeners> 
-</item>
-
-<item id="3" name="VELVET CLOAK" tags="wearable"> 
-  <description>
-    A handsome cloak, of velvet trimmed with satin, and slightly spattered with
-    raindrops. Its blackness is so deep that it almost seems to suck light from the
-    room.
-    You are wearing it.
-  </description>
-  <actionListeners>
-    <actionListener verb="TAKE" onAction="200"/>
-    <actionListener verb="WEAR" onAction="201"/>
-  </actionListeners>   
-</item>
-```
-
-So we've set up two versions of the item, not worn (item 2) and worn (item 3) and 
-each one maps a different event to fire when the verb is TAKE or for when the verb 
-is WEAR. 
-These are the same events for both items but it could have been four different ones. 
-
-Let's just go over the verb definitions in game.xml so you can see how the two are linked 
-together.
-
-```xml
-<verb synonyms="TAKE" handler="AdverbHandler" acceptedPrepositions="OUT" itemTag="wearable">
-  <help>
-    TAKE 
-    TAKE [adjective] &lt;noun&gt; OUT OF &lt;container&gt;
-    TAKE OFF [adjective] &lt;noun&gt;; TAKE OFF an item of clothing.
-  </help>
-  <adverbs defaultHandler="TakeHandler">
-    <adverb adverbs="OFF" handler="ItemActionListener"/>
-  </adverbs>
-</verb>
-
-<verb synonyms="WEAR" handler="ItemActionListener" itemTag="wearable">
-  <help>
-    WEAR [adjective] &lt;noun&gt;; WEAR an item of clothing.
-  </help>
-</verb>
-```
-
-TAKE and TAKE OUT (TAKE x OUT OF y) are both handled natively inside the TakeHandler but TAKE 
-also defines an adverb for when TAKE OFF is used. 
-TAKE on its own performs the default action of picking up an object, so TAKE is mapped to the 
-**AdverbHandler**, the adverb OFF is mapped to the **ItemActionListener** and we default to 
-the standard **TakeHandler** if no adverb is supplied.  
-
-WEAR maps directly to the **ItemActionListener**. 
-
-Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.
-This is fine, the adverb level will override the verb level if both are defined but more usefully
-you can provide different tags if needed per adverb. One for ON and one for OFF as shown above 
-for SWITCH.\
-If you don't need different tags per adverb then don't bother, just the verb level definition will do. 
-
-If you also define an **onAction** event in the item tag this event will be used a fallback if 
-the verb form isn't explicitly defined. 
 
 ## 
 
@@ -1052,97 +1014,6 @@ Bullets when there are none left? Well, I think yes you can at the moment –
 that’s probably a bug.
 I'll get to that. 
 
-
-# <span id="anchor-24"></span>Room Definitions
-
-Every adventure game needs a map for the player to explore.
-
-I use the words room and location interchangeably. These are the
-locations the player character can move around among – the world.
-
-Rooms are defined across multiple rooms\_\<something\>.xml files. You
-can use as many of these files as you need to keep the definitions
-logically grouped.
-
-There’s not really that much to it. You need to give each room a unique
-id. The name and **youPrefix** attributes are used by the engine when
-describing you are in the location or describing exits from one location
-to adjoining locations. Here’s an excerpt from a room description:\
-
-```
-You are in ‘the kitchen of your flat’
-``` 
-name=”the kitchen of your flat.” youPrefix=”**in**”)
-
-```
-Exits are:
-NORTH to ‘the living room of your flat.’
-
-The telescreen is blaring brassy music loudly.
-Through the window to the South you can see the four Ministries rising
-far above all other structures in the city.
-
-You can see: THE PLUNGER
-```
-
-The XML that produces this: 
-```xml 
-<?xml version="1.0" encoding="UTF-8"?>
-<rooms>
-  <room id="1" name="the living room of your flat." youPrefix="in" tags="home">
-    <description>
-      There is a sofa, a desk and the ubiquitous telescreen. The flat on the whole is dilapidated but not dirty or untidy.
-    </description>
-    <exits>
-      <exit room="2" direction="S"/>
-      <exit room="3" direction="N"/>
-    </exits>
-    <roomItems ids="2|5"/>
-  </room>
-
-  <room id="2" name="the kitchen in your flat." youPrefix="in" tags="home">
-    <description>
-      The telescreen is blaring brassy music loudly.
-
-      Through the window to the South you can see the four Ministries rising far above all other structures in the city. 
-Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip One skyline.
-
-      The Party slogans, in black lettering large enough to read even at this distance, are picked out on the Ministry of Truth:
-
-      WAR IS PEACE.
-      FREEDOM IS SLAVERY.
-      IGNORANCE IS STRENGTH.
-    </description>
-    <exits>
-      <exit room="1" direction="N"/>
-    </exits>
-    <roomItems ids="11"/>
-  </room>
-</rooms>
-```
-
-Each room has a list of exits which take a compass direction and the id
-of the room that direction takes you to.
-
-Each room also has a pipe | separated list of items that are available in 
-that room \<**roomItems**\> specifies the list of the items (defined in 
-items.xml described above).
-
-Each room can also have a list of tags (pipe | separated list of strings
-e.g. tags=”home|safe”). Later when we come to discuss tasks and events
-you’ll see how you can make use of the tags during play.
-
-A room can optionally have an **onEntered** event which as you might guess
-runs an event when the player enters that specific location. This event
-(as is almost always the case) may be randomized by using a pipe | separated 
-list of event IDs instead of a single event ID.
-
-Exits work like you think, you declare direction=\<compass_direction\> and 
-the room the exit leads to. You may also optionally declare some text to print 
-if the exit is blocked using the **exitBlockedText** attribute. The presence of
-this tag means the exit is blocked and can't be used.
-
-And that’s all there is to it.
 
 # <span id="anchor-25"></span>Events
 
