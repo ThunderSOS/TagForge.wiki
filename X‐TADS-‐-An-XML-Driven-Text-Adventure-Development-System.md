@@ -1061,7 +1061,7 @@ There’s not really that much to it. You need to give each room a unique
 id. The name and **youPrefix** attributes are used by the engine when
 describing you are in the location or describing exits from one location
 to adjoining locations. Here’s an excerpt from a room description:\
-\
+
 ```
 You are in ‘the kitchen of your flat’
 ``` 
@@ -1074,9 +1074,10 @@ NORTH to ‘the living room of your flat.’
 The telescreen is blaring brassy music loudly.
 Through the window to the South you can see the four Ministries rising
 far above all other structures in the city.
-...
+
 You can see: THE PLUNGER
 ```
+
 The XML that produces this: 
 ```xml 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1195,7 +1196,9 @@ the \<**onFailed\>** block.
 
 There are three main types of event: **UNIVERSAL** events, **ROOM**
 events and events that happen as a consequence of an action, which are
-labelled **EVENT_TRIGGERED**.
+labelled **EVENT_TRIGGERED**.\
+If you don't label your event or forget to it will be treated as though 
+it's an **EVENT_TRIGGERED** event.
 
 Universal events run after every player action, i.e. after every command
 the player types is processed. They will also run if the player is idle
@@ -1233,7 +1236,7 @@ doesn’t happen again.
   </onSuccess>
 </event>
 ```
-\
+
 So we see there are two conditions, one is the chance, just 1 in 5 and
 the flag is not set. Only if **both** conditions pass will the
 \<**onSuccess\>** block run.\
