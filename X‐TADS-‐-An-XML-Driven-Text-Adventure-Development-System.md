@@ -1938,6 +1938,144 @@ Note that the actual tag, dark and no-telescreen used here are just part
 of the room definition. They don’t have any special meaning within the
 engine.
 
+
+## <span id="anchor-22"></span>Items and Adverbs
+
+Now we've properly discussed events, it seems like a good time to introduce 
+adverb related item events. 
+
+The item tag can take one further attribute called **onAction**.\
+This attribute works with adverb definitions within the game verb in 
+**game.xml** as touched upon above.
+
+The usual practice here is to swap an item for the ‘active’ version of
+it. Or for each state it can exist in. To deactivate an item you swap
+out the item for its inactive version using the active items
+**onAction** event.
+
+Imagine the torch from earlier, now it has batteries it can be switched
+on or off. So we define two versions of the torch:
+
+```xml
+<item id="20" name="TORCH" article="A" description="A battery powered waterproof torch." 
+  tags="activatable"
+  onAction="200100"/>
+
+<item id="21" name="TORCH" article="A" 
+  description="A battery powered waterproof torch. It is switched on."
+  tags="deactivatable|light-source-active" 
+  onAction="200101"/>
+```
+
+In the game.xml file we have the following definition for the SWITCH verb. 
+
+```xml
+<verb synonyms="SWITCH|TURN" handler="AdverbHandler">
+  <help>
+    SWITCH ON|OFF [adjective] &lt;noun&gt;; SWITCH an object ON or OFF
+  </help>
+  <adverbs>
+    <adverb adverbs="ON" handler="ItemActionListener" itemTag="activatable" itemTagFailureText="Is it on already?"/>
+    <adverb adverbs="OFF" handler="ItemActionListener" itemTag="deactivatable" itemTagFailureText="Is it currently off?"/>
+  </adverbs>
+</verb>    
+```
+
+The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener.\ 
+The itemTag defined on each adverb is **activatable** or **deactivatable** and each 
+version of the torch item is also tagged as **activatable** or **deactivatable**.\
+
+These tags don't mean anything to the game itself, they're just words, but they are the 
+glue holding the two pieces together: the verb/adverb definition and the event 
+that gets run when the player performs the specific actions. 
+
+Note the two different **onAction** events on the different versions of the item, 
+these events define how to swap items 20 and 21 and back again. 
+
+So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101 if the 
+player is carrying the correct version of the torch (and so the tags match).  
+
+The above is great for SWITCH ON and SWITCH OFF since the verb is the same for the action and 
+opposite action. The **onAction** plus the adverb definition is all you need to swap one 
+item for the other but what if the verbs are not symmetric?
+
+What happens if you need a different verb to perform the reverse operation, for example we could 
+tag an item as **wearable** and we would need a WEAR verb to put it on and REMOVE or TAKE OFF 
+(adverb definition on TAKE) to take it off again. 
+
+Well, you can set up \<actionListeners\> inside the item per verb too: 
+
+```xml
+<item id="2" name="VELVET CLOAK" tags="wearable" onTaken="202">  
+  <description>
+    A handsome cloak, of velvet trimmed with satin, and slightly spattered with
+    raindrops. Its blackness is so deep that it almost seems to suck light from the
+    room.
+  </description>
+  <actionListeners>
+    <actionListener verb="TAKE" onAction="200"/>
+    <actionListener verb="WEAR" onAction="201"/>
+  </actionListeners> 
+</item>
+
+<item id="3" name="VELVET CLOAK" tags="wearable"> 
+  <description>
+    A handsome cloak, of velvet trimmed with satin, and slightly spattered with
+    raindrops. Its blackness is so deep that it almost seems to suck light from the
+    room.
+    You are wearing it.
+  </description>
+  <actionListeners>
+    <actionListener verb="TAKE" onAction="200"/>
+    <actionListener verb="WEAR" onAction="201"/>
+  </actionListeners>   
+</item>
+```
+
+So we've set up two versions of the item, not worn (item 2) and worn (item 3) and 
+each one maps a different event to fire when the verb is TAKE or for when the verb 
+is WEAR. 
+These are the same events for both items but it could have been four different ones. 
+
+Let's just go over the verb definitions in game.xml so you can see how the two are linked 
+together.
+
+```xml
+<verb synonyms="TAKE" handler="AdverbHandler" acceptedPrepositions="OUT" itemTag="wearable">
+  <help>
+    TAKE 
+    TAKE [adjective] &lt;noun&gt; OUT OF &lt;container&gt;
+    TAKE OFF [adjective] &lt;noun&gt;; TAKE OFF an item of clothing.
+  </help>
+  <adverbs defaultHandler="TakeHandler">
+    <adverb adverbs="OFF" handler="ItemActionListener"/>
+  </adverbs>
+</verb>
+
+<verb synonyms="WEAR" handler="ItemActionListener" itemTag="wearable">
+  <help>
+    WEAR [adjective] &lt;noun&gt;; WEAR an item of clothing.
+  </help>
+</verb>
+```
+
+TAKE and TAKE OUT (TAKE x OUT OF y) are both handled natively inside the TakeHandler but TAKE 
+also defines an adverb for when TAKE OFF is used. 
+TAKE on its own performs the default action of picking up an object, so TAKE is mapped to the 
+**AdverbHandler**, the adverb OFF is mapped to the **ItemActionListener** and we default to 
+the standard **TakeHandler** if no adverb is supplied.  
+
+WEAR maps directly to the **ItemActionListener**. 
+
+Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.
+This is fine, the adverb level will override the verb level if both are defined but more usefully
+you can provide different tags if needed per adverb. One for ON and one for OFF as shown above 
+for SWITCH.\
+If you don't need different tags per adverb then don't bother, just the verb level definition will do. 
+
+If you also define an **onAction** event in the item tag this event will be used a fallback if 
+the verb form isn't explicitly defined. 
+
 # <span id="anchor-32"></span>Tasks
 
 Now we’ve covered events, we can have a look at tasks.
