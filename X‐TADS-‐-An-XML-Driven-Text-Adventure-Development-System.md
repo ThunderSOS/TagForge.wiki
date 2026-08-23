@@ -856,13 +856,13 @@ These attributes sit inside the item tag.
 ## <span id="anchor-22"></span>Items and Adverbs
 
 The last attribute that belongs in the item tag itself is
-**onStateChanged**. This works with adverb definitions within the game
+**onAction**. This works with adverb definitions within the game
 verb in **game.xml** as touched upon above.
 
 The usual practice here is to swap an item for the ‘active’ version of
 it. Or for each state it can exist in. To deactivate an item you swap
 out the item for its inactive version using the active items
-**onStateChanged** event.
+**onAction** event.
 
 Imagine the torch from earlier, now it has batteries it can be switched
 on or off. So we define two versions of the torch:
@@ -966,8 +966,8 @@ together.
 </verb>
 ```
 
-TAKE and TAKE OUT (TAKE x OUT OF y) are both handled natively inside the TakeHandler but TAKE also defines an 
-adverb for when TAKE OFF is used. 
+TAKE and TAKE OUT (TAKE x OUT OF y) are both handled natively inside the TakeHandler but TAKE 
+also defines an adverb for when TAKE OFF is used. 
 TAKE on its own performs the default action of picking up an object, so TAKE is mapped to the 
 **AdverbHandler**, the adverb OFF is mapped to the **ItemActionListener** and we default to 
 the standard **TakeHandler** if no adverb is supplied.  
@@ -976,7 +976,9 @@ WEAR maps directly to the **ItemActionListener**.
 
 Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.
 This is fine, the adverb level will override the verb level if both are defined but more usefully
-you can provide different tags if needed per adverb. One for ON and one for OFF as shown above for SWITCH. 
+you can provide different tags if needed per adverb. One for ON and one for OFF as shown above 
+for SWITCH.\
+If you don't need different tags per adverb then don't bother, just the verb level definition will do. 
 
 If you also define an **onAction** event in the item tag this event will be used a fallback if 
 the verb form isn't explicitly defined. 
