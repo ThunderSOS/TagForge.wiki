@@ -1089,10 +1089,7 @@ The XML that produces this:
       <exit room="2" direction="S"/>
       <exit room="3" direction="N"/>
     </exits>
-    <roomItems>
-      <roomItem id="2"/>
-      <roomItem id="5"/>
-    </roomItems>
+    <roomItems ids="2|5"/>
   </room>
 
   <room id="2" name="the kitchen in your flat." youPrefix="in" tags="home">
@@ -1111,26 +1108,26 @@ Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip 
     <exits>
       <exit room="1" direction="N"/>
     </exits>
-    <roomItems>
-      <roomItem id="11"/>
-    </roomItems>
+    <roomItems ids="11"/>
   </room>
 </rooms>
 ```
 
 Each room has a list of exits which take a compass direction and the id
 of the room that direction takes you to.
-Each room also has a list of items that are available in that room
-\<**roomItems**\>, each \<**roomItem**\> specifies the id of the item
-(defined in items.xml described above).
-Each room can have a list of tags (pipe | separated list of strings
+
+Each room also has a pipe | separated list of items that are available in 
+that room \<**roomItems**\> specifies the list of the items (defined in 
+items.xml described above).
+
+Each room can also have a list of tags (pipe | separated list of strings
 e.g. tags=”home|safe”). Later when we come to discuss tasks and events
 you’ll see how you can make use of the tags during play.
 
 A room can optionally have an **onEntered** event which as you might guess
 runs an event when the player enters that specific location. This event
-(as is almost always the case) may be randomized by using a pipe |
-separated list of event IDs instead of a single event ID.
+(as is almost always the case) may be randomized by using a pipe | separated 
+list of event IDs instead of a single event ID.
 
 Exits work like you think, you declare direction=\<compass_direction\> and 
 the room the exit leads to. You may also optionally declare some text to print 
