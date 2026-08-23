@@ -865,45 +865,47 @@ on or off. So we define two versions of the torch:
 ```xml
 <item id="20" name="TORCH" article="A" description="A battery powered waterproof torch." 
   tags="activatable"
-  onStateChanged="200100"/>
+  onAction="200100"/>
 
 <item id="21" name="TORCH" article="A" 
   description="A battery powered waterproof torch. It is switched on."
-  tags="activatable|light-source-active" 
-  onStateChanged="200101"/>
+  tags="deactivatable|light-source-active" 
+  onAction="200101"/>
 ```
 
 ```xml
-<verb synonyms="SWITCH|TURN" handler="AdverbHandler" itemTag="activatable">
+<verb synonyms="SWITCH|TURN" handler="AdverbHandler">
   <help>
     SWITCH ON|OFF [adjective] &lt;noun&gt;; SWITCH an object ON or OFF
   </help>
   <adverbs>
-    <adverb adverbs="ON|OFF" handler="ItemStateChangeHandler"/>
+    <adverb adverbs="ON" handler="ItemActionListener" itemTag="activatable" itemTagFailureText="Is it on already?"/>
+    <adverb adverbs="OFF" handler="ItemActionListener" itemTag="deactivatable" itemTagFailureText="Is it currently off?"/>
   </adverbs>
 </verb>    
 ```
 
-The SWITCH ON and SWITCH OFF variants are mapped to the ItemStateChangeHandler. 
-Note the itemTag defined on the verb is **activatable** and each version of the torch 
-item is also tagged as **activatable**. 
+The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener. 
+Note the itemTag defined on each adverb is **activatable** or **deactivatable** and each version 
+of the torch item is also tagged as **activatable** or **deactivatable**. 
 
 The tags are the glue holding the two pieces together. 
 
-Also note the two different **onStateChanged** events on the different versions of the item, 
+Also note the two different **onAction** events on the different versions of the item, 
 these events define how to swap items 20 and 21 and back again. 
 
-So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101.
+So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101 if the 
+player is carrying the correct version of the torch (and so the tags match).  
 
 The above is great for SWITCH ON and SWITCH OFF since the verb is the same for the action and 
-opposite action. The **onStateChanged** plus the adverb definition is all you need to swap one 
+opposite action. The **onAction** plus the adverb definition is all you need to swap one 
 item for the other but what if the verbs are not symmetric?
 
 What happens if you need a different verb to perform the reverse operation, for example we could 
 tag an item as **wearable** and we would need a WEAR verb to put it on and REMOVE or TAKE OFF 
 (adverb definition on TAKE) to take it off again. 
 
-Well, you can set up \<stateChangeListeners\> inside the item per verb too: 
+Well, you can set up \<actionListeners\> inside the item per verb too: 
 
 ```xml
 <item id="2" name="VELVET CLOAK" tags="wearable" onTaken="202">  
@@ -912,10 +914,10 @@ Well, you can set up \<stateChangeListeners\> inside the item per verb too:
     raindrops. Its blackness is so deep that it almost seems to suck light from the
     room.
   </description>
-  <stateChangeListeners>
-    <stateChangeListener verb="TAKE" onStateChanged="200"/>
-    <stateChangeListener verb="WEAR" onStateChanged="201"/>
-  </stateChangeListeners> 
+  <actionListeners>
+    <actionListener verb="TAKE" onAction="200"/>
+    <actionListener verb="WEAR" onAction="201"/>
+  </actionListeners> 
 </item>
 
 <item id="3" name="VELVET CLOAK" tags="wearable"> 
@@ -925,10 +927,10 @@ Well, you can set up \<stateChangeListeners\> inside the item per verb too:
     room.
     You are wearing it.
   </description>
-  <stateChangeListeners>
-    <stateChangeListener verb="TAKE" onStateChanged="200"/>
-    <stateChangeListener verb="WEAR" onStateChanged="201"/>
-  </stateChangeListeners>     
+  <actionListeners>
+    <actionListener verb="TAKE" onAction="200"/>
+    <actionListener verb="WEAR" onAction="201"/>
+  </actionListeners>   
 </item>
 ```
 
@@ -948,25 +950,31 @@ together.
     TAKE OFF [adjective] &lt;noun&gt;; TAKE OFF an item of clothing.
   </help>
   <adverbs defaultHandler="TakeHandler">
-    <adverb adverbs="OFF" handler="ItemStateChangeHandler"/>
+    <adverb adverbs="OFF" handler="ItemActionListener"/>
   </adverbs>
-</verb> 
-<verb synonyms="WEAR" handler="ItemStateChangeHandler" itemTag="wearable">
+</verb>
+
+<verb synonyms="WEAR" handler="ItemActionListener" itemTag="wearable">
   <help>
     WEAR [adjective] &lt;noun&gt;; WEAR an item of clothing.
   </help>
 </verb>
 ```
-TAKE and TAKE OUT are both handled natively inside the TakeHandler but TAKE also defines an 
+
+TAKE and TAKE OUT (TAKE x OUT OF y) are both handled natively inside the TakeHandler but TAKE also defines an 
 adverb for when TAKE OFF is used. 
 TAKE on its own performs the default action of picking up an object, so TAKE is mapped to the 
-**AdverbHandler**, the adverb OFF is mapped to the **ItemStateChangeHandler** and we default to 
-the standar **TakeHandler** if no adverb is supplied.  
+**AdverbHandler**, the adverb OFF is mapped to the **ItemActionListener** and we default to 
+the standard **TakeHandler** if no adverb is supplied.  
 
-WEAR maps directly to the **ItemStateChangedHandler**. 
+WEAR maps directly to the **ItemActionListener**. 
 
-If you also define an **onStateChanged** event in the item tag this event will be used a fallback if 
-the verb isn't explicitly defined. 
+Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.
+This is fine, the adverb level will override the verb level if both are defined but more usefully
+you can provide different tags if needed per adverb. One for ON and one for OFF as shown above for SWITCH. 
+
+If you also define an **onAction** event in the item tag this event will be used a fallback if 
+the verb form isn't explicitly defined. 
 
 ## 
 
