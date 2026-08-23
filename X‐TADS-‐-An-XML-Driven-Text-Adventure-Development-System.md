@@ -191,14 +191,19 @@ one has a .xml suffix. All of these files can be split across multiple
 files of the same type. Multiple rooms\_ files, items files etc.
 
 The files are:\
-\
+
 **game.xml** – This file gives you startup conditions, the game clock
 definition, wallet and currencies, the player - what items are initially being
 carried, hit points, etc. Basically all your initial game state.\
-You can also set properties and counts here if you wish:
+You can also set properties and counts here if you wish.
 
-The last thing the game.xml file does is give you the definition and
-implementation class of every verb the engine understands.
+The last thing the game.xml file does is give you the definition of every verb the 
+engine understands which declares its implementation class.\
+The implementation class is the part of the program behind the scenes that actually
+performs the action. LOOK, GET, DROP, EXAMINE, etc. \
+You don't need to know anything about how these classes work, just that the 
+verbs defined in the game.xml file use them and it's important to get the spelling 
+exactly right including capitalisation if you define any new verbs. 
 
 There’s nothing stopping you defining multiple game.xml files but
 there’s no need. If you do, you run the risk of later files overwriting 
@@ -278,7 +283,7 @@ When you SAVE your game the save files are also encrypted.
 
 All verbs are also defined in the game.xml resource file. This defines
 the verb, any prepositions or adverbs it understands, any synonyms for
-the verb and it’s implementation class.\
+the verb and it’s implementation class (as touched upon above).\
 You also define the help output that shows verb syntax that should be used 
 by the player.
 
