@@ -518,7 +518,7 @@ The XML that produces this:
       <exit room="2" direction="S"/>
       <exit room="3" direction="N"/>
     </exits>
-    <roomItems ids="2|5"/>
+    <roomItems itemIds="2|5"/>
   </room>
 
   <room id="2" name="the kitchen in your flat." youPrefix="in" tags="home">
@@ -537,7 +537,7 @@ Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip 
     <exits>
       <exit room="1" direction="N"/>
     </exits>
-    <roomItems ids="11"/>
+    <roomItems itemIds="11"/>
   </room>
 </rooms>
 ```
@@ -714,11 +714,9 @@ examples being a cupboard or the drawer of a desk.
   description="The drawer is open." 
   container="true" fixed="true" 
   prefix="In the drawer of the desk is ">
-  <contains itemId="7"/>
-  <contains itemId="8"/>
+  <contains itemIds="7|8"/>
 </item>
 ```
-(NB, I keep meaning to change the syntax to \<contains itemIds="7|8"/\>. 
 
 This item is a container item, meaning other items can be placed inside
 it. The item is also **fixed** meaning it can’t be moved (picked up).
@@ -953,8 +951,7 @@ A few will be containers:
   container="true" 
   fixed="true"
   prefix="In the drawer of the desk is ">
-  <contains itemId="16"/>
-  <contains itemId="22"/>
+  <contains itemIds="16|22"/>
 </item>
 ```
 
