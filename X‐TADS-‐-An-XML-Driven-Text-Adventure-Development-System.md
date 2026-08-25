@@ -3349,9 +3349,9 @@ You hear footsteps to the NORTHEAST; somebody is nearby!
 
 # <span id="anchor-51"></span>Appendix A 
 
-## <span id="anchor-52"></span>games.xml 
+## <span id="anchor-52"></span>The game.xml file
 
-Here’s an abridged version of the full games.xml definition file. The
+Here’s an abridged version of the full game.xml definition file. The
 only thing missing is some verb definitions which you don’t really need
 all of.
 Note the game tag has a **debug** attribute which if
@@ -3363,7 +3363,7 @@ you’re developing a game.
 <game debug="false">
   <welcome>*** Welcome to 1984: Eyes of the State****</welcome>
 
-  <player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"\>
+  <player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"/>
 
   <currency major="Dollars" minor="Cents" symbol="$" initialBalance="0"/>
 
@@ -3372,6 +3372,14 @@ you’re developing a game.
   <renderers package="org.happysoft.games.renderers">
     <renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/>
   </renderers>
+
+  <adverbSelectionRules package="org.happysoft.games.action.handler.rules">
+    <rule name="CheckTargetObjectNotNull" implementation="TargetObjectNotNullRule"/>
+    <rule name="CheckTargetAcceptsItems" implementation="TargetObjectAcceptsItemsRule"/>
+  </adverbSelectionRules>
+    
+  <ignoredWords>GO|THE|A|AN|SOME|OF|YOUR|ONE|TWO|FEW| | </ignoredWords>
+  <pronouns>IT</pronouns>
 
   <verbs defaultPackage="org.happysoft.games.action.handler">
     <verb
@@ -3461,6 +3469,27 @@ interval. But actions are timed in minutes.
 ## <span id="anchor-57"></span> The \<renderers\> Element
 
 The room renderers as discussed in the main text.
+
+## <span id="anchor-57a"></span> The \<adverbSelectionRules\> Element
+
+Adverb sekection rules.\
+
+This is a list of defined selection rules that can alter the behaviour of a verb plus adverb 
+combination.\
+There's currently only a few of these and their use is limited. But see the PUT plus adverb verb 
+definition for how they're used. 
+
+## <span id="anchor-57b"></span> The \<ignoredWords\> Element
+
+These are words that have no particular semantic meaning to the parser but the player is likely 
+to type.\
+These are more or less the same as the articles used for item names but include things like GO 
+so that the player can type GO NORTH instead of NORTH or N and the parser won't grumble. 
+
+## <span id="anchor-57c"></span> The \<pronouns\> Element
+
+The words we can use for IT. This word basically takes on the value of the most recent action object 
+typed in a sentence. 
 
 ## <span id="anchor-58"></span> The \<properties\> Element
 
