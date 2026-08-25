@@ -2075,9 +2075,15 @@ If you don't need different tags per adverb then don't bother, just the verb lev
 If you also define an **onAction** event in the item tag this event will be used a fallback if 
 the verb form isn't explicitly defined. 
 
-### <span id="anchor-22a"></span>Verb Handler Selection Rules
+### <span id="anchor-22a"></span>Handler Selection Rules
 
-Here's probably the most complicated example, the various forms of PUT:
+Grammar parsers do not understand English (or any language you translate you game to) so they often
+need help understanding the shades of meaning different verbs can take on in different circumstances.
+
+Luckily we can help the parser along by switching how a sentence is handled depending on what elements 
+are available.
+
+Here's an example - the various ways we can use the verb PUT:
 
 ```xml
 <verb synonyms="PUT" handler="AdverbHandler" acceptedPrepositions="IN|INTO" onCompleted="OK">
@@ -2124,8 +2130,7 @@ it - it has to be just the batteries).
 
 If neither of these fit then it falls back to the standard PUT object IN container interpretation. 
 
-The rules above are all declared in the (not very well named **\<adverbSelectRules\>** element in the 
-game.xml file. 
+The rules above are all declared in the **\<handlerSelectRules\>** element in the game.xml file. 
 
 # <span id="anchor-32"></span>Tasks
 
