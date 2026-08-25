@@ -2077,7 +2077,7 @@ the verb form isn't explicitly defined.
 
 ### <span id="anchor-22a"></span>Using Adverb Selection Rules
 
-Here's probably the most complicated example, the various forms of PUT:\ 
+Here's probably the most complicated example, the various forms of PUT:
 
 ```xml
 <verb synonyms="PUT" handler="AdverbHandler" acceptedPrepositions="IN|INTO" onCompleted="OK">
