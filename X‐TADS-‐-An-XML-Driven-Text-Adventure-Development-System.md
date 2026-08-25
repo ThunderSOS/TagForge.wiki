@@ -2105,21 +2105,22 @@ Here's probably the most complicated example, the various forms of PUT:
 </verb>
 ```
 
-So here we use some rules to differentiate all the ways PUT can be interpreted.\ 
+We can use some rules to differentiate all the ways PUT can be interpreted.
+
 We start with assuming a default PUT x IN y where y is a cupboard or some sort of container, 
 **\<adverbs defaultHandler="PutHandler"\>**. But then we start overriding that interpretation 
-according to properties of the objects in the sentence the player typed.\
+according to properties of the objects in the sentence the player typed.
 
 We first look at the adverb ON, if there's only one object in the sentence then we must be 
 trying to wear it (WEAR ARMOUR) or perhaps it could be interpreted as another synonym for 
 SWITCH (SWITCH ON TV). Sowe allow for the item to have a few different tags, wearable or 
-activatable. \
+activatable. 
 
-If there is more than one item in the sentence then we look at the target object next.\
+If there is more than one item in the sentence then we look at the target object next.
 Using the CheckTargetAcceptItems rule we will override default interpretation in a different 
 way and tell the engine actually this is a required item into another item type of operation, 
 e.g. PUT BATTERIES IN TORCH. (TORCH can't be a container because we can't put any old thing in 
-it - it has to be just the batteries).\
+it - it has to be just the batteries).
 
 If neither of these fit then it falls back to the standard PUT object IN container interpretation. 
 
