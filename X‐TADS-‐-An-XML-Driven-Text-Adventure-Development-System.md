@@ -430,9 +430,6 @@ be used and a more specific handler that that adverb invokes. e.g.:
 </verb>
 ```
 
-See also the section on Items for more about item tags and how else they can
-be used.
-
 Here’s an example of a verb where the adverb form overrides the original
 use, so the verb performs a different action when it is used with the
 adverb to what it would usually do:
@@ -472,6 +469,10 @@ should be halved.
 
 Most verb handlers don’t require or expect any parameters so the use of
 this attribute is limited (and to be honest it feels like a hack).
+
+There's a little more to explore about adverbs and handler selection but we'll come back to that 
+after we've discussed items and events. We'll explain the **ItemActionHandler** and how to set up more varied verb 
+interpretation rules where the mere presence of an adverb isn't quite enough to fully determine what to do. 
 
 
 # <span id="anchor-24"></span>Room Definitions
