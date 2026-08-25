@@ -2062,16 +2062,66 @@ TAKE on its own performs the default action of picking up an object, so TAKE is 
 **AdverbHandler**, the adverb OFF is mapped to the **ItemActionListener** and we default to 
 the standard **TakeHandler** if no adverb is supplied.  
 
-WEAR maps directly to the **ItemActionListener**. 
+WEAR maps the verb + adverb combination so it uses the **ItemActionListener** instead of the default 
+TakeHandler.\ 
 
 Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.
 This is fine, if it's at the adverb level it will override the verb level if both happen to be defined 
 but more usefully you can provide different tags if needed per adverb. One for ON and one for OFF 
 as shown above for SWITCH.\
+
 If you don't need different tags per adverb then don't bother, just the verb level definition will do. 
 
 If you also define an **onAction** event in the item tag this event will be used a fallback if 
 the verb form isn't explicitly defined. 
+
+# <span id="anchor-22a"></span>Using Adverb Selection Rules
+
+Here's probably the most complicated example, the various forms of PUT:\ 
+
+```xml
+<verb synonyms="PUT" handler="AdverbHandler" acceptedPrepositions="IN|INTO" onCompleted="OK">
+  <help>
+    PUT [adjective] &lt;noun&gt;; IN|INTO [adjective] &lt;container&gt;; PUT an item in or into a container such as a cupboard or on a chair, etc or you can use it in the more abstract sense to PUT an item IN|INTO something that uses it, like PUT BATTERIES IN TORCH or PUT PHOTO IN ALBUM
+    PUT [adjective] &lt;noun&gt; ON [adjective] &lt;noun&gt;; PUT something ON something else like HANG x ON y, PUT x ON table. 
+    PUT ON [adjective] &lt;noun&gt; like WEAR x
+    See also: GET, TAKE
+  </help>
+  <adverbs defaultHandler="PutHandler">
+    <!-- PUT ON x (like WEAR) --> 
+    <adverb adverbs="ON" handler="ItemActionListener" itemTag="wearable|activatable">
+      <rules>
+        <!-- PUT x ON y, maybe like HANG x ON y --> 
+        <rule name="CheckTargetObjectNotNull" override="DoTaskHandler"/>	
+      </rules>
+    </adverb>
+    <adverb adverbs="IN|INTO">
+      <rules>
+        <!-- PUT BATTERIES IN TORCH or fall back to PUT x IN CUPBOARD? -->
+        <rule name="CheckTargetAcceptsItems" override="ItemAcceptsObjectHandler"/>
+      </rules>
+    </adverb>
+  </adverbs>
+</verb>
+```
+
+So here we use some rules to differentiate all the ways PUT can be interpreted.\ 
+We start with assuming a default PUT x IN y where y is a cupboard or some sort of container, 
+**\<adverbs defaultHandler="PutHandler"\>**. But then we start overriding that interpretation 
+according to properties of the objects in the sentence the player typed.\
+
+We first look at the adverb ON, if there's only one object in the sentence then we must be 
+trying to wear it (WEAR ARMOUR) or perhaps it could be interpreted as another synonym for 
+SWITCH (SWITCH ON TV). Sowe allow for the item to have a few different tags, wearable or 
+activatable. \
+
+If there is more than one item in the sentence then we look at the target object next.\
+Using the CheckTargetAcceptItems rule we will override default interpretation in a different 
+way and tell the engine actually this is a required item into another item type of operation, 
+e.g. PUT BATTERIES IN TORCH. (TORCH can't be a container because we can't put any old thing in 
+it - it has to be just the batteries).\
+
+If neither of these fit then it falls back to the standard PUT object IN container interpretation. 
 
 # <span id="anchor-32"></span>Tasks
 
