@@ -2075,7 +2075,7 @@ If you don't need different tags per adverb then don't bother, just the verb lev
 If you also define an **onAction** event in the item tag this event will be used a fallback if 
 the verb form isn't explicitly defined. 
 
-### <span id="anchor-22a"></span>Using Adverb Selection Rules
+### <span id="anchor-22a"></span>Verb Handler Selection Rules
 
 Here's probably the most complicated example, the various forms of PUT:
 
@@ -2113,16 +2113,19 @@ according to properties of the objects in the sentence the player typed.
 
 We first look at the adverb ON, if there's only one object in the sentence then we must be 
 trying to wear it (WEAR ARMOUR) or perhaps it could be interpreted as another synonym for 
-SWITCH (SWITCH ON TV). Sowe allow for the item to have a few different tags, wearable or 
+SWITCH (SWITCH ON TV). So we allow for the item to have a few different tags, wearable or 
 activatable. 
 
 If there is more than one item in the sentence then we look at the target object next.
-Using the CheckTargetAcceptItems rule we will override default interpretation in a different 
+Using the CheckTargetAcceptItems rule we will override the default interpretation in a different 
 way and tell the engine actually this is a required item into another item type of operation, 
 e.g. PUT BATTERIES IN TORCH. (TORCH can't be a container because we can't put any old thing in 
 it - it has to be just the batteries).
 
 If neither of these fit then it falls back to the standard PUT object IN container interpretation. 
+
+The rules above are all declared in the (not very well named **\<adverbSelectRules\>** element in the 
+game.xml file. 
 
 # <span id="anchor-32"></span>Tasks
 
@@ -3424,10 +3427,10 @@ you’re developing a game.
     <renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/>
   </renderers>
 
-  <adverbSelectionRules package="org.happysoft.games.action.handler.rules">
+  <handlerSelectionRules package="org.happysoft.games.action.handler.rules">
     <rule name="CheckTargetObjectNotNull" implementation="TargetObjectNotNullRule"/>
     <rule name="CheckTargetAcceptsItems" implementation="TargetObjectAcceptsItemsRule"/>
-  </adverbSelectionRules>
+  </handlerSelectionRules>
     
   <ignoredWords>GO|THE|A|AN|SOME|OF|YOUR|ONE|TWO|FEW| | </ignoredWords>
   <pronouns>IT</pronouns>
