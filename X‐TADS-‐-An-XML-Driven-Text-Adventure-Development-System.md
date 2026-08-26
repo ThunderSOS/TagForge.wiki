@@ -10,7 +10,7 @@ when) for the inspiration to write something like this.
 
 The system is written in the Java programming language. It is my
 intention to make it extensible but for now I may just document a few of
-the key classes. I’ll relegate that to the appendices for later.\
+the key classes. I’ll relegate that to the appendices for later.
 
 So let’s start with the basics. Are you familiar with XML? Probably not
 but it’s a simple system, you have HTML-like tags with attributes except
