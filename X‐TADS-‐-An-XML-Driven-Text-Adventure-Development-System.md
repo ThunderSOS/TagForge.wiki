@@ -1853,11 +1853,10 @@ the section on NPCs and combat for a full description. </p>
 <td>
 <p><strong>type</strong>=”blockAction”</p>
 <p>This will prevent the current player input from being processed. Clearly if we 
-reach this point the current player input has normally already been processed so 
-using this consequence only makes sense when used by an event that is run 
+reach this point the current player input has normally already been processed. Hence 
+this consequence only makes sense when used by an event that is run 
 <strong>before</strong> the player input is processed.</p>
-<p>See the section on Interceptors below for examples of how to intercept the current 
-player input before it is executed.</p>
+<p>See the section on Interceptors below for examples of how to use this feature.</p>
 <p>The blockAction consequence only lasts for the remainder of the current 
 turn so using it in a general event or task will usually have no effect at all.<br/> 
 </p>
