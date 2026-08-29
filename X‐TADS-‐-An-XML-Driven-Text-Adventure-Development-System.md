@@ -628,8 +628,13 @@ to A or anything else you need.
 The article is used in some output such as when the player lists their
 inventory or when a trader is selling something to you.
 
-Also article are ignored in player input so TAKE WATCH, TAKE THE WATCH
+Also articles are ignored in player input so TAKE WATCH, TAKE THE WATCH
 are treated in exactly the same way. 
+
+Any new words introduced by the use of the article attribute are added to 
+the ignored words list so be careul not to override an existing noun or adjective.\
+So article="A PAIR OF" is likely to be fine for a SOCKS item, but article="BLUE" 
+might well cause problems for the BLUE WIRE or some other object. 
 
 ## <span id="anchor-13"></span>Item Descriptions and Hidden Items
 
