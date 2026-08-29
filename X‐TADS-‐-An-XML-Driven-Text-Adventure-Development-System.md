@@ -1851,13 +1851,14 @@ the section on NPCs and combat for a full description. </p>
 <p>Block the next Player action</p>
 </td>
 <td>
-<p><strong>type</strong>=”blockAction”</p><br/>
-<p>This should really be used in conjunction with an interceptor driven event. 
+<p><strong>type</strong>=”blockAction”</p>
+<p>This should only be used in conjunction with an interceptor driven event. 
 See the section on Interceptors below for examples.</p>
-<p>Using this consequence in a task will have no effect as the block only lasts 
-for the remainder of the current turn so this has to run <strong>before</strong> 
-the verb is processed. 
-<br />
+<p>The blockAction consequence only lasts for the remainder of the current 
+turn so using it in a general event or task will have no effect at all as the 
+verb has usually already been processed.<br/>
+Therefore the consequence has to run <strong>before</strong> the verb is processed
+and hence we need to intercept the command. 
 </p>
 </td>
 </tr>
