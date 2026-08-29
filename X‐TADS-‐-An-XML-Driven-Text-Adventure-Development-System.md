@@ -1844,8 +1844,26 @@ the section on NPCs and combat for a full description. </p>
 </p>
 </td>
 </tr>
+<tr>
+<td>37</td>
+<td>
+<p>Block Player Action</p>
+<p>Block the next Player action</p>
+</td>
+<td>
+<p><strong>type</strong>=”blockAction”</p><br/>
+<p>This should really be used in conjunction with an interceptor driven event. 
+See the section on Interceptors below for examples.</p>
+<p>Using this consequence in a task will have no effect as the block only lasts 
+for the remainder of the current turn so this has to run <strong>before</strong> 
+the verb is processed. 
+<br />
+</p>
+</td>
+</tr>
 </tbody>
 </table>
+
 <section id="footnotes" class="footnotes footnotes-end-of-document"
 role="doc-endnotes">
 <hr />
