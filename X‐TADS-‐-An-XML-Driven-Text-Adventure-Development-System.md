@@ -1848,17 +1848,18 @@ the section on NPCs and combat for a full description. </p>
 <td>37</td>
 <td>
 <p>Block Player Action</p>
-<p>Block the next Player action</p>
+<p>Block the current player action</p>
 </td>
 <td>
 <p><strong>type</strong>=”blockAction”</p>
-<p>This should only be used in conjunction with an interceptor driven event. 
-See the section on Interceptors below for examples.</p>
+<p>This will prevent the current player input from being processed. Clearly if we 
+reach this point the current player input has normally already been processed so 
+using this consequence only makes sense when used by an event that is run 
+<strong>before</strong> the player input is processed.</p>
+<p>See the section on Interceptors below for examples of how to intercept the current 
+player input before it is executed.</p>
 <p>The blockAction consequence only lasts for the remainder of the current 
-turn so using it in a general event or task will have no effect at all as the 
-verb has usually already been processed.<br/>
-Therefore the consequence has to run <strong>before</strong> the verb is processed
-and hence we need to intercept the command. 
+turn so using it in a general event or task will usually have no effect at all.<br/> 
 </p>
 </td>
 </tr>
