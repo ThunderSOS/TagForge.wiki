@@ -1880,7 +1880,7 @@ have to have a message appear after every turn. To set this up you just
 need empty pipes like so: ‘message1 | message2| | | | |‘ but you must
 keep a space between them otherwise they won’t be used. So in this
 example 4 times out of 6 there will be no message and 1/3 of the time
-you’ll see either message1 or message2. </p>
+you’ll see either message1 or message2.
 <a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎ </a></li>
 <li id="fn3"><p> - A little care should be taken using the runNpcState
 or setNpcState consequences in an event. </p>
@@ -1894,7 +1894,7 @@ section on NPCs).</p>
 fine, and in fact expected.</p>
 <p>Also bear in mind this can be used on any NPC anywhere in your world,
 if the new state has any text output it will be shown even if the NPC is
-not present in the players location! </p>
+not present in the players location! 
 <a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></li>
 </br>
 </ol>
