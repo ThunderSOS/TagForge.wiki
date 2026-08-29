@@ -2968,11 +2968,83 @@ noticing you’ve left a room so how do you update that it’s no longer lit?
 At some point you’ll be able to add further renderers of your own
 devising. I can’t think of many more that would be needed at the
 moment.
+
 Maybe you could add some flavour renderers that add extra flavour to the
 default description at night or in bad weather or something?
 You can do this via universal events already of course, I’ll provide an
 example in the appendix, but a renderer might be a cleaner solution as
 it is with ‘dark’.
+
+# <span id="anchor-45a"></span>Interceptors
+
+Interceptors provide a way to interrupt the prcessing of a player command before 
+it is executed. 
+
+Interceptors are also tag based but the tag can exist on a room or an item then the
+interceptor can run depending on the verb that they typed. 
+
+If an interceptor is found that matches the current sentence then an event will be 
+triggered. 
+
+Let's have a look at some sample configuration and discuss how it can be used: 
+
+```xml
+<interceptors>
+  <interceptor actionHandler="DirectionHandler" roomTag="dark" itemTagsNotPresent="light-source-active" eventIds="20000"/>
+  <interceptor verbs="GET|TAKE" itemTag="smelly" eventIds="20001"/>
+  <interceptor verbs="ATTACK" roomTag="holy" eventId="20002"/>
+</interceptors>
+```
+
+The configuration lives in the game.xml file alongside the room renderers.\
+The first example defines an interceptor that allows you to block a players movement 
+in the dark. 
+
+In the same way as Room Renderers roomTag="dark" can be cancelled by the itemTagsNotPresent attribute
+so if you're carrying an item that has the specified tag then the intercept won't occur. 
+
+You'll notice that I've defined actionHandler not the verb being typed. Either can be set but actionHandler 
+is easier in this case as there's a lot of different directions you need to map.\
+Verb is certainly more appropriate if you need to intercept a task, DoTaskHandler would be too general so
+you'll want to map a specific verb or verbs.
+
+Let's have a quick look at some events you could associate with these Interceptors: 
+
+```xml
+<event id="20000" name="Move in Dark Room" type="EVENT_TRIGGERED">
+  <conditions>
+    <condition type="chance" occurs="1" probabilitySpace="4"/>
+  </conditions>
+  <onFailed>
+    <consequence type="message">You stumble around but can't seem to find the exit again.</consequence>
+    <consequence type="blockAction"/>
+  </onFailed>
+</event>
+    
+<event id="20001" name="Smelly" type="EVENT_TRIGGERED">
+  <conditions/>
+  <onSuccess>
+    <consequence type="message">They smell too much to go near them.</consequence>
+    <consequence type="blockAction"/>
+  </onSuccess>
+</event>
+```
+
+The first event has you stumbling around and not being able to find the exit in the dark.\
+The second has no conditions at all - we know the action item has the tag else the interceptor 
+wouldn't have fired. 
+
+So, both perfectly ordinary events, we just use the **blockAction** consequence if the event 
+determines the action shouldn't go ahead. 
+
+Imagine now a task, SPRAY SOCKS WITH PERFUME and one of the consequences of this task is a
+
+```xml
+<consequence type="removeItemTags" tags="smelly"/>
+```
+
+and now you're able to pick up the smelly item without hindrence. 
+
 
 # <span id="anchor-46"></span>More About NPCs
 
