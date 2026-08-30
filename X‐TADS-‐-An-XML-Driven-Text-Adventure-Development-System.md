@@ -2990,9 +2990,10 @@ Let's have a look at some sample configuration and discuss how it can be used:
 
 ```xml
 <interceptors>
-  <interceptor actionHandler="DirectionHandler" roomTag="dark" itemTagsNotPresent="light-source-active" eventIds="20000"/>
-  <interceptor verbs="GET|TAKE" itemTag="smelly" eventIds="20001"/>
-  <interceptor verbs="ATTACK" roomTag="holy" eventId="20002"/>
+  <interceptor actionHandler="DirectionHandler" roomTags="dark" itemTagsNotPresent="light-source-active" eventIds="20000"/>
+  <interceptor verbs="GET|TAKE" itemTags="smelly|plural" eventIds="20001"/>
+  <interceptor verbs="GET|TAKE" itemTags="smelly" eventIds="20002"/>
+  <interceptor verbs="ATTACK" roomTags="holy" eventId="20003"/>
 </interceptors>
 ```
 
@@ -3000,12 +3001,12 @@ The configuration lives in the game.xml file alongside the room renderers.\
 The first example defines an interceptor that allows you to block a players movement 
 in the dark. 
 
-In the same way as Room Renderers roomTag="dark" can be cancelled by the itemTagsNotPresent attribute
+In the same way as Room Renderers roomTags="dark" can be cancelled by the itemTagsNotPresent attribute
 so if you're carrying an item that has the specified tag then the intercept won't occur. 
 
 You'll notice that I've defined actionHandler not the verb being typed. Either can be set but actionHandler 
 is easier in this case as there's a lot of different directions you need to map.\
-Verb is certainly more appropriate if you need to intercept a task, DoTaskHandler would be too general so
+Verbs is certainly more appropriate if you need to intercept a task, DoTaskHandler would be too general so
 you'll want to map a specific verb or verbs.
 
 Let's have a quick look at some events you could associate with these Interceptors: 
@@ -3021,10 +3022,18 @@ Let's have a quick look at some events you could associate with these Intercepto
   </onFailed>
 </event>
     
-<event id="20001" name="Smelly" type="EVENT_TRIGGERED">
+<event id="20001" name="Plral Smelly" type="EVENT_TRIGGERED">
   <conditions/>
   <onSuccess>
     <consequence type="message">They smell too much to go near them.</consequence>
+    <consequence type="blockAction"/>
+  </onSuccess>
+</event>
+
+<event id="20002" name="Singlular Smelly" type="EVENT_TRIGGERED">
+  <conditions/>
+  <onSuccess>
+    <consequence type="message">It smells too much to go anywhere near it.</consequence>
     <consequence type="blockAction"/>
   </onSuccess>
 </event>
