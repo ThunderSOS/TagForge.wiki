@@ -1062,10 +1062,10 @@ the \<**onFailed\>** block.
 
 There are four main types of event: 
 
-**UNIVERSAL** events,\ 
+**UNIVERSAL** events,\
 **DAILY** events,\
-**ROOM** events,\ 
-**EVENT_TRIGGERED**.\
+**ROOM** events,\
+**EVENT_TRIGGERED**.
 
 If you don't label your event or forget to it will be treated as though 
 it's an **EVENT_TRIGGERED** event.
