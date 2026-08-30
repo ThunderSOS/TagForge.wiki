@@ -1060,9 +1060,13 @@ the \<**onFailed\>** block.
 
 ## <span id="anchor-28"></span>Types of Event
 
-There are three main types of event: **UNIVERSAL** events, **ROOM**
-events and events that happen as a consequence of an action, which are
-labelled **EVENT_TRIGGERED**.\
+There are four main types of event: 
+
+*UNIVERSAL events,\ 
+*DAILY events,\
+*ROOM events,\ 
+*EVENT_TRIGGERED.\
+
 If you don't label your event or forget to it will be treated as though 
 it's an **EVENT_TRIGGERED** event.
 
@@ -1070,14 +1074,16 @@ Universal events run after every player action, i.e. after every command
 the player types is processed. They will also run if the player is idle
 for a while and a time out occurs.
 
+Daily events run at midnight if you have the game clock enabled. 
+
 Room events run, as you would imagine, when a player enters a specific
 location.
 
-Triggered events can be run from other events, when a task is completed
-or when performing specific actions such as picking up an object or
-examining an object (onTaken, onExamine can trigger an event).
+Triggered events are run from player actions, such as when a task is completed
+or when performing specific actions such as picking up an object or examining 
+something (onTaken, onExamine trigger an event).
 
-As events can also be scheduled to run in the future a consequence of
+Events can also be scheduled to run in the future a consequence of
 doing something may not be seen immediately.
 
 Here’s an example of a ROOM event that occurs randomly - Mrs Parson’s
@@ -1111,8 +1117,10 @@ nothing happens.
 
 ## <span id="anchor-29"></span>Conditions
 
-As mentioned if an event should run is determined by one or more
-conditions declared in a \<**conditions**\>\</**conditions**\> block.\
+Let's look further at vonditions. 
+As mentioned above whether or not an event should run is determined by one or more
+conditions.\
+Conditions are declared in a \<**conditions**\>\</**conditions**\> block.\
 Each condition is declared in a \<**condition**\>\</**condition**\>
 element.
 
@@ -1120,6 +1128,9 @@ All conditions are evaluated in order. If any one condition fails then
 execution is short-circuited, no further conditions will execute. If
 there is an .\<**onFailed**\> block of consequences execution passes to
 that.
+
+If there's no \<conditions\>\</conditions\> block or \<conditions/\> is empty 
+then the event will always run (subject to whatever triggered it). 
 
 Here’s a list of all conditions you can currently use:
 
