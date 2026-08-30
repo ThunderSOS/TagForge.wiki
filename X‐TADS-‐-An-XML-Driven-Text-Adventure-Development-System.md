@@ -2995,10 +2995,10 @@ Let's have a look at some sample configuration and discuss how it can be used:
 </interceptors>
 ```
 
-The configuration lives in the game.xml file alongside the room renderers.\
-The first example defines an interceptor that allows you to block a players movement 
-in the dark. 
+The configuration lives in the game.xml file alongside the room renderers.
 
+The first example defines an interceptor that allows you to block a players movement 
+in the dark.\
 In the same way as Room Renderers roomTags="dark" can be cancelled by the itemTagsNotPresent attribute
 so if you're carrying an item that has the specified tag then the intercept won't occur. 
 
@@ -3007,7 +3007,12 @@ is easier in this case as there's a lot of different directions you need to map.
 Verbs is certainly more appropriate if you need to intercept a task, DoTaskHandler would be too general so
 you'll want to map a specific verb or verbs.
 
-Let's have a quick look at some events you could associate with these Interceptors: 
+The second example shows a Verbs specific interceptor that intercepts anything defined to be **'smelly'**.\
+Note there are two versions of the interceptor, one looks for a plural tag as well as the smelly tag, the 
+second version just the smelly tag and they map to different events.\
+This allows you to output a pluralised message if need be. 
+
+Let's have a quick look at the events you could associate with these Interceptors: 
 
 ```xml
 <event id="20000" name="Move in Dark Room" type="EVENT_TRIGGERED">
@@ -3020,8 +3025,7 @@ Let's have a quick look at some events you could associate with these Intercepto
   </onFailed>
 </event>
     
-<event id="20001" name="Plral Smelly" type="EVENT_TRIGGERED">
-  <conditions/>
+<event id="20001" name="Plural Smelly" type="EVENT_TRIGGERED">
   <onSuccess>
     <consequence type="message">They smell too much to go near them.</consequence>
     <consequence type="blockAction"/>
@@ -3029,9 +3033,15 @@ Let's have a quick look at some events you could associate with these Intercepto
 </event>
 
 <event id="20002" name="Singlular Smelly" type="EVENT_TRIGGERED">
-  <conditions/>
   <onSuccess>
     <consequence type="message">It smells too much to go anywhere near it.</consequence>
+    <consequence type="blockAction"/>
+  </onSuccess>
+</event>
+
+<event id="20003" name="Attacking in a Shrine?" type="EVENT_TRIGGERED">
+  <onSuccess>
+    <consequence type="message">You feel an overwhelming compulsion to lower your weapon.</consequence>
     <consequence type="blockAction"/>
   </onSuccess>
 </event>
@@ -3041,17 +3051,18 @@ The first event has you stumbling around and not being able to find the exit in 
 The second has no conditions at all - we know the action item has the tag else the interceptor 
 wouldn't have fired. 
 
-So, both perfectly ordinary events, we just use the **blockAction** consequence if the event 
+The second and third interceptors lead to two events depending on whether there's an item tag or not. 
+
+So, all these are perfectly ordinary events, we just use the **blockAction** consequence if the event 
 determines the action shouldn't go ahead. 
 
 Imagine now a task, SPRAY SOCKS WITH PERFUME and one of the consequences of this task is a
 
 ```xml
-<consequence type="removeItemTags" tags="smelly"/>
+<consequence type="removeItemTags" itemId="[socks_item]" tags="smelly"/>
 ```
 
-and now you're able to pick up the smelly item without hindrence. 
-
+and now you're able to pick up the smelly item without hindrence so it opens up another type of puzzle too. 
 
 # <span id="anchor-46"></span>More About NPCs
 
