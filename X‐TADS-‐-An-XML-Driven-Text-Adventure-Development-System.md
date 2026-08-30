@@ -2945,7 +2945,7 @@ game.xml again provides the definitions for the renderers.
 
 ```xml
 <renderers package="org.happysoft.games.renderers">
-  <renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/>
+  <renderer type="DarkRoomRenderer" roomTags="dark" itemTagsNotPresent="light-source-active"/>
 </renderers>
 ```
 
@@ -2957,27 +2957,25 @@ you are carrying an item or there is an item in the room that has the tag ‘**l
 These tags are configurable of course, you can use whatever you like.
 
 Why not have the tag ‘light-source-active’ on the room I hear you ask?
-You can do it if you like, it’s up to you. You can manage all of this
-manually if really want to and dynamically change the room description.
-This approach is best if you have lots of rooms that need to be treated
-this way otherwise it’s a lot of scripting to keep everything up to
-date.
+You can do it if you like, it’s up to you. You can also manage all of this
+manually if really want to and dynamically change the room description.\
+This approach is best if you have lots of rooms that need to be treated this 
+way otherwise it’s a lot of scripting to keep everything up to date.\
 Also if the light source is portable there’s no especially easy way of
 noticing you’ve left a room so how do you update that it’s no longer lit?
 
-At some point you’ll be able to add further renderers of your own
-devising. I can’t think of many more that would be needed at the
-moment.
+At some point you’ll be able to add further renderers of your own devising. 
+I can’t think of many more that would be needed at the moment.
 
-Maybe you could add some flavour renderers that add extra flavour to the
-default description at night or in bad weather or something?
-You can do this via universal events already of course, I’ll provide an
-example in the appendix, but a renderer might be a cleaner solution as
-it is with ‘dark’.
+Maybe you could add some flavour renderers that add extra flavour to the default 
+description at night or in bad weather or something?\
+You can do much of this via universal events already of course, I’ll provide an 
+example in the appendix, but a renderer might be a cleaner solution as it is with 
+‘dark’.
 
 # <span id="anchor-45a"></span>Interceptors
 
-Interceptors provide a way to interrupt the prcessing of a player command before 
+Interceptors provide a way to interrupt the processing of a player command before 
 it is executed. 
 
 Interceptors are also tag based but the tag can exist on a room or an item then the
