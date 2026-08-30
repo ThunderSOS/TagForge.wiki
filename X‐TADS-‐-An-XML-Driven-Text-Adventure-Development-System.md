@@ -1062,10 +1062,10 @@ the \<**onFailed\>** block.
 
 There are four main types of event: 
 
-*UNIVERSAL events,\ 
-*DAILY events,\
-*ROOM events,\ 
-*EVENT_TRIGGERED.\
+**UNIVERSAL** events,\ 
+**DAILY** events,\
+**ROOM** events,\ 
+**EVENT_TRIGGERED**.\
 
 If you don't label your event or forget to it will be treated as though 
 it's an **EVENT_TRIGGERED** event.
@@ -1074,7 +1074,7 @@ Universal events run after every player action, i.e. after every command
 the player types is processed. They will also run if the player is idle
 for a while and a time out occurs.
 
-Daily events run at midnight if you have the game clock enabled. 
+Daily events run at midnight but only if you have the game clock enabled. 
 
 Room events run, as you would imagine, when a player enters a specific
 location.
