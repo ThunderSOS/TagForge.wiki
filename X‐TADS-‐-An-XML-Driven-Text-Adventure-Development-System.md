@@ -1086,11 +1086,53 @@ something (onTaken, onExamine trigger an event).
 Events can also be scheduled to run in the future a consequence of
 doing something may not be seen immediately.
 
-Here’s an example of a ROOM event that occurs randomly - Mrs Parson’s
-children fire a catapult at you. Notice there’s a 1 in 5 chance of it
-happening, you have to be in one of two rooms (either room 6 or room 7)
-and the checkGameState condition ensures that once it has happened it
-doesn’t happen again.
+Let's look at a couple of UNIVERSAL events first off: 
+```xml
+<event id="100000" name="Lights out (home)" type="UNIVERSAL">
+  <conditions>
+    <condition type="checkTime" startHour="22" endHour="7"/>
+    <condition type="checkRoomHasTag" tags="home"/>
+  </conditions>
+  <onSuccess>
+    <consequence type="message">
+      All power everywhere is shut off except for the Telescreens. The volume on the Telescreens is lowered.
+      There's nothing to do except for sleep until morning.
+    </consequence>
+    <consequence type="message">... Time passes ...</consequence>
+    <consequence type="setTime" time="07:00"/>
+  </onSuccess>
+</event>
+    
+<event id="100001" name="Lights out" type="UNIVERSAL">
+  <conditions>
+    <condition type="checkTime" startHour="7" endHour="22"/>            
+  </conditions>
+  <onFailed>	
+    <gateway>
+      <condition type="checkRoomHasTag" tags="no-curfew" invert="true"/>
+      <condition type="chance" occurs="1" probabilitySpace="5"/>
+    </gateway>
+    <consequence type="message">
+       The nearest Telescreen screams at you: Citizen! It is past curfew, you should be at home.
+    </consequence>
+    <consequence type="points" key="thoughtPolice" amount="10"/>            
+    <consequence type="fireEvent" eventIds="200000"/>
+  </onFailed>
+</event>
+```
+
+These are a pair of events defining lights out in our game world. Light out occurs 
+at 10pm and finishes at 7am.\
+You'll see there's two events that define what happens if you are at home and if not at home.\
+If you're at home time passes until morning.\
+If you're not at home you might get screamed at by a Telescreen but only if there's 
+one available. If you get screamed at you also accrue some thoughtPolice points. 
+
+Here’s an example of a ROOM event that occurs randomly - Mrs Parson’s children fire a 
+catapult at you. Notice there’s a 1 in 5 chance of it happening, you have to be in one 
+of two rooms (either room 6 or room 7) and the checkGameState condition ensures that once 
+it has happened it doesn’t happen again. It also fires a further event which checks how many 
+points you've accrued: if you've accrued enough you will be arrested and it's game over.
 
 ```xml
 <event id="600" name="Mrs Parsons children fire catapult at you" roomIds="6|7">
