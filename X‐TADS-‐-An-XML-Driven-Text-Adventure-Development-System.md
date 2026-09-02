@@ -3919,25 +3919,18 @@ secret entrance.
 </tr>
 <tr>
 <td>
-Many verbs including but not limited to:<br/>
-ASK, ATTACH, DETACH, BOLT, UNBOLT, CALL, OPEN, CLOSE,
-GIVE, INSERT, SMASH, LOCK, UNLOCK, PAY, PLUG, UNPLUG, REMOVE, THROW</td>
-<td>
 <p>DoTaskHandler</p>
+<p>Many verbs including but not limited to:<br/>
+ASK, ATTACH, DETACH, BOLT, UNBOLT, CALL, OPEN, CLOSE,
+GIVE, INSERT, SMASH, LOCK, UNLOCK, PAY, PLUG, UNPLUG, REMOVE, THROW</p>
+</td>
+<td>
+<p>Various Verbs</p>
 <p>This is a general handler which attempts to match what the player typed against a 
 task. If a task is found  then invokes it is invoked with all its associated conditions 
 and consequences.<br/>
 See the section on Tasks for details on how to script a task and its sentence trigger. 
 </p>
-</td>
-</tr>
-<tr>
-<td>ItemActionListener</td>
-<td>Various verbs<br/>
-This handler acts as a switcher for a verb/adverb combination depending on if an item with a particular tag is present, e.g:<br />
-SWITCH ON → ItemActionListener (activatable) <br/>
-SWITCH OFF → ItemActionListener (deactivatable) <br/>
-SWITCH itself is mapped to the AdverbHandler.
 </td>
 </tr>
 <tr>
@@ -3947,6 +3940,15 @@ This handler acts as a switcher for verbs depending on if an adverb is present, 
 PICK UP → TakeHandler<br/>
 PICK → DoTaskHandler<br/>
 SWITCH is an example of a verb that is mapped to AdverbHandler but delegates to the ItemActionListener
+</td>
+</tr>
+<tr>
+<td>ItemActionListener</td>
+<td>Various Verbs<br/>
+This handler acts as a switcher for a verb/adverb combination depending on if an item with a particular tag is present, e.g:<br />
+SWITCH ON → ItemActionListener (activatable) <br/>
+SWITCH OFF → ItemActionListener (deactivatable) <br/>
+SWITCH itself is mapped to the AdverbHandler.
 </td>
 </tr>
 </tbody>
