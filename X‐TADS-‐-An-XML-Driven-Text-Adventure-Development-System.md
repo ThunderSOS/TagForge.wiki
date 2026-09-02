@@ -3574,7 +3574,7 @@ is in the hint text. So the player will something like:
 You can hear a traders’ banter along the road to the WEST.
 You hear footsteps to the NORTHEAST; somebody is nearby!
 
-# <span id="anchor-51"></span>Appendix A 
+# <span id="anchor-51"></span>Appendix B
 
 ## <span id="anchor-52"></span>The game.xml file
 
@@ -3821,7 +3821,7 @@ on the item. </p></td>
 <tr>
 <td>DROP</td>
 <td><p>DropHandler</p>
-<p>Drop the given item if the player is carrying it. </p></td>
+<p>Drop the given item if the player is carrying it.</p></td>
 </tr>
 <tr>
 <td>PUT</td>
@@ -3911,7 +3911,7 @@ on the item. </p></td>
 <td>PICK|PICK UP</td>
 <td>AdverbHandler (UP)<br />
 where<br />
-PICK UP→ TakeHandler<br />
+PICK UP → TakeHandler<br />
 PICK → DoTaskHandler </td>
 </tr>
 <tr>
@@ -3970,43 +3970,63 @@ adverb)</td>
 
 # <span id="anchor-63"></span>Appendix C – Internationalisation
 
-Internationalisation is built in via the messages.properties files.
+It is inteneded for the system to be fully internationalizable. The reality 
+of this notion may well be different from what I hope of course, languages 
+aren't really my strong point.  
 
-Clearly you can define whatever messages you like within the xml files,
-so tasks will output whatever messages you wish but there are certain
-system level messages for when you perform (and maybe fail to perform)
-an action. Say you wish to TAKE BOTTLE but there’s no BOTTLE available
-anywhere to take, you need an error message saying that the system can’t
-find such an item.
+Internationalisation is built in mainly via the messages.properties file. 
+You will notice the file is actually called **message_en_GB.properties**. 
+You can define a messages_fr_FR.properties or an equivalent for any language 
+and locale and the Java Runtime will automatically pick it up if the machine
+running it is set to that locale.
 
-This is where the messages.properties file in the distribution comes in.
+The naming of the properties follows the standard Java internationalisation 
+rules. We start with:\
+messages.properties\
+then we can become language specific with:\
+messages_en.properties\ 
+and finally we can become country specific with:\
+messages_en_GB.properties.
 
-By default messages.properties is used (where I’ve provided standard UK
-English versions of most of the system messages – some are yet to be
-done admittedly) but if you provide a locale specific version such as
-messages_en_GB.properties that will be used if the players JVM matches
-it so your game can run in French or German or even US English.
+Hence locale specific languages may be supported, eg. messages_en_US.properties 
+to supprt US English (usually just different spellings, but may be different phrasing etc). 
 
-The naming follows the standard Java internationalisation rules, we
-start with\
-messages.properties - then we can become language specific with\
-messages_en.properties - and finally we can become country specific
-with\
-messages_en_GB.properties
+This covers most of the system messages when an action is complete or has failed. 
 
-You may define any locale you wish and the player JVM will pick it up.\
-If the players locale doesn’t match the one you define the Java runtime
-will pick the best match it can find.
+Clearly you can define whatever messages you like within the xml files too. 
+So task output can be in whatever language you wish. 
 
-Following is the current set of standard system messages:
+The items.xml file provides all nouns and adjectives (plus articles) that the 
+system understands so these may be translated as needed there. 
+
+And the game.xml file provides mappings for all the verbs, adverbs and prepositions
+that verbs can take. 
+
+The sentence parser itself doesn't care what order words come in but it does scan 
+through for the verb first which then allows it to find particular verb-adverb combinations
+that it understands and check the required preposition is present.\
+Again the order here doesn't matter so the verb can come at the end of the sentence and
+nouns and adjectives throughout. 
+
+The only thing to bear in mind is when interpreting many verbs action object and target
+object matter and the order of these is the order presented in the sentence the player typed.\
+e.g THROW BOTTLE AT WALL - BOTTLE is the action object because it comes first and WALL is the target object. 
+
+Similarly any adjectives that go with them. THROW RED BALL AT BRICK WALL. 
+
+Article are always ignored.\
+Pronouns such as IT and further words that should be ignored are defined in the game.xml file. 
+
+This is the current set of system messages. It's highly likely this will be added to but these 
+are the kind of thing that needs translating straight off. 
 
 DIRECTIONS_NONE = "None."\
 DIRECTIONS_TO = " to "\
-\
+
 ITEM_PRICE = "It is worth :1."\
 ITEM_NO_PRICE = "It is of little value."\
 ITEM_NOT_WEAPON = "You can't use that as a weapon."\
-\
+
 ITEMS_CARRYING = "You are carrying: "\
 ITEMS_NOTHING = "Nothing."\
 ITEMS_NOT_CARRYING = "You are not carrying the :1."\
@@ -4019,7 +4039,7 @@ ITEMS_THATS_THE_WRONG = "That's the wrong :1."\
 ITEMS_SPECIFY_WHICH = "Specify which :1 to use."\
 ITEMS_YOU_DONT_HAVE_THE_CORRECT = "You don't have the correct :1."\
 ITEM_YOU_CANT_DO_THAT = "You can't do that with :1."\
-\
+
 TRADE_ITEM_NOT_OFFERED = "The :1 :2 not offered for sale or trade."\
 TRADE_SPECIFY_WHAT_TO_TRADE = "You need to specify what you need and
 what you are willing to trade for it."\
@@ -4029,7 +4049,7 @@ TRADE_INSUFFICIENT_FUNDS = "You don't have enough money to buy that."\
 TRADE_REJECTED = "Nah, it ain't worth it for that."\
 TRADE_ZERO_VALUE = "You kidding me? That's a worthless piece of junk."\
 TRADE_OFFER = ":1 offers you: :2."\
-\
+
 NPCS_NPC_NOT_A_TRADER = ":1 is not interested in trading."\
 NPCS_NPC_NOT_HERE = ":1 is not here."\
 NPCS_NO_NPC_HERE = "There's nobody here."\
@@ -4041,7 +4061,7 @@ NPCS_NPC_NO_COMBAT = "There's no point in attacking :1."\
 NPCS_PRESENT_DARK = "You can sense someone is here.\|You think you can
 hear someone in the dark.\|You can feel a presence, is there somebody
 nearby?"\
-\
+
 USAGE = "Use: :1"\
 TIME_PASSES = "... Time passes ..."\
 GAME_SAVED = "Game saved."\
@@ -4054,7 +4074,7 @@ NOBODY_IS_INTERESTED_IN_WHAT_YOU_SAY = "Nobody is interested in what you
 say."\
 SPECIFY_AN_ACTION = "Specify an action with :1."\
 CLOCK_DISABLED = "Game clock is disabled."\
-\
+
 YOU_CANT_GO_THAT_WAY = "You can't go that way!"\
 YOU_CAN_SEE = "You can see: "\
 IT_IS_DARK = "It is dark, you can't see anything."\
@@ -4068,11 +4088,11 @@ MOVE_IN_DARK = "You grope your way :1.\|You feel your way :1.\|You
 cautiously edge your way to the :1."\
 YOUR_CURRENT_BALANCE = "Your current balance is :1"\
 CURRENT_TIME = "The current time is :1"\
-\
+
 COMBAT_NO_WEAPON = "You attack :1."\
 COMBAT_WITH_WEAPON = "You attack :1 with :2."\
 COMBAT_WITH_WEAPON_MISS = "You attack :1 with :2 but they dodge."\
-\
+
 PRESS_ANY_KEY = "Press any key to continue..."\
 WHAT_NEXT = "What next? "\
 CHOOSE_AN_OPTION = "Choose an option: "
