@@ -3574,15 +3574,17 @@ is in the hint text. So the player will something like:
 You can hear a traders’ banter along the road to the WEST.
 You hear footsteps to the NORTHEAST; somebody is nearby!
 
-# <span id="anchor-51"></span>Appendix B
+# <span id="anchor-51"></span>Appendix A - Making a release. 
 
-## <span id="anchor-52"></span>The game.xml file
 
-Here’s an abridged version of the full game.xml definition file. The
-only thing missing is some verb definitions which you don’t really need
-all of.
-Note the game tag has a **debug** attribute which if
-set to true allows you to see extra output which may be useful while
+# <span id="anchor-51"></span>Appendix B - The game.xml file 
+
+Here’s an abridged version of the full game.xml definition file. The only 
+thing missing is some verb definitions which you don’t really need all of, 
+a few will do and any others are all the same.
+
+Note the game tag has a **debug** attribute which if set to "true" allows you 
+to see extra output which may be useful while
 you’re developing a game.
 
 ```xml
@@ -3755,9 +3757,7 @@ you use in advance.
 This contains all the verb definitions with their prepositions and adverb forms 
 as discussed throughout the text.
 
-# <span id="anchor-61"></span>Appendix B
-
-## <span id="anchor-62"></span>Verbs and Verb Handlers
+# <span id="anchor-61"></span>Appendix C - Verb Handlers and Standard Verbs
 
 Following is a list of verbs the engine currently understands and the
 handlers used to implement them.
@@ -3968,11 +3968,12 @@ adverb)</td>
 </tbody>
 </table>
 
-# <span id="anchor-63"></span>Appendix C – Internationalisation
+# <span id="anchor-63"></span>Appendix D – Internationalisation
 
-It is inteneded for the system to be fully internationalizable. The reality 
+It is intended for the system to be fairly well internationalizable. The reality 
 of this notion may well be different from what I hope of course, languages 
-aren't really my strong point.  
+aren't really my strong point but I will show you how I think the problem can 
+be approached. 
 
 Internationalisation is built in mainly via the messages.properties file. 
 You will notice the file is actually called **message_en_GB.properties**. 
