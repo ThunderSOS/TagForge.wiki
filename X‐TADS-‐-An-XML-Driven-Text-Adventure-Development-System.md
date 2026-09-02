@@ -3768,202 +3768,186 @@ verb. Just define it in game.xml and it will be available for your game.
 <table>
 <tbody>
 <tr>
-<td>Verb</td>
 <td>Handler Class</td>
+<td>Verbs (or synonyms)</td>
 </tr>
 <tr>
-<td>N|E|S|W<br />
-NE|NW|SE|SW<br />
-NORTH|SOUTH|EAST|WEST<br />
-NORTHEAST|NORTHWEST<br />
-SOUTHEAST|SOUTHWEST<br />
-U|D<br />
-UP|DOWN</td>
-<td><p>DirectionHandler</p>
+<td>DirectionHandler</td>
+<td><pN|E|S|W<br/>
+NE|NW|SE|SW<br/>
+NORTH|SOUTH|EAST|WEST<br/>
+NORTHEAST|NORTHWEST<br/>
+SOUTHEAST|SOUTHWEST<br/>
+U|D<br/>
+UP|DOWN
+</p>
 <p>DirectionHandler moves the player to a new location in the given
 compass direction and increments the game clock by the amount of time
 indicated by the room definitions exit list.<br />
 Only the exits available are allowed. </p></td>
 </tr>
 <tr>
-<td>LOOK</td>
-<td>AdverbHandler<br />
-where<br />
-LOOK → LookHandler<br />
-LOOK UP → DoTaskHandler </td>
+<td><p>LookHandler</p></td>
+<td><p>LOOK|L</p></td>
+Performs a standard LOOK function to re-describe the current location.
 </tr>
 <tr>
-<td>ATTACK|KILL</td>
-<td><p>AttackHandler</p>
+<td><p>AttackHandler</p></td>
+<td><p>ATTACK|KILL</p>
 <p>AttackHandler instigates an attack on an NPC optionally with a weapon
 (if no weapon specified it is assumed you’re attacking with your bare
 hands).<br />
 For a full description see the section on combat.</p></td>
 </tr>
 <tr>
-<td>EXAMINE|EXAM</td>
-<td><p>ExamineHandler</p>
+<td>ExamineHandler</td>
+<td><p>EXAMINE|EXAM|X</p>
 <p>ExamineHandler describes an object in more detail and may invoke an
 onExamined event if one is defined on the object. </p></td>
 </tr>
 <tr>
-<td>INVENTORY|INV</td>
-<td><p>InventoryHandler</p>
+<td>InventoryHandler</td>
+<td><p>INVENTORY|INV</p>
 <p>InventoryHandler lists all items the player is carrying along with
-their value. </p></td>
-</tr>
-<tr>
-<td>GET|TAKE</td>
-<td><p>TakeHandler</p>
+their value.</p>
+</td>
+</tr><tr>
+<td>TakeHandler</td>
+<td><p>GET|TAKE</p>
 <p>Pick up an object and may invoke an onTaken event if one is defined
-on the item. </p></td>
+on the item.</p></td>
 </tr>
 <tr>
-<td>DROP</td>
-<td><p>DropHandler</p>
-<p>Drop the given item if the player is carrying it.</p></td>
+<td>DropHandler</td>
+<td><p>DROP</p>
+<p>Drop the given item if the player is carrying it. This handler will fire 
+a onDropped event if one is defined on the item.</p></td>
 </tr>
 <tr>
-<td>PUT</td>
-<td><p>PutHandler</p>
+<td>PutHandler</td>
+<td><p>PUT</p>
 <p>PutHandler specifically places an item in or on another item. The
 ‘target’ item must be a container. </p></td>
 </tr>
 <tr>
-<td>SELL</td>
-<td><p>SellHandler</p>
+<td>SellHandler</td>
+<td><p>SELL</p>
 <p>SellHandler initiates a sale with a trader NPC.</p></td>
 </tr>
 <tr>
-<td>BUY</td>
-<td><p>BuyHandler</p>
-<p>BuyHandler initiates a transaction with a trader NPC. </p></td>
+<td>BuyHandler</td>
+<td><p>BUY</p>
+<p>BuyHandler initiates a transaction with a trader NPC.</p></td>
 </tr>
 <tr>
-<td>SWAP|EXCHANGE|OFFER</td>
 <td>SwapHandler</td>
-</tr>
-<tr>
-<td>WAIT|WA</td>
-<td>WaitHandler</td>
-</tr>
-<tr>
-<td>TIME</td>
-<td>TimeHandler</td>
-</tr>
-<tr>
-<td>SAVE</td>
-<td>SaveHandler</td>
-</tr>
-<tr>
-<td>LOAD</td>
-<td>LoadHandler</td>
-</tr>
-<tr>
-<td>HELP</td>
-<td>HelpHandler</td>
-</tr>
-<tr>
-<td>ATTACH</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>DETACH</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>CALL</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>OPEN</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>CLOSE</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>COMPARE|MATCH</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>GIVE</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>JEMMY|PRISE|SMASH</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>LOCK</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>UNLOCK</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>PAY</td>
-<td>DoTaskHandler &lt;NPC&gt;</td>
-</tr>
-<tr>
-<td>PICK|PICK UP</td>
-<td>AdverbHandler (UP)<br />
-where<br />
-PICK UP → TakeHandler<br />
-PICK → DoTaskHandler </td>
-</tr>
-<tr>
-<td>PLUG</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>UNPLUG</td>
-<td>DoTaskHandler</td>
-</tr>
-<tr>
-<td>PRESS</td>
-<td>DoTaskHandler<br />
+<td>SWAP|EXCHANGE|OFFER<br/>
+Swap a carried item for something a trader is selling. 
 </td>
 </tr>
 <tr>
-<td>RUN</td>
-<td>AdverbHandler<br />
-RUN &lt;direction&gt; → DirectionHandler with a parameter</td>
+<tr>
+<td>ShowHandler</td>
+<td><p>SHOW</p>
+<p>Show a carried item to an NPC. If the NPC is also a trader they will give 
+you a price if they're willing to buy it from you. If they aren't a trader then
+it will pass this through to the DoTaskHandler to see if there's a task to handle 
+a show event. </p>
+</td>
 </tr>
 <tr>
-<td>SAY</td>
-<td><p>DoTaskHandler<br />
+<td>SayHandler</td>
+<td><p>SAY<br />
+Say something out loud.<br/>
 At some point I need to support SAY TO &lt;npc&gt; “quote”, where quote
-could be another Sentence object that instructs the NPC to do something.
+could be another Sentence that instructs the NPC to do something but currently 
+that's not supported.<br/>
+This can be used to say a password for example to get a past a guard or open a 
+secret entrance.
 </p>
 <p>The Hobbit did it back in 1983 so I should do it! e.g. SAY TO THORIN
 “CARRY ME” and Thorin picks you up so you can reach a Window. </p></td>
 </tr>
-<tr>
-<td>SHOW</td>
-<td>DoTaskHandler</td>
+</td>
 </tr>
 <tr>
-<td>SWITCH</td>
-<td>AdverbHandler<br />
-SWITCH ON|OFF &lt;item&gt; → ItemStateCangeHandler (with the restriction
-that the item must have an<br />
-‘activateable’ tag or whatever tag you define in the<br />
-adverb)</td>
+<td>WaitHandler</td>
+<td><p>WAIT|WA</p>
+<p>Wait for default period or specified amount of time.</p>
+</td>
 </tr>
 <tr>
-<td>THROW</td>
-<td>DoTaskHandler</td>
+<td>TimeHandler</td>
+<td><p>TIME</p>
+<p>Shows the current time in game-land.</p>
+</td>
 </tr>
 <tr>
-<td>UNBLOCK</td>
-<td>DoTaskHandler</td>
+<td>SaveHandler</td>
+<td>
+<p>SAVE</p>
+<p>Save the current game to a file. </p>
+</td>
 </tr>
 <tr>
-<td>UNBOLT</td>
-<td>DoTaskHandler</td>
+<td>LoadHandler</td>
+<td>
+<p>LOAD|RESTORE</p>
+<p>Restore or reload a game from a saved file.</p>
+</td>
+</tr>
+<tr>
+<td>HelpHandler</td>
+<td>
+<p>HELP</p>
+<p>Shows the list of verbs and their expected syntax.</p>
+</td>
+</tr>
+<tr>
+<td>QuitHandler</td>
+<td>
+<p>QUIT</p>
+<p>Give up and start over.</p>
+</td>
+</tr>
+<tr>
+<td>ScoreHandler</td>
+<td>
+<p>SCORE</p>
+<p>Show your current score (based on tasks executed and percentage of the map explored).</p>
+</td>
+</tr>
+<tr>
+<td>
+Many verbs including but not limited to:<br/>
+ASK, ATTACH, DETACH, BOLT, UNBOLT, CALL, OPEN, CLOSE,
+GIVE, INSERT, SMASH, LOCK, UNLOCK, PAY, PLUG, UNPLUG, REMOVE, THROW</td>
+<td>
+<p>DoTaskHandler</p>
+<p>This is a general handler which attempts to match what the player typed against a 
+task. If a task is found  then invokes it is invoked with all its associated conditions 
+and consequences.<br/>
+See the section on Tasks for details on how to script a task and its sentence trigger. 
+</p>
+</td>
+</tr>
+<tr>
+<td>ItemActionListener</td>
+<td>Various verbs<br/>
+This handler acts as a switcher for a verb/adverb combination depending on if an item with a particular tag is present, e.g:<br />
+SWITCH ON → ItemActionListener (activatable) <br/>
+SWITCH OFF → ItemActionListener (deactivatable) <br/>
+SWITCH itself is mapped to the AdverbHandler.
+</td>
+</tr>
+<tr>
+<td>AdverbHandler</td>
+<td>Various verbs<br/>
+This handler acts as a switcher for verbs depending on if an adverb is present, e.g:<br />
+PICK UP → TakeHandler<br/>
+PICK → DoTaskHandler<br/>
+SWITCH is an example of a verb that is mapped to AdverbHandler but delegates to the ItemActionListener
+</td>
 </tr>
 </tbody>
 </table>
