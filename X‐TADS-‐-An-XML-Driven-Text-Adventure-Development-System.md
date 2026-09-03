@@ -251,12 +251,14 @@ synonyms.
 ## <span id="anchor-7"></span>Game Development
 
 When developing your game these .xml files need to live in a folder
-called ‘dev’ under the main folder of your install.\
+called **dev** under the main folder of your install.
+
 If this folder doesn’t exist the engine looks for a gamedata.dat
 resource bundle and will run a pre-defined game from that. You release
 your game by creating one of these resource bundles (using the tools
 provided) and distributing that along with the engine library files (the
-.jar files in the lib directory of your install).\
+.jar files in the lib directory of your install).
+
 So it will check for a dev folder first, if that doesn’t exist it will
 expect a gamedata.dat file to run a game from.
 
@@ -268,6 +270,9 @@ solutions to all your ingenious puzzles.\
 Of course anyone with enough tenacity and know-how will be able to
 figure out how to decrypt it but it will at least keep your puzzles safe
 from most prying eyes.
+
+There are actually a few more options for generating and running your final 
+game but we will cover that in Appendix A. 
 
 A sample folder is provided with a game.xml file providing verb
 definitions and (eventually) a skeleton game. Rename this folder to
@@ -3574,8 +3579,46 @@ is in the hint text. So the player will something like:
 You can hear a traders’ banter along the road to the WEST.
 You hear footsteps to the NORTHEAST; somebody is nearby!
 
+
 # <span id="anchor-51"></span>Appendix A - Making a release. 
 
+The resources you need are:
+
+**generate_resource_bundle.bat**\
+**build.properties**\
+
+The build.properties file must contain a single entry:\
+release.dir=..\\path_to_a_directory\\
+
+which is where all the final build file(gamedata.dat and the message bundles) will be copied to. 
+
+By default the run.bat and run.sh scripts look for either a folder called dev that contains 
+all your XML scripts or a file called gamedata.dat. This is wher it will run your game from.
+
+This is fine but a bit generic so we can improve on that. 
+
+First off generating your gamedata release file.\
+To do this you can use a simple utility script that is provided called generate_resource_bundle.bat 
+(bash script equivalent pending).
+
+This script if run with no parameters looks for the dev folder and generates an encrypted file called
+gamedata.dat from its contents. 
+
+It can take up to two parameters.\
+If just one parameter is given this will be used as the name of the final encrypted game data file.\
+So running "generate_resource_bundle.bat cloak.dat" will produce a file called cloak.dat from the XML
+stored in the **dev** folder.
+
+If two parameters are given the first is interpreted as the folder to look for you game XML files in 
+and the second is the name of the final output file. 
+
+So running "generate_resource_bundle.gat cloak_of_darkness cloak.dat" produces a cloak.dat file but 
+this time derived from the contents of the **cloak_of_darkness** folder rather than the dev folder as 
+before.
+
+If the folder is specified and exists it and its contents will also be copied too your release directory. 
+
+And that's about it. 
 
 # <span id="anchor-51"></span>Appendix B - The game.xml file 
 
