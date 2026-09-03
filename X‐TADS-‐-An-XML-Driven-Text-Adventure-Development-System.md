@@ -3580,17 +3580,17 @@ You can hear a traders’ banter along the road to the WEST.
 You hear footsteps to the NORTHEAST; somebody is nearby!
 
 
-# <span id="anchor-51"></span>Appendix A - Making a release. 
+# <span id="anchor-51"></span>Appendix A - Releasing Your Game. 
 
 The resources you need are:
 
 **generate_resource_bundle.bat**\
-**build.properties**\
+**build.properties**
 
-The build.properties file must contain a single entry:\
+The build.properties file should contain a single entry:\
 release.dir=..\\path_to_a_directory\\
 
-which is where all the final build file(gamedata.dat and the message bundles) will be copied to. 
+which is where all the final build file (gamedata.dat and the message bundles) will be copied to. 
 
 By default the run.bat and run.sh scripts look for either a folder called dev that contains 
 all your XML scripts or a file called gamedata.dat. This is wher it will run your game from.
