@@ -253,36 +253,36 @@ synonyms.
 When developing your game these .xml files need to live in a folder
 called **dev** under the main folder of your install.
 
-If this folder doesn’t exist the engine looks for a gamedata.dat
-resource bundle and will run a pre-defined game from that. You release
-your game by creating one of these resource bundles (using the tools
-provided) and distributing that along with the engine library files (the
-.jar files in the lib directory of your install).
+Simply type run (run.bat or ./run.sh on Linux or MacOS) will run your game 
+directly from the XML files in the dev folder.\
 
-So it will check for a dev folder first, if that doesn’t exist it will
-expect a gamedata.dat file to run a game from.
+If you prefer to keep them in a different folder you can use run \<folder\>
+to run your game from there instead.
 
-If neither exist your computer will blow up.
+If there is no folder then the run script will look for a file with the same 
+name which contains an encrypted version of the folder contents.
+
+If you don't provide a folder name and there is no dev folder then the run script 
+will attempt to run a game from a file called gamedata.dat.
+
+So it will check for a specified folder first if provided, then a folder called 
+'dev', if that doesn’t exist ir isn't specified it will expect a gamedata.dat file 
+to run a game from.
 
 gamedata.dat is an encrypted version of all the game xml files found in
-the dev folder. Encrypted because obviously these files contain the
-solutions to all your ingenious puzzles.\
-Of course anyone with enough tenacity and know-how will be able to
-figure out how to decrypt it but it will at least keep your puzzles safe
-from most prying eyes.
+the dev folder. Encrypted because obviously these files contain the solutions to all your 
+puzzles.\
+Of course anyone with enough tenacity and know-how will be able to figure out how to decrypt 
+it but it will at least keep your puzzles safe from most prying eyes.
 
-There are actually a few more options for generating and running your final 
-game but we will cover that in Appendix A. 
+There are a few options for generating the gamedata.dat file (it doesn't have to be called 
+gamedata.dat for starters) but we will cover that in Appendix A. 
 
-A sample folder is provided with a game.xml file providing verb
-definitions and (eventually) a skeleton game. Rename this folder to
-‘dev’ to start building your own game.
+A sample folder is provided with a game.xml file providing verb definitions 
+and (eventually) a skeleton game. You can rename this folder to **dev** to start 
+building your own game.
 
-XML is very readable but don't worry about giving away all your carefully crafted puzzles. 
-When you release your game you release a gamedata.dat file instead of the folder of XML. 
-gamedata.dat is encrypted and therefore not human readable. I'm not going to say it's crack proof
-but it will keep all but the most determined prying eyes away. 
-When you SAVE your game the save files are also encrypted. 
+When a player SAVEs their game the save files are also encrypted in the same way.
 
 # <span id="anchor-8"></span>Verbs
 
