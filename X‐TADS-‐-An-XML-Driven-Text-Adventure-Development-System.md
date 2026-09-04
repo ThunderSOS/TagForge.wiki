@@ -4056,18 +4056,22 @@ messages_en_GB.properties.
 Hence locale specific languages may be supported, eg. messages_en_US.properties 
 to supprt US English (usually just different spellings, but may be different phrasing etc). 
 
-This covers most of the system messages when an action is complete or has failed. 
+This covers most of the system messages when an action is complete or has failed and some 
+other default messages.
 
-Clearly you can define whatever messages you like within the xml files too. 
-So task output can be in whatever language you wish. 
+Directions can be translated in the game.xml file by mapping a new direction declaration to 
+a canonical 'system' direction in the \<directions\> element.  
+
+And the game.xml file also provides mappings for all the verbs, adverbs and prepositions
+that verbs can take so they ought to translatable directly in there. 
+
+Clearly you can define whatever messages you like within the xml files too. So task output 
+can be in whatever language you wish.
 
 The items.xml file provides all nouns and adjectives (plus articles) that the 
 system understands so these may be translated as needed there. 
 
-And the game.xml file provides mappings for all the verbs, adverbs and prepositions
-that verbs can take. 
-
-The sentence parser itself doesn't care what order words come in but it does scan 
+The sentence parser itself doesn't care what order indiviual words come in but it does scan 
 through for the verb first which then allows it to find particular verb-adverb combinations
 that it understands and check the required preposition is present.\
 Again the order here doesn't matter so the verb can come at the end of the sentence and
@@ -4075,15 +4079,26 @@ nouns and adjectives throughout.
 
 The only thing to bear in mind is when interpreting many verbs action object and target
 object matter and the order of these is the order presented in the sentence the player typed.\
-e.g THROW BOTTLE AT WALL - BOTTLE is the action object because it comes first and WALL is the target object. 
+e.g THROW BOTTLE AT WALL - BOTTLE is the action object because it comes first and WALL is the 
+target object. 
 
-Similarly any adjectives that go with them. THROW RED BALL AT BRICK WALL. 
+Similarly any adjectives that go with them. THROW RED BALL AT BRICK WALL. So these can be 
+translated directly but may not be interpreted correctly if the language you're aiming for expects
+a different order of action and target.\
+These are languages I'm interested in. Just to see how I might be able to support them, if at all. 
 
-Article are always ignored.\
-Pronouns such as IT and further words that should be ignored are defined in the game.xml file. 
+Articles are always ignored, so that should be fine.\
+Pronouns such as IT are defined in the game.xml file. IT is usually interpreted as the last action 
+object typed. It's a best guess but they ionterpretation may be relevant.\
+Words other than articles that should be ignored are also defined in game.xml.\
+
+The amin problem is sentence structure which I'm none too sure about. I think the fact that mostly no 
+specific order is required when the player types a sentence should cover most things, but mostly European 
+languages.\
+Other languages to be honest are a bit of a guess. Well, all other languages are a bit of guess to be fair. 
 
 This is the current set of system messages. It's highly likely this will be added to but these 
-are the kind of thing that needs translating straight off. 
+are the kind of thing that obviously need translating straight off.
 
 DIRECTIONS_NONE = "None."\
 DIRECTIONS_TO = " to "\
