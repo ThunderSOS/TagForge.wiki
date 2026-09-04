@@ -349,11 +349,9 @@ mapped to.\
 The third **display** is what is output when describing a room and its exit 
 list. 
 
-Note that this (for the time being) is one of the few places where a | separated 
-list of words isn't supported. You can't define NORTH|N against the canonical 
-direction NORTH.\
-Not yet any, I need to figure out why but it's not a huge deal unless you need 
-a hundred synonyms for NORTH.  
+Note that this (for the time being at least) is one of the few places where 
+a | separated list of words isn't supported. You can't define NORTH|N against 
+the canonical direction NORTH.\
 
 The set of canonical directions \<canonicalDirections\> can be added to as well 
 and an example is provided in the game.xml file itself.\
