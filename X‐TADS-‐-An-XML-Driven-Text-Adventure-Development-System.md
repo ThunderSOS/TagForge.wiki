@@ -252,17 +252,17 @@ synonyms.
 When developing your game these .xml files need to live in a folder
 called **dev** under the main folder of your install.
 
-Simply type run (run.bat or ./run.sh on Linux or MacOS) will run your game 
-directly from the XML files in the dev folder.\
+Simply typing run (run.bat or ./run.sh on Linux or MacOS) will run your game 
+directly from the XML files in the dev folder.
 
-If you prefer to keep them in a different folder you can use run \<folder\>
+If you prefer to keep your files in a different folder you can use run \<folder\>
 to run your game from there instead.
 
-If there is no folder then the run script will look for a file with the same 
-name which contains an encrypted version of the folder contents.
+If there is no folder then the run script will look for a file with the same name 
+which contains an encrypted version of the folder contents.
 
-If you don't provide a folder name and there is no dev folder then the run script 
-will attempt to run a game from a file called gamedata.dat.
+If you don't provide a folder name and there is no dev folder either then the run 
+script will attempt to run a game from a file called gamedata.dat.
 
 So it will check for a specified folder first if provided, then a folder called 
 'dev', if that doesn’t exist ir isn't specified it will expect a gamedata.dat file 
