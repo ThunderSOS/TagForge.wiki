@@ -352,7 +352,7 @@ list.
 
 Note that this (for the time being at least) is one of the few places where 
 a | separated list of words isn't supported. You can't define NORTH|N against 
-the canonical direction NORTH.\
+the canonical direction NORTH.
 
 The set of canonical directions \<canonicalDirections\> can be added to as well 
 and an example is provided in the game.xml file itself.\
