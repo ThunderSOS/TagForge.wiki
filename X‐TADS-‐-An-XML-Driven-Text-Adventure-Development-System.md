@@ -1195,7 +1195,7 @@ nothing happens.
 
 ## <span id="anchor-29"></span>Conditions
 
-Let's look further at vonditions. 
+Let's look further at conditions. 
 As mentioned above whether or not an event should run is determined by one or more
 conditions.\
 Conditions are declared in a \<**conditions**\>\</**conditions**\> block.\
@@ -1281,10 +1281,13 @@ can be used, any match will result in a true. </p>
 <p><strong>type</strong>=”checkTime”<br />
 <strong>startHour</strong>=”HH” – start time (which should accord with
 your clock definition in game.xml, if you use a 12 hour clock keep the
-values in the range 1 - 12)<br />
+values in the range 1 - 12)<br/>
 <strong>endHour</strong>=”HH” - end time<br />
 The current world time is evaluated against the interval defined by
-<strong>startHour</strong> and <strong>endHour</strong></p>
+<strong>startHour</strong> and <strong>endHour</strong>.<br/>
+Note that for a 12 hour clock this will be true twice a day, am/pm is not 
+currently checked. 
+</p>
 </td>
 </tr>
 <tr>
@@ -1726,7 +1729,8 @@ game.xml.<br />
 (Note that minutes in an hour is currently always 60 but hours in a day
 can be anything, if you set 12 then am/pm will be used and the day will
 start at hour 12 otherwise there’s no suffix and the day starts at hour
-0). </p>
+0). am/pm can be appended to the time string but will only matter for a 
+12 hour clock.</p>
 </td>
 </tr>
 <tr>
