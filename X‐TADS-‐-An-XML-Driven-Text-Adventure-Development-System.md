@@ -317,7 +317,7 @@ in the jtextadventure.jar library file for those interested.
 
 ## <span id="anchor-9a"></span>Directional Verbs
 The first category is directions.\
-OK, yes technically these aren't verbs but they are treated them as such.
+OK, yes technically these aren't verbs but they are treated as such.
 
 All compass directions plus N, S, E, W, NE, NW, SE, SW (plus their fully 
 spelt out versions, NORTHEAST, etc) and UP and DOWN are category one verbs 
