@@ -359,6 +359,13 @@ and an example is provided in the game.xml file itself.\
 Using this you can expand the compass directions to a 16-point compass or even 
 32-points.
 
+The default set of canonical directions is what you'd expect:\
+NORTH, EAST, SOUTH, WEST\
+NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST\
+UP, DOWN. 
+
+These can be added to but you can't remove any. 
+
 ## <span id="anchor-9b"></span>General Verbs
 
 The second category is for standard things you can do in any text
