@@ -285,7 +285,9 @@ When a player SAVEs their game the save files are also encrypted in the same way
 
 # <span id="anchor-8"></span>Verbs
 
-All verbs are also defined in the game.xml resource file. This defines
+Verns are the backbone of every action taken by the player.\
+
+All verbs are defined in the game.xml resource file. This defines
 the verb, any prepositions or adverbs it understands, any synonyms for
 the verb and it’s implementation class (as touched upon above).\
 You also define the help output that shows verb syntax that should be used 
@@ -312,18 +314,14 @@ The verb handler classes are all found in the java package
 **org.happysoft.games.action.handler** 
 in the jtextadventure.jar library file for those interested.
 
-## <span id="anchor-9"></span>Verbs
-
-Verns are the backbone of every action taken by the player.\
-There are four categories of verb.
 
 ## <span id="anchor-9a"></span>Directional Verbs
 The first category is directions.\
-OK, yes techniocally these aren't verbs but I treat them as such.
+OK, yes technically these aren't verbs but I treat them as such.
 
-All compass directions and up and down, N, S, E, W, NE, NW, SE, SW, U, D
-(plus their fully spelt out versions, NORTHEAST, etc) are actually
-category one verbs mapped to the DirectionHandler class.
+All compass directions plus N, S, E, W, NE, NW, SE, SW (plus their fully 
+spelt out versions, NORTHEAST, etc) and UP and DOWN are category one verbs 
+mapped to the DirectionHandler class.
 
 Internally there are a set of canonical directions (standard directions that
 system knows about) and you can map the directions the player types to these, 
@@ -346,13 +344,21 @@ Directions are defined in the game.xml in a \<directions\> element as follows:
 
 You'll notice there are three attributes for each direction definition:\
 The first **direction** is the verb or what the player is expected to type.\
-The second **canonicalDirection** is the 'system' or underlying direction its mapped to.\
-The third **display** is what is output when describing a room and its exit list. 
+The second **canonicalDirection** is the 'system' or underlying direction its 
+mapped to.\
+The third **display** is what is output when describing a room and its exit 
+list. 
 
-Note that this (for the time being) is one of the few places where a | separated list of 
-words isn't supported. You get define NORTH|N against the canonical direction NORTH.\
-Not yet any, I need to figure out why but it's not a huge deal unless you need a hundred 
-synonyms for NORTH.  
+Note that this (for the time being) is one of the few places where a | separated 
+list of words isn't supported. You can't define NORTH|N against the canonical 
+direction NORTH.\
+Not yet any, I need to figure out why but it's not a huge deal unless you need 
+a hundred synonyms for NORTH.  
+
+The set of canonical directions \<canonicalDirections\> can be added to as well 
+and an example is provided in the game.xml file itself.\
+Using this you can expand the compass directions to a 16-point compass or even 
+32-points.
 
 ## <span id="anchor-9b"></span>General Verbs
 
