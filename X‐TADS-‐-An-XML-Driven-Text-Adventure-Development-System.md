@@ -337,8 +337,9 @@ Directions are defined in the game.xml in a \<directions\> element as follows:
  <defaultHelp>
    Move the player in the compass direction specified or UP or DOWN. 
  </defaultHelp>
- <direction direction="NORTH|N" canonicalDirection="NORTH" display="North"/>
- ... more direction definitions
+ <direction direction="NORTH" canonicalDirection="NORTH" display="North"/>
+ <direction direction="N" canonicalDirection="NORTH" display="North"/>
+  ... more direction definitions
 </directions> 
 ```
 
