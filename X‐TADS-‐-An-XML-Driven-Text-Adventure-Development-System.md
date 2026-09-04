@@ -195,12 +195,11 @@ The files are:\
 **game.xml** – This file gives you startup conditions, the game clock
 definition, wallet and currencies, the player - what items are initially being
 carried, hit points, etc. Basically all your initial game state.\
-You can also set properties and counts here if you wish.
+You can also set some global properties (flags) and counts here if you wish.
 
 The last thing the game.xml file does is give you the definition of every verb the 
-engine understands which declares its implementation class.\
-The implementation class is the part of the program behind the scenes that actually
-performs the action. LOOK, GET, DROP, EXAMINE, etc. \
+engine understands including **all the directions** it knows about.
+
 You don't need to know anything about how these classes work, just that the 
 verbs defined in the game.xml file use them and it's important to get the spelling 
 exactly right including capitalisation if you define any new verbs. 
@@ -313,21 +312,57 @@ The verb handler classes are all found in the java package
 **org.happysoft.games.action.handler** 
 in the jtextadventure.jar library file for those interested.
 
-## <span id="anchor-9"></span>General Verbs
+## <span id="anchor-9"></span>Verbs
 
-There are three categories of verb.
+Verns are the backbone of every action taken by the player.\
+There are four categories of verb.
 
-The first category is for standard things you can do in any text
+## <span id="anchor-9a"></span>Directional Verbs
+The first category is directions.\
+OK, yes techniocally these aren't verbs but I treat them as such.
+
+All compass directions and up and down, N, S, E, W, NE, NW, SE, SW, U, D
+(plus their fully spelt out versions, NORTHEAST, etc) are actually
+category one verbs mapped to the DirectionHandler class.
+
+Internally there are a set of canonical directions (standard directions that
+system knows about) and you can map the directions the player types to these, 
+so you map NORTH and N to the canonical direction NORTH.\
+This sounds redundant but imagine if you're writing in another language and 
+your word for NORTH is ZULU - you can map ZULU and Z to the internal direction 
+the system understands as NORTH. 
+
+Directions are defined in the game.xml in a \<directions\> element as follows:
+
+```xml
+<directions defaultHandler="org.happysoft.games.action.handler.DirectionHandler">
+ <defaultHelp>
+   Move the player in the compass direction specified or UP or DOWN. 
+ </defaultHelp>
+ <direction direction="NORTH|N" canonicalDirection="NORTH" display="North"/>
+ ... more direction definitions
+</directions> 
+```
+
+You'll notice there are three attributes for each direction definition:\
+The first **direction** is the verb or what the player is expected to type.\
+The second **canonicalDirection** is the 'system' or underlying direction its mapped to.\
+The third **display** is what is output when describing a room and its exit list. 
+
+Note that this (for the time being) is one of the few places where a | separated list of 
+words isn't supported. You get define NORTH|N against the canonical direction NORTH.\
+Not yet any, I need to figure out why but it's not a huge deal unless you need a hundred 
+synonyms for NORTH.  
+
+## <span id="anchor-9b"></span>General Verbs
+
+The second category is for standard things you can do in any text
 adventure: moving around the map, picking up and dropping items,
 (re-)describing the current location, checking your inventory, fighting,
 etc. These verbs can be used in any location.
 
-All compass directions and up and down, N, S, E, W, NE, NW, SE, SW, U, D
-(plus their fully spelt out versions, NORTHEAST, etc) are actually
-category one verbs mapped to the DirectionHandler class.\
-\
-Other standard category one actions include:\
-\
+Other standard category one actions include:
+
 ATTACK|KILL, attack an NPC (optionally WITH a weapon)\
 INVENTORY|INV, check what items you’re carrying and how much money you
 have.\
@@ -367,7 +402,7 @@ above or LookHandler, DirectionHandler etc.
 
 ## <span id="anchor-10"></span>Task Verbs
 
-The second category is for completing tasks. These are the actions the
+The third category is for completing tasks. These are the actions the
 player needs to use to accomplish any task.
 
 Tasks can be as simple as opening a cupboard.
@@ -389,27 +424,27 @@ Here’s a typical verb definition found in the game.xml file:
 </verb>
 ```
 
-You can add more synonyms or more verbs as needed, the implementation is
-defined by a task in one of the tasks_xxx.xml files. JEMMY, PRISE and
+You can add more synonyms or more verbs as needed, the implementation 
+is defined by a task in one of the tasks_xxx.xml files. JEMMY, PRISE and
 SMASH all do the same thing.\
 All of these verbs are mapped to the **DoTaskHandler**.
 
-So these verbs are much more general in scope than the first category as
-the consequences of using them are fully scriptable and can affect the
-player, items the player is carrying, items in the current room or any
-room, the room itself (the description can be changed, exits added or
+So these verbs are much more general in scope than the first category 
+as the consequences of using them are fully scriptable and can affect 
+the player, items the player is carrying, items in the current room or 
+any room, the room itself (the description can be changed, exits added or
 removed), invoke an NPC or multiple NPCs – basically any object in the
 game world can be manipulated as a consequence of completing a task.
 
 See the section on tasks for full details on how to script tasks.
 
-## <span id="anchor-11"></span>Adverbs
+## <span id="anchor-11"></span>Verbs With Adverbs
 
-The third type of verb is those that use an adverb. Adverbs can be used
-to make a verb context sensitive.
+The last type of verb construct is those that use an adverb. Adverbs 
+can be used to make a verb context sensitive.
 
 These verbs can be used anywhere like category one verbs or like
-category two verbs they can only be mapped to the DoTaskHandler or a 
+category two verbs where they're mapped to the DoTaskHandler or a 
 special **ItemActionHandler** which maps certain classes of item 
 (items with a particular **tag**) to an event.
 
@@ -435,7 +470,7 @@ be used and a more specific handler that that adverb invokes. e.g.:
 </verb>
 ```
 
-Here’s an example of a verb where the adverb form overrides the original
+Here’s an example of a verb where the adverb forms override the original
 use, so the verb performs a different action when it is used with the
 adverb to what it would usually do:
 
@@ -447,37 +482,21 @@ adverb to what it would usually do:
   </help>
   <adverbs defaultHandler="LookHandler">
     <adverb adverbs="UP" handler="DoTaskHandler">
+    <adverb adverbs="AT" handler="ExamineHandler">
   </adverbs>
 </verb>
 ```
 
 The **adverbs** enclosing tag defines the **defaultHandler** which is to
 be used when no adverb is supplied. When the adverb UP is supplied we
-delegate to the task handling system.
+delegate to the task handling system or when AT is used it performs the same 
+action as EXAMINE. 
 
-Here’s another example of a set of synonyms, this time for each
-direction for use with the verb RUN.\
-Notice here the handler is DirectionHandler but the **parameters** tag
-tells the handler that the time cost of moving to the new location
-should be halved.
-
-```xml
-<verb synonyms="RUN" handler="AdverbHandler"\>
-  <help>
-    RUN somewhere instead of walking, this reduces the time taken to get to a destination. e.g. RUN NORTH;
-  </help> 
-  <adverbs>
-    <adverb adverbs="N|E|S|W|NE|NW|SE|SW|NORTH|SOUTH|EAST|WEST|NORTHEAST|NORTHWEST|SOUTHEAST|SOUTHWEST|U|D|UP|DOWN" handler="DirectionHandler" **parameters**="0.5"/>
-  </adverbs>
-</verb>
-```
-
-Most verb handlers don’t require or expect any parameters so the use of
-this attribute is limited (and to be honest it feels like a hack).
-
-There's a little more to explore about adverbs and handler selection but we'll come back to that 
-after we've discussed items and events. We'll explain the **ItemActionHandler** and how to set up more varied verb 
-interpretation rules where the mere presence of an adverb isn't quite enough to fully determine what to do. 
+There's a little more to explore about adverbs and handler selection but I'll 
+come back to that after we've discussed items and events. I'll endeavour to 
+explain the **ItemActionHandler** and how to set up more varied verb interpretation 
+rules where the mere presence of an adverb isn't quite enough to fully determine what 
+to do. 
 
 
 # <span id="anchor-24"></span>Room Definitions
