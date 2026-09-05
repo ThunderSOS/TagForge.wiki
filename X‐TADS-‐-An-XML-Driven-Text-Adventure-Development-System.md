@@ -4090,22 +4090,26 @@ These are languages I'm interested in. Just to see how I might be able to suppor
 Articles are always ignored, so that should be fine.\
 Pronouns such as IT are defined in the game.xml file. IT is usually interpreted as the last action 
 object typed. It's a best guess but they ionterpretation may be relevant.\
-Words other than articles that should be ignored are also defined in game.xml.\
+Words other than articles that should be ignored are also defined in game.xml.
 
-The amin problem is sentence structure which I'm none too sure about. I think the fact that mostly no 
-specific order is required when the player types a sentence should cover most things, but mostly European 
-languages.\
-Other languages to be honest are a bit of a guess. Well, all other languages are a bit of guess to be fair. 
+The main problem is sentence structure which I'm none too sure about. I think the fact that mostly no 
+specific order is required when the player types a sentence should cover most things, but that only be
+for European languages.\
+Other languages to be honest are a bit of a guess. Well, all languages are a bit of a guess to be fair. 
 
 This is the current set of system messages. It's highly likely this will be added to but these 
-are the kind of thing that obviously need translating straight off.
+are the kind of thing that obviously need translating straight off.\
+Where you see a :1 or :2 these are dynamically populated, usually by item names or an NPC name but sometimes 
+it could be name and conjugation, 'the batteries are' vs 'the flag is' the item being :1 and the conjugation 
+are/is) is :2.\
+Conjugation is usually a best guess. The item article is usually added as well. 
 
 DIRECTIONS_NONE = "None."\
-DIRECTIONS_TO = " to "\
+DIRECTIONS_TO = " to "
 
 ITEM_PRICE = "It is worth :1."\
 ITEM_NO_PRICE = "It is of little value."\
-ITEM_NOT_WEAPON = "You can't use that as a weapon."\
+ITEM_NOT_WEAPON = "You can't use that as a weapon."
 
 ITEMS_CARRYING = "You are carrying: "\
 ITEMS_NOTHING = "Nothing."\
@@ -4118,7 +4122,7 @@ ITEMS_WHAT_DO_YOU_WANT_TO = "What do you want to :1?"\
 ITEMS_THATS_THE_WRONG = "That's the wrong :1."\
 ITEMS_SPECIFY_WHICH = "Specify which :1 to use."\
 ITEMS_YOU_DONT_HAVE_THE_CORRECT = "You don't have the correct :1."\
-ITEM_YOU_CANT_DO_THAT = "You can't do that with :1."\
+ITEM_YOU_CANT_DO_THAT = "You can't do that with :1."
 
 TRADE_ITEM_NOT_OFFERED = "The :1 :2 not offered for sale or trade."\
 TRADE_SPECIFY_WHAT_TO_TRADE = "You need to specify what you need and
@@ -4128,19 +4132,17 @@ trade."\
 TRADE_INSUFFICIENT_FUNDS = "You don't have enough money to buy that."\
 TRADE_REJECTED = "Nah, it ain't worth it for that."\
 TRADE_ZERO_VALUE = "You kidding me? That's a worthless piece of junk."\
-TRADE_OFFER = ":1 offers you: :2."\
+TRADE_OFFER = ":1 offers you: :2."
 
 NPCS_NPC_NOT_A_TRADER = ":1 is not interested in trading."\
 NPCS_NPC_NOT_HERE = ":1 is not here."\
 NPCS_NO_NPC_HERE = "There's nobody here."\
 NPCS_NO_TRADER_HERE = "There's no trader present."\
-NPCS_SPECIFY_WHO_YOU_ARE_INTERACTING_WITH = "Specify who you are
-interacting with."\
+NPCS_SPECIFY_WHO_YOU_ARE_INTERACTING_WITH = "Specify who you are interacting with."\
 NPCS_NPC_IS_DEAD = ":1 is dead."\
-NPCS_NPC_NO_COMBAT = "There's no point in attacking :1."\
-NPCS_PRESENT_DARK = "You can sense someone is here.\|You think you can
-hear someone in the dark.\|You can feel a presence, is there somebody
-nearby?"\
+NPCS_NPC_NO_COMBAT = "There's no point in attacking :1, they're not armed."\
+NPCS_PRESENT_DARK = "You can sense someone is here.|You think you can
+hear someone in the dark.|You can feel a presence, is there somebody nearby?"
 
 USAGE = "Use: :1"\
 TIME_PASSES = "... Time passes ..."\
@@ -4150,10 +4152,9 @@ LOAD_GAME_FAILED = "Load game failed: :1"\
 I_DONT_UNDERSTAND = "I don't understand ':1'"\
 I_DONT_UNDERSTAND_USE = "I don't understand that use of :1."\
 THERES_NO_POINT_IN_DOING_THAT = "There's no point in doing that."\
-NOBODY_IS_INTERESTED_IN_WHAT_YOU_SAY = "Nobody is interested in what you
-say."\
+NOBODY_IS_INTERESTED_IN_WHAT_YOU_SAY = "Nobody is interested in what you say."\
 SPECIFY_AN_ACTION = "Specify an action with :1."\
-CLOCK_DISABLED = "Game clock is disabled."\
+CLOCK_DISABLED = "Game clock is disabled."
 
 YOU_CANT_GO_THAT_WAY = "You can't go that way!"\
 YOU_CAN_SEE = "You can see: "\
@@ -4164,16 +4165,15 @@ EXITS_ARE = "Exits are: "\
 EXITS_PRESENT_DARK = "You can sense exits around but it is difficult to
 discern anything clearly.\|There must be some exits but it's too dark to
 see."\
-MOVE_IN_DARK = "You grope your way :1.\|You feel your way :1.\|You
-cautiously edge your way to the :1."\
+MOVE_IN_DARK = "You grope your way :1.|You feel your way :1.|You cautiously edge your way to the :1."\
 YOUR_CURRENT_BALANCE = "Your current balance is :1"\
-CURRENT_TIME = "The current time is :1"\
+CURRENT_TIME = "The current time is :1"
 
 COMBAT_NO_WEAPON = "You attack :1."\
 COMBAT_WITH_WEAPON = "You attack :1 with :2."\
-COMBAT_WITH_WEAPON_MISS = "You attack :1 with :2 but they dodge."\
+COMBAT_WITH_WEAPON_MISS = "You attack :1 with :2 but they dodge."
 
-PRESS_ANY_KEY = "Press any key to continue..."\
+PRESS_ANY_KEY = "Press [Enter] key to continue..."\
 WHAT_NEXT = "What next? "\
 CHOOSE_AN_OPTION = "Choose an option: "
 
