@@ -629,7 +629,7 @@ SOME are ignored internally but will remain when the object name is
 output.
 
 ```xml
-<item id="410" name="BOARD GAME" price="20" **adjectiveIsAdjunct**="true">
+<item id="410" name="BOARD GAME" price="20" adjectiveIsAdjunct="true">
   <description>
     Square ivory tiles carved with a black ebony letter and a smaller number inlaid on each one. All the tiles are kept in a green baize cloth bag.
 
@@ -671,6 +671,26 @@ Any new words introduced by the use of the article attribute are added to
 the ignored words list so be careul not to override an existing noun or adjective.\
 So article="A PAIR OF" is likely to be fine for a SOCKS item, but article="BLUE" 
 might well cause problems for the BLUE WIRE or some other object. 
+
+There is also a noun and adjective attribute that you can use in place of the name
+attribute.\
+I envisage the main use of this is when developing a game in languages like French where 
+adjectives usually come last in an item name but there are some exceptions. e.g. imagine 
+the following item: \
+Le petit pain:
+```xml
+<item id="..." noun="PAIN" adjective="PETIT"/>
+```
+
+if instead you'd defined:
+
+```
+<item id="..." name="PETIT PAIN"/>
+```
+you'd end up with PAIN as an adjective and PETIT as the noun.\
+
+Adjective last item name parsing can be switched in the \<languageSettings\> 
+element in the game.xml file. 
 
 ## <span id="anchor-13"></span>Item Descriptions and Hidden Items
 
