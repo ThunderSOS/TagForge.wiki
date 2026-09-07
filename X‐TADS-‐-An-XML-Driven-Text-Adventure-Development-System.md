@@ -190,7 +190,7 @@ There are a standard set of data files expected for your adventure, each
 one has a .xml suffix. All of these files can be split across multiple
 files of the same type. Multiple rooms\_ files, items files etc.
 
-The files are:\
+The files are:
 
 **game.xml** – This file gives you startup conditions, the game clock
 definition, wallet and currencies, the player - what items are initially being
@@ -285,12 +285,12 @@ When a player SAVEs their game the save files are also encrypted in the same way
 
 # <span id="anchor-8"></span>Verbs
 
-Verns are the backbone of every action taken by the player.\
+So let's have a closer look at verbs and how they are defined. 
 
-All verbs are defined in the game.xml resource file. This defines
-the verb, any prepositions or adverbs it understands, any synonyms for
-the verb and it’s implementation class (as touched upon above).\
-You also define the help output that shows verb syntax that should be used 
+All verbs are defined in the game.xml resource file. This defines the verb, any 
+prepositions or adverbs it understands, any synonyms for the verb and it’s implementation 
+class (as touched upon above).\
+You will also define the help output that shows verb syntax that should be used 
 by the player.
 
 You can create as many synonyms for any verb as you like, they will all
@@ -303,15 +303,21 @@ matter. So it won’t make any difference if the player types something
 like GO NORTH, GO will be ignored unless you explicitly define it as a
 verb and map it to a handler.
 
-Words the parser doesn’t know as verbs, adverbs, nouns, adjectives and
+Words the parser doesn’t know as verbs, adverbs, nouns, adjectives or
 prepositions are actually stored up and if needed it will attempt to
 interpret them as the name of an NPC.
 
-As an aside: \
+As an aside:\
 Internally every action requires a handler, e.g. directional movements
 are all handled by the **DirectionHandler** class.\
-The verb handler classes are all found in the java package 
-**org.happysoft.games.action.handler** 
+The majority of verbs are handled by the general **DoTaskHandler** class
+which invokes a set of task consequences so it can be made to change almost 
+anything in the game world. This means new verbs rarely require a new specialized 
+handler, the existing handlers should cover everything.\
+Tasks are described later.
+
+The verb handler classes are all found in the java package\
+**org.happysoft.games.action.handler**\
 in the jtextadventure.jar library file for those interested.
 
 
@@ -323,9 +329,9 @@ All compass directions plus N, S, E, W, NE, NW, SE, SW (plus their fully
 spelt out versions, NORTHEAST, etc) and UP and DOWN are category one verbs 
 mapped to the DirectionHandler class.
 
-Internally there are a set of canonical directions (standard directions that
-system knows about) and you can map the directions the player types to these, 
-so you map NORTH and N to the canonical direction NORTH.\
+The system actually understands a set of canonical directions (standard directions) 
+you can map the directions the player types to these, i.e. you map NORTH and N to the 
+canonical direction NORTH.\
 This sounds redundant but imagine if you're writing in another language and 
 your word for NORTH is ZULU - you can map ZULU and Z to the internal direction 
 the system understands as NORTH. 
@@ -354,10 +360,12 @@ Note that this (for the time being at least) is one of the few places where
 a | separated list of words isn't supported. You can't define NORTH|N against 
 the canonical direction NORTH.
 
-The set of canonical directions \<canonicalDirections\> can be added to as well 
-and an example is provided in the game.xml file itself.\
+The set of canonical directions can be added to as well using the \<canonicalDirections\> 
+element in the game.xml file.\
 Using this you can expand the compass directions to a 16-point compass or even 
 32-points.
+
+An example is provided in game.xml, commented out by default.
 
 The default set of canonical directions is what you'd expect:\
 NORTH, EAST, SOUTH, WEST\
@@ -368,10 +376,10 @@ These can be added to but you can't remove any.
 
 ## <span id="anchor-9b"></span>General Verbs
 
-The second category is for standard things you can do in any text
-adventure: moving around the map, picking up and dropping items,
-(re-)describing the current location, checking your inventory, fighting,
-etc. These verbs can be used in any location.
+The second category is for standard things you can do in any text 
+adventure: picking up and dropping items, (re-)describing the current 
+location, checking your inventory, examining objects fighting, etc.\
+These verbs can be used in any location.
 
 Other standard category one actions include:
 
@@ -381,23 +389,24 @@ have.\
 LOOK, re-describe the current location. Locations may change after some
 actions, exits added, removed description has been changed, or NPC has
 arrived or left.\
-EXAMINE\|EXAM, take a closer look at an item.\
+EXAMINE|EXAM, take a closer look at an item.\
 TIME, what time is it? Game time can be disabled, if disabled this
 action will print a message telling you so.\
 WAIT|WA, wait for a while or until a specific time.\
 SWAP|EXCHANGE, swap an inventory item for something an NPC is offering
-(item value matters here)\
+(item price matters here)\
 BUY – Buy something from an NPC\
 SELL – Sell something to an NPC\
 GET|TAKE, pick up an item.\
 DROP, drop an item (leave it in the current room).\
 PUT, put an item in a container such as a cupboard or drawer – see below
 for containers.\
-SCORE – show your current score..\
+SCORE – show your current score.\
 TIME – show the current game time.\
 SAVE, save your game.\
 LOAD, reload a saved game.\
-QUIT – Give up and start over.
+QUIT – Give up and start over.\
+HELP - Get some help (currently restricted to just syntax).
 
 Here’s a typical verb definition found in the game.xml file:
 
@@ -410,7 +419,7 @@ Here’s a typical verb definition found in the game.xml file:
 ```
 
 Each of these verbs has it’s own handler (up to synonym), so SwapHandler
-above or LookHandler, DirectionHandler etc.
+above or LookHandler, TakeHandler etc.
 
 ## <span id="anchor-10"></span>Task Verbs
 
@@ -428,8 +437,9 @@ specify an action object and a target object or an action object and an
 NPC.
 
 Here’s a typical verb definition found in the game.xml file:
+
 ```xml
-<verb synonyms="JEMMY|PRISE|SMASH" implementation="**DoTaskHandler**" acceptedPrepositions="WITH|USING"\>
+<verb synonyms="JEMMY|PRISE|SMASH" implementation="**DoTaskHandler**" acceptedPrepositions="WITH|USING">
   <help>
     JEMMY [adjective] noun WITH|USING [adjective] noun; Jemmy or smash something open (e.g. lock, window, door)
   </help>
@@ -474,13 +484,17 @@ extra \<**adverbs**\>\</**adverbs**\> element enclosed within the main
 be used and a more specific handler that that adverb invokes. e.g.:
 
 ```xml
-<verb synonyms="SWITCH|TURN" implementation="AdverbHandler" itemTag="activatable">
+<verb synonyms="SWITCH|TURN" implementation="AdverbHandler">
   <adverbs>
-    <adverb names=”ON|OFF” handler=”ItemActionHandler”/>
+    <adverb names=”ON” handler=”ItemActionListener” itemTag="activatable"/>
+    <adverb names=”OFF” handler=”ItemActionListener” itemTag="deactivatable"/>
   </adverbs>
   <help>SWITCH ON|OFF [adjective] noun</help>
 </verb>
 ```
+
+The **itemTag** attributes are used by ItemActionListener to help ensure the 
+item specified in the sentence is the right kind of object for this action. 
 
 Here’s an example of a verb where the adverb forms override the original
 use, so the verb performs a different action when it is used with the
@@ -499,16 +513,15 @@ adverb to what it would usually do:
 </verb>
 ```
 
-The **adverbs** enclosing tag defines the **defaultHandler** which is to
-be used when no adverb is supplied. When the adverb UP is supplied we
-delegate to the task handling system or when AT is used it performs the same 
-action as EXAMINE. 
+The **adverbs** enclosing tag defines the **defaultHandler** which is to be used 
+when no adverb is supplied. When the adverb UP is supplied we delegate to the task 
+handling system or when AT is used it performs the same action as EXAMINE. 
 
 There's a little more to explore about adverbs and handler selection but I'll 
-come back to that after we've discussed items and events. I'll endeavour to 
-explain the **ItemActionHandler** and how to set up more varied verb interpretation 
-rules where the mere presence of an adverb isn't quite enough to fully determine what 
-to do. 
+come back to that after we've discussed items and events. I'll endeavour to explain 
+the **ItemActionListener** and how to set up more detailed verb interpretation 
+rules where the mere presence of an adverb isn't quite enough to fully determine 
+what to do. 
 
 
 # <span id="anchor-24"></span>Room Definitions
