@@ -467,7 +467,7 @@ can be used to make a verb context sensitive.
 
 These verbs can be used anywhere like category one verbs or like
 category two verbs where they're mapped to the DoTaskHandler or a 
-special **ItemActionHandler** which maps certain classes of item 
+special **ItemActionListener** which maps certain classes of item 
 (items with a particular **tag**) to an event.
 
 A full discussion of this form is given later in the section on Events. 
