@@ -531,14 +531,14 @@ Every adventure game needs a map for the player to explore.
 I use the words room and location interchangeably. These are the
 locations the player character can move around among – the world.
 
-Rooms are defined across multiple rooms\_\<something\>.xml files. You
+Rooms are defined across multiple rooms_\<something\>.xml files. You
 can use as many of these files as you need to keep the definitions
 logically grouped.
 
 There’s not really that much to it. You need to give each room a unique
 id. The name and **youPrefix** attributes are used by the engine when
 describing you are in the location or describing exits from one location
-to adjoining locations. Here’s an excerpt from a room description:\
+to adjoining locations. Here’s an excerpt from a room description:
 
 ```
 You are in ‘the kitchen of your flat’
@@ -614,6 +614,7 @@ if the exit is blocked using the **exitBlockedText** attribute. The presence of
 this tag means the exit is blocked and can't be used.
 
 And that’s all there is to it.
+
 
 # <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
 
