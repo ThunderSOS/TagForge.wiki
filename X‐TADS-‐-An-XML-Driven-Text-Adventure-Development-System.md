@@ -2884,7 +2884,7 @@ swaps.</p></td>
 present the current Npc from the context is inferred.<br />
 <strong>value</strong>: true or false</p>
 <p>Use <strong>checkDistracted</strong> in an action, task or event to
-check this condition. </p></td>
+check if an NPC has been distracted.</p></td>
 </tr>
 <tr>
 <td>8</td>
@@ -2905,7 +2905,7 @@ HOSTILE will be used when NPCs gain the ability to respond to orders. </td>
 <td>
 <strong>type</strong>="setNpcStatus" <br/>
 <strong>status</strong>: must be one of (with exact spelling and
-capitalisation):<br />
+capitalization):<br />
 AUTONOMOUS,<br />
 DEAD,<br />
 HOSTILE,<br/>
@@ -3076,6 +3076,13 @@ game.xml again provides the definitions for the renderers.
 </renderers>
 ```
 
+Then the room where this renderer applies would include a tag as follows: 
+
+```
+<room id=”1234” name=”Underground Tunnel” tags="dark">...</room>
+... more rooms ...
+```
+
 The DarkRoomRenderer and the default renderer are the only renderers
 available at the moment.
 
@@ -3089,10 +3096,11 @@ manually if really want to and dynamically change the room description.\
 This approach is best if you have lots of rooms that need to be treated this 
 way otherwise it’s a lot of scripting to keep everything up to date.\
 Also if the light source is portable there’s no especially easy way of
-noticing you’ve left a room so how do you update that it’s no longer lit?
+noticing you’ve left a room so how do you update that it’s no longer lit?\
+
 
 At some point you’ll be able to add further renderers of your own devising. 
-I can’t think of many more that would be needed at the moment.
+I can’t really think of many more that would be needed at the moment.
 
 Maybe you could add some flavour renderers that add extra flavour to the default 
 description at night or in bad weather or something?\
