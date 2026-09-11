@@ -4189,7 +4189,7 @@ There's not many entries in this file:\
 CAPS_ON = true\
 ADDITIONAL_SEPARATOR_CHARS = \
 ADJECTIVE_FIRST = true\
-DEFAULT_ARTICLE = THE\
+DEFAULT_ARTICLE = THE
 
 You may need to set set ADDITIONAL_SEPARATOR_CHARS = ' (apostraphe) in order for the system
 to recognize the article in words such L'ARMURE ROUILLEE or D'ARGENT COUVERT.\
