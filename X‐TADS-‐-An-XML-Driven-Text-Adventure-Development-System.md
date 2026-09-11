@@ -3879,7 +3879,7 @@ Note even though granularity is minutes, game events are timed only to
 the nearest hour, so you can only specify a startHour and endHour for an
 interval. But actions are timed in minutes.
 
-## <span id="anchor-56a"></span>The \<directionsk\> Element
+## <span id="anchor-56a"></span>The \<directions\> Element
 
 See the section on Directional Verbs.
 
