@@ -3800,8 +3800,28 @@ valid which are \<properties\> and \<counts\>. These are usefult for
 testing and debugging puzzles whilst developing.\
 
 ## <span id="anchor-53"></span>The \<welcome\> Element
-Pretty much what it says on the tin – just defines some text that you
-see at the beginning of the game.
+Pretty much what it says on the tin – just defines the welcome text that 
+you see at the beginning of the game.
+
+
+## <span id="anchor-53a"></span>The \<auxiliaryMessages\> Element
+Auxiliary messages provide an extension to the messages_.properties file. 
+They are only a few places where the system uses them at the moment, which
+are currently when one item requires another and when a trader gets a new 
+item to sell.
+
+```xml
+<auxiliaryMessage type="BELONGS" 
+  tag="plural" 
+  noMatch=":1 doesn't belong in :2." 
+  match=":1 don't belong in :2."/>
+<auxiliaryMessage type="TRADE" 
+  tag="plural" 
+  noMatch="I've got :1 if you want, I'll do it for :2.|I've got :1 if you're interested. I'll do it for :2."
+  match="I've got :1 if you like. I'll do them for :2."/>
+```
+
+They handle situations when you need text for using an item to pluralise naturally. 
 
 ## <span id="anchor-54"></span>The \<player\> Element
 
@@ -3851,20 +3871,27 @@ Negative hours don’t mean anything.
 <gameClock type="24" startTime="13:00"/\>
 ```
 \
-type – type of clock to use\
+type – type of clock to use, 12 hour, 24 hour or any non zero number of hours 
+for your day.\
 startTime – the time at the beginning of the game.
 
 Note even though granularity is minutes, game events are timed only to
 the nearest hour, so you can only specify a startHour and endHour for an
 interval. But actions are timed in minutes.
 
+## <span id="anchor-56a"></span>The \<directionsk\> Element
+
+See the section on Directional Verbs.
+
 ## <span id="anchor-57"></span> The \<renderers\> Element
 
-The room renderers as discussed in the main text.
+See the section on room renderers.
 
 ## <span id="anchor-57a"></span> The \<interceptors\> Element
 
-The room renderers as discussed in the main text.
+Action interceptors as discussed in the main text. Interceptors are after the
+player has entered their command but before the command is run hence can be 
+used to block the command. 
 
 ## <span id="anchor-57b"></span> The \<adverbSelectionRules\> Element
 
@@ -3872,8 +3899,8 @@ Adverb sekection rules.\
 
 This is a list of defined selection rules that can alter the behaviour of a verb plus adverb 
 combination.\
-There's currently only a few of these and their use is limited. But see the PUT plus adverb verb 
-definition for how they're used. 
+There's currently only a few of these and their use is limited. But see the PUT verb plus adverb 
+verb definition for an example of how they're used. 
 
 ## <span id="anchor-57b"></span> The \<ignoredWords\> Element
 
