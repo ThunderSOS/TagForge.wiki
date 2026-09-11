@@ -4151,6 +4151,9 @@ of this notion may well be different from what I hope of course, languages
 aren't really my strong point but I will show you how I think the problem can 
 be approached. 
 
+
+## <span id="anchor-63a"></span>The messages.properties File
+
 Internationalisation is built in mainly via the messages.properties file. 
 You will notice the file is actually called **message_en_GB.properties**. 
 You can define a messages_fr_FR.properties or an equivalent for any language 
@@ -4161,7 +4164,7 @@ The naming of the properties follows the standard Java internationalisation
 rules. We start with:\
 messages.properties\
 then we can become language specific with:\
-messages_en.properties\ 
+messages_en.properties\
 and finally we can become country specific with:\
 messages_en_GB.properties.
 
@@ -4171,17 +4174,42 @@ to supprt US English (usually just different spellings, but may be different phr
 This covers most of the system messages when an action is complete or has failed and some 
 other default messages.
 
+## <span id="anchor-63b"></span>Item Naming - The system.properties File
+
+Items can be named as you like so using a French or Italian name makes no difference directly.
+However, the system needs to be told to expect adjectives to come after the noun for French 
+language translations.\
+Any author can use the article, name and adjective fields for each item and thus alleviate the 
+need to look more closely but there is the name attribute too. If you use this then system 
+needs to know whether or not adjectives come before or after the noun.\
+To this end there's one more important properties file - **system.properties** that needs 
+to be altered.
+
+There's not many entries in this file:\
+CAPS_ON = true\
+ADDITIONAL_SEPARATOR_CHARS = \
+ADJECTIVE_FIRST = true\
+DEFAULT_ARTICLE = THE\
+
+You may need to set set ADDITIONAL_SEPARATOR_CHARS = ' (apostraphe) in order for the system
+to recognize the article in words such L'ARMURE ROUILLEE or D'ARGENT COUVERT.\
+Default article can be set to provide an article in cases where none is given but where gender
+matters it's probably best to provide the right one. 
+
+CAPS_ON can be set on or off.\
+
+
+## <span id="anchor-63c"></span>Other Elements That Require Translation
+
 Directions can be translated in the game.xml file by mapping a new direction declaration to 
 a canonical 'system' direction in the \<directions\> element.  
 
 And the game.xml file also provides mappings for all the verbs, adverbs and prepositions
 that verbs can take so they ought to translatable directly in there. 
 
-Clearly you can define whatever messages you like within the xml files too. So task output 
-can be in whatever language you wish.
-
-The items.xml file provides all nouns and adjectives (plus articles) that the 
-system understands so these may be translated as needed there. 
+Clearly you can define whatever messages you like within the task and event xml files too. 
+So task output can be in whatever language you wish.\
+Don't forget to update the task trigger to match your new verb definitions. 
 
 The sentence parser itself doesn't care what order indiviual words come in but it does scan 
 through for the verb first which then allows it to find particular verb-adverb combinations
@@ -4197,17 +4225,15 @@ target object.
 Similarly any adjectives that go with them. THROW RED BALL AT BRICK WALL. So these can be 
 translated directly but may not be interpreted correctly if the language you're aiming for expects
 a different order of action and target.\
-These are languages I'm interested in. Just to see how I might be able to support them, if at all. 
+I'm not sure if this ever happens, it can be accounted for if it does. 
 
 Articles are always ignored, so that should be fine.\
 Pronouns such as IT are defined in the game.xml file. IT is usually interpreted as the last action 
 object typed. It's a best guess but they ionterpretation may be relevant.\
 Words other than articles that should be ignored are also defined in game.xml.
 
-The main problem is sentence structure which I'm none too sure about. I think the fact that mostly no 
-specific order is required when the player types a sentence should cover most things, but that only be
-for European languages.\
-Other languages to be honest are a bit of a guess. Well, all languages are a bit of a guess to be fair. 
+
+## <span id="anchor-63d"></span>Current System Messages
 
 This is the current set of system messages. It's highly likely this will be added to but these 
 are the kind of thing that obviously need translating straight off.\
