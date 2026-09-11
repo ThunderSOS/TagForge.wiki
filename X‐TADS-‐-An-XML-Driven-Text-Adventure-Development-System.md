@@ -4197,8 +4197,6 @@ French.\
 DEFAULT_ARTICLE can be set to provide an article in cases where none is given but where gender
 matters it's probably best to provide the right one. 
 
-CAPS_ON can be set on or off.
-
 When you create a resource bundle using the generate_resource_bundle utility the system.properties 
 is saved along with everything else.\
 system.properties usually lives with all the other development files in the dev folder (or wherever
@@ -4207,6 +4205,7 @@ The copy in the root folder can be used to override whatever values are in the g
 
 If neither is provided the default values above are used.
 
+CAPS_ON = true turns on CAPS LOCK at the start of a game. 
 
 ## <span id="anchor-63c"></span>Other Elements That Require Translation
 
