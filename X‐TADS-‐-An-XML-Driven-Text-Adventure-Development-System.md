@@ -3840,7 +3840,7 @@ hp – the players initial hit points\
 onDeathEvent – should the player die in battle this event is fired.\
 quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question.\ 
 
-## <span id="anchor-55"></span> The \<currency /\> element
+## <span id="anchor-55"></span> The \<currency\> element
 
 Definition of the currency for your world.
 
