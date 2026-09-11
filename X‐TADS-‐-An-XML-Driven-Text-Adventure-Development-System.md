@@ -4191,12 +4191,21 @@ ADDITIONAL_SEPARATOR_CHARS = \
 ADJECTIVE_FIRST = true\
 DEFAULT_ARTICLE = THE
 
-You may need to set set ADDITIONAL_SEPARATOR_CHARS = ' (apostraphe) in order for the system
-to recognize the article in words such L'ARMURE ROUILLEE or D'ARGENT COUVERT.\
-Default article can be set to provide an article in cases where none is given but where gender
+You may need to set set ADDITIONAL_SEPARATOR_CHARS = ' (an apostraphe) in order for the system
+to recognize the article in words such L'ARMURE ROUILLEE or D'ARGENT COUVERT for example in 
+French.\
+DEFAULT_ARTICLE can be set to provide an article in cases where none is given but where gender
 matters it's probably best to provide the right one. 
 
-CAPS_ON can be set on or off.\
+CAPS_ON can be set on or off.
+
+When you create a resource bundle using the generate_resource_bundle utility the system.properties 
+is saved along with everything else.\
+system.properties usually lives with all the other development files in the dev folder (or wherever
+you keep your game files) but it can also be placed in the root folder of your install.\
+The copy in the root folder can be used to override whatever values are in the game folder.
+
+If neither is provided the default values above are used.
 
 
 ## <span id="anchor-63c"></span>Other Elements That Require Translation
