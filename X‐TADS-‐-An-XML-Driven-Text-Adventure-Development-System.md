@@ -4237,18 +4237,14 @@ I'm not sure if this ever happens, it can be accounted for if it does.
 
 Articles are always ignored, so that should be fine.\
 Pronouns such as IT are defined in the game.xml file. IT is usually interpreted as the last action 
-object typed. It's a best guess but they ionterpretation may be relevant.\
-Words other than articles that should be ignored are also defined in game.xml.
+object typed. It's a best guess but it's not always correct.\
+Words other than articles that should be ignored are also defined in the ignored words list.
 
 
 ## <span id="anchor-63d"></span>Current System Messages
 
 This is the current set of system messages. It's highly likely this will be added to but these 
-are the kind of thing that obviously need translating straight off.\
-Where you see a :1 or :2 these are dynamically populated, usually by item names or an NPC name but sometimes 
-it could be name and conjugation, 'the batteries are' vs 'the flag is' the item being :1 and the conjugation 
-are/is) is :2.\
-Conjugation is usually a best guess. The item article is usually added as well. 
+are the kind of thing that obviously need translating straight off.
 
 DIRECTIONS_NONE = "None."\
 DIRECTIONS_TO = " to "
