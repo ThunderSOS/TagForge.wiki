@@ -3717,7 +3717,7 @@ you’re developing a game.
       Auxiliary messages handle structural grammar logic that standard key-values can't.
       This can be translated directly.    
     -->
-    <auxiliaryMessage type="BELONGS" tag="plural" tagNoMatch=":1 doesn't belong in :2." tagMatch=":1 don't belong n :2."/>            
+    <auxiliaryMessage type="BELONGS" selectorTag="plural" tagNoMatch=":1 doesn't belong in :2." tagMatch=":1 don't belong n :2."/>            
   </auxiliaryMessages>
     
   <player inventory="1|-101" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"/>   
