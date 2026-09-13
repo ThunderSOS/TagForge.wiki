@@ -4,7 +4,7 @@ Welcome to the XML Text Adventure development system!
 
 I’ve used a few of these in the past, early ones for the old ZX Spectrum
 home computer back in the 80s – I remember The Quill and Graphic
-Adventure Creator! I owe large debt of gratitude to these creations (and
+Adventure Creator! I owe a large debt of gratitude to these creations (and
 indeed the many text adventures I played on those platforms way back
 when) for the inspiration to write something like this.
 
