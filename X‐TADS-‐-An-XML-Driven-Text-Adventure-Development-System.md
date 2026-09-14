@@ -688,7 +688,7 @@ the ignored words list so be careul not to override an existing noun or adjectiv
 So article="A PAIR OF" is likely to be fine for a SOCKS item, but article="BLUE" 
 might well cause problems for the BLUE WIRE or some other object. 
 
-There is also a noun and adjective attribute that you can use in place of the name
+There are also a noun and adjective attributes that you can use in place of the name
 attribute.\
 I envisage the main use of this is when developing a game in languages like French where 
 adjectives usually come last in an item name but there are some exceptions. e.g. imagine 
@@ -705,28 +705,26 @@ if instead you'd defined:
 ```
 you'd end up with PAIN as an adjective and PETIT as the noun.\
 
-Adjective last item name parsing can be switched in the \<languageSettings\> 
-element in the game.xml file. 
+Adjective last item name parsing can be switched in the \<settings.properties\> 
+file. 
 
 ## <span id="anchor-13"></span>Item Descriptions and Hidden Items
 
-Description is often just a **description** attribute in the item tag but 
-for more detailed or extensive descriptions you can enclose it in a
-\<**description**\>\</**description**\> element within the full \<**item**\>
-definition.
+Description is often just a **description** attribute in the item tag but for more 
+detailed or extensive descriptions you can enclose it in a \<**description**\>\</**description**\> 
+element within the full \<**item**\> definition.\
 If both happen to be present the (assumed to be) more detailed version in 
 the description tag takes precedence.
 
 One other attribute can be set, **hidden**=”true” (default is false).
 This means the item won’t be listed when the room description is output.
 
-Sometimes because an item is listed in the location description as you
-enter a room that can be a clue in itself. Ah what’s that? I must have
-to do something with it. The **hidden** attribute can be used to prevent
-that. If you do use this attribute then the room description really
-should allude heavily to its existence.
-I’m still debating whether this is fair but it has its uses and equally
-you don’t have to use it.
+Sometimes because an item is listed in the location description as you enter a 
+room that can be a clue in itself. Ah what’s that? I must have to do something with it. 
+The **hidden** attribute can be used to prevent that. If you do use this attribute then 
+the room description really should allude heavily to its existence.\
+I’m still debating whether this is fair but it has its uses and equally you don’t have 
+to use it.
 
 Example:
 
@@ -737,8 +735,7 @@ Example:
   hidden="true"/>
 ```
 
-The room description that the lamp is in alludes to its existence and
-why you might want to use it in some way:
+The room description that the lamp is in alludes to its existence and why you might want to use it in some way:
 
 ```xml
 <room id="104" name="a ruined bandstand." youPrefix="by"> 
@@ -3810,7 +3807,10 @@ you see at the beginning of the game.
 Auxiliary messages provide an extension to the messages_.properties file. 
 They are only a few places where the system uses them at the moment, which
 are currently when one item requires another and when a trader gets a new 
-item to sell.
+item to sell.\
+Basically they provide the ability to output a message with the correct auxiliary 
+verb based on the presence of an item tag: 
+Them vs It in the case of plurality.\
 
 ```xml
 <auxiliaryMessage type="BELONGS" 
