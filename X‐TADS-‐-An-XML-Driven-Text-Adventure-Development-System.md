@@ -200,54 +200,53 @@ carried, hit points, etc. Basically all your initial game state.\
 You can also set some global properties (flags) and counts here if you wish.
 
 The last thing the game.xml file does is give you the definition of every verb the 
-engine understands including **all the directions** it knows about.
+engine understands including **all the directions** it knows about. 
 
-You don't need to know anything about how these classes work, just that the 
-verbs defined in the game.xml file use them and it's important to get the spelling 
-exactly right including capitalisation if you define any new verbs. 
+To define these things you need to know what \"class\" to map the verb to. This is the thing 
+that defines what the system does when it interprets a verb, like when you type INV or 
+INVENTORY and it lists everything you're carrying - something behind the scenes needs to do 
+that.\
+You don't need to know anything about how these classes work, just that the verbs defined in 
+the game.xml file use them. It's important to get the spelling of the class name the exactly 
+right including capitalisation if you define any new verbs.
 
-There’s nothing stopping you defining multiple game.xml files but
-there’s no need. If you do, you run the risk of later files overwriting 
-information defined earlier.
+I've given a complete list of each of these classes in the Appendices, there's not many and 
+I don't envisage many new ones being needed as we'll come it but the DoTaskHandler can cope 
+with almost anything. 
 
-A full discussion of game.xml is given in the appendices.
+A complete description of the game.xml file is given in Appendix A.
 
 The rest of the files the system expects are as follows:
 
-**rooms_xxx.xml** – descriptions for every room. There can be multiple
-of these files all starting with the prefix ‘**rooms**’ and ending with
-**.xml** so you can group rooms logically into areas of your map.
+**rooms_xxx.xml** – descriptions for every room.\
+There can be multiple of these files all starting with the prefix ‘**rooms**’ and 
+ending with **.xml** so you can group rooms logically into areas of your map.
 
-**items.xml** – all the items that can be found or interacted with.
+**items.xml** – all the items that can be found or interacted with.\
 Again items can be split among multiple files with name starting **items**
 and having a **.xml** file type.
 
-**synonyms.xml** – supplies synonyms for nouns although arguably a
-better way to achieve this is just to define empty items with the
-synonym you want as its name. Swings and roundabouts. There are
-advantages and disadvantages to each approach.
+**synonyms.xml** – supplies synonyms for nouns although arguably a better way to achieve this 
+is just to define empty items with the synonym you want as its name. Swings and roundabouts. 
+There are advantages and disadvantages to each approach.
 
-Then after that we have the files that essentially define puzzles and
-interactions.
+Then after that we have the files that essentially define puzzles and interactions.
 
-**events_xxx.xml** – events that can happen either as a consequence of
-player actions or they are just things that happen randomly in the
-background. These are split into multiple files so you can group them
-logically, each file shout be prefixed ‘**events**’ and ending with
+**events_xxx.xml** – events that can happen either as a consequence of player actions or they 
+are just things that happen randomly in the background. These are split into multiple files so 
+you can group them logically, each file shout be prefixed ‘**events**’ and ending with
 extension **.xml**
 
-**tasks_xxx.xml** – tasks are essentially the puzzles you solve. Again
-we can split these either logically or simply because you don’t want the
-file to get too big.
+**tasks_xxx.xml** – tasks are essentially the puzzles you solve.\
+Again we can split these either logically or simply because you don’t want the file to get too 
+big.
 
-**npc_xxx.xml** – Non Player Character state machines (NPCs). Unless you
-have a bunch of NPCs that don’t do anything except say hello I’d
-definitely split these into different files as even two MPCs in the same file
-can get quite difficult to read through.
+**npc_xxx.xml** – Non Player Character state machines (NPCs). Unless you have a bunch of NPCs 
+that don’t do anything except say hello I’d definitely split these into different files as 
+even two NPCs in the same file can get quite difficult to read through.
 
-And that’s it! You’ll be amazed with what can be done with minimally
-just seven files. Actually even less if you don’t define any events or
-synonyms.
+And that’s it! You’ll be amazed with what can be done with minimally just seven files. Actually even 
+less if you don’t define any events or synonyms.
 
 ## <span id="anchor-7"></span>Game Development
 
