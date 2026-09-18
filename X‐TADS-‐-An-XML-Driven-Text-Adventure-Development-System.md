@@ -1058,23 +1058,29 @@ consumable (limited number of uses):
   </description>
   <consumable uses="2" onEmpty="That was the last of the acid."/>
   <weapon damage="50"> 
-    <hit hitChance="3" probabilitySpace="4">
-       You throw the acid at :1 and he shrieks in pain as it burns through his skin.
-    </hit>
-    <miss>
-      You throw the acid at :1 but miss, it splashes on the floor and hisses. 
-    </miss>
+    <hit chance="3" probabilitySpace="4" 
+         selectorTag="female"
+         noMatch="You throw the acid at :1 and he shrieks in pain as it burns through his skin."
+         match="You throw the acid at :1 and she shrieks in pain as it burns through her skin."/>
+    <miss>You throw the acid at :1 but miss, it splashes on the floor and hisses."</miss>
     <empty>The jar is empty.</empty>
   </weapon>
 </item>
 ```
 
-It’s conceivable a weapon could also have sub items. Imagine a gun with
-six bullets. You might want to be able to examine the bullets.
-That makes me think of an interesting issue, can you still examine
-Bullets when there are none left? Well, I think yes you can at the moment –
-that’s probably a bug.
-I'll get to that. 
+Both \<hit\> and \<miss\> are in fact auxiliary messages as defined in Appendix B but these one don't need to 
+define a **type** attribute as the context is clear.\
+\<hit\> also requires you to define the chances of success or failure with the weapon.\
+\<miss\> is an auxiliary message just renamed appropriately for the context. 
+
+Note that auxiliary messages can define a fallback message if you don't need to vary it based on an item tag. This
+is what I've done with the message shown when you miss above. That could be varied instead using a selectorTag and 
+the match/noMatch options. 
+
+Note that it’s conceivable a weapon could also have sub items: imagine a revolver type gun with six bullets. 
+You might want to be able to examine the bullets.\
+That makes me think of an interesting issue, can you still examine Bullets when there are none left? Well, 
+I think yes you can at the moment – that’s probably an issue. I'll get to that. 
 
 
 # <span id="anchor-25"></span>Events
@@ -3721,7 +3727,7 @@ you’re developing a game.
       Auxiliary messages handle structural grammar logic that standard key-values can't.
       This can be translated directly.    
     -->
-    <auxiliaryMessage type="BELONGS" selectorTag="plural" tagNoMatch=":1 doesn't belong in :2." tagMatch=":1 don't belong n :2."/>            
+    <message type="BELONGS" selectorTag="plural" noMatch=":1 doesn't belong in :2." match=":1 don't belong n :2."/>            
   </auxiliaryMessages>
     
   <player inventory="1|-101" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"/>   
@@ -3810,25 +3816,33 @@ you see at the beginning of the game.
 
 ## <span id="anchor-53a"></span>The \<auxiliaryMessages\> Element
 Auxiliary messages provide an extension to the messages_.properties file. 
-They are only a few places where the system uses them at the moment, which
-are currently when one item requires another and when a trader gets a new 
-item to sell.\
+There are only a few places where the system uses them at the moment:\
+<ul>
+<li>Where one item requires another to work or to activate etc
+<li>When a market trader offers a newly acquirted item for sale
+<li>Also in trading when attempting to SELL an item to a trader,
+<li>When attacking an NPC with a weapon (in the weapon definition).
+</ul>
+
 Basically they provide the ability to output a message with the correct auxiliary 
-verb based on the presence of an item tag: 
-Them vs It in the case of plurality.\
+verb based on the presence of an item tag, e.g.\
+Them vs It in the case of plurality or possibly different messages based on gender.
 
 ```xml
-<auxiliaryMessage type="BELONGS" 
-  tag="plural" 
-  noMatch=":1 doesn't belong in :2." 
-  match=":1 don't belong in :2."/>
-<auxiliaryMessage type="TRADE" 
-  tag="plural" 
-  noMatch="I've got :1 if you want, I'll do it for :2.|I've got :1 if you're interested. I'll do it for :2."
-  match="I've got :1 if you like. I'll do them for :2."/>
+<auxiliaryMessages>
+  <message type="BELONGS" 
+    tag="plural" 
+    noMatch=":1 doesn't belong in :2." 
+    match=":1 don't belong in :2."/>
+  <message type="TRADE" 
+    tag="plural" 
+    noMatch="I've got :1 if you want, I'll do it for :2.|I've got :1 if you're interested. I'll do it for :2."
+    match="I've got :1 if you like. I'll do them for :2."/>
+</auxiliaryMessages>
 ```
 
-They handle situations when you need text for using an item to pluralise naturally. 
+For weapons the inner message element \<message\> is embedded into an item \<weapon\> definition disguised as 
+the \<hit\> and \<miss\> elements.
 
 ## <span id="anchor-54"></span>The \<player\> Element
 
