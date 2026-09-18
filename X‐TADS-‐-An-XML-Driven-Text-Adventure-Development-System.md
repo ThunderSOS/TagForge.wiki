@@ -211,8 +211,8 @@ the game.xml file use them. It's important to get the spelling of the class name
 right including capitalisation if you define any new verbs.
 
 I've given a complete list of each of these classes in the Appendices, there's not many and 
-I don't envisage many new ones being needed as we'll come it but the DoTaskHandler can cope 
-with almost anything. 
+I don't envisage any new ones being needed as (we'll come it) the DoTaskHandler can cope 
+with almost anything that needs to change in the game world. 
 
 A complete description of the game.xml file is given in Appendix A.
 
@@ -222,11 +222,11 @@ The rest of the files the system expects are as follows:
 There can be multiple of these files all starting with the prefix ‘**rooms**’ and 
 ending with **.xml** so you can group rooms logically into areas of your map.
 
-**items.xml** – all the items that can be found or interacted with.\
+**items_xxx.xml** – all the items that can be found, picked up or otherwise interacted with.\
 Again items can be split among multiple files with name starting **items**
 and having a **.xml** file type.
 
-**synonyms.xml** – supplies synonyms for nouns although arguably a better way to achieve this 
+**synonyms.xml** – supplies some synonyms for nouns although arguably a better way to achieve this 
 is just to define empty items with the synonym you want as its name. Swings and roundabouts. 
 There are advantages and disadvantages to each approach.
 
