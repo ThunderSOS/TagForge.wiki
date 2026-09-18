@@ -483,7 +483,7 @@ existing verbs.
 These verbs have to be defined against the **AdverbHandler** with an
 extra \<**adverbs**\>\</**adverbs**\> element enclosed within the main
 \<**verb**\> element. The \<**adverbs**\> element define each adverb to
-be used and a more specific handler that that adverb invokes. e.g.:
+be used and a more specific handler that that adverb invokes. e.g:
 
 ```xml
 <verb synonyms="SWITCH|TURN" implementation="AdverbHandler">
@@ -849,8 +849,13 @@ You may have | delimited alternatives for these text blocks and the system will 
 <item id="400" name="A CROWBAR" price="7">
   <description>A solid iron jemmy, a bit rusty but definitely still useful.</description>
   <weapon damage="15">
-    <hit chance="6" probabilitySpace="10">You swing the crowbar at :1, it connects and they stagger back.</hit>
-    <miss>You swing the crowbar at :1 but they nimbly dodge aside.</miss>
+    <hit chance="6" probabilitySpace="10"
+         selectorTag="female"
+         noMatch="You swing the crowbar at :1, it connects and he staggers back."
+         match="You swing the crowbar at :1, it connects and she staggers back."/>
+    <miss selectorTag="female"
+        noMatch="You swing the crowbar at :1 but they nimbly dodge aside."
+        match="You swing the crowbar at :1 but they nimbly dodge aside."/>            
   </weapon>
 </item>
 ```
