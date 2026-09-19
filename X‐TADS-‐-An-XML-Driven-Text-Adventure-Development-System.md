@@ -813,12 +813,12 @@ item. Basically you can put anything inside a container, it doesn’t
 check volume or weight or anything.
 
 The upshot of all this is be careful defining containers, I recommend
-the following:
+the following rules of thumb:\
 a) make them large (in description – cupboards and such things – so the
 player can’t put a sack of coffee beans inside a matchbox.\
 b) make them **fixed** so the player can’t move them and hence they
-won’t be able to put one inside another – you can’t create a situation
-where you can put a sack of coffee beans inside a matchbox.
+won’t be able to put one inside another – so you can’t even create the 
+situation where you can put a sack of coffee beans inside a matchbox.
 
 Ultimately it’s up to you as the game designer which way you go.
 
