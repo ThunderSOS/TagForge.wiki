@@ -2926,7 +2926,7 @@ STATE_MODE.<br />
 </table>
 
 
-## <span id="anchor-60a"></span>Trading 
+## <span id="anchor-41c"></span>Trading 
 
 Let's have a look at how you can configure a trader. Start with a \<trading enabled="true"\> tag 
 that lives inside the \<configuration\> block.\
