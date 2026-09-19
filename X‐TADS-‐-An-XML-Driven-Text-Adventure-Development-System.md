@@ -2928,6 +2928,17 @@ STATE_MODE.<br />
 
 ## <span id="anchor-41c"></span>Trading 
 
+Trade is conducted through three main verbs, BUY, SELL and
+EXCHANGE|SWAP.
+
+These verbs take the form:
+
+BUY x FROM y,
+SELL x TO y and
+SWAP x FOR y.
+
+You can also SHOW x TO y and if the NPC is a trader he will make you an offer.
+
 Let's have a look at how you can configure a trader. Start with a \<trading enabled="true"\> tag 
 that lives inside the \<configuration\> block.\
 Inside tha the trading enabled we define the onTrade block, the block defines how your trader buys 
@@ -2944,7 +2955,7 @@ The \<tag\> elements beneath can override the \<onTrade\> default values.
 Here's an example: 
 
 ```xml
-<trading onBuy="3" onSell="3" onSwap="4">
+<trading onBuy="3" onSell="3" onSwap="4" defaultMarkup="1">
   <tag name="contraband" priceModifier="-2" markup="2" onBuy="3"
        selectorTag="plural"
        noMatch="It's risky but I'll give you :1 for it."
@@ -2984,23 +2995,27 @@ You can have as many \<tag\> elements as you like.\
 The \<tag\> elements define how the trader reacts to different items according to tags defined on the 
 item itself. So if an item has the tag **contrabandI** the first tag will be applied, etc.
 
-**priceModifier** changes the price the trader will buy an item for and **markup** changesthe price thay 
-will sell it on for.\
-The items' actual price is the base that these values are calculated from, so if an item has a price of 5 
-the priceModifier -1 means the trader will pay 4 for it and markup of 2 means they will sell it back to you 
-for 7. 
+**priceModifier** changes the price the trader will buy an item for and **markup** changes the price 
+thay will sell it on for.\
+The items' actual price is the base that these values are calculated from, so if an item has a price 
+of 5 the priceModifier -1 means the trader will pay 4 for it and markup of 2 means they will sell it 
+back to you for 7. 
 
-Also note the \<offer\> elements, which define the initial list of things the trader has for sale, how much 
-they cost and the banter that goes with it.
+Also note the \<offer\> elements, which define the initial list of things the trader has for sale, how 
+much they cost and the sales pitch that goes with it.
 
 The banter for any item that you sell to the trader is defined in the game.xml file as as the TRADE type 
 auxiliary message. 
 
-Once trading is enabled the player can BUY, SELL and SWAP both physical items and virtual items such as passwords
-and knowledge. 
+Once trading is enabled the player can BUY, SELL and SWAP both physical items and virtual items such as 
+passwords and knowledge. 
+
+Remember the NPC specific \<action type="displayOffers"\> can be used to get an NPC to list their wares as 
+defined in the list of \<**offer**\> elements. 
 
 ## <span id="anchor-60b"></span> Patrols
 
+NPC can be made to patrol pre-defined routes.\
 Defining a patrol is simple: 
 
 ```xml
@@ -3088,416 +3103,13 @@ Proximity hints can be used to signal the presence of any NPC - imagine the trad
 wares along the road before you get to the market for example. 
 
 
-## <span id="anchor-60c"></span> The Quit Game NPC
-
-The Quit Game verb is in fact handled as an NPC. The NPC is brought from the limbo room 
-to the players current room and the initial state invoked. 
-From there on the NPCs state machine handles the actual quit function.
-So even quit can be tailored to your game. 
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<npcs>     
-    <npc id="99999" name="Quit Game">  
-        
-        <configuration initialRoom="999" initialState="1"/>       
-        
-        <state id="1" value="PASSIVE">
-            <action type="message">Really quit?</action>
-            <action type="choice" validResponses="Y|N">Y) Yes N) No</action>
-            <action type="setNextState" nextState="2"/>            
-        </state>
-        
-        <state id="2">
-            <action type="response" response="Y" nextState="4"/>   
-            <action type="response" response="N" nextState="3"/>
-            <action type="runNpcState" npcId="99999"/>
-        </state>
-        
-        <state id="3">
-            <action type="message">OK</action>
-            <action type="setNextState" nextState="1"/>
-            <action type="moveActor" npcId="99999" roomId="999"/>
-        </state>
-        
-        <state id="4">
-            <action type="message">
-                 You look up to the telescreen and realise with sudden tears in your eyes, you love Big Brother!
-            </action>
-            <action type="setNextState" npcId="99999" nextState="1"/>
-            <action type="moveActor" npcId="99999" roomId="999"/>
-            <action type="pause" amount="2.5"/>
-            <action type="waitForKey">...Press [Enter] to continue...</action>
-            <action type="newGame"/>
-        </state>       
-    </npc>
-</npcs>
-```
-
-## <span id="anchor-43"></span>The Classic ASK and TELL Verbs
-
-These are now easy to implement for your game.
-You must first map ASK and/or TELL with their prepositions against the DoTaskHandler in game.xml
-All you need to implement these is a task against the either the ASK or
-TELL verb and the Npc you need to respond:
-
-```xml
-<task id="32600" name="ASK Gandalf about the Ring">
-  <trigger action="ASK" npcId="50000">
-  <conditions>
-    <condition type="checkNoun" nouns=”RING”>
-  </conditions>
-  <onSuccess>
-    <consequence type="runNpcState" npcId=”50000” nextState=”20”>
-  </onSuccess>
-</task>
-```
-
-Then the NPC state machine state 20 interprets what is asked:
-
-```xml
-<state id="20">
-  <action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”>
-</state>
-<state id=”21”>
-  <action type=”message”>Gandalf, urges you not to use it!</sction>
-</state>
-<state id=”22”>
-  ... more actions....
-</state>
-```
-You can add checks for other nouns in state 22 and cascade through to support
-knowledge of as many items as you like.
-Finish with the default ‘I don’t know what you’re talking about’ or
-whatever is appropriate.
-
-Note that the **nouns** attribute is plural – it can take a pipe
-separated list of nouns to recognize so the Npc can respond to multiple
-different requests in the same way.
-
-Each noun does have to be a known Item within the items.xml file but
-those items can be virtual so you can ask about a password or even ME.
-
-Note that at the moment TELL can only be used to implement
-
-TELL \<npc\> ABOUT \<object\>
-
-Giving an order to an NPC is not yet possible - but is planned for a future release 
-probably using the SAY verb, SAY TO \<npc\> "quoted text".
-
-When specifying an adverb enhanced verb for use in a task you only need
-to specify the verb part in the trigger action, e.g. the following
-trigger specifies LOOK as a supported verb but it is only the LOOK UP
-adverb enhanced form that is actually supported:
-
-```xml
-<trigger 
-  action="COMPARE|MATCH|LOOK" actionObject="FILE|FOLDER" 
-  targetObject="CARD|INDEX" targetObjectAdjective="REFERENCE"
-  roomId="546"/>
-```
-
-Here’s the verb definition in game.xml:
-
-```xml
-<verb synonyms="LOOK" implementation="AdverbHandler" acceptedPrepositions="IN">
-  <help>
-    LOOK: Re-describe the current location or 
-    LOOK UP [adjective] <noun> IN [adjective] <noun>; do a comparison of one object with another, look something up in an index,
-etc
-  </help>
-  <adverbs defaultHandler="LookHandler">
-    <adverb adverbs="UP" handler="DoTaskHandler">
-  </adverbs>
-</verb>
-```
-
-The main handler is **AdverbHandler** which acts to delegate processing to a matching subsystem. 
-The **defaultHandler** specified in the \<**adverbs**\> tag is what to do when there’s no adverb 
-typed, i.e. a standard LOOK is performed and the current room is re-described.\
-The only adverb understood for LOOK is UP and when UP is added the action delegates to the task 
-handling system using **DoTaskHandler**.
-
-The prepositions specified in this case are only used in the augmented adverb form of the verb.
-
-So you can use:\
-LOOK UP FILE IN INDEX instead of or as well as COMPARE FILE WITH INDEX or even COMPARE FILE AGAINST 
-INDEX.\
-LOOK on its own will still re-describe the room.
-
-
-# <span id="anchor-45"></span>Room Renderers
-
-Classically in old school Text Adventures you would end up somewhere in
-darkness, this would mean you can’t see anything so the usual room
-description output wouldn’t appear. All the player sees is some text
-saying ‘It’s dark’ or something similar.
-
-This can be achieved by selecting the dark room renderer instead of the
-default renderer. In practice this simply means adding a tag to the room
-and mapping the dark room renderer to that tag.
-
-game.xml again provides the definitions for the renderers.
-
-```xml
-<renderers package="org.happysoft.games.renderers">
-  <renderer type="DarkRoomRenderer" roomTags="dark" itemTagsNotPresent="light-source-active"/>
-</renderers>
-```
-
-Then the room where this renderer applies would include a tag as follows: 
-
-```
-<room id=”1234” name=”Underground Tunnel” tags="dark">...</room>
-... more rooms ...
-```
-
-The DarkRoomRenderer and the default renderer are the only renderers
-available at the moment.
-
-The DarkRoomRenderer is used on any room that has the tag ‘**dark**’ unless
-you are carrying an item or there is an item in the room that has the tag ‘**light-source-active**’.
-These tags are configurable of course, you can use whatever you like.
-
-Why not have the tag ‘light-source-active’ on the room I hear you ask?
-You can do it if you like, it’s up to you. You can also manage all of this
-manually if really want to and dynamically change the room description.\
-This approach is best if you have lots of rooms that need to be treated this 
-way otherwise it’s a lot of scripting to keep everything up to date.\
-Also if the light source is portable there’s no especially easy way of
-noticing you’ve left a room so how do you update that it’s no longer lit?\
-
-
-At some point you’ll be able to add further renderers of your own devising. 
-I can’t really think of many more that would be needed at the moment.
-
-Maybe you could add some flavour renderers that add extra flavour to the default 
-description at night or in bad weather or something?\
-You can do much of this via universal events already of course, I’ll provide an 
-example in the appendix, but a renderer might be a cleaner solution as it is with 
-‘dark’.
-
-# <span id="anchor-45a"></span>Interceptors
-
-Interceptors provide a way to interrupt the processing of a player command before 
-it is executed. 
-
-Interceptors are also tag based but the tag can exist on a room or an item then the
-interceptor can run depending on the verb that they typed. 
-
-If an interceptor is found that matches the current sentence then an event will be 
-triggered. 
-
-Let's have a look at some sample configuration and discuss how it can be used: 
-
-```xml
-<interceptors>
-  <interceptor actionHandler="DirectionHandler" roomTags="dark" itemTagsNotPresent="light-source-active" eventIds="20000"/>
-  <interceptor verbs="GET|TAKE" itemTags="smelly|plural" eventIds="20001"/>
-  <interceptor verbs="GET|TAKE" itemTags="smelly" eventIds="20002"/>
-  <interceptor verbs="ATTACK" roomTags="holy" eventId="20003"/>
-</interceptors>
-```
-
-The configuration lives in the game.xml file alongside the room renderers.
-
-The first example defines an interceptor that allows you to block a players movement 
-in the dark.\
-In the same way as Room Renderers roomTags="dark" can be cancelled by the itemTagsNotPresent attribute
-so if you're carrying an item that has the specified tag then the intercept won't occur. 
-
-You'll notice that I've defined actionHandler not the verb being typed. Either can be set but actionHandler 
-is easier in this case as there's a lot of different directions you need to map.\
-Verbs is certainly more appropriate if you need to intercept a task, DoTaskHandler would be too general so
-you'll want to map a specific verb or verbs.
-
-The second example shows a Verbs specific interceptor that intercepts anything defined to be **'smelly'**.\
-Note there are two versions of the interceptor, one looks for a plural tag as well as the smelly tag, the 
-second version just the smelly tag and they map to different events.\
-This allows you to output a pluralised message if need be. 
-
-Let's have a quick look at the events you could associate with these Interceptors: 
-
-```xml
-<event id="20000" name="Move in Dark Room" type="EVENT_TRIGGERED">
-  <conditions>
-    <condition type="chance" occurs="1" probabilitySpace="4"/>
-  </conditions>
-  <onFailed>
-    <consequence type="message">You stumble around but can't seem to find the exit again.</consequence>
-    <consequence type="blockAction"/>
-  </onFailed>
-</event>
-    
-<event id="20001" name="Plural Smelly" type="EVENT_TRIGGERED">
-  <onSuccess>
-    <consequence type="message">They smell too much to go near them.</consequence>
-    <consequence type="blockAction"/>
-  </onSuccess>
-</event>
-
-<event id="20002" name="Singlular Smelly" type="EVENT_TRIGGERED">
-  <onSuccess>
-    <consequence type="message">It smells too much to go anywhere near it.</consequence>
-    <consequence type="blockAction"/>
-  </onSuccess>
-</event>
-
-<event id="20003" name="Attacking in a Shrine?" type="EVENT_TRIGGERED">
-  <onSuccess>
-    <consequence type="message">You feel an overwhelming compulsion to lower your weapon.</consequence>
-    <consequence type="blockAction"/>
-  </onSuccess>
-</event>
-```
-
-The first event has you stumbling around and not being able to find the exit in the dark.\
-The second has no conditions at all - we know the action item has the tag else the interceptor 
-wouldn't have fired. 
-
-The second and third interceptors lead to two events depending on whether there's an item tag or not. 
-
-So, all these are perfectly ordinary events, we just use the **blockAction** consequence if the event 
-determines the action shouldn't go ahead. 
-
-Imagine now a task, SPRAY SOCKS WITH PERFUME and one of the consequences of this task is a
-
-```xml
-<consequence type="removeItemTags" itemId="[socks_item]" tags="smelly"/>
-```
-
-and now you're able to pick up the smelly item without hindrence so it opens up another type of puzzle too. 
-
-# <span id="anchor-46"></span>More About NPCs
-
-We learned earlier about the \<configuration\> tag in an NPC definition.
-This is where specific types of NPC behaviour can defined
-
-## <span id="anchor-47"></span>Trade
-
-Trade is conducted through three main verbs, BUY, SELL and
-EXCHANGE|SWAP.
-
-These verbs take the form:
-
-BUY x FROM y,
-SELL x TO y and
-SWAP x FOR y.
-
-You can also SHOW x TO y and if the NPC is a trader he will make you an
-offer.
-
-Perhaps the best way to start explaining the configuration for trading NPCs is with a complete example: 
-
-```xml
-<npc id="35000" name="The Market Trader" altNames="TRADER|MARKET TRADER">                
-  <configuration initialRoom="350" initialState="2">
-  <proximityHints>You can hear a market trader :1.| Someone along the road :1 is shouting a sales pitch.</proximityHints>
-  <trading enabled="true">
-    <onTrade onBuy="3" onSell="4" onSwap="4">
-      <tag name="contraband" onSell="5" onShow="5" refuse="true">Sorry guv, I don't touch inner party stuff.</tag>
-      <tag name="rare" priceModifier="-1" markup="2">I thought the party detroyed all this stuff. I'll give you :1.</tag>
-      <tag name="damaged" priceModifier="-1" markup="1">It's seen better days, how's about :1.</tag>
-      <noPrice>The trader says, "Sorry guv, there's no value in that."</noPrice>
-      <default>The trader says, "Yeah alright, I'll give you :1 for it."</default>
-    </onTrade>
-    <offer itemId="433" price="7">                     
-      Keep this secret but I reckon someone of your calibre, you'll find a use for it. 
-      The price is :1.
-    </offer>
-    <offer itemId="421" price="5">
-      You look like the type who'll find this an interesting read. 
-      The price is :1.
-    </offer>
-    <offer itemId="20" price="3">
-      Let it be a light to you in dark places. For :1 of course. 
-    </offer>
-  </trading>
-  </configuration>
-    
-  <state id="1" value="INTRODUCTION">
-    <action type="message">"Afternoon, comrade. Buy, sell or exchange?"</action>            
-    <action type="setNextState" nextState="2"/>
-  </state>
-    
-  <state id="2" value="OFFER">
-    <action type="displayOffers"/>
-    <action type="setNextState" nextState="7"/>
-  </state>
-        
-  <state id="3" value="BOUGHT">  
-    <action type="message">Don't tell anyone you got it from me, right.</action>
-    <action type="setNextState" nextState="2"/>
-  </state>
-       
-  <state id="4" value="SWAPPED OR SOLD">  
-    <action type="message">OK done. Let's do business again!</action>
-    <action type="setNextState" nextState="2"/>
-  </state>
-        
-  <state id="5" value="CHECK PASSWORD">  
-    <action type="checkGameState" key="passwordHarrySet" onSuccess="7" onFail="6"/>            
-  </state>   
-        
-  <state id="6" value="NO-SALE CONTRABAND">  
-    <action type="message">
-      The trader looks around then lowers his voice and leans over to you, 
-      "There's too many bleedin' telescreens around here", he gestures slightly towards a telescreen mounted high on a pole at the the end of the market. 
-      "But if you go to the passageway between the tenements north and east of here and say 'Harry sent me' - they'll let you in and my mate'll take it off your hands."
-    </action>
-    <action type="setNextState" nextState="7"/>
-    <action type="setGameState" key="passwordHarrySet" value="true"/>
-    <action type="runNpcState"/>
-  </state>  
-        
-  <state id="7" value="BANTER">
-    <action type="message">
-      The trader whistles cheerfully. | 
-      The trader hawks his wares. | 
-      The trader watches you with interest. | 
-      The trader promises the best prices around. |
-      The trader eyes your blue overalls suspiciously. |
-      | | |
-    </action>
-  </state> 
-</npc>
-```
-There's lots going on here, let's break it down piece by piece. 
-First off in the \<configuration\> section we have the \<**trading**\> block and set **enabled** to true. 
-This enables trading for this NPC. 
-
-
-The second thing to notice before we get to the dynamic sales is the list of \<**offer**\> elements. 
-These define the list of goods the trader originally has to sell to you. 
-The displayOffers action will list the goods currently on offer as seen in state 2. 
-
-## <span id="anchor-47"></span>Dynamic Pricing and Item Refusal
-
-So this is where we tackle the more complex looking \<onTrade\> block: 
-
-```xml
-<onTrade onBuy="3" onSell="4" onSwap="4">
-  <tag name="contraband" onSell="5" onShow="5" refuse="true">Sorry guv, I don't touch inner party stuff.</tag>
-  <tag name="rare" priceModifier="-1" markup="2">I thought the party detroyed all this stuff. I'll give you :1.</tag>
-  <tag name="damaged" priceModifier="-1" markup="1">It's seen better days, how's about :1.</tag>
-  <noPrice>The trader says, "Sorry guv, there's no value in that."</noPrice>
-  <default>The trader says, "Yeah alright, I'll give you :1 for it."</default>
-</onTrade>
-```
-
-Again everything is driven from item tags. 
-\
-If you don't define at least the \<noPrice\> and \<default\> text then your trader will remain curiously silent when you show something for valuation. 
-
-(more to come, there's more to defaults and explain the tag elements).
-
 ## <span id="anchor-48"></span>Combat
 
 There a few different ways to implement combat, the simplest way is to script the entire thing in NPC states. 
 Here's a full NPC implementation that does this: 
 
 ```xml
-<npc id="361" name="The Drunken Prole" initialRoom="361" initialState="1" altNames="PROLE|DRUNK PROLE">
+<npc id="361" name="The Drunken Prole" altNames="PROLE|DRUNK PROLE">
         
   <configuration initialRoom="361" initialState="1"/>
 
@@ -3752,7 +3364,7 @@ Consider the following XML:
 </npcs>
 ```
 
-The only real difference is the presence of the \<**combat**\> tag: 
+The only real difference is the presence of the \<**combat**\> element in the \<configuration\> tag: 
 
 ```xml 
 <combat hp="100" onAttack="30|30|30|31" onDeath="40"/>  
@@ -3771,59 +3383,284 @@ In all cases we finish with **setNextState** to state 50 which defines a passive
 randomized I'm still fighting type message.
 
 
-## <span id="anchor-49"></span>Patrols
+## <span id="anchor-60c"></span> The Quit Game NPC
 
-NPCs may patrol back and forth along specific routes. If they encounter
-the player they will move out of patrol mode to state driven mode and
-it’s up to the author to put them back to patrol mode once the
-interaction is finished.
-
-Within the \<npc\>\<configuration\> tag you need to add the \<patrol\>
-tag to define a patrol.
+The Quit Game verb is in fact handled as an NPC. The NPC is brought from the limbo room 
+to the players current room and the initial state invoked. 
+From there on the NPCs state machine handles the actual quit function.
+So even quit can be tailored to your game. 
 
 ```xml
-<configuration>
-  <patrol> 
-    <rooms\>1|2|3|2</rooms>
-    <states>20</states>
-  </patrol>
-  <proximityHints>
-    You notice the sweep of a flashlight :1; the night guard is near! |
-    You hear footsteps :1; somebody is nearby! |
-    You hear the jangle of keys :1; the night guard is nearby!
-  </proximityHints>
-</configuration>
+<?xml version="1.0" encoding="UTF-8"?>
+<npcs>     
+    <npc id="99999" name="Quit Game">  
+        
+        <configuration initialRoom="999" initialState="1"/>       
+        
+        <state id="1" value="PASSIVE">
+            <action type="message">Really quit?</action>
+            <action type="choice" validResponses="Y|N">Y) Yes N) No</action>
+            <action type="setNextState" nextState="2"/>            
+        </state>
+        
+        <state id="2">
+            <action type="response" response="Y" nextState="4"/>   
+            <action type="response" response="N" nextState="3"/>
+            <action type="runNpcState" npcId="99999"/>
+        </state>
+        
+        <state id="3">
+            <action type="message">OK</action>
+            <action type="setNextState" nextState="1"/>
+            <action type="moveActor" npcId="99999" roomId="999"/>
+        </state>
+        
+        <state id="4">
+            <action type="message">
+                 You look up to the telescreen and realise with sudden tears in your eyes, you love Big Brother!
+            </action>
+            <action type="setNextState" npcId="99999" nextState="1"/>
+            <action type="moveActor" npcId="99999" roomId="999"/>
+            <action type="pause" amount="2.5"/>
+            <action type="waitForKey">...Press [Enter] to continue...</action>
+            <action type="newGame"/>
+        </state>       
+    </npc>
+</npcs>
 ```
 
-The \<rooms\> tag simply defines a list of rooms to proceed through,
-one per turn or on player timeout if they don’t make a move. The cycle
-is round-robin so once the end is reached it starts again from the
-beginning, hence the route wil be 1 → 2 → 3 → 2 then it loops back to 1 again.
+## <span id="anchor-43"></span>The Classic ASK and TELL Verbs
 
-If the player is encountered the NPC will automatically switch to
-STATE_MODE and its current or initial state will start execute.
+These are now easy to implement for your game.
+You must first map ASK and/or TELL with their prepositions against the DoTaskHandler in game.xml
+All you need to implement these is a task against the either the ASK or
+TELL verb and the Npc you need to respond:
 
-The state machine should put the NPC back to its AUTONOMOUS mode using
-the setNpcStatus action when the encounter is finished.
+```xml
+<task id="32600" name="ASK Gandalf about the Ring">
+  <trigger action="ASK" npcId="50000">
+  <conditions>
+    <condition type="checkNoun" nouns=”RING”>
+  </conditions>
+  <onSuccess>
+    <consequence type="runNpcState" npcId=”50000” nextState=”20”>
+  </onSuccess>
+</task>
+```
 
-This does mean you may need to be careful when scripting, you could
-leave the NPC not motionless in a room somewhere.
+Then the NPC state machine state 20 interprets what is asked:
 
-The \<states\> tag above defines a list of states to run at each stop on
-its route. This can check a room for items and pick things up or do
-whatever you need.
+```xml
+<state id="20">
+  <action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”>
+</state>
+<state id=”21”>
+  <action type=”message”>Gandalf, urges you not to use it!</sction>
+</state>
+<state id=”22”>
+  ... more actions....
+</state>
+```
+You can add checks for other nouns in state 22 and cascade through to support
+knowledge of as many items as you like.
+Finish with the default ‘I don’t know what you’re talking about’ or
+whatever is appropriate.
 
-## <span id="anchor-50"></span>Proximity Hints
+Note that the **nouns** attribute is plural – it can take a pipe
+separated list of nouns to recognize so the Npc can respond to multiple
+different requests in the same way.
 
-The proximity hints above aren’t part of the patrol configuration, they
-are optional and can apply to any NPC (think a market trader yelling his
-wares) but the engine is aware of the NPCs location in relation to the
-player and can generate a hint if they are in an adjacent room. The :1
-placeholder is used to dynamically generate the direction where the NPC
-is in the hint text. So the player will something like:
+Each noun does have to be a known Item within the items.xml file but
+those items can be virtual so you can ask about a password or even ME.
 
-You can hear a traders’ banter along the road to the WEST.
-You hear footsteps to the NORTHEAST; somebody is nearby!
+Note that at the moment TELL can only be used to implement
+
+TELL \<npc\> ABOUT \<object\>
+
+Giving an order to an NPC is not yet possible - but is planned for a future release 
+probably using the SAY verb, SAY TO \<npc\> "quoted text".
+
+When specifying an adverb enhanced verb for use in a task you only need
+to specify the verb part in the trigger action, e.g. the following
+trigger specifies LOOK as a supported verb but it is only the LOOK UP
+adverb enhanced form that is actually supported:
+
+```xml
+<trigger 
+  action="COMPARE|MATCH|LOOK" actionObject="FILE|FOLDER" 
+  targetObject="CARD|INDEX" targetObjectAdjective="REFERENCE"
+  roomId="546"/>
+```
+
+Here’s the verb definition in game.xml:
+
+```xml
+<verb synonyms="LOOK" implementation="AdverbHandler" acceptedPrepositions="IN">
+  <help>
+    LOOK: Re-describe the current location or 
+    LOOK UP [adjective] <noun> IN [adjective] <noun>; do a comparison of one object with another, look something up in an index,
+etc
+  </help>
+  <adverbs defaultHandler="LookHandler">
+    <adverb adverbs="UP" handler="DoTaskHandler">
+  </adverbs>
+</verb>
+```
+
+The main handler is **AdverbHandler** which acts to delegate processing to a matching subsystem. 
+The **defaultHandler** specified in the \<**adverbs**\> tag is what to do when there’s no adverb 
+typed, i.e. a standard LOOK is performed and the current room is re-described.\
+The only adverb understood for LOOK is UP and when UP is added the action delegates to the task 
+handling system using **DoTaskHandler**.
+
+The prepositions specified in this case are only used in the augmented adverb form of the verb.
+
+So you can use:\
+LOOK UP FILE IN INDEX instead of or as well as COMPARE FILE WITH INDEX or even COMPARE FILE AGAINST 
+INDEX.\
+LOOK on its own will still re-describe the room.
+
+
+# <span id="anchor-45"></span>Room Renderers
+
+Classically in old school Text Adventures you would end up somewhere in
+darkness, this would mean you can’t see anything so the usual room
+description output wouldn’t appear. All the player sees is some text
+saying ‘It’s dark’ or something similar.
+
+This can be achieved by selecting the dark room renderer instead of the
+default renderer. In practice this simply means adding a tag to the room
+and mapping the dark room renderer to that tag.
+
+game.xml again provides the definitions for the renderers.
+
+```xml
+<renderers package="org.happysoft.games.renderers">
+  <renderer type="DarkRoomRenderer" roomTags="dark" itemTagsNotPresent="light-source-active"/>
+</renderers>
+```
+
+Then the room where this renderer applies would include a tag as follows: 
+
+```
+<room id=”1234” name=”Underground Tunnel” tags="dark">...</room>
+... more rooms ...
+```
+
+The DarkRoomRenderer and the default renderer are the only renderers
+available at the moment.
+
+The DarkRoomRenderer is used on any room that has the tag ‘**dark**’ unless
+you are carrying an item or there is an item in the room that has the tag ‘**light-source-active**’.
+These tags are configurable of course, you can use whatever you like.
+
+Why not have the tag ‘light-source-active’ on the room I hear you ask?
+You can do it if you like, it’s up to you. You can also manage all of this
+manually if really want to and dynamically change the room description.\
+This approach is best if you have lots of rooms that need to be treated this 
+way otherwise it’s a lot of scripting to keep everything up to date.\
+Also if the light source is portable there’s no especially easy way of
+noticing you’ve left a room so how do you update that it’s no longer lit?
+
+At some point you’ll be able to add further renderers of your own devising. 
+I can’t really think of many more that would be needed at the moment.
+
+Maybe you could add some flavour renderers that add extra flavour to the default 
+description at night or in bad weather or something?\
+You can do much of this via universal events already of course, I’ll provide an 
+example in the appendix, but a renderer might be a cleaner solution as it is with 
+‘dark’.
+
+# <span id="anchor-45a"></span>Interceptors
+
+Interceptors provide a way to interrupt the processing of a player command before 
+it is executed. 
+
+Interceptors are also tag based but the tag can exist on a room or an item then the
+interceptor can run depending on the verb that they typed. 
+
+If an interceptor is found that matches the current sentence then an event will be 
+triggered. 
+
+Let's have a look at some sample configuration and discuss how it can be used: 
+
+```xml
+<interceptors>
+  <interceptor actionHandler="DirectionHandler" roomTags="dark" itemTagsNotPresent="light-source-active" eventIds="20000"/>
+  <interceptor verbs="GET|TAKE" itemTags="smelly|plural" eventIds="20001"/>
+  <interceptor verbs="GET|TAKE" itemTags="smelly" eventIds="20002"/>
+  <interceptor verbs="ATTACK" roomTags="holy" eventId="20003"/>
+</interceptors>
+```
+
+The configuration lives in the game.xml file alongside the room renderers.
+
+The first example defines an interceptor that allows you to block a players movement 
+in the dark.\
+In the same way as Room Renderers roomTags="dark" can be cancelled by the itemTagsNotPresent attribute
+so if you're carrying an item that has the specified tag then the intercept won't occur. 
+
+You'll notice that I've defined actionHandler not the verb being typed. Either can be set but actionHandler 
+is easier in this case as there's a lot of different directions you need to map.\
+Verbs is certainly more appropriate if you need to intercept a task, DoTaskHandler would be too general so
+you'll want to map a specific verb or verbs.
+
+The second example shows a Verbs specific interceptor that intercepts anything defined to be **'smelly'**.\
+Note there are two versions of the interceptor, one looks for a plural tag as well as the smelly tag, the 
+second version just the smelly tag and they map to different events.\
+This allows you to output a pluralised message if need be. 
+
+Let's have a quick look at the events you could associate with these Interceptors: 
+
+```xml
+<event id="20000" name="Move in Dark Room" type="EVENT_TRIGGERED">
+  <conditions>
+    <condition type="chance" occurs="1" probabilitySpace="4"/>
+  </conditions>
+  <onFailed>
+    <consequence type="message">You stumble around but can't seem to find the exit again.</consequence>
+    <consequence type="blockAction"/>
+  </onFailed>
+</event>
+    
+<event id="20001" name="Plural Smelly" type="EVENT_TRIGGERED">
+  <onSuccess>
+    <consequence type="message">They smell too much to go near them.</consequence>
+    <consequence type="blockAction"/>
+  </onSuccess>
+</event>
+
+<event id="20002" name="Singlular Smelly" type="EVENT_TRIGGERED">
+  <onSuccess>
+    <consequence type="message">It smells too much to go anywhere near it.</consequence>
+    <consequence type="blockAction"/>
+  </onSuccess>
+</event>
+
+<event id="20003" name="Attacking in a Shrine?" type="EVENT_TRIGGERED">
+  <onSuccess>
+    <consequence type="message">You feel an overwhelming compulsion to lower your weapon.</consequence>
+    <consequence type="blockAction"/>
+  </onSuccess>
+</event>
+```
+
+The first event has you stumbling around and not being able to find the exit in the dark.\
+The second has no conditions at all - we know the action item has the tag else the interceptor 
+wouldn't have fired. 
+
+The second and third interceptors lead to two events depending on whether there's an item tag or not. 
+
+So, all these are perfectly ordinary events, we just use the **blockAction** consequence if the event 
+determines the action shouldn't go ahead. 
+
+Imagine now a task, SPRAY SOCKS WITH PERFUME and one of the consequences of this task is a
+
+```xml
+<consequence type="removeItemTags" itemId="[socks_item]" tags="smelly"/>
+```
+
+and now you're able to pick up the smelly item without hindrance - so this opens up another type of puzzle. 
 
 
 # <span id="anchor-51"></span>Appendix A - Releasing Your Game. 
