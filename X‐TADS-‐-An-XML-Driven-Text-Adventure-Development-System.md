@@ -3103,12 +3103,26 @@ wares along the road before you get to the market for example.
 
 ## <span id="anchor-48"></span>Combat
 
-There a few different ways to implement combat, the simplest way is to script the entire thing in NPC states. 
-Here's a full NPC implementation that does this: 
+There a few different ways to implement combat, the simplest way is to script the entire thing in NPC 
+states.\
+You can also instigate a combat round by attacking from the ATTACK verb and also remember any task can 
+run any NPC state so you can, for example, enrage an NPC by doing something. 
+
+When scripting combat it's probably best to use the random state invocation feature so the outcomes aren't 
+entirely formulaic: 
+
+\<action type="setNextState" nextState="101|101|102|102|103|103|104|105|106|106"/\>
+
+We can use a setup like this to branch to any of the states 101 to 106 in weighted random fashion.
+
+### <span id="anchor-48a"></span>Scripted Combat
+
+Here's a full NPC implementation that shows a fight situation entirely run through choices. 
+
 
 ```xml
-<npc id="361" name="The Drunken Prole" altNames="PROLE|DRUNK PROLE">
-        
+<npc id="361" name="The Drunken Prole" altNames="PROLE|DRUNK PROLE">  
+      
   <configuration initialRoom="361" initialState="1"/>
 
   <state id="1" value="PASSIVE">
@@ -3245,7 +3259,7 @@ Note that you can make it so the player or NPC take damage on each round and eit
 
 Probably more interesting is the ATTACK verb and using weapons but the nice thing is these system aren't mutually exclusive so you can mix traditional combat with the choice based system. 
 
-## <span id="anchor-48a"></span>Combat from the ATTACK Verb or from a Task
+### <span id="anchor-48a"></span>Combat from the ATTACK Verb
 Consider the following XML:
 
 ```xml
