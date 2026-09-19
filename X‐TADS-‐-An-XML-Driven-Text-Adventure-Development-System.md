@@ -3064,6 +3064,30 @@ Valid statuses are:\
 <li>DEAD
 </ul>
 
+## <span id="anchor-43"></span>NPC Proximity Hints
+
+You can warn the player of the upcoming danger from a patrol by defining a proximity hint.\
+A proximity hint message will be shown when the NPC is in an adjoining room. The :1 placeholder
+will be replaced some text like 'to the South' or 'upstairs' as appropriate. 
+
+```xml
+<proximityHints>
+  You notice the sweep of a flashlight :1; the night guard is near! | 
+  You hear footsteps :1; somebody is nearby! | 
+  You hear the jangle of keys :1; the night guard is nearby!
+</proximityHints>
+```
+
+The direction messages are defined in the message_en_GB.properties file under the following keys: 
+
+DIRECTIONS_TO_THE = "to the :1"\
+DIRECTION_FROM_UPSTAIRS = "above"\
+DIRECTION_FROM_DOWNSTAIRS = "below"
+
+Proximity hints can be used to signal the presence of any NPC - imagine the trader above hawking his
+wares along the road before you get to the market for example. 
+
+
 ## <span id="anchor-60c"></span> The Quit Game NPC
 
 The Quit Game verb is in fact handled as an NPC. The NPC is brought from the limbo room 
@@ -3109,29 +3133,6 @@ So even quit can be tailored to your game.
     </npc>
 </npcs>
 ```
-
-## <span id="anchor-43"></span>NPC Proximity Hints
-
-You can warn the player of the upcoming danger from a patrol by defining a proximity hint.\
-A proximity hint message will be shown when the NPC is in an adjoining room. The :1 placeholder
-will be replaced some text like 'to the South' or 'upstairs' as appropriate. 
-
-```xml
-<proximityHints>
-  You notice the sweep of a flashlight :1; the night guard is near! | 
-  You hear footsteps :1; somebody is nearby! | 
-  You hear the jangle of keys :1; the night guard is nearby!
-</proximityHints>
-```
-
-The direction messages are defined in the message_en_GB.properties file under the following keys: 
-
-DIRECTIONS_TO_THE = "to the :1"\
-DIRECTION_FROM_UPSTAIRS = "above"\
-DIRECTION_FROM_DOWNSTAIRS = "below"
-
-Proximity hints can be used to signal the presence of any NPC - imagine the trader above hawking his
-wares along the road before you get to the market for example. 
 
 ## <span id="anchor-43"></span>The Classic ASK and TELL Verbs
 
@@ -3211,19 +3212,17 @@ etc
 </verb>
 ```
 
-The main handler is **AdverbHandler** which acts to delegate processing
-to a matching subsystem. The **defaultHandler** specified in the
-\<**adverbs**\> tag is what to do when there’s no adverb typed, i.e. a
-standard LOOK is performed and the current room is re-described.\
-The only adverb understood for LOOK is UP and when UP is added the
-action delegates to the task handling system using **DoTaskHandler**.
+The main handler is **AdverbHandler** which acts to delegate processing to a matching subsystem. 
+The **defaultHandler** specified in the \<**adverbs**\> tag is what to do when there’s no adverb 
+typed, i.e. a standard LOOK is performed and the current room is re-described.\
+The only adverb understood for LOOK is UP and when UP is added the action delegates to the task 
+handling system using **DoTaskHandler**.
 
-The prepositions specified in this case are only used in the augmented
-adverb form of the verb.
+The prepositions specified in this case are only used in the augmented adverb form of the verb.
 
-So you can use:
-LOOK UP FILE IN INDEX instead of or as well as COMPARE FILE WITH INDEX
-or even COMPARE FILE AGAINST INDEX.
+So you can use:\
+LOOK UP FILE IN INDEX instead of or as well as COMPARE FILE WITH INDEX or even COMPARE FILE AGAINST 
+INDEX.\
 LOOK on its own will still re-describe the room.
 
 
