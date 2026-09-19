@@ -2546,27 +2546,28 @@ so it must be clear exactly what to type.
 
 ## <span id="anchor-39"></span>Triggers and Adjectives
 
-Any trigger can specify the actionObjectAdjective and
-targetObjectAdjective but these are only really useful if there’s more
-than one item with a matching noun in the players inventory or in the
-current location.
+Any trigger can specify the actionObjectAdjective and targetObjectAdjective but these are only 
+really useful if there’s more than one item with a matching noun in the players inventory or in 
+the current location.\
+Attributes aren't used in matching the task to what the player typed, instead they are checked during
+task execution and the adjective only matters when there's more than one matching item present.
 
-You can make the action item adjective non-optional by specifying a
-checkAdjective condition in the **<conditions>** block of the trigger.
-This also has the advantage of being able to provide specific feedback
-to the player if the adjective they typed doesn’t match:
+You can however make the action item adjective non-optional by specifying a checkAdjective condition in 
+the **<conditions>** block of the trigger.\
+This also has the advantage of being able to provide specific feedback to the player if the adjective 
+they typed doesn’t match:
 
 ```xml
 <condition type=”checkAdjective” adjective=”BLUE”>
-You’ve cut the wrong wire! A countdown timer starts...
+  You’ve cut the wrong wire! A countdown timer starts...
 </condition>
 ```
 
 # <span id="anchor-40"></span>Non-Player Characters (NPCs)
 
-Non-Player Charaacters are all other characters that feature in your game. 
-This could people, animals or beasts that attack or even inanimate objects that 
-benefit from having a state machine. In the 1984 demo game, I model a lift as an NPC. \
+Non-Player Charaacters are all other characters that feature in your game. This could people, animals 
+or beasts that attack or even inanimate objects that benefit from having a state machine. In the 1984 
+demo game, I model a lift as an NPC. \
 Also see the appendix for how the Quit Game function works. 
 
 NPCs can of course also be split among multiple XML definition files:
@@ -2588,10 +2589,10 @@ The states start with the initialState from the configuration and continue from 
 Only NPCs in the current room are executed. You can update the states of other NPCs using 
 the **setNpcState** or **runNpcState** actions. 
 
-You will often want to bring an NPC into play as a consequence of some other action (a task or event)
-so you can configure the NPC initial room to be a limbo room (a room definition on its own, not part of 
-the world map) and then bring them into play using the **moveNpc** action to move them to a particular room.
-See the **Show flyer to prole** task example above. 
+You will often want to bring an NPC into play as a consequence of some other action (a task or 
+event) so you can configure the NPC initial room to be a limbo room (a room definition on its own, 
+not part of the world map) and then bring them into play using the **moveNpc** action to move them 
+to a particular room. See the **Show flyer to prole** task example above. 
 
 The general structure is as follows (properties are optional):
 
@@ -2615,23 +2616,20 @@ The general structure is as follows (properties are optional):
 </npcs>
 ```
 
-Every NPC definition starts off with the **name** and **altNames** attributes. 
-The name attribute is used as the display name for room descriptions, the altNames 
-attribute is what the grammar parser recognizes. 
+Every NPC definition starts off with the **name** and **altNames** attributes.\
+The name attribute is used as the display name for room descriptions, the altNames attribute 
+is what the grammar parser recognizes as a name.\
 There can be multiple names specified in altName | separated as usual. 
 
-Each state can be optionally evaluated using the evaluateUnless
-attribute, if the local property named is set to true the state will be
-skipped. This is useful to stop an NPC repeating the same action every
-time you perform another action in the same location but haven’t yet
-done what you’re required to do.
+Each state can be optionally evaluated using the evaluateUnless attribute, if the local 
+property named is set to true the state will be skipped. This is useful to stop an NPC 
+repeating the same action every time you perform another action in the same location but 
+haven’t yet done what you’re required to do.
 
-Each state has a unique id but this is per NPC so state id="1" can be
-used again on a different NPC – it’d be a nightmare otherwise wouldn’t
-it?
+Each state has a unique id but this is per NPC so state id="1" can be used again on a different 
+NPC – it’d be a nightmare otherwise wouldn’t it?
 
-Each state consists of a sequence of actions. All actions are run in
-order.
+Each state consists of a sequence of actions. All actions are run in order.
 
 Tip: use an XML comment to keep track of what states do, e.g.
 
@@ -2639,24 +2637,24 @@ Tip: use an XML comment to keep track of what states do, e.g.
 <!-- comment goes here -->
 ```
 
-That’s a left angle bracket, exclamation mark and two dashes to start
-your comment and then two dashes and a right angle bracket to close it.
+That’s a left angle bracket, exclamation mark and two dashes to start your comment and then 
+two dashes and a right angle bracket to close it.
 
 ## <span id="anchor-42"></span>NPC Configuration
 
-The NPC configuration sets up the initial values for an NPC. Which room
-it starts in and which state to start with too.
+The NPC configuration sets up the initial values for an NPC. Which room it starts in and 
+which state to start with too.
 
-Most important of these is the initial room where the NPC starts off and 
-the initial state that they start in. 
+Most important of these is the initial room where the NPC starts off and the initial state 
+that they start in. 
 
-It's been mentioned a few times already but I’ve found it useful to define a limbo room 
-which is not part of the main map. 
-This is somewhere you can place all NPCs that you don’t yet need and put NPCs that you’ve finished with. 
-You summon them into existence or dismiss or banish them using the **moveNpc** action.
+It's been mentioned a few times already but I’ve found it useful to define a limbo room which 
+is not part of the main map.\
+This is somewhere you can place all NPCs that you don’t yet need and put NPCs that you’ve finished 
+with. You summon them into existence or dismiss or banish them using the **moveNpc** action.
 
-The \<configuration\> block is also where you can define if the NPC is a
-trader, combat parameters and patrol circuits but we'll get to that later. 
+The \<configuration\> block is also where you can define if the NPC is a trader, combat parameters 
+and patrol circuits but we'll get to that later. 
 
 ## <span id="anchor-41"></span>NPC Actions
 
@@ -2688,91 +2686,15 @@ addition to the existing parameters the condition already expects. These
 two parameters define the states to jump to should the condition pass or
 fail.
 
-This does mean you can use the fireEvent consequence to run an
-EVENT_TRIGGERED event but there’s not much need as anything you can do
-there should more or less work directly as an action.
+This does mean you can use the fireEvent consequence to run an EVENT_TRIGGERED event but 
+there’s not much need as anything you can do there should more or less work directly as an action.\
 It might help with code reuse of course.
 
-## <span id="anchor-41a"></span>Mrs Parsons - A Full Example 
-
-```xml
-<npc id="500" name="Mrs Parsons" altNames="PARSONS|MRS PARSONS" gender="she">     
-        
-  <configuration initialRoom="5" initialState="1">
-    <proximityHints>You can hear Mrs Parsons whistling a tune :1.| | | |</proximityHints>
-  </configuration>
-        
-  <properties>
-    <property name="loop_exit" value="false"/>
-  </properties>
-        
-  <state id="1" value="PASSIVE" evaluateUnless="loop_exit">
-    <action type="message">Mrs Parsons says, "Sorry to bother you comrade but could you help me with my sink? It's all blocked up ain't it."
-    </action>  
-    <action type="choice" validResponses="1|2">1) Yes, 2) I'm sorry but I can't at the moment</action>
-    <action type="setNextState" nextState="4"/>
-  </state>
-        
-  <state id="2" value="TASK ACCEPTED">
-    <action type="addExit" roomId="5" direction="S" toRoom="6" timeCost="0"/> 
-    <action type="message">Mrs Parsons says, "It's through there in me kitchen."</action>
-    <action type="moveActor" npcId="500" roomId="7"/> 
-    <action type="setNextState" nextState="5"/>    
-    <action type="timeCost" timeCost="1"/>
-    <action type="runNpcState"/>
-  </state>
-               
-  <state id="3" value="COMPLETE"> 
-    <action type="message">Mrs Parsons says, "Thanks for unblocking the sink, comrade."</action>
-  </state>
-        
-  <state id="4" value="WAITING FOR ACCEPT">
-    <action type="response" response="1" nextState="2">Mrs Parsons says, "Thanks, comrade."</action>
-    <action type="response" response="2" nextState="1">
-      Mrs Parsons says, "I'll tell thems in the telescreen on you! Goldstein!"
-    </action>
-    <action type="setProperty" key="loop_exit" value="true"/>
-    <action type="timeCost" timeCost="1"/>
-    <action type="runNpcState"/>
-  </state>
-        
-  <state id="5" value="WAITING IN KITCHEN"/>
-</npc>   
-```
-So on encountering Mrs Parsons she will imediately ask you for help. This is the **choice** action defined.\
-Upon executing the choice action the game will show:
-
-Choose: 1) Yes, 2) I’m sorry but I can’t at the moment
-
-then jump to a state 4 to await and then interpret the player response.
-State 4 is not run until the player responds to the initial choice
-presented.
-
-Control is returned to the player but the prompt changes to ‘Choose an
-option: ‘ (by default) and the player must enter 1 or 2. 
-If the player enters anything else it is rejected and the ‘Choose an option: ‘ prompt
-is displayed again.
-
-Once the player has entered an option state 4 is run to interpret it.
-State 1 or 2 is chosen depending on which option the player chose and
-that state is jumped to and executed immediately because of the
-**runNpcState** action.
-
-If Yes is chosen state 2 is run. State 2 dynamically adds a new exit from the hallway into Mrs Parsons flat,
-you can't just go in without being invited. We move Mrs Parsons to her kitchen (roomId="7") and set her state 
-to waiting. 
-
-Note that the property ‘**loop_exit**’ is set before jumping so if state
-1 is jumped to again it will actually be skipped this time so we don’t
-end up in a loop of being given the same choice again and again. The
-player can back out or do something else.
-
-Remember that some states will only be invoked by a task or other event. Not every state needs to lead to another. 
-
-## <span id="anchor-41b"></span>All NPC Actions 
-
-Note on NPC Actions: NPCs do not have a separate action language. They completely reuse the existing Task and Event Consequences and Conditions defined in the system. The only difference is that when used inside an NPC state, conditions require an **onSuccess** and **onFail** attribute to cleanly branch the NPC's state machine. \
-So every event/task consequence above can be used as an action, instead of writing
+Note on NPC Actions: NPCs do not have a separate action language. They completely reuse the existing 
+Task and Event Consequences and Conditions defined in the system. The only difference is that when 
+used inside an NPC state, conditions require an **onSuccess** and **onFail** attribute to cleanly branch 
+the NPC's state machine.\
+So every event/task consequence above can be used as an action, instead of writing: 
 
 ```xml
 <consequence type="xxx" ...> 
@@ -2913,17 +2835,93 @@ automatically if their HP value falls to 0.<br/>
 HOSTILE will be used when NPCs gain the ability to respond to orders. </td>
 <td>
 <strong>type</strong>="setNpcStatus" <br/>
-<strong>status</strong>: must be one of (with exact spelling and
-capitalization):<br />
-AUTONOMOUS,<br />
-DEAD,<br />
+<strong>status</strong>: must be one of (with exact spelling and capitalization):<br/>
+AUTONOMOUS,<br/>
+DEAD,<br/>
 HOSTILE,<br/>
-STATE_MODE.<br />
-<br />
+STATE_MODE.<br/>
+<br/>
 </td>
 </tr>
 </tbody>
 </table>
+
+## <span id="anchor-41a"></span>Mrs Parsons - A Full Example 
+
+```xml
+<npc id="500" name="Mrs Parsons" altNames="PARSONS|MRS PARSONS" gender="she">     
+        
+  <configuration initialRoom="5" initialState="1">
+    <proximityHints>You can hear Mrs Parsons whistling a tune :1.| | | |</proximityHints>
+  </configuration>
+        
+  <properties>
+    <property name="loop_exit" value="false"/>
+  </properties>
+        
+  <state id="1" value="PASSIVE" evaluateUnless="loop_exit">
+    <action type="message">Mrs Parsons says, "Sorry to bother you comrade but could you help me with my sink? It's all blocked up ain't it."
+    </action>  
+    <action type="choice" validResponses="1|2">1) Yes, 2) I'm sorry but I can't at the moment</action>
+    <action type="setNextState" nextState="4"/>
+  </state>
+        
+  <state id="2" value="TASK ACCEPTED">
+    <action type="addExit" roomId="5" direction="S" toRoom="6" timeCost="0"/> 
+    <action type="message">Mrs Parsons says, "It's through there in me kitchen."</action>
+    <action type="moveActor" npcId="500" roomId="7"/> 
+    <action type="setNextState" nextState="5"/>    
+    <action type="timeCost" timeCost="1"/>
+    <action type="runNpcState"/>
+  </state>
+               
+  <state id="3" value="COMPLETE"> 
+    <action type="message">Mrs Parsons says, "Thanks for unblocking the sink, comrade."</action>
+  </state>
+        
+  <state id="4" value="WAITING FOR ACCEPT">
+    <action type="response" response="1" nextState="2">Mrs Parsons says, "Thanks, comrade."</action>
+    <action type="response" response="2" nextState="1">
+      Mrs Parsons says, "I'll tell thems in the telescreen on you! Goldstein!"
+    </action>
+    <action type="setProperty" key="loop_exit" value="true"/>
+    <action type="timeCost" timeCost="1"/>
+    <action type="runNpcState"/>
+  </state>
+        
+  <state id="5" value="WAITING IN KITCHEN"/>
+</npc>   
+```
+
+So on encountering Mrs Parsons she will imediately ask you for help. This is the **choice** action defined.\
+Upon executing the choice action the game will show:
+
+Choose: 1) Yes, 2) I’m sorry but I can’t at the moment
+
+then jump to a state 4 to await and then interpret the player response.
+State 4 is not run until the player responds to the initial choice
+presented.
+
+Control is returned to the player but the prompt changes to ‘Choose an
+option: ‘ (by default) and the player must enter 1 or 2. 
+If the player enters anything else it is rejected and the ‘Choose an option: ‘ prompt
+is displayed again.
+
+Once the player has entered an option state 4 is run to interpret it.
+State 1 or 2 is chosen depending on which option the player chose and
+that state is jumped to and executed immediately because of the
+**runNpcState** action.
+
+If Yes is chosen state 2 is run. State 2 dynamically adds a new exit from the hallway into Mrs Parsons flat,
+you can't just go in without being invited. We move Mrs Parsons to her kitchen (roomId="7") and set her state 
+to waiting. 
+
+Note that the property ‘**loop_exit**’ is set before jumping so if state
+1 is jumped to again it will actually be skipped this time so we don’t
+end up in a loop of being given the same choice again and again. The
+player can back out or do something else.
+
+Remember that some states will only be invoked by a task or other event. Not every state needs to lead to another. 
 
 
 ## <span id="anchor-41c"></span>Trading 
