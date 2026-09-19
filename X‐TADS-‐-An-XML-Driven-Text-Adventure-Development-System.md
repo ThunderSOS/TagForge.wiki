@@ -2925,7 +2925,146 @@ STATE_MODE.<br />
 </tbody>
 </table>
 
-## <span id="anchor-60a"></span> The Quit Game NPC
+
+## <span id="anchor-60a"></span>Trading 
+
+Let's have a look at how you can configure a trader. Start with a \<trading enabled="true"\> tag 
+that lives inside the \<configuration\> block.\
+Inside tha the trading enabled we define the onTrade block, the block defines how your trader buys 
+objects from the player. Each tag is another auxiliary message with a few extra attributes that allow
+you to configure how the trader marks up items, what they will pay for an item, or they may refuse to
+buy it from you. Plus which state the state machine will run when the player buys. sell, swaps or shows 
+an item with the trader.
+
+You'll see \<onTrade\> defines three (up to four) attributes for onBuy, onSell, onSwap and onShow. These 
+are simply the states to jump to after the player does any of these actions.
+
+The \<tag\> elements beneath can override the \<onTrade\> default values. 
+
+Here's an example: 
+
+```xml
+<trading onBuy="3" onSell="3" onSwap="4">
+  <tag name="contraband" priceModifier="-2" markup="2" onBuy="3"
+       selectorTag="plural"
+       noMatch="It's risky but I'll give you :1 for it."
+       match="It's risky but I'll give you :1 for them."/>
+                    
+  <tag name="rare" priceModifier="2" markup="2"
+       selectorTag="plural"
+       noMatch="Don't see many of these around. How's about :1?"
+       match="Don't see many of these around. How's about :1?"/>
+                    
+  <tag name="damaged" priceModifier="-1" markup="1" 
+       selectorTag="plural"
+       noMatch="It's seen better days, I'll give you :1."
+       match="They've seen better days, I'll give you :1 for them."/>
+
+  <noPrice selectorTag="plural"
+    noMatch="It's worthless to me guv. | Sorry mate, it's not worth anything."
+    match="They're worthless to me guv. | Sorry mate, they're not worth anything."/>
+
+  <default selectorTag="plural"
+    noMatch="Yeah I'll take it. No more than :1 though."
+    match="Yeah I'll take them. No more than :1 though."/>
+                
+  <offer itemId="430" price="8">
+    You're a Party member, right? This'll be useful for your Telescreen, you can look right back at 'em! 
+    The price is :1.
+  </offer>
+  
+  <offer itemId="431" price="5">
+    This was designed by the best engineers in the Party, they meant to use it for testing but it turns out you can do all sorts with it given the right chip.
+      The price is :1.
+  </offer>
+</trading>
+```
+
+You can have as many \<tag\> elements as you like.\
+The \<tag\> elements define how the trader reacts to different items according to tags defined on the 
+item itself. So if an item has the tag **contrabandI** the first tag will be applied, etc.
+
+**priceModifier** changes the price the trader will buy an item for and **markup** changesthe price thay 
+will sell it on for.\
+The items' actual price is the base that these values are calculated from, so if an item has a price of 5 
+the priceModifier -1 means the trader will pay 4 for it and markup of 2 means they will sell it back to you 
+for 7. 
+
+Also note the \<offer\> elements, which define the initial list of things the trader has for sale, how much 
+they cost and the banter that goes with it.
+
+The banter for any item that you sell to the trader is defined in the game.xml file as as the TRADE type 
+auxiliary message. 
+
+Once trading is enabled the player can BUY, SELL and SWAP both physical items and virtual items such as passwords
+and knowledge. 
+
+## <span id="anchor-60b"></span> Patrols
+
+Defining a patrol is simple: 
+
+```xml
+<configuration initialRoom="999" initialState="1">
+  <patrol initialRoom="501" startHour="19" endHour="7">                
+    <rooms>501|502|503|504|505|504|503|502|510|511|521|511|510|502</rooms>
+    <states>20</states>
+  </patrol>
+  ... more config ... 
+</configuration>
+```
+
+The \<rooms\> element simply defines the circuit to patrol. The \<states\> element defines
+a set of states to run at each stop (one is usually sufficient). Below state 20 has the guard 
+check the current room for anything contraband and take it.\
+If the NPC encounters the player the initialState as defined in the \<configuration\> tag is 
+run as usual. In this case the state has the NPC check the player for contraband items and confiscates
+anything found and then ejects him from the building.
+
+When patrolling the NPC's status is set to AUTONOMOUS so it will continue to patrol after each turn.\
+If the player is encountered the NPC drops out of AUTONOMOUS mode back to STATE_DRIVEN so the encounter
+can play out. It is therefore important to reset the NPC's status to AUTONOMOUS when the encounter is 
+over as seen below in state 2.
+
+```xml
+<state id="1" value="MEETING">
+  <action type="message">
+    The guard steps forward, gun pointed. "What are you doing here?"
+    He quickly and efficiently frisks you, looking for anything illicit, contraband.
+  </action>
+  <action type="checkCarrying" tags="contraband" onSuccess="2" onFail="3"/>
+  <action type="runNpcState"/>
+</state>
+        
+<state id="2">
+  <action type="message">
+    "This is contraband citizen! Where did you get it? This will be reported to level 4."
+    You are summarily ejected from the building.
+  </action>
+  <action type="points" key="thoughtPolice" amount="15"/>
+  <action type="removeItemsFromInventory" tags="contraband" toRoom="526"/>
+  <action type="setNextState" nextState="20"/>
+  <action type="setNpcStatus" status="PAUSED"/> 
+  <action type="fireEvent" eventId="50100" time="07:00"/>
+  <action type="waitForKey">...Press [Enter] to continue...</action>
+  <action type="setNpcStatus" status="AUTONOMOUS"/> 
+  <action type="moveActor" roomId="131"/>                       
+</state>
+
+<state id="20">
+  <action type="removeItemsFromRoom" tags="contraband" toRoom="526"/>
+  <action type="setNextState" nextState="1"/>
+</state>
+```
+
+Valid statuses are:\
+<ul>
+<li>AUTONOMOUS
+<li>STATE_DRIVEN
+<li>PAUSED
+<li>DEAD
+</ul>
+
+## <span id="anchor-60c"></span> The Quit Game NPC
 
 The Quit Game verb is in fact handled as an NPC. The NPC is brought from the limbo room 
 to the players current room and the initial state invoked. 
@@ -2971,6 +3110,28 @@ So even quit can be tailored to your game.
 </npcs>
 ```
 
+## <span id="anchor-43"></span>NPC Proximity Hints
+
+You can warn the player of the upcoming danger from a patrol by defining a proximity hint.\
+A proximity hint message will be shown when the NPC is in an adjoining room. The :1 placeholder
+will be replaced some text like 'to the South' or 'upstairs' as appropriate. 
+
+```xml
+<proximityHints>
+  You notice the sweep of a flashlight :1; the night guard is near! | 
+  You hear footsteps :1; somebody is nearby! | 
+  You hear the jangle of keys :1; the night guard is nearby!
+</proximityHints>
+```
+
+The direction messages are defined in the message_en_GB.properties file under the following keys: 
+
+DIRECTIONS_TO_THE = "to the :1"\
+DIRECTION_FROM_UPSTAIRS = "above"\
+DIRECTION_FROM_DOWNSTAIRS = "below"
+
+Proximity hints can be used to signal the presence of any NPC - imagine the trader above hawking his
+wares along the road before you get to the market for example. 
 
 ## <span id="anchor-43"></span>The Classic ASK and TELL Verbs
 
