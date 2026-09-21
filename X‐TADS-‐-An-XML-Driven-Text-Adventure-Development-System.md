@@ -1200,7 +1200,7 @@ Let's look at a couple of UNIVERSAL events first off:
 </event>
 ```
 
-These are a pair of events defining lights out in our game world. Light out occurs 
+These are a pair of events defining lights out in our game world. Lights out occurs 
 at 10pm and finishes at 7am.\
 You'll see there's two events that define what happens if you are at home and if not at home.\
 If you're at home time passes until morning.\
