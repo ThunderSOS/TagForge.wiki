@@ -1101,7 +1101,7 @@ Both require a set of **Conditions** before they can run and both result
 in a set of **Consequences** when they do run.
 
 Events and tasks both have conditions and consequences but difference
-lies in what trigger them.
+lies in what triggers them.
 
 When developing your own adventure you can create as many tasks and
 events as you like.
