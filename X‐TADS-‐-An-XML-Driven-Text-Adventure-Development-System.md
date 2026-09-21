@@ -199,6 +199,13 @@ definition, wallet and currencies, the player - what items are initially being
 carried, hit points, etc. Basically all your initial game state.\
 You can also set some global properties (flags) and counts here if you wish.
 
+One very important thing the game.xml file does is it defines the **debug** flag.\
+If you set \<game debug="true"\> in the root \<game\> tag, extra information about 
+everything the engine is doing as it evaluates your conditions and consequences will 
+be output which could be useful when something isn't working as you expect it. 
+
+Remember to switch it off again before releasing your game! 
+
 The last thing the game.xml file does is give you the definition of every verb the 
 engine understands including **all the directions** it knows about. 
 
@@ -1406,6 +1413,20 @@ one match will make the condition pass. </p>
 <strong>roomId</strong> the id of the room to check<br />
 t<strong>ags </strong>= | pipe separated list of tags to check for, any
 one match will make the condition pass. </p>
+</td>
+</tr>
+<tr>
+<td>12</td>
+<td>
+<p>Check room has an item<br />
+– is an item in the room?<br />
+This doesn’t include carried items.</p>
+</td>
+<td>
+<p><strong>type</strong>=”checkFriendRoomHasItem”<br />
+<strong>roomId</strong> = the id of the room which has the friend room<br/>
+<strong>itemId</strong> or <strong>itemIds</strong> = | separated list
+of items to check, any one match will make the condition pass. </p>
 </td>
 </tr>
 <tr>
