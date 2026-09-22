@@ -4045,8 +4045,8 @@ Only the exits available are allowed. </p></td>
 <td><p>LookHandler</p></td>
 <td><p>LOOK|L</p>
 <p>
-Performs a standard LOOK function to re-describe the current location. There are 
-adverb forms such as LOOK AT or LOOK THROUGH though so ordinarily LOOK is mapped to 
+Performs a standard LOOK function to re-describe the current location. <br/>
+There are adverb forms such as LOOK AT or LOOK THROUGH though so ordinarily LOOK is mapped to 
 the AdverbHandler and gets routed back to the LookHandler if it's a plain LOOK request.
 </p>
 </td>
