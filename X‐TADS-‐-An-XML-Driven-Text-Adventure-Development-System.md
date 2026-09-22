@@ -2280,13 +2280,13 @@ Here's an example - the various ways we can use the verb PUT:
     <adverb adverbs="ON" handler="ItemActionListener" itemTag="wearable|activatable">
       <rules>
         <!-- PUT x ON y, maybe like HANG x ON y --> 
-        <rule name="CheckTargetObjectNotNull" override="DoTaskHandler"/>	
+        <rule name="TargetObjectNotNullRule" override="DoTaskHandler"/>	
       </rules>
     </adverb>
     <adverb adverbs="IN|INTO">
       <rules>
         <!-- PUT BATTERIES IN TORCH or fall back to PUT x IN CUPBOARD? -->
-        <rule name="CheckTargetAcceptsItems" override="ItemAcceptsObjectHandler"/>
+        <rule name="ObjectAcceptsItemsRule" override="ItemAcceptsObjectHandler"/>
       </rules>
     </adverb>
   </adverbs>
@@ -2312,7 +2312,22 @@ it - it has to be just the batteries).
 
 If neither of these fit then it falls back to the standard PUT object IN container interpretation. 
 
-The rules above are all declared in the **\<handlerSelectRules\>** element in the game.xml file. 
+The rules above are all declared in the **\<handlerSelectRules\>** element in the game.xml file as follows: 
+
+```xml
+<handlerSelectionRules package="org.happysoft.games.action.handler.rules">
+  <rule name="CheckTargetObjectNotNull" implementation="TargetObjectNotNullRule"/>
+  <rule name="CheckObjectAcceptsItems" implementation="ObjectAcceptsItemsRule"/>
+  <rule name="CheckObjectIsInFriendRoom" implementation="ObjectIsInFriendRoomRule"/>
+</handlerSelectionRules>
+```
+
+There's no need to change this configuration unless either you wish to use a different name for whatever reason, 
+or you add your own rules (I'll cover how to do this later when I've properly separated out a library from the main
+java archive). 
+
+The rules are written in such a way as to reverse the role of action and target object if need be so if you author 
+your own rule classes then bear that in mind should you write your own. 
 
 # <span id="anchor-32"></span>Tasks
 
