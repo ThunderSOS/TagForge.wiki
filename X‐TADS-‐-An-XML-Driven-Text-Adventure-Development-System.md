@@ -4043,8 +4043,13 @@ Only the exits available are allowed. </p></td>
 </tr>
 <tr>
 <td><p>LookHandler</p></td>
-<td><p>LOOK|L</p></td>
-Performs a standard LOOK function to re-describe the current location.
+<td><p>LOOK|L</p>
+<p>
+Performs a standard LOOK function to re-describe the current location. There are 
+adverb forms such as LOOK AT or LOOK THROUGH though so ordinarily LOOK is mapped to 
+the AdverbHandler and gets routed back to the LookHandler if it's a plain LOOK request.
+</p>
+</td>
 </tr>
 <tr>
 <td><p>AttackHandler</p></td>
@@ -4052,13 +4057,17 @@ Performs a standard LOOK function to re-describe the current location.
 <p>AttackHandler instigates an attack on an NPC optionally with a weapon
 (if no weapon specified it is assumed you’re attacking with your bare
 hands).<br />
-For a full description see the section on combat.</p></td>
+For a full description see the section on combat.
+</p>
+</td>
 </tr>
 <tr>
 <td>ExamineHandler</td>
 <td><p>EXAMINE|EXAM|X</p>
 <p>ExamineHandler describes an object in more detail and may invoke an
-onExamined event if one is defined on the object. </p></td>
+onExamined event if one is defined on the object. 
+</p>
+</td>
 </tr>
 <tr>
 <td>InventoryHandler</td>
@@ -4068,9 +4077,13 @@ their value.</p>
 </td>
 </tr><tr>
 <td>TakeHandler</td>
-<td><p>GET|TAKE</p>
+<td>
+<p>GET|TAKE</p>
 <p>Pick up an object and may invoke an onTaken event if one is defined
-on the item.</p></td>
+on the item.<br/>
+TAKE OFF may be supported via the AdverbHandler pointing to the DoTaskHandler. 
+</p>
+</td>
 </tr>
 <tr>
 <td>DropHandler</td>
@@ -4082,7 +4095,10 @@ a onDropped event if one is defined on the item.</p></td>
 <td>PutHandler</td>
 <td><p>PUT</p>
 <p>PutHandler specifically places an item in or on another item. The
-‘target’ item must be a container. </p></td>
+‘target’ item must be a container.<br/>
+Various adverb forms of PUT, PUT ON, PUT as an insert can also be supported via the AdverbHandler 
+and the HandlerSelectionRules. 
+</p></td>
 </tr>
 <tr>
 <td>SellHandler</td>
