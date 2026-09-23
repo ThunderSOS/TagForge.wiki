@@ -2326,8 +2326,7 @@ There's no need to change this configuration unless either you wish to use a dif
 or you add your own rules (I'll cover how to do this later when I've properly separated out a library from the main
 java archive). 
 
-The rules are written in such a way as to reverse the role of action and target object if need be so if you author 
-your own rule classes then bear that in mind should you write your own. 
+**This section is very much subject to change.** 
 
 # <span id="anchor-32"></span>Tasks
 
