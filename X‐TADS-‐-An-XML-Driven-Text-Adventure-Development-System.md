@@ -2113,7 +2113,7 @@ In the game.xml file we have the following definition for the SWITCH verb.
 </verb>    
 ```
 
-The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener.\
+The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener.
 The itemTag defined on each adverb is **activatable** or **deactivatable** and each version of 
 the torch item is also tagged as **activatable** or **deactivatable**.
 
