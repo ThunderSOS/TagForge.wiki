@@ -2069,7 +2069,7 @@ The item tag can take four more attributes that hook directly into the event sys
 First off are **onTaken**, **onDropped** and **onExamined.** These define the id of an
 event which will be run when GET|TAKE, DROP or EXAMINE actions are
 performed. This is optional. No **onTaken**, **onDropped** or **onExamined** and nothing 
-extra will happen.\
+extra will happen.
 
 So using **onTaken**=”1001” in the item definition to run event 1001 when
 this item is picked up.
@@ -2125,7 +2125,8 @@ Note the two different **onAction** events on the different versions of the item
 define how to swap items 20 and 21 and back again. 
 
 So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101 if the 
-player is carrying the correct version of the torch (and so the tags match).\
+player is carrying the correct version of the torch (and so the tags match).
+
 These are the associated events so you can see how they work: 
 
 ```xml
@@ -2134,10 +2135,11 @@ These are the associated events so you can see how they work:
     <conditions/>
     <onSuccess>
       <consequence type="message">You switch on the torch. It's beam is broad and bright.</consequence>
-      <consequence type="removeItemsFromInventory" itemIds="20"/>
+      <!-- cater for when the torch is either carried or in the room --> 
+      <consequence type="removeItemsFromInventory" itemIds="20"/> <!-- inactive torch -->
       <consequence type="removeItemsFromRoom" itemIds="20"/>
-      <consequence type="addItemsToInventory" itemIds="21"/>
-      <consequence type="describeRoom"/>
+      <consequence type="addItemsToInventory" itemIds="21"/> <!-- active torch --> 
+      <consequence type="describeRoom"/> <!-- redescribe now the torch is on --> 
     </onSuccess>
   </event>
   
