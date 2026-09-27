@@ -2125,7 +2125,33 @@ Note the two different **onAction** events on the different versions of the item
 define how to swap items 20 and 21 and back again. 
 
 So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101 if the 
-player is carrying the correct version of the torch (and so the tags match).  
+player is carrying the correct version of the torch (and so the tags match).\
+These are the asociated events so you can see how they work: 
+
+```xml
+<!-- fired from item.onAction - so the torch either already present or being carried -->
+ <event id="200100" name="Switch on Torch" type="EVENT_TRIGGERED">
+    <conditions/>
+    <onSuccess>
+      <consequence type="message">You switch on the torch. It's beam is broad and bright.</consequence>
+      <consequence type="removeItemsFromInventory" itemIds="20"/>
+      <consequence type="removeItemsFromRoom" itemIds="20"/>
+      <consequence type="addItemsToInventory" itemIds="21"/>
+      <consequence type="describeRoom"/>
+    </onSuccess>
+  </event>
+  
+  <event id="200101" name="Switch off Torch" type="EVENT_TRIGGERED">
+  <conditions/>
+  <onSuccess>
+    <consequence type="message">You switch off the torch.</consequence>
+    <consequence type="removeItemsFromInventory" itemIds="21"/>
+    <consequence type="removeItemsFromRoom" itemIds="21"/>
+    <consequence type="addItemsToInventory" itemIds="20"/>
+    <consequence type="describeRoom"/>
+  </onSuccess>
+</event>
+```
 
 The above is great for SWITCH ON and SWITCH OFF since the verb is the same for the action and 
 opposite action. The **onAction** plus the adverb definition is all you need to swap one 
