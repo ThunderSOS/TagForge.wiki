@@ -2126,7 +2126,7 @@ define how to swap items 20 and 21 and back again.
 
 So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101 if the 
 player is carrying the correct version of the torch (and so the tags match).\
-These are the asociated events so you can see how they work: 
+These are the associated events so you can see how they work: 
 
 ```xml
 <!-- fired from item.onAction - so the torch either already present or being carried -->
