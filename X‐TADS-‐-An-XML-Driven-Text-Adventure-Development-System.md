@@ -2083,7 +2083,7 @@ upon above.
 
 The usual practice here is to swap an item for the ‘active’ version of it. Or for each state 
 it can exist in. To deactivate an item you swap out the item for its inactive version using 
-the active items **onAction** event.
+the active item's **onAction** event.
 
 Imagine the torch from earlier, now it has batteries it can be switched on or off. So we define 
 two versions of the torch:
