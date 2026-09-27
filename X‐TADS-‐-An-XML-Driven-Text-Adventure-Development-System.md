@@ -662,8 +662,10 @@ You will note that the adverb itself also has an itemTag attribute. This is used
 the type of item that can be used to view the remote item, i.e. it must be a 'viewer', e.g 
 BINOCULARS. The actual item doesn't matter as long as it has that tag. 
 
-Item tags are described more fully in the next section and also see the seciton on Handler 
-Selection Rules for a description of each rule and how the grammar rules work. 
+Item tags are described more fully in the next section and also see the section on Handler 
+Selection Rules which shows you how to script what happens when the rule matches - you need
+to declare an event and hook it to the item you're viewing.\
+It also gives a full description of each rule and how the grammar rules work in general. 
 
 # <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
 
