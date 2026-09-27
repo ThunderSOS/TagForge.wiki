@@ -42,22 +42,18 @@ introduction.
 
 ## <span id="anchor-2"></span>General Syntax 
 
-All the game files need to follow the syntax rules briefly described
-here.
+All the game files need to follow the syntax rules briefly described here.
 
-XML allows you to define “**elements**” also referred to as “**tags**”
-that may have “attributes” and use these as a simple markup. The terms
-‘**tag**’ and ‘**element**’ do have specific meanings but are often 
-used interchangeably.
+XML allows you to define “**elements**” also referred to as “**tags**” that may have “attributes” 
+and use these as a simple markup. The terms ‘**tag**’ and ‘**element**’ do have specific meanings 
+but are often used interchangeably.
 
-Elements are just names surrounded by angle brackets, e.g. \<room\>. No
-spaces are allowed in these names so you can’t have \<living room\> as
-an element but you could have \<living-room\> (with a hyphen).
+Elements are just names surrounded by angle brackets, e.g. \<room\>. No spaces are allowed in these 
+names so you can’t have \<living room\> as an element but you could have \<living-room\> (with a hyphen).
 
-Elements can contain **attributes**. Attributes sit within the tag as a
-name=”value” pair; value is always in quotes. The attribute name is
-separated from the element name by a space hence why you can’t have a
-space in the element name, that would be interpreted as an attribute.\
+Elements can contain **attributes**. Attributes sit within the tag as a name=”value” pair; value is 
+always in quotes. The attribute name is separated from the element name by a space hence why you can’t 
+have a space in the element name, that would be interpreted as an attribute.\
 For example:
 
 ```xml
@@ -70,17 +66,15 @@ There can be as many attributes as you like, e.g.
 <room id=”1” name=”Living room” purpose=”relaxing”>
 ```
 
-Every element must be closed with a closing tag so \<room id=”1”\> is
-closed with \</room\> or if there’s nothing else inside it (you can have
-elements within elements, see below) then you can use the shortcut slash
-at the end like this:
+Every element must be closed with a closing tag so \<room id=”1”\> is closed with \</room\> or 
+if there’s nothing else inside it (you can have elements within elements, see below) then you 
+can use the shortcut slash at the end like this:
 ```xml
 <room id=”1”/>
 ```
 
-An element can contain what is called character data or CDATA for short,
-this is just some text that lives between the open and close tag. For
-example:
+An element can contain what is called character data or CDATA for short, this is just some text 
+that lives between the open and close tag. For example:
 
 ```xml
 <room id=”1” name=”Living room”>Description of room can go here.</room>
@@ -94,8 +88,7 @@ Elements can be nested (elements within elements) so
 </garden>
 ```
 
-is valid and you can have multiples of the same element inside another
-element e.g.
+is valid and you can have multiples of the same element inside another element e.g.
 
 ```xml
 <garden>
@@ -104,11 +97,11 @@ element e.g.
 </garden>
 ```
 
-You can have multiple of the same element inside another element and/or
-multiple different elements inside one another.
+You can have multiple of the same element inside another element and/or multiple different elements 
+inside one another.
 
-In fact every element in the whole document must be nested inside a
-‘root’ element. So for example in a rooms.xml definition file we have:
+In fact every element in the whole document must be nested inside a ‘root’ element. So for example 
+in a rooms.xml definition file we have:
 
 ```xml
 <rooms>
@@ -117,8 +110,7 @@ In fact every element in the whole document must be nested inside a
 </rooms>
 ```
 
-One restriction is elements can’t have both text and other elements
-inside so:
+One restriction is elements can’t have both text and other elements inside so:
 
 ```xml
 <garden>Description of garden
@@ -127,22 +119,19 @@ inside so:
 </garden>
 ```
 
-**is not valid** in **this** system. When we need both we just make
-another element containing the text, e.g. a \<description\> inner
-element.
+**is not valid** in **this** system. When we need both we just make another element containing 
+the text, e.g. a \<description\> inner element.
 
-(Technically, this kind of thing is legal in XML generally but the 
-JAXB system I'm using to parse it doesn’t support this and to be fair, 
-we don’t need it so it’s OK).
+(Technically, this kind of thing is legal in XML generally but the JAXB system I'm using to parse 
+it doesn’t support this and to be fair, we don’t need it so it’s OK).
 
 ## <span id="anchor-3"></span>XML Entities 
 
-Lastly, you may wonder what happens if you need to use \< or \> in your
-CDATA text or " (quotes) in in an attribute value?\
-The answer is something called an entity reference. Sounds mysterious and 
-complicated but all it is is replacing those characters with a small 
-alternative sequence of characters that mean the same thing. There are only 
-five of these as follows:
+Lastly, you may wonder what happens if you need to use \< or \> in your CDATA text or " (quotes) 
+in in an attribute value?\
+The answer is something called an entity reference. Sounds mysterious and complicated but all it 
+is doing is replacing those characters with a small alternative sequence of characters that mean 
+the same thing. There are only five of these (out of the box) as follows:
 
 | Entity  |     | Meaning        |
 |---------|-----|----------------|
@@ -159,94 +148,88 @@ So that’s pretty much all there is to it.
 
 ## <span id="anchor-4"></span>XML Header
 
-One last post script, you will notice every file starts with the
-following line:
+One last post script, you will notice every file starts with the following line:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 ```
 
-Nobody knows why anymore... we just do it. Well, OK – it defines the
-character encoding the XML parser uses; UTF-8 but I can’t remember ever
-using anything else.\
-There’s no real need to go into it here but UTF-8 is a character
-encoding computers understand that includes loads and loads of different
-characters such as Greek and Arabic letters, mathematical symbols,
-basically everything you’ve ever seen written down.
+Nobody knows why anymore... we just do it. Well, OK – it defines the character encoding 
+the XML parser uses; UTF-8 but I can’t remember ever using anything else.\
+There’s no real need to go into it here but UTF-8 is a character encoding computers understand 
+that includes loads and loads of different characters such as Greek and Arabic letters, mathematical 
+symbols, basically everything you’ve ever seen written down.
 
 You'll never need to change the version number.
 
 ## <span id="anchor-5"></span>Last Note
 
-XML is not a programming language so don’t panic if you’re not a
-programmer. It’s just a convenient and flexible way to describe data.\
-If you make a mistake when typing something in the game will show an 
-error when you try to start it up and often it will give you a line number 
-and position where the error is. 
+XML is not a programming language so don’t panic if you’re not a programmer. It’s just a 
+convenient and flexible way to describe data.\
+If you make a mistake when typing something in the game will show an error when you try 
+to start it up and often it will give you a line number and position where the error is. 
 
 There will be plenty of examples as we go along.
 
 # <span id="anchor-6"></span>Game XML Files
 
-There are a standard set of data files expected for your adventure, each
-one has a .xml suffix. All of these files can be split across multiple
-files of the same type. Multiple rooms\_ files, items files etc.
+There are a standard set of data files expected for your adventure, each one has a .xml suffix.
+All of these files can be split across multiple files of the same type. Multiple rooms_xxx.xml 
+files, items files etc.
 
 The files are:
 
-**game.xml** – This file gives you startup conditions, the game clock
-definition, wallet and currencies, the player - what items are initially being
-carried, hit points, etc. Basically all your initial game state.\
+**game.xml** – This file gives you startup conditions, the game clock definition, wallet and 
+currencies, the player - what items are initially being carried, hit points, etc. Basically all 
+your initial game state.\
 You can also set some global properties (flags) and counts here if you wish.
 
 One very important thing the game.xml file does is it defines the **debug** flag.\
-If you set \<game debug="true"\> in the root \<game\> tag, extra information about 
-everything the engine is doing as it evaluates your conditions and consequences will 
-be output which could be useful when something isn't working as you expect it. 
+If you set \<game debug="true"\> in the root \<game\> tag, extra information about everything the 
+engine is doing as it evaluates your conditions and consequences will be output which could be 
+useful when something isn't working as you expect it. 
 
 Remember to switch it off again before releasing your game! 
 
-The last thing the game.xml file does is give you the definition of every verb the 
-engine understands including **all the directions** it knows about. 
+The last thing the game.xml file does is give you the definition of every verb the engine 
+understands including **all the directions** it knows about. 
 
 To define these things you need to know what \"class\" to map the verb to. This is the thing 
-that defines what the system does when it interprets a verb, like when you type INV or 
-INVENTORY and it lists everything you're carrying - something behind the scenes needs to do 
-that.\
-You don't need to know anything about how these classes work, just that the verbs defined in 
+that defines what the system does when it interprets a verb, like when you type INV or INVENTORY 
+and it lists everything you're carrying - something behind the scenes needs to actually do that.
+
+You don't need to know anything about how these things work, just that the verbs defined in 
 the game.xml file use them. It's important to get the spelling of the class name the exactly 
 right including capitalisation if you define any new verbs.
 
-I've given a complete list of each of these classes in the Appendices, there's not many and 
-I don't envisage any new ones being needed as (we'll come it) the DoTaskHandler can cope 
-with almost anything that needs to change in the game world. 
+I've given a complete list of each of these classes in the Appendices, there's not many and I don't 
+envisage many new ones being needed as (we'll come it) the DoTaskHandler can cope with almost anything 
+that needs to change in the game world. And you can map as many verbs as you like to it. 
 
 A complete description of the game.xml file is given in Appendix A.
 
 The rest of the files the system expects are as follows:
 
 **rooms_xxx.xml** – descriptions for every room.\
-There can be multiple of these files all starting with the prefix ‘**rooms**’ and 
-ending with **.xml** so you can group rooms logically into areas of your map.
+There can be multiple of these files all starting with the prefix ‘**rooms**’ and ending with **.xml** 
+so you can group rooms logically into areas of your map.
 
 **items_xxx.xml** – all the items that can be found, picked up or otherwise interacted with.\
-Again items can be split among multiple files with name starting **items**
-and having a **.xml** file type.
+Again items can be split among multiple files with name starting **items** and having a **.xml** file 
+type.
 
-**synonyms.xml** – supplies some synonyms for nouns although arguably a better way to achieve this 
-is just to define empty items with the synonym you want as its name. Swings and roundabouts. 
-There are advantages and disadvantages to each approach.
+**synonyms.xml** – supplies some synonyms for nouns although another way to achieve this is to define 
+empty items with the synonym you want as its name. Swings and roundabouts. There are advantages and 
+disadvantages to each approach.
 
 Then after that we have the files that essentially define puzzles and interactions.
 
-**events_xxx.xml** – events that can happen either as a consequence of player actions or they 
-are just things that happen randomly in the background. These are split into multiple files so 
-you can group them logically, each file shout be prefixed ‘**events**’ and ending with
-extension **.xml**
+**events_xxx.xml** – events that can happen either as a consequence of player actions or they are just 
+things that happen randomly in the background. These are split into multiple files so you can group them 
+logically, each file shout be prefixed ‘**events**’ and ending with extension **.xml**
 
 **tasks_xxx.xml** – tasks are essentially the puzzles you solve.\
-Again we can split these either logically or simply because you don’t want the file to get too 
-big.
+Again we can split these either logically or simply because you don’t want the file to get too big.
 
 **npc_xxx.xml** – Non Player Character state machines (NPCs). Unless you have a bunch of NPCs 
 that don’t do anything except say hello I’d definitely split these into different files as 
@@ -255,39 +238,37 @@ even two NPCs in the same file can get quite difficult to read through.
 And that’s it! You’ll be amazed with what can be done with minimally just seven files. Actually even 
 less if you don’t define any events or synonyms.
 
+
 ## <span id="anchor-7"></span>Game Development
 
-When developing your game these .xml files need to live in a folder
-called **dev** under the main folder of your install.
+When developing your game these .xml files need to live in a folder called **dev** under the 
+main folder of your install.
 
-Simply typing run (run.bat or ./run.sh on Linux or MacOS) will run your game 
-directly from the XML files in the dev folder.
+Simply typing run (run.bat or ./run.sh on Linux or MacOS) will run your game directly from the 
+XML in the dev folder.
 
-If you prefer to keep your files in a different folder you can use run \<folder\>
-to run your game from there instead.
+If you prefer to keep your files in a different folder you can use run \<folder\> to run your 
+game from there instead.
 
-If there is no folder then the run script will look for a file with the same name 
-which contains an encrypted version of the folder contents.
+If there is no folder then the run script will look for a file with the same name which contains 
+an encrypted version of the folder contents.
 
-If you don't provide a folder name and there is no dev folder either then the run 
-script will attempt to run a game from a file called gamedata.dat.
+If you don't provide a folder name and there is no dev folder either then the run script will attempt 
+to run a game from a file called gamedata.dat.
 
-So it will check for a specified folder first if provided, then a folder called 
-'dev', if that doesn’t exist ir isn't specified it will expect a gamedata.dat file 
-to run a game from.
+So it will check for a specified folder first if provided, then a folder called 'dev', if that doesn’t 
+exist ir isn't specified it will expect a gamedata.dat file to run a game from.
 
-gamedata.dat is an encrypted version of all the game xml files found in
-the dev folder. Encrypted because obviously these files contain the solutions to all your 
-puzzles.\
-Of course anyone with enough tenacity and know-how will be able to figure out how to decrypt 
-it but it will at least keep your puzzles safe from most prying eyes.
+gamedata.dat is an encrypted version of all the game xml files found in the dev folder. Encrypted 
+because obviously these files contain the solutions to all your puzzles.\
+Of course anyone with enough tenacity and know-how will be able to figure out how to decrypt it but it 
+will at least keep your puzzles safe from most prying eyes.
 
-There are a few options for generating the gamedata.dat file (it doesn't have to be called 
-gamedata.dat for starters) but we will cover that in Appendix A. 
+There are a few options for generating the gamedata.dat file (it doesn't have to be called gamedata.dat 
+for starters) but we will cover that in Appendix A. 
 
-A sample folder is provided with a game.xml file providing verb definitions 
-and (eventually) a skeleton game. You can rename this folder to **dev** to start 
-building your own game.
+A sample folder is provided with a game.xml file providing verb definitions and (eventually) a skeleton 
+game. You can rename this folder to **dev** to start building your own game.
 
 When a player SAVEs their game the save files are also encrypted in the same way.
 
@@ -295,34 +276,28 @@ When a player SAVEs their game the save files are also encrypted in the same way
 
 So let's have a closer look at verbs and how they are defined. 
 
-All verbs are defined in the game.xml resource file. This defines the verb, any 
-prepositions or adverbs it understands, any synonyms for the verb and it’s implementation 
-class (as touched upon above).\
-You will also define the help output that shows verb syntax that should be used 
-by the player.
+All verbs are defined in the game.xml resource file. This defines the verb, any prepositions or adverbs 
+it understands, any synonyms for the verb and it’s implementation class (as touched upon above).\
+You will also define the help output that shows verb syntax that should be used by the player.
 
-You can create as many synonyms for any verb as you like, they will all
-automatically point to the same handler. Synonyms are defined by using 
-the | (pipe) character to create a list.
+You can create as many synonyms for any verb as you like, they will all automatically point to the same 
+handler. Synonyms are defined by using the | (pipe) character to create a list.
 
-Technically the parser will only interpret words it knows and should
-there be more than one verb in a sentence only the last verb read will
-matter. So it won’t make any difference if the player types something
-like GO NORTH, GO will be ignored unless you explicitly define it as a
-verb and map it to a handler.
+Technically the parser will only interpret words it knows and should there be more than one verb in a 
+sentence only the last verb read will matter. So it won’t make any difference if the player types something
+like GO NORTH, GO will be ignored unless you explicitly define it as a verb and map it to a handler.
 
-Words the parser doesn’t know as verbs, adverbs, nouns, adjectives or
-prepositions are actually stored up and if needed it will attempt to
-interpret them as the name of an NPC.
+Words the parser doesn’t know as verbs, adverbs, nouns, adjectives or prepositions are actually stored up 
+and if needed it will attempt to interpret them as the name of an NPC.
 
 As an aside:\
-Internally every action requires a handler, e.g. directional movements
-are all handled by the **DirectionHandler** class.\
-The majority of verbs are handled by the general **DoTaskHandler** class
-which invokes a set of task consequences so it can be made to change almost 
-anything in the game world. This means new verbs rarely require a new specialized 
-handler, the existing handlers should cover everything.\
-Tasks are described later.
+Internally every action requires a handler, e.g. directional movements are all handled by the 
+**DirectionHandler** class.\
+The majority of verbs are handled by the general **DoTaskHandler** class which invokes a set of actions that 
+you define so it can be made to change almost anything in the game world.\
+This means new verbs rarely require a new specialized handler, the existing handlers should cover everything.
+
+Tasks are fully described later.
 
 The verb handler classes are all found in the java package\
 **org.happysoft.games.action.handler**\
@@ -337,12 +312,11 @@ All compass directions plus N, S, E, W, NE, NW, SE, SW (plus their fully
 spelt out versions, NORTHEAST, etc) and UP and DOWN are category one verbs 
 mapped to the DirectionHandler class.
 
-The system actually understands a set of canonical directions (standard directions) 
-you can map the directions the player types to these, i.e. you map NORTH and N to the 
-canonical direction NORTH.\
-This sounds redundant but imagine if you're writing in another language and 
-your word for NORTH is ZULU - you can map ZULU and Z to the internal direction 
-the system understands as NORTH. 
+The system actually understands a set of canonical directions (standard directions) and you map the 
+directions the player types to these, i.e. you map NORTH and N to the canonical direction NORTH.\
+This sounds redundant but imagine if you're writing in another language and your word for NORTH is 
+ZULU - doing it this way means you can map ZULU and Z to the internal direction the system understands 
+as NORTH. 
 
 Directions are defined in the game.xml in a \<directions\> element as follows:
 
@@ -359,19 +333,15 @@ Directions are defined in the game.xml in a \<directions\> element as follows:
 
 You'll notice there are three attributes for each direction definition:\
 The first **direction** is the verb or what the player is expected to type.\
-The second **canonicalDirection** is the 'system' or underlying direction its 
-mapped to.\
-The third **display** is what is output when describing a room and its exit 
-list. 
+The second **canonicalDirection** is the 'system' or underlying direction its mapped to.\
+The third **display** is what is output when describing a room and its exit list. 
 
-Note that this (for the time being at least) is one of the few places where 
-a | separated list of words isn't supported. You can't define NORTH|N against 
-the canonical direction NORTH.
+Note that this (for the time being at least) is one of the few places where a | separated list of 
+words isn't supported. You can't define NORTH|N against the canonical direction NORTH.
 
 The set of canonical directions can be added to as well using the \<canonicalDirections\> 
 element in the game.xml file.\
-Using this you can expand the compass directions to a 16-point compass or even 
-32-points.
+Using this you can expand the compass directions to a 16-point compass or even 32-points.
 
 An example is provided in game.xml, commented out by default.
 
@@ -384,37 +354,32 @@ These can be added to but you can't remove any.
 
 ## <span id="anchor-9b"></span>General Verbs
 
-The second category is for standard things you can do in any text 
-adventure: picking up and dropping items, (re-)describing the current 
-location, checking your inventory, examining objects fighting, etc.\
+The second category is for standard things you can do in any text adventure: picking up 
+and dropping items, (re-)describing the current location, checking your inventory, examining 
+objects fighting, etc.\
 These verbs can be used in any location.
 
 Other standard category one actions include:
 
 ATTACK|KILL, attack an NPC (optionally WITH a weapon)\
-INVENTORY|INV, check what items you’re carrying and how much money you
-have.\
-LOOK, re-describe the current location. Locations may change after some
-actions, exits added, removed description has been changed, or NPC has
-arrived or left.\
+BUY and SELL – Buy or sell something from an NPC\
+EXCHANGE|SWAP, swap an inventory item for something an NPC is offering (item price matters here)\
 EXAMINE|EXAM, take a closer look at an item.\
-TIME, what time is it? Game time can be disabled, if disabled this
-action will print a message telling you so.\
-WAIT|WA, wait for a while or until a specific time.\
-SWAP|EXCHANGE, swap an inventory item for something an NPC is offering
-(item price matters here)\
-BUY – Buy something from an NPC\
-SELL – Sell something to an NPC\
 GET|TAKE, pick up an item.\
 DROP, drop an item (leave it in the current room).\
-PUT, put an item in a container such as a cupboard or drawer – see below
-for containers.\
-SCORE – show your current score.\
-TIME – show the current game time.\
-SAVE, save your game.\
-LOAD, reload a saved game.\
-QUIT – Give up and start over.\
 HELP - Get some help (currently restricted to just syntax).
+INVENTORY|INV, check what items you’re carrying and how much money you have.\
+LOOK, re-describe the current location. Locations may change after some actions, exits added, 
+removed description has been changed, or NPC has arrived or left.\
+PUT, put an item in a container such as a cupboard or drawer – see below for containers (also PUT ON 
+clothing etc).\
+SAVE, save your game.\
+LOAD|RESTORE, reload a saved game.\
+SCORE, show your current score.\
+TIME, what time is it? Game time can be disabled, if disabled this action will print a message 
+telling you so.\
+QUIT – Give up and start over.\
+WAIT|WA, wait for a while or until a specific time.\
 
 Here’s a typical verb definition found in the game.xml file:
 
@@ -426,23 +391,21 @@ Here’s a typical verb definition found in the game.xml file:
 </verb>
 ```
 
-Each of these verbs has it’s own handler (up to synonym), so SwapHandler
-above or LookHandler, TakeHandler etc.
+Each of these verbs has it’s own handler (up to synonym), so SwapHandler above or LookHandler, TakeHandler etc.
 
 ## <span id="anchor-10"></span>Task Verbs
 
-The third category is for completing tasks. These are the actions the
-player needs to use to accomplish any task.
+The third category is for completing tasks. These are the actions the player needs to use to 
+accomplish any task.
 
 Tasks can be as simple as opening a cupboard.
 
-These verbs can only be used in particular locations or when a specific
-NPC is in the room or with a particular item. There is a full discussion 
-of this class of verb in the section below on tasks.
+These verbs can only be used in particular locations or when a specific NPC is in the room or 
+with a particular item. There is a full discussion of this class of verb in the section below 
+on tasks.
 
-This class of verb often makes use of a preposition so the sentence can
-specify an action object and a target object or an action object and an
-NPC.
+This class of verb often makes use of a preposition so the sentence can specify an action object 
+and a target object or an action object and an NPC.
 
 Here’s a typical verb definition found in the game.xml file:
 
@@ -454,41 +417,37 @@ Here’s a typical verb definition found in the game.xml file:
 </verb>
 ```
 
-You can add more synonyms or more verbs as needed, the implementation 
-is defined by a task in one of the tasks_xxx.xml files. JEMMY, PRISE and
-SMASH all do the same thing.\
+You can add more synonyms or more verbs as needed, the implementation is defined by a task in one 
+of the tasks_xxx.xml files. JEMMY, PRISE and SMASH all do the same thing.
+
 All of these verbs are mapped to the **DoTaskHandler**.
 
-So these verbs are much more general in scope than the first category 
-as the consequences of using them are fully scriptable and can affect 
-the player, items the player is carrying, items in the current room or 
-any room, the room itself (the description can be changed, exits added or
-removed), invoke an NPC or multiple NPCs – basically any object in the
-game world can be manipulated as a consequence of completing a task.
+So these verbs are much more general in scope than the first category as the consequences of using 
+them are fully scriptable and can affect the player, items the player is carrying, items in the current 
+room or any room, the room itself (the description can be changed, exits added or removed), invoke an 
+NPC or multiple NPCs – basically any object in the game world can be manipulated as a consequence of 
+completing a task.
 
 See the section on tasks for full details on how to script tasks.
 
 ## <span id="anchor-11"></span>Verbs With Adverbs
 
-The last type of verb construct is those that use an adverb. Adverbs 
-can be used to make a verb context sensitive.
+The last type of verb construct is those that use an adverb. Adverbs can be used to make a verb context 
+sensitive.
 
-These verbs can be used anywhere like category one verbs or like
-category two verbs where they're mapped to the DoTaskHandler or a 
-special **ItemActionListener** which maps certain classes of item 
-(items with a particular **tag**) to an event.
+These verbs can be used anywhere like category one verbs or like category two verbs where they're mapped 
+to the DoTaskHandler or other special handlers which map certain classes of item (items with a particular 
+**tag**) to an event.
 
 A full discussion of this form is given later in the section on Events. 
 
-Suffice to say the event is defined per item and verb so different items can 
-change the world in different ways.
+Suffice to say the event is defined per item and verb so different items can change the world in different 
+ways.
 
-Other adverbs may be defined as essentially further synonyms for
-existing verbs.
+Other adverbs may be defined as essentially further synonyms for existing verbs.
 
-These verbs have to be defined against the **AdverbHandler** with an
-extra \<**adverbs**\>\</**adverbs**\> element enclosed within the main
-\<**verb**\> element. The \<**adverbs**\> element define each adverb to
+These verbs have to be defined against the **AdverbHandler** with an extra \<**adverbs**\>\</**adverbs**\> 
+element enclosed within the main \<**verb**\> element. The \<**adverbs**\> element define each adverb to
 be used and a more specific handler that that adverb invokes. e.g:
 
 ```xml
@@ -501,52 +460,50 @@ be used and a more specific handler that that adverb invokes. e.g:
 </verb>
 ```
 
-The **itemTag** attributes are used by ItemActionListener to help ensure the 
-item specified in the sentence is the right kind of object for this action. 
+The **itemTag** attributes are used by ItemActionListener to help ensure the item specified in the sentence 
+is the right kind of object for this action. 
 
-Here’s an example of a verb where the adverb forms override the original
-use, so the verb performs a different action when it is used with the
-adverb to what it would usually do:
+Here’s an example of a verb where the adverb forms override the original use, so the verb performs a different 
+action when it is used with the adverb to what it would usually do:
 
 ```xml
-<verb synonyms="LOOK|L" handler="AdverbHandler" acceptedPrepositions="IN">
+<verb synonyms="TAKE" handler="AdverbHandler" acceptedPrepositions="OUT" onCompleted="Taken">
   <help>
-    LOOK Re-describe the current location
-    LOOK UP [adjective] &lt;;noun\&gt; IN [adjective] &lt;noun&gt;; look something up in an index for example
-  </help>
-  <adverbs defaultHandler="LookHandler">
-    <adverb adverbs="UP" handler="DoTaskHandler">
-    <adverb adverbs="AT" handler="ExamineHandler">
+   TAKE [adjective] &lt;noun&gt;; TAKE an item from the current location. Use TAKE ALL to pick up all objects from the current location
+   TAKE [adjective] &lt;noun&gt; OUT OF [adjective] &lt;noun&gt;; Take one object out of another (aka REMOVE FROM)
+   see also: GET, PUT, DROP
+   </help>
+   <adverbs defaultHandler="TakeHandler">
+     <!-- TAKE OFF x (take off mask, etc) --> 
+     <adverb adverbs="OFF" handler="ItemActionListener" itemTag="wearable"/>
   </adverbs>
 </verb>
 ```
 
-The **adverbs** enclosing tag defines the **defaultHandler** which is to be used 
-when no adverb is supplied. When the adverb UP is supplied we delegate to the task 
-handling system or when AT is used it performs the same action as EXAMINE. 
+The **adverbs** enclosing tag defines the **defaultHandler** which is to be used when no adverb 
+is supplied. When the adverb OFF is supplied we delegate to the event system using ItemActionListener 
+to invoke an event for what happens when you take the off the article.\
+When no adverb is supplied it reverts to the default TAKE behaviour which is a synonym for GET. 
 
-There's a little more to explore about adverbs and handler selection but I'll 
-come back to that after we've discussed items and events. I'll endeavour to explain 
-the **ItemActionListener** and how to set up more detailed verb interpretation 
-rules where the mere presence of an adverb isn't quite enough to fully determine 
-what to do. 
+There's a little more to explore about adverbs and handler selection but I'll come back to that 
+after we've discussed items and events. I'll endeavour to explain the **ItemActionListener** and 
+how to set up more detailed verb interpretation rules where the mere presence of an adverb isn't 
+quite enough to fully determine what to do. 
 
 
 # <span id="anchor-24"></span>Room Definitions
 
 Every adventure game needs a map for the player to explore.
 
-I use the words room and location interchangeably. These are the
-locations the player character can move around among – the world.
+I use the words room and location interchangeably. These are the locations the player character 
+can move around among – the world.
 
-Rooms are defined across multiple rooms_\<something\>.xml files. You
-can use as many of these files as you need to keep the definitions
-logically grouped.
+Rooms are defined across multiple rooms_\<something\>.xml files. You can use as many of these 
+files as you need to keep the definitions logically grouped.
 
-There’s not really that much to it. You need to give each room a unique
-id. The name and **youPrefix** attributes are used by the engine when
-describing you are in the location or describing exits from one location
-to adjoining locations. Here’s an excerpt from a room description:
+There’s not really that much to it. You need to give each room a unique id. The name and **youPrefix** 
+attributes are used by the engine when describing you are in the location or describing exits from one 
+location to adjoining locations. Here’s an excerpt from a room description:
 
 ```
 You are in ‘the kitchen of your flat’
@@ -600,33 +557,29 @@ Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip 
 </rooms>
 ```
 
-Each room has a list of exits which take a compass direction and the id
-of the room that direction takes you to.
+Each room has a list of exits which take a compass direction and the id of the room that direction 
+takes you to.
 
-Each room also has a pipe | separated list of items that are available in 
-that room \<**roomItems**\> specifies the list of the items (defined in 
-items.xml described above).
+Each room also has a pipe | separated list of items that are available in that room \<**roomItems**\> 
+specifies the list of the items (defined in items.xml described above).
 
-Each room can also have a list of tags (pipe | separated list of strings
-e.g. tags=”home|safe”). Later when we come to discuss tasks and events
-you’ll see how you can make use of the tags during play.
+Each room can also have a list of tags (pipe | separated list of strings e.g. tags=”home|safe”). Later 
+when we come to discuss tasks and events you’ll see how you can make use of the tags during play.
 
-A room can optionally have an **onEntered** event which as you might guess
-runs an event when the player enters that specific location. This event
-(as is almost always the case) may be randomized by using a pipe | separated 
-list of event IDs instead of a single event ID.
+A room can optionally have an **onEntered** event which as you might guess runs an event when the player 
+enters that specific location. This event (as is almost always the case) may be randomized by using a 
+pipe | separated list of event IDs instead of a single event ID.
 
-Exits work like you think, you declare direction=\<compass_direction\> and 
-the room the exit leads to. You may also optionally declare some text to print 
-if the exit is blocked using the **exitBlockedText** attribute. The presence of
-this tag means the exit is blocked and can't be used.
+Exits work like you think, you declare direction=\<compass_direction\> and the room the exit leads to. 
+You may also optionally declare some text to print if the exit is blocked using the **exitBlockedText** 
+attribute. The presence of this tag means the exit is blocked and can't be used.
 
 And that’s pretty much all there is to it.
 
 ## <span id="anchor-24a"></span>Friend Rooms
 
-A room definition can also include a 'friend room'. A friend room is another room somewhere 
-else in the map that can be viewed from this room. e.g.
+A room definition can also include a 'friend room'. A friend room is another location somewhere else in the 
+map that can be viewed from this room. e.g.
 
 ```xml
 <friendRoom roomId="199" prefix="Far off you can see: " **itemTag**="viewable"/>
@@ -696,52 +649,46 @@ output.
 ```xml
 <item id="410" name="BOARD GAME" price="20" adjectiveIsAdjunct="true">
   <description>
-    Square ivory tiles carved with a black ebony letter and a smaller number inlaid on each one. All the tiles are kept in a green baize cloth bag.
-
-    The board is of maple or similar hardwood and has curious coloured
-    squares in a star pattern proclaiming double points and triple points.
+    Square ivory tiles carved with a black ebony letter and a smaller number inlaid on each one. 
+    All the tiles are kept in a green baize cloth bag.
+    The board is of maple or similar hardwood and has curious coloured squares in a star pattern 
+proclaiming double points and triple points.
   </description>
 </item>
 ```
 
 In this case the NOUN in this case is GAME and the adjective is BOARD.
 
-There is a slight complication here – because BOARD is already a noun
-the grammar parser needs a little help to distinguish which one you
-mean, so you need to set attribute **adjectiveIsAdjunct**=”true” to
-overcome this.
+There is a slight complication here – because BOARD is already a noun the grammar parser 
+needs a little help to distinguish which one you mean, so you need to set attribute 
+**adjectiveIsAdjunct**=”true” to overcome this.
 
-Along with the name (adjective and noun) goes an article. The attribute
-(if it’s declared separately) is **article** or it can be declared with
-the name. The article is the part of speech or when the description is
-output.
-Most of the time the article will be THE so this is the default if not
-specified but A, AN, SOME, YOUR, basically anything else can be used if
-and where appropriate. If you need multiple words, such as ‘A FEW’ then
-you’ll have to use the attribute. The parser will lose a word if you
-don’t.
+Along with the name (adjective and noun) goes an article. The attribute (if it’s declared 
+separately) is **article** or it can be declared with the name. The article is the part of 
+speech or when the description is output.
+Most of the time the article will be THE so this is the default if not specified but A, AN, 
+SOME, YOUR basically anything else can be used if and where appropriate. If you need multiple 
+words, such as ‘A FEW’ then you’ll have to use the attribute. The system will lose a word if 
+you don’t.
 
-So, the article for any item is ‘THE’, THE ASSEMBLED BOARD, THE DESK,
-THE RUSTY KEY, etc but if you set an **article**=”A” attribute in the
-\<item\> tag or just set the name to “A BOARD GAME” you can override it
-to A or anything else you need. 
+So, the article for any item is ‘THE’, THE ASSEMBLED BOARD, THE DESK, THE RUSTY KEY, etc but 
+if you set an **article**=”A” attribute in the \<item\> tag or just set the name to “A BOARD GAME” 
+you can override it to A or anything else you need. 
 
-The article is used in some output such as when the player lists their
-inventory or when a trader is selling something to you.
+The article is used in some output such as when the player lists their inventory or when a trader 
+is selling something to you.
 
-Also articles are ignored in player input so TAKE WATCH, TAKE THE WATCH
-are treated in exactly the same way. 
+Also articles are ignored in player input so TAKE WATCH, TAKE THE WATCH are treated in exactly the 
+same way. 
 
-Any new words introduced by the use of the article attribute are added to 
-the ignored words list so be careul not to override an existing noun or adjective.\
-So article="A PAIR OF" is likely to be fine for a SOCKS item, but article="BLUE" 
-might well cause problems for the BLUE WIRE or some other object. 
+Any new words introduced by the use of the article attribute are added to the ignored words list so 
+be careful not to override an existing noun or adjective.\
+So article="A PAIR OF" is likely to be fine for a SOCKS item, but article="BLUE" might well cause 
+problems for the BLUE WIRE or some other object. 
 
-There are also a noun and adjective attributes that you can use in place of the name
-attribute.\
-I envisage the main use of this is when developing a game in languages like French where 
-adjectives usually come last in an item name but there are some exceptions. e.g. imagine 
-the following item: \
+There are also noun and adjective attributes that you can use in place of the name attribute.\
+I envisage the main use of this is when developing a game in languages like French where adjectives 
+usually come last in an item name but there are some exceptions. e.g. imagine the following item:\
 Le petit pain:
 ```xml
 <item id="..." noun="PAIN" adjective="PETIT"/>
@@ -754,8 +701,7 @@ if instead you'd defined:
 ```
 you'd end up with PAIN as an adjective and PETIT as the noun.\
 
-Adjective last item name parsing can be switched in the \<settings.properties\> 
-file. 
+Adjective last item name parsing can be switched on in the \<settings.properties\> file. 
 
 ## <span id="anchor-13"></span>Item Descriptions and Hidden Items
 
@@ -768,12 +714,11 @@ the description tag takes precedence.
 One other attribute can be set, **hidden**=”true” (default is false).
 This means the item won’t be listed when the room description is output.
 
-Sometimes because an item is listed in the location description as you enter a 
-room that can be a clue in itself. Ah what’s that? I must have to do something with it. 
-The **hidden** attribute can be used to prevent that. If you do use this attribute then 
-the room description really should allude heavily to its existence.\
-I’m still debating whether this is fair but it has its uses and equally you don’t have 
-to use it.
+Sometimes because an item is listed in the location description as you enter a room that can be a clue 
+in itself. Ah what’s that? I must have to do something with it. The **hidden** attribute can be used to 
+prevent that. If you do use this attribute then the room description really should allude heavily to its 
+existence.\
+I’m still debating whether this is fair but it has its uses and equally you don’t have to use it.
 
 Example:
 
@@ -801,18 +746,15 @@ forgotten.
 </room>
 ```
 
-The **hidden** attribute also has a second use in conjunction with
-virtual items explained below.
+The **hidden** attribute also has a second use in conjunction with virtual items explained below.
 
 ## <span id="anchor-14"></span>Prices and Trading
 
-All items can have a price attribute set. The price is purely numeric,
-the currency being defined for the game as a whole. (Yeah, there’s no
-international or interplanetary trade just yet).
+All items can have a price attribute set. The price is purely numeric, the currency being defined 
+for the game as a whole. (Yeah, there’s no international or interplanetary trade just yet).
 
-If a price is set then the item can usually be traded with a trading
-enabled NPC (Non Player Character) using the BUY, SELL and SWAP verbs.
-Also SHOW works to get a trader to give you an offer without committing
+If a price is set then the item can usually be traded with a trading enabled NPC (Non Player Character) 
+using the BUY, SELL and SWAP verbs. Also SHOW works to get a trader to give you an offer without committing
 to the trade.
 
 We cover NPCs more fully later on.
@@ -830,8 +772,8 @@ The attribute **fixed**=”true” means it can’t be picked up (the default fo
 
 ## <span id="anchor-16"></span>Containers
 
-Some items are naturally used to store other items inside, obvious
-examples being a cupboard or the drawer of a desk.
+Some items are naturally used to store other items inside, obvious examples being a cupboard or 
+the drawer of a desk.
 
 ```xml
 <item id="6" name="THE OPEN DESK" 
@@ -842,53 +784,49 @@ examples being a cupboard or the drawer of a desk.
 </item>
 ```
 
-This item is a container item, meaning other items can be placed inside
-it. The item is also **fixed** meaning it can’t be moved (picked up).
+This item is a container item, meaning other items can be placed inside it. The item is also 
+**fixed** meaning it can’t be moved (picked up).
 
-The **prefix** attribute is used to make the description flow more
-naturally when the room is described or when the player enters the LOOK
-command.
+The **prefix** attribute is used to make the description flow more naturally when the room is 
+described or when the player enters the LOOK command.
 
-So in the desk is item 7 (the DIARY); **prefix** is set to “in the
-drawer of the desk is “to list out the items it contains. If a container
-item contains another container item it will be listed but not any items
-it in turn contains. Technically this is known as a recursing – I did
-make it like that for a while but realised it’s a can of worms as you’d
-really have to have a sense of volume or weight to keep putting one
-object inside another and I don’t really want every item to need that
+So in the desk is item 7 (the DIARY); **prefix** is set to “in the drawer of the desk is “to list 
+out the items it contains. If a container item contains another container item it will be listed 
+but not any items it in turn contains. Technically this is known as a recursing – I did make it 
+like that for a while but realised it’s a can of worms as you’d really have to have a sense of volume 
+or weight to keep putting one object inside another and I don’t really want every item to need that
 amount of meta data. You can either it pick it up or you can’t.
 
-Containers enable the player to type PUT X IN Y where Y is a container
-item. Basically you can put anything inside a container, it doesn’t
-check volume or weight or anything.
+Containers enable the player to type PUT X IN Y where Y is a container item. Basically you can put 
+anything inside a container, it doesn’t check volume or weight or anything.
 
-The upshot of all this is be careful defining containers, I recommend
-the following rules of thumb:\
-a) make them large (in description – cupboards and such things – so the
-player can’t put a sack of coffee beans inside a matchbox.\
-b) make them **fixed** so the player can’t move them and hence they
-won’t be able to put one inside another – so you can’t even create the 
-situation where you can put a sack of coffee beans inside a matchbox.
+The upshot of all this is be careful defining containers, I recommend the following rules of thumb:\
+a) make them large (in description – cupboards and such things – so the player can’t put a sack of 
+coffee beans inside a matchbox.\
+b) make them **fixed** so the player can’t move them and hence they won’t be able to put one inside 
+another – so you can’t even create the situation where you can put a sack of coffee beans inside a 
+matchbox.
 
 Ultimately it’s up to you as the game designer which way you go.
 
 ## <span id="anchor-17"></span>Tags 
 
-Items may have a list of tags.
+Items may have a list of tags. Tags define a general class for item, wearable, activatable, stolen, 
+contraband etc. 
 
-Tags are mostly used in conjunction with events, the presence of a tag may
-incur consequences. Groups of items can be identified by tag so multiple
-items can be collected together this way.
+Tags are mostly used in conjunction with events, the presence of a tag may incur consequences and 
+they can be added and removed by events or tasks.
 
-Tags are specified in the tags attribute if specified along with the
-item or they can be added and removed at runtime by events and tasks. If
-using the attribute multiple tags are specified using a pipe |
+Groups of items can be identified by tag so multiple items can be collected together this way.
+
+Tags are specified in the tags attribute if specified along with the item or they can be added and 
+removed at runtime by events and tasks. If using the attribute multiple tags are specified using a pipe |
 delimiter, e.g. tags=”stolen|contraband”.
 
 ## <span id="anchor-17a"></span>Weapons
 
-Items may be weapons. \
-You define a weapon inside the \<weapon\> element inside the item tag. \
+Items may be weapons.\
+You define a weapon inside the \<weapon\> element inside the item tag.\
 Weapons need to define 2 sub elements, \<**hit**\> and \<**miss**\> and may define one further element \<**empty**\> for when it runs out (see consumable items below).\
 The \<hit\> tag defines the chance and some connect text to be shown if the attack is successful.\
 The \<miss\> tag just defines text for when you miss.\
@@ -910,7 +848,7 @@ You may have | delimited alternatives for these text blocks and the system will 
 ```
 
 You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted from a 
-task to support other verbs. 
+task to support other verbs.
 For example you probably don't want THROW to be a full synonym for ATTACK so you can create a task to 
 cover THROW ACID AT \<npc\>. When scripting an attack this way you'd use the **doAttack** action 
 which hooks back directly to the ATTACK verb handler and this way the THROW ACID task becomes an attack 
@@ -935,41 +873,32 @@ consider the torch and batteries scenario:
   price="1"/>
 ```
 
-This torch declares it **accepts** item 24, the batteries. This enables
-the player to type\
+This torch declares it **accepts** item 24, the batteries. This enables the player to type\
 PUT BATTERIES IN TORCH\
-without the game thinking the torch is a general
-container or even allowing anything else to be put in it. So, you can’t
-PUT DIARY IN TORCH because TORCH is not a container.
+without the game thinking the torch is a general container or even allowing anything else to be 
+put in it. So, you can’t PUT DIARY IN TORCH because TORCH is not a container.
 
 When the player types PUT BATTERIES IN TORCH, the engine runs event
 `200102`, as specified by the `<**accepts**>` element.
 
-Events are covered in detail in the next chapter. For now, simply think
-of an event as a list of actions that the engine performs in response to
-something changing in the world.
+Events are covered in detail in the next chapter. For now, simply think of an event as a list 
+of actions that the engine performs in response to something changing in the world.
 
-The game engine does not assume what adding one item to another should
-do in terms of your game. Different objects may power up, unlock,
-transform, or consume the added item, so the behaviour is defined by the
-event. The event just defines a list of things that happen in response
-to this particular change.
+The game engine does not assume what adding one item to another should do in terms of your game. 
+Different objects may power up, unlock, transform, or consume the added item, so the behaviour 
+is defined by the event. The event just defines a list of things that happen in response to this 
+particular change.
 
-If the added item can later be removed again, the event must associate
-the two items using something called the **combineItems** consequence so
-that we can check the batteries are actually in the torch before
-removing them. This is covered in more detail when we talk about the
-events.
+If the added item can later be removed again, the event must associate the two items using something 
+called the **combineItems** consequence so that we can check the batteries are actually in the torch 
+before removing them. This is covered in more detail when we talk about the events.
 
-There’s lots that can be done with this mechanism, imagine PUT GEM IN
-STATUE and the statue sinks and a new door opens up behind it, or PUT
-KEYS IN IGNITION and now you can start the engine. Even PUT PASSWORD
-INTO COMPUTER and the computer unlocks allowing you to read previously
-secret information.
+There’s lots that can be done with this mechanism, imagine PUT GEM IN STATUE and the statue sinks and 
+a new door opens up behind it, or PUT KEYS IN IGNITION and now you can start the engine. Even PUT PASSWORD
+INTO COMPUTER and the computer unlocks allowing you to read previously secret information.
 
-You don’t have to use PUT either, you can define a task and other verbs
-against the DoTaskHandler, e.g. ATTACH, CONNECT, INSERT, whatever is
-appropriate. REMOVE is a task handler verb so item removal has to
+You don’t have to use PUT either, you can define a task and other verbs against the DoTaskHandler, e.g. 
+ATTACH, CONNECT, INSERT, whatever is appropriate. REMOVE is a task handler verb so item removal has to
 scripted.
 i.e. REMOVE BATTERIES FROM TORCH\
 has to be scripted. 
@@ -977,25 +906,24 @@ has to be scripted.
 ## <span id="anchor-19"></span>Virtual Items
 
 There’s one last class of item to mention, a virtual item.\
-Virtual items are intangible, they can’t be picked up or dropped so they
-represent ideas or information such as a password.\
-You can only gain these items by being told them, discovering them or by
-trading for them. Like any other item these items can have a price and
-so can also be bought, sold or swapped.\
+Virtual items are intangible, they can’t be picked up or dropped so they represent ideas or 
+information such as a password.\
+You can only gain these items by being told them, discovering them or by trading for them. Like 
+any other item these items can have a price and so can also be bought, sold or swapped.\
 Virtual items cannot be added to a room definition either.
 
-You mark an item virtual by setting the attribute **virtual**=”true” in
-the \<**item**\> tag.
+You mark an item virtual by setting the attribute **virtual**=”true” in the \<**item**\> tag.
 
-If a virtual item is also marked as **hidden** it cannot be traded
-either. It can still be manipulated by task consequences though – if
-it’s appropriate being able to change it.
+If a virtual item is also marked as **hidden** it cannot be traded either. It can still be manipulated 
+by task consequences though – if it’s appropriate being able to change it.
+
+I've defined the ME item as a virtual hidden object. Some people like to be able to do EXAM ME to 
+get a description of the character. 
 
 ## <span id="anchor-20"></span>Sub Items
 
-Sub items are items that are part of something else. They’re used when
-something appears in a description so it ought to be examinable in and
-of its own right. For example, take the Telescreen item:
+Sub items are items that are part of something else. They’re used when something appears in a 
+description so it ought to be examinable in and of its own right. For example, take the Telescreen item:
 
 ```xml
 <item id="2" name="TELESCREEN" fixed="true" onTaken="200001">
@@ -1006,8 +934,8 @@ of its own right. For example, take the Telescreen item:
 </item>
 ```
 
-The telescreen description makes mention of a slot on the side and a
-camera so you ought to be able to look at these objects too.
+The telescreen description makes mention of a slot on the side and a camera so you ought to be 
+able to look at these objects too.
 
 ```xml
 <item id="2" name="TELESCREEN" fixed="true" onTaken="200001">
@@ -1027,9 +955,8 @@ It is securely fixed to the wall.
 </item>
 ```
 
-Sub items are the same as normal items in most ways so they become part
-of the vocabulary that your game can handle. They have their own
-description and name (and therefore noun and adjective).
+Sub items are the same as normal items in most ways so they become part of the vocabulary that your 
+game can handle. They have their own description and name (and therefore noun and adjective).
 
 But there are some important differences:
 - They always fixed so you can’t pick them up. You pick them up by
@@ -1045,19 +972,19 @@ But there are some important differences:
 
 ## <span id="anchor-23"></span>Consumable Items
 
-An item may be Consumable, in which case it can have a fixed number of
-uses before it requires replenishing. If the item doesn’t have a limited
-number of uses set uses to -1.
+An item may be Consumable, in which case it can have a fixed number of uses before it requires 
+replenishing. If the item doesn’t have a limited number of uses set uses to -1.
 
 ```xml
 <item id=”351” name=”FOOD RATIONS” article=”SOME”>
   <description>A box of basic rations.</description>
-  <consumable uses=”10” onEmpty=”There is nothing left.”/>
+  <consumable uses=”10” onEmpty=”There are no rations left.”/>
 </item>
 ```
 
-An item may also be used as a weapon – this will be covered more fully
-in the section on combat discussed later on.
+An item may also be used as a weapon – this will be covered more fully in the section on **combat** 
+discussed later on.
+
 
 ## <span id="anchor-21b"></span>Final Word On Items (nearly)
 
@@ -1097,8 +1024,8 @@ A few items will accept other items:
 
 and so on.
 
-This next example is about as complicated as it gets - this item is both a weapon and
-consumable (limited number of uses):
+This next example is about as complicated as it gets - this item is both a weapon and consumable 
+(limited number of uses):
 
 ```xml
 <item id="409" name="ETCHING ACID" article="SOME" price="14" tags="dangerous">
@@ -1137,55 +1064,47 @@ I think yes you can at the moment – that’s probably an issue. I'll get to th
 <span id="anchor-26"></span>Introduction to Tasks and Events
 ------------------------------------------------------------
 
-Aside from just exploring the map and picking things up, adventure games
-usually require the player to solve puzzles and things happen in the
-world – changes occur – when the puzzles are solved.
+Aside from just exploring the map and picking things up, adventure games usually require 
+the player to solve puzzles and things happen in the world – changes occur – when the puzzles 
+are solved.
 
-Other things may happen in the world either randomly or according to the
-time of day or other triggers. This gives your world more texture.
+Other things may happen in the world either randomly or according to the time of day or other 
+triggers. This gives your world more texture.
 
-Tasks are reactions to something the Player has typed, whereas Events
-are a reaction to something that has happened in the world.
+Tasks are reactions to something the Player has typed, whereas Events are a reaction to something 
+that has happened in the world.
 
-Both require a set of **Conditions** before they can run and both result
-in a set of **Consequences** when they do run.
+Both require a set of **Conditions** before they can run and both result in a set of **Consequences** 
+when they do run.
 
-Events and tasks both have conditions and consequences but difference
-lies in what triggers them.
+Events and tasks both have conditions and consequences but difference lies in what triggers them.
 
-When developing your own adventure you can create as many tasks and
-events as you like.
+When developing your own adventure you can create as many tasks and events as you like.
 
-This section describes how to script events. After this we will be in a
-position to show you how you can script tasks which you can use to set
-up the core puzzles in your game.
+This section describes how to script events. After this we will be in a position to show you how you 
+can script tasks which you can use to set up the core puzzles in your game.
 
-Tasks are very similar to events and share a lot of common XML
-definition so let’s look first at events.
+Tasks are very similar to events and share a lot of common XML definition so let’s look first at events.
 
 ## <span id="anchor-27"></span>Event Definitions
 
-As with other all data files, event definitions can be split across
-multiple .xml files each called events_xxx.xml so you can group them
-logically.
+As with other all data files, event definitions can be split across multiple .xml files each called 
+events_xxx.xml so you can group them logically.
 
-Events are things that occur in the game world and will happen whatever
-the players current situation is.\
-Events occur after any player turn but not necessarily as a consequence
-of that turn – although of course they may be related.
+Events are things that occur in the game world and will happen whatever the players current situation 
+is.\
+Events occur after any player turn but not necessarily as a consequence of that turn – although of course 
+they may be related.
 
-Events can be scripted to occur randomly or in a specific time interval
-or they can even be scheduled to happen at a point X number of game
-minutes in the future or at a specific time.
+Events can be scripted to occur randomly or in a specific time interval or they can even be scheduled to 
+happen at a point X number of game minutes in the future or at a specific time.
 
-With both events and tasks there may be one or more conditions that have
-to be satisfied before that event or task can run. Multiple conditions
-are grouped into a \<**conditions**\> block.
+With both events and tasks there may be one or more conditions that have to be satisfied before that event 
+or task can run. Multiple conditions are grouped into a \<**conditions**\> block.
 
-Consequences are grouped into \<**onSuccess\>** and \<**onFailed\>**
-blocks that run only if all conditions are satisfied or any one
-condition fails respectively. In my experience tasks make more use of
-the \<**onFailed\>** block.
+Consequences are grouped into \<**onSuccess\>** and \<**onFailed\>** blocks that run only if all conditions 
+are satisfied or any one condition fails respectively. In my experience tasks make more use of the 
+\<**onFailed\>** block.
 
 ## <span id="anchor-28"></span>Types of Event
 
@@ -1196,24 +1115,19 @@ There are four main types of event:
 **ROOM** events,\
 **EVENT_TRIGGERED**.
 
-If you don't label your event or forget to it will be treated as though 
-it's an **EVENT_TRIGGERED** event.
+If you don't label your event or forget to it will be treated as though it's an **EVENT_TRIGGERED** event.
 
-Universal events run after every player action, i.e. after every command
-the player types is processed. They will also run if the player is idle
-for a while and a time out occurs.
+Universal events run after every player action, i.e. after every command the player types is processed. 
+They will also run if the player is idle for a while and a time out occurs.
 
 Daily events run at midnight but only if you have the game clock enabled. 
 
-Room events run, as you would imagine, when a player enters a specific
-location.
+Room events run, as you would imagine, when a player enters a specific location.
 
-Triggered events are run from player actions, such as when a task is completed
-or when performing specific actions such as picking up an object or examining 
-something (onTaken, onExamine trigger an event).
+Triggered events are run from player actions, such as when a task is completed or when performing specific 
+actions such as picking up an object or examining something (onTaken, onExamine trigger an event).
 
-Events can also be scheduled to run in the future a consequence of
-doing something may not be seen immediately.
+Events can also be scheduled to run in the future a consequence of doing something may not be seen immediately.
 
 Let's look at a couple of UNIVERSAL events first off: 
 ```xml
@@ -1289,19 +1203,18 @@ nothing happens.
 ## <span id="anchor-29"></span>Conditions
 
 Let's look further at conditions. 
-As mentioned above whether or not an event should run is determined by one or more
-conditions.\
+
+As mentioned above whether or not an event should run is determined by one or more conditions.\
 Conditions are declared in a \<**conditions**\>\</**conditions**\> block.\
 Each condition is declared in a \<**condition**\>\</**condition**\>
 element.
 
-All conditions are evaluated in order. If any one condition fails then
-execution is short-circuited, no further conditions will execute. If
-there is an .\<**onFailed**\> block of consequences execution passes to
-that.
+All conditions are evaluated in order. If any one condition fails then execution is short-circuited, 
+no further conditions will execute. If there is an .\<**onFailed**\> block of consequences execution 
+passes to that.
 
-If there's no \<conditions\>\</conditions\> block or \<conditions/\> is empty 
-then the event will always run (subject to whatever triggered it). 
+If there's no \<conditions\>\</conditions\> block or \<conditions/\> is empty then the event will always 
+run (subject to whatever triggered it). 
 
 Here’s a list of all conditions you can currently use:
 
