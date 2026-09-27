@@ -2113,7 +2113,7 @@ In the game.xml file we have the following definition for the SWITCH verb.
 </verb>    
 ```
 
-The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener.
+The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener.\
 The itemTag defined on each adverb is **activatable** or **deactivatable** and each version of 
 the torch item is also tagged as **activatable** or **deactivatable**.
 
@@ -2189,7 +2189,7 @@ Well, you can set up per verb \<actionListeners\> inside the item too:
 </item>
 ```
 
-Note here we've moved the **onAction** attribute to the **actionListener**.\
+Note here we've moved the **onAction** attribute to the **actionListener**.
 
 So we've set up two versions of the item, not worn (item 2) and worn (item 3) and each one 
 maps a different event to fire when the verb is TAKE or for when the verb is WEAR.\
