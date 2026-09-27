@@ -621,8 +621,49 @@ the room the exit leads to. You may also optionally declare some text to print
 if the exit is blocked using the **exitBlockedText** attribute. The presence of
 this tag means the exit is blocked and can't be used.
 
-And that’s all there is to it.
+And that’s pretty much all there is to it.
 
+## <span id="anchor-24a"></span>Friend Rooms
+
+A room definition can also include a 'friend room'. A friend room is another room somewhere 
+else in the map that can be viewed from this room. e.g.
+
+```xml
+<friendRoom roomId="199" prefix="Far off you can see: " **itemTag**="viewable"/>
+```
+
+The roomId points to the definition of the room that can be seen. The prefix is used in the 
+room description output text like the youPrefix in a normal definition, it's just used to make
+the text flow nicely.\
+The interesting bit is the **itemTag="viewable"**. This controls what items in the remote room 
+can be percieved from the current room. 
+
+In the game.xml file you will note the definition of the LOOK verb also includes a few adverb forms: 
+
+```xml
+<adverb adverbs="AT" handler="ExamineHandler" itemTag="viewer">
+  <rules>
+    <!-- LOOK AT x THROUGH y --> 
+    <rule name="CheckTargetObjectIsNull" override="ExamineHandler"/>
+    <rule name="CheckTargetIsInFriendRoom" override="ItemActionListener" itemTag="viewable"/>
+    <rule name="CheckTargetObjectIsLocal" override="ItemActionListener" itemTag="magnifiable"/>
+    <rule name="NoMatch" override="DefaultHandler">You don't need :1 to do that.</rule>
+  </rules>
+</adverb>
+```
+
+This provides the other half of the equation - since the items are not in the current room 
+LOOK AT x or EXAMINCE x cannot work so this is where the CheckTargetIsInFriendRoomRule comes 
+into play. This rules checks if what you are looking at is available in the friend room and 
+allows you to see it. Again it uses the same 'viewable' tag so the verb LOOK can only be used 
+to see remote objects with the right tag. 
+
+You will note that the adverb itself also has an itemTag attribute. This is used to restrict 
+the type of item that can be used to view the remote item, i.e. it must be a 'viewer', e.g 
+BINOCULARS. The actual item doesn't matter as long as it has that tag. 
+
+Item tags are described more fully in the next section and also see the seciton on Handler 
+Selection Rules for a description of each rule and how the grammar rules work. 
 
 # <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
 
