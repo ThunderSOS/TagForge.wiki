@@ -2165,16 +2165,15 @@ this item is picked up.
 ## <span id="anchor-22"></span>Items and Adverbs
 
 The last attribute the item tag can take is called **onAction**.\
-This attribute works with adverb definitions within the game verb in 
-**game.xml** as touched upon above.
+This attribute works with adverb definitions within the game verb in **game.xml** as touched 
+upon above.
 
-The usual practice here is to swap an item for the ‘active’ version of
-it. Or for each state it can exist in. To deactivate an item you swap
-out the item for its inactive version using the active items
-**onAction** event.
+The usual practice here is to swap an item for the ‘active’ version of it. Or for each state 
+it can exist in. To deactivate an item you swap out the item for its inactive version using 
+the active items **onAction** event.
 
-Imagine the torch from earlier, now it has batteries it can be switched
-on or off. So we define two versions of the torch:
+Imagine the torch from earlier, now it has batteries it can be switched on or off. So we define 
+two versions of the torch:
 
 ```xml
 <item id="20" name="TORCH" article="A" description="A battery powered waterproof torch." 
@@ -2182,7 +2181,7 @@ on or off. So we define two versions of the torch:
   onAction="200100"/>
 
 <item id="21" name="TORCH" article="A" 
-  description="A battery powered waterproof torch. It is switched on."
+  description="A battery powered waterproof torch. A bright beam shines from the lamp."
   tags="deactivatable|light-source-active" 
   onAction="200101"/>
 ```
@@ -2202,15 +2201,15 @@ In the game.xml file we have the following definition for the SWITCH verb.
 ```
 
 The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener.\ 
-The itemTag defined on each adverb is **activatable** or **deactivatable** and each 
-version of the torch item is also tagged as **activatable** or **deactivatable**.\
+The itemTag defined on each adverb is **activatable** or **deactivatable** and each version of 
+the torch item is also tagged as **activatable** or **deactivatable**.\
 
-These tags don't mean anything to the game itself, they're just words, but they are the 
-glue holding the two pieces together: the verb/adverb definition and the event 
-that gets run when the player performs the specific actions. 
+These tags don't mean anything to the system itself, they're just words, but they are the glue 
+holding the two pieces together: the verb/adverb definition and the event that gets run when the 
+player performs the specific actions. 
 
-Note the two different **onAction** events on the different versions of the item, 
-these events define how to swap items 20 and 21 and back again. 
+Note the two different **onAction** events on the different versions of the item, these events 
+define how to swap items 20 and 21 and back again. 
 
 So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101 if the 
 player is carrying the correct version of the torch (and so the tags match).  
@@ -2223,14 +2222,13 @@ What happens if you need a different verb to perform the reverse operation, for 
 tag an item as **wearable** and we would need a WEAR verb to put it on and REMOVE or TAKE OFF 
 (adverb definition on TAKE) to take it off again. 
 
-Well, you can set up \<actionListeners\> inside the item per verb too: 
+Well, you can set up per verb \<actionListeners\> inside the item too: 
 
 ```xml
 <item id="2" name="VELVET CLOAK" tags="wearable" onTaken="202">  
   <description>
-    A handsome cloak, of velvet trimmed with satin, and slightly spattered with
-    raindrops. Its blackness is so deep that it almost seems to suck light from the
-    room.
+    A handsome cloak, of velvet trimmed with satin, and slightly spattered with raindrops. 
+    Its blackness is so deep that it almost seems to suck light from the room.
   </description>
   <actionListeners>
     <actionListener verb="TAKE" onAction="200"/>
@@ -2240,10 +2238,8 @@ Well, you can set up \<actionListeners\> inside the item per verb too:
 
 <item id="3" name="VELVET CLOAK" tags="wearable"> 
   <description>
-    A handsome cloak, of velvet trimmed with satin, and slightly spattered with
-    raindrops. Its blackness is so deep that it almost seems to suck light from the
-    room.
-    You are wearing it.
+    You are wearing a handsome cloak of velvet trimmed with satin, and slightly spattered with raindrops. 
+    Its blackness is so deep that it almost seems to suck light from the room.
   </description>
   <actionListeners>
     <actionListener verb="TAKE" onAction="200"/>
@@ -2254,9 +2250,8 @@ Well, you can set up \<actionListeners\> inside the item per verb too:
 
 Note here we've moved the **onAction** attribute to the **actionListener**.\
 
-So we've set up two versions of the item, not worn (item 2) and worn (item 3) and 
-each one maps a different event to fire when the verb is TAKE or for when the verb 
-is WEAR. 
+So we've set up two versions of the item, not worn (item 2) and worn (item 3) and each one 
+maps a different event to fire when the verb is TAKE or for when the verb is WEAR.\
 These are the same events for both items but it could have been four different ones. 
 
 Let's just go over the verb definitions in game.xml so you can see how the two are linked 
@@ -2266,7 +2261,7 @@ together.
 <verb synonyms="TAKE" handler="AdverbHandler" acceptedPrepositions="OUT" itemTag="wearable">
   <help>
     TAKE 
-    TAKE [adjective] &lt;noun&gt; OUT OF &lt;container&gt;
+    TAKE [adjective] &lt;noun&gt; OUT OF &lt;container&gt; 
     TAKE OFF [adjective] &lt;noun&gt;; TAKE OFF an item of clothing.
   </help>
   <adverbs defaultHandler="TakeHandler">
@@ -2293,7 +2288,7 @@ TakeHandler.\
 Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.
 This is fine, if it's at the adverb level it will override the verb level if both happen to be defined 
 but more usefully you can provide different tags if needed per adverb. One for ON and one for OFF 
-as shown above for SWITCH.\
+as shown above for SWITCH.
 
 If you don't need different tags per adverb then don't bother, just the verb level definition will do. 
 
@@ -2302,7 +2297,7 @@ the verb form isn't explicitly defined.
 
 ### <span id="anchor-22a"></span>Handler Selection Rules
 
-Grammar parsers do not understand English (or any language you translate you game to) so they often
+Grammar parsers do not understand English (or any language you translate your game to) so they often
 need help understanding the shades of meaning different verbs can take on in different circumstances.
 
 Luckily we can help the parser along by switching how a sentence is handled depending on what elements 
@@ -2323,13 +2318,13 @@ Here's an example - the various ways we can use the verb PUT:
     <adverb adverbs="ON" handler="ItemActionListener" itemTag="wearable|activatable">
       <rules>
         <!-- PUT x ON y, maybe like HANG x ON y --> 
-        <rule name="TargetObjectNotNullRule" override="DoTaskHandler"/>	
+        <rule name="CheckTargetObjectIsNotNull" override="DoTaskHandler"/>	
       </rules>
     </adverb>
     <adverb adverbs="IN|INTO">
       <rules>
         <!-- PUT BATTERIES IN TORCH or fall back to PUT x IN CUPBOARD? -->
-        <rule name="ObjectAcceptsItemsRule" override="ItemAcceptsObjectHandler"/>
+        <rule name="CheckTargetObjectAcceptsItems" override="ItemAcceptsObjectHandler"/>
       </rules>
     </adverb>
   </adverbs>
@@ -2355,21 +2350,89 @@ it - it has to be just the batteries).
 
 If neither of these fit then it falls back to the standard PUT object IN container interpretation. 
 
-The rules above are all declared in the **\<handlerSelectRules\>** element in the game.xml file as follows: 
+If there is more than one rule per adverb each rule is considered until a match is found. 
+
+### <span id="anchor-22b"></span>Action and Target Objects
+
+The grammar parser alwats tokenizes nouns by the order they're found in, the first noun I've called 
+the action item and the second noun I've called the target.\
+This makes sense most of the time but not always. Consider the the LOOK THROUGH and LOOK AT forms of
+the LOOK verb: 
+
+```xml
+<verbs defaultPackage="org.happysoft.games.action.handler">
+  <verb synonyms="LOOK|L" handler="AdverbHandler" acceptedPrepositions="AT|IN|WITH|USING|THROUGH">
+  <help>
+    LOOK; redescribe the current location
+    LOOK UP [adjective] &lt;noun&gt; IN [adjective] &lt;noun&gt;; look something up in an index for example
+    LOOK THROUGH [adjective] &lt;noun&gt; [AT [adjective] &lt;noun&gt;]; look through something at something else
+   LOOK AT [adjective] &lt;noun&gt; WITH|USING [adjective] &lt;noun&gt;;
+  </help>
+  <adverbs defaultHandler="LookHandler">
+    <adverb adverbs="AT" handler="ExamineHandler" itemTag="viewer">
+      <rules>
+        <!-- LOOK AT x THROUGH y --> 
+        <rule name="CheckTargetObjectIsNull" override="ExamineHandler"/>
+        <rule name="CheckTargetIsInFriendRoom" override="ItemActionListener" itemTag="viewable"/>
+        <rule name="CheckTargetObjectIsLocal" override="ItemActionListener" itemTag="magnifiable"/>
+        <rule name="NoMatch" override="DefaultHandler">You don't need :1 to do that.</rule>
+      </rules>
+    </adverb>
+    <adverb adverbs="UP" handler="DoTaskHandler"/>
+    <adverb adverbs="THROUGH" handler="ExamineHandler" itemTag="viewer">                               
+      <rules>
+        <!-- LOOK THROUGH x AT y --> 
+        <rule name="CheckTargetObjectIsNull" override="ExamineHandler"/>
+        <rule name="CheckTargetIsInFriendRoom" override="ItemActionListener" itemTag="viewable"/>
+        <rule name="CheckTargetObjectIsLocal" override="ItemActionListener" itemTag="magnifiable"/>
+        <rule name="NoMatch" override="DefaultHandler">You don't need :1 to do that.</rule>
+      </rules>
+    </adverb>
+  </adverbs>
+</verb>
+```
+
+LOOK THROUGH BINOCULARS AT x\
+LOOK AT x THROUGH BINOCULARS
+
+You'll notice the rule names all refer to the target, i.e. the second noun found in the sentence.\
+In the first case the BINOCULARS is the first noun (the action) and in the second case it is the target. 
+The object being looked at can also be in either position but we wish for the object being looked at to 
+be the action object - that's the object we wish to examine. 
+
+The rule (not the tokenizer) detects this order reversal when the rule matches and swaps the two around 
+to normalise the sentence construction. Now further actions down the line that refer to the action item
+will behave correctly.\
+It's important to remember this only happens if the rule matches so there are no combinaatorial effects of 
+lists of rules. 
+
+Besides which, all this happens behind the scenes so you don't have to worry about it. 
+
+### <span id="anchor-22c"></span>Available Rules
+
+All available rules are declared in the **\<handlerSelectRules\>** element in the game.xml file in the 
+\<handlerSelectionRules\> element: 
 
 ```xml
 <handlerSelectionRules package="org.happysoft.games.action.handler.rules">
-  <rule name="CheckTargetObjectNotNull" implementation="TargetObjectNotNullRule"/>
-  <rule name="CheckObjectAcceptsItems" implementation="ObjectAcceptsItemsRule"/>
-  <rule name="CheckObjectIsInFriendRoom" implementation="ObjectIsInFriendRoomRule"/>
+  <rule name="CheckTargetObjectIsNotNull" implementation="TargetObjectIsNotNullRule"/>
+  <rule name="CheckTargetObjectIsNull" implementation="TargetObjectIsNullRule"/>
+  <rule name="CheckTargetObjectAcceptsItems" implementation="TargetObjectAcceptsItemsRule"/>
+  <rule name="CheckTargetObjectIsLocal" implementation="TargetObjectIsLocalRule"/>
+  <rule name="CheckTargetIsInFriendRoom" implementation="TargetObjectIsInFriendRoomRule"/>
+  <rule name="NoMatch" implementation="NoMatchRule"/>
 </handlerSelectionRules>
 ```
 
-There's no need to change this configuration unless either you wish to use a different name for whatever reason, 
-or you add your own rules (I'll cover how to do this later when I've properly separated out a library from the main
-java archive). 
+There's no need to change this configuration unless either you wish to use a different name for 
+whatever reason, or you add your own rules (I'll cover how to do this later when I've properly 
+separated out a library from the main java archive). 
 
-**This section is very much subject to change.** 
+You probably won't need to change the adverb forms already existing either but you may want to add 
+adverbs extensions to other verbs.
+
+Exercise for the reader, can you figure out how to extend EXAMINE to allow for\
+EXAM x WITH MAGNIFYING GLASS? 
 
 # <span id="anchor-32"></span>Tasks
 
