@@ -566,9 +566,10 @@ specifies the list of the items (defined in items.xml described above).
 Each room can also have a list of tags (pipe | separated list of strings e.g. tags=”home|safe”). Later 
 when we come to discuss tasks and events you’ll see how you can make use of the tags during play.
 
-A room can optionally have an **onEntered** event which as you might guess runs an event when the player 
-enters that specific location. This event (as is almost always the case) may be randomized by using a 
-pipe | separated list of event IDs instead of a single event ID.
+A room can optionally have an **onEntered** list of events which as you might guess run when the player 
+enters that specific location.\
+onEntered events run before the room is described. There are ROOM events too which run after the room 
+has been described. 
 
 Exits work like you think, you declare direction=\<compass_direction\> and the room the exit leads to. 
 You may also optionally declare some text to print if the exit is blocked using the **exitBlockedText** 
@@ -1122,10 +1123,15 @@ They will also run if the player is idle for a while and a time out occurs.
 
 Daily events run at midnight but only if you have the game clock enabled. 
 
-Room events run, as you would imagine, when a player enters a specific location.
+Room events run, as you would imagine, when a player enters a specific location. Specifically these events 
+are run after the room has been described.\
+If you want an event to happen before the description is output (so it may alter the description or the 
+change the state of the NPCs in the room) then you can use an **onEntered** event defined on the room 
+definition. 
 
 Triggered events are run from player actions, such as when a task is completed or when performing specific 
-actions such as picking up an object or examining something (onTaken, onExamine trigger an event).
+actions such as picking up an object or examining something (onTaken, onDropped and onExamined trigger an 
+event - in fact they are defined with a list of events to run, | pipe separated as usual).
 
 Events can also be scheduled to run in the future a consequence of doing something may not be seen immediately.
 
@@ -2066,27 +2072,29 @@ Now we've properly discussed events, it seems like a good time to introduce item
 
 The item tag can take four more attributes that hook directly into the event system.
 
-First off are **onTaken**, **onDropped** and **onExamined.** These define the id of an
-event which will be run when GET|TAKE, DROP or EXAMINE actions are
-performed. This is optional. No **onTaken**, **onDropped** or **onExamined** and nothing 
-extra will happen.
+First off are **onTaken**, **onDropped** and **onExamined.** These define a list of event ids which 
+will be run when GET|TAKE, DROP or EXAMINE actions are performed. This is optional. No **onTaken**, 
+**onDropped** or **onExamined** and nothing extra will happen.
 
-So using **onTaken**=”1001” in the item definition to run event 1001 when
-this item is picked up.
+So using **onTaken**=”1001” in the item definition to run event 1001 when this item is picked up.
+
+Note these attributes used to fire a randomized event from a list but now will fire all events in order. 
+To fire a randomized event you can just define a distributor event with no conditions and a single 
+fireEvent consequenc, e.g \<consequence type="fireEvent" eventIds="1|2|3|4"\>.\
+The fireEvent consequence type will fire a random event if supplied with a list. 
 
 
 ## <span id="anchor-22"></span>Items and Adverbs
 
 The last attribute the item tag can take is called **onAction**.\
-This attribute works with adverb definitions within the game verb in **game.xml** as touched 
-upon above.
+This attribute works with adverb definitions within the game verb in **game.xml** as touched upon above.
 
-The usual practice here is to swap an item for the ‘active’ version of it. Or for each state 
-it can exist in. To deactivate an item you swap out the item for its inactive version using 
-the active item's **onAction** event.
+The usual practice here is to swap an item for the ‘active’ version of it. Or for each state it can exist 
+in. To deactivate an item you swap out the item for its inactive version using the active item's 
+**onAction** event.
 
-Imagine the torch from earlier, now it has batteries it can be switched on or off. So we define 
-two versions of the torch:
+Imagine the torch from earlier, now it has batteries it can be switched on or off. So we define two 
+versions of the torch:
 
 ```xml
 <item id="20" name="TORCH" article="A" description="A battery powered waterproof torch." 
@@ -2114,18 +2122,18 @@ In the game.xml file we have the following definition for the SWITCH verb.
 ```
 
 The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener.\
-The itemTag defined on each adverb is **activatable** or **deactivatable** and each version of 
-the torch item is also tagged as **activatable** or **deactivatable**.
+The itemTag defined on each adverb is **activatable** or **deactivatable** and each version of the torch 
+item is also tagged as **activatable** or **deactivatable**.
 
-These tags don't mean anything to the system itself, they're just words, but they are the glue 
-holding the two pieces together: the verb/adverb definition and the event that gets run when the 
-player performs the specific actions. 
+These tags don't mean anything to the system itself, they're just words, but they are the glue holding the 
+two pieces together: the verb/adverb definition and the event that gets run when the player performs the 
+specific actions. 
 
-Note the two different **onAction** events on the different versions of the item, these events 
-define how to swap items 20 and 21 and back again. 
+Note the two different **onAction** events on the different versions of the item, these events define how to 
+swap items 20 and 21 and back again. 
 
-So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101 if the 
-player is carrying the correct version of the torch (and so the tags match).
+So, typing SWITCH ON TORCH will run event 200100, SWITCH OFF TORCH will run event 200101 if the player is 
+carrying the correct version of the torch (and so the tags match).
 
 These are the associated events so you can see how they work: 
 
@@ -2191,8 +2199,8 @@ Well, you can set up per verb \<actionListeners\> inside the item too:
 
 Note here we've moved the **onAction** attribute to the **actionListener**.
 
-So we've set up two versions of the item, not worn (item 2) and worn (item 3) and each one 
-maps a different event to fire when the verb is TAKE or for when the verb is WEAR.\
+So we've set up two versions of the item, not worn (item 2) and worn (item 3) and each one maps a 
+different event to fire when the verb is TAKE or for when the verb is WEAR.\
 These are the same events for both items but it could have been four different ones. 
 
 Let's just go over the verb definitions in game.xml so you can see how the two are linked 
