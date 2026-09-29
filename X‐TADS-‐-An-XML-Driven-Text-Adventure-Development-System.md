@@ -1216,10 +1216,12 @@ Each condition is declared in a \<**condition**\>\</**condition**\>
 element.
 
 All conditions are evaluated in order. If any one condition fails then execution is short-circuited, 
-no further conditions will execute. If there is an .\<**onFailed**\> block of consequences execution 
-passes to that.
+no further conditions will execute. If there is an \<**onFailed**\> block of consequences execution 
+passes to that.\
+Crucially no condition will change the state of the world in any way nor the context in which it was 
+executed so there can be no hidden side effects of execution. 
 
-If there's no \<conditions\>\</conditions\> block or \<conditions/\> is empty then the event will always 
+If there's no \<conditions\>\<conditions\> block or \<conditions\> is empty then the event will always 
 run (subject to whatever triggered it). 
 
 Here’s a list of all conditions you can currently use:
@@ -1248,22 +1250,27 @@ e.g. for a 1 in 6 chance set:<br />
 </tr>
 <tr>
 <td>2</td>
-<td>Check game state<br />
-- has a certain state been set. </td>
+<td>Check game state<br/> - has a certain state been set. </td>
 <td>
-<p><strong>type</strong>=”checkGameState”<br />
-<strong>key</strong> = the state to check</p>
-<p>Return true if the key is set to true. </p>
+<p>
+  <strong>type</strong>=”checkGameState”<br/>
+  <strong>key</strong> = the state to check
+</p>
+<p>Return true if the key is set to true.</p>
 </td>
 </tr>
 <tr>
 <td>3</td>
-<td>Check a count<br />
-– check if a counter has reached a certain level.</td>
 <td>
-<p><strong>type</strong>=”checkCount”<br />
-<strong>key </strong>= counter to check<br />
-<strong>amount</strong>=the threshold to fire if exceeded</p>
+Check a counter<br/>
+– check if a counter has reached a certain level.
+</td>
+<td>
+<p>
+  <strong>type</strong>=”checkCount”<br/>
+  <strong>key </strong>= counter to check<br/>
+  <strong>amount</strong>=the threshold to fire if exceeded
+</p>
 </td>
 </tr>
 <tr>
@@ -1271,22 +1278,26 @@ e.g. for a 1 in 6 chance set:<br />
 <td>Check if player is carrying<br />
 – does the player possess a particular item? </td>
 <td>
-<p><strong>type</strong>=”checkCarrying”<br />
-<strong>itemIds</strong> = | separated list of id’s of the items to
-check for. Any match returns true. <strong>ItemId</strong> can be used
-for a single item.<br />
-If you need to check multiple items use multiple conditions.<br />
-<strong>tags</strong>=| separated list of item tags to check the players
+<p>
+  <strong>type</strong>=”checkCarrying”<br />
+  <strong>itemIds</strong> = | separated list of id’s of the items to
+check for. Any match returns true.<br/> 
+  <strong>itemId</strong> can be used for a single item.<br/>
+  If you need to check multiple items use multiple conditions.<br/>
+  <strong>tags</strong>=| separated list of item tags to check the players
 inventory for. It will return true if the player is carrying at least
-one item with at least one matching tag. </p>
-<p>Both <strong>itemIds</strong> and <strong>tags</strong> attributes
-can be used, any match will result in a true. </p>
+one item with at least one matching tag. 
+</p>
+<p>
+  Both <strong>itemIds</strong> and <strong>tags</strong> attributes can be used, 
+any match will result in a true. 
+</p>
 </td>
 </tr>
 <tr>
 <td>5</td>
 <td>
-<p>Check time<br />
+<p>Check time<br/>
 – check the time of day. Will the event only run at night say? </p>
 </td>
 <td>
