@@ -2089,12 +2089,13 @@ The fireEvent consequence type will fire a random event if supplied with a list.
 The last attribute the item tag can take is called **onAction**.\
 This attribute works with adverb definitions within the game verb in **game.xml** as touched upon above.
 
+Take for example switching on a torch.\
 The usual practice here is to swap an item for the ‘active’ version of it. Or for each state it can exist 
-in. To deactivate an item you swap out the item for its inactive version using the active item's 
+in. To deactivate an item you swap out the active item for its inactive version using the active item's 
 **onAction** event.
 
-Imagine the torch from earlier, now it has batteries it can be switched on or off. So we define two 
-versions of the torch:
+So taking the torch example from earlier, now it has batteries it can be switched on or off. So we define 
+two further versions of the torch in addition to the unpowered version:
 
 ```xml
 <item id="20" name="TORCH" article="A" description="A battery powered waterproof torch." 
@@ -2163,13 +2164,17 @@ These are the associated events so you can see how they work:
 </event>
 ```
 
-The above is great for SWITCH ON and SWITCH OFF since the verb is the same for the action and 
-opposite action. The **onAction** plus the adverb definition is all you need to swap one 
-item for the other but what if the verbs are not symmetric?
 
-What happens if you need a different verb to perform the reverse operation, for example we could 
-tag an item as **wearable** and we would need a WEAR verb to put it on and REMOVE or TAKE OFF 
-(adverb definition on TAKE) to take it off again. 
+(Also note when the batteries are first put into the torch the unpowered torch is swapped for item 20, the 
+switcvhed off but powered torch).
+
+The above is great for SWITCH ON and SWITCH OFF since the verb is the same for the action and opposite action. 
+The **onAction** plus the adverb definition is all you need to swap one item for the other but what if the 
+verbs are not symmetric?
+
+What happens if you need a different verb to perform the reverse operation, for example we could tag an item 
+as **wearable** and we would need a WEAR verb to put it on and REMOVE or TAKE OFF (adverb definition on TAKE) 
+to take it off again. 
 
 Well, you can set up per verb \<actionListeners\> inside the item too: 
 
@@ -2203,8 +2208,7 @@ So we've set up two versions of the item, not worn (item 2) and worn (item 3) an
 different event to fire when the verb is TAKE or for when the verb is WEAR.\
 These are the same events for both items but it could have been four different ones. 
 
-Let's just go over the verb definitions in game.xml so you can see how the two are linked 
-together.
+Let's just go over the verb definitions in game.xml so you can see how the two are linked together.
 
 ```xml
 <verb synonyms="TAKE" handler="AdverbHandler" acceptedPrepositions="OUT" itemTag="wearable">
@@ -2231,8 +2235,8 @@ TAKE on its own performs the default action of picking up an object, so TAKE is 
 **AdverbHandler**, the adverb OFF is mapped to the **ItemActionListener** and we default to 
 the standard **TakeHandler** if no adverb is supplied.  
 
-WEAR maps the verb + adverb combination so it uses the **ItemActionListener** instead of the default 
-TakeHandler.\ 
+WEAR maps the verb + adverb combination so it uses the **ItemActionListener** directly instead of 
+needing a default handler.
 
 Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.
 This is fine, if it's at the adverb level it will override the verb level if both happen to be defined 
@@ -2241,8 +2245,8 @@ as shown above for SWITCH.
 
 If you don't need different tags per adverb then don't bother, just the verb level definition will do. 
 
-If you also define an **onAction** event in the item tag this event will be used a fallback if 
-the verb form isn't explicitly defined. 
+If you also define an **onAction** event in the item tag this event will be used a fallback if the verb 
+form isn't explicitly defined. 
 
 ### <span id="anchor-22a"></span>Handler Selection Rules
 
@@ -2284,16 +2288,16 @@ We can use some rules to differentiate all the ways PUT can be interpreted.
 
 We start with assuming a default PUT x IN y where y is a cupboard or some sort of container, 
 **\<adverbs defaultHandler="PutHandler"\>**. But then we start overriding that interpretation 
-according to properties of the objects in the sentence the player typed.
+according to whether there's an adverb and if so the properties of the objects in the sentence 
+the player typed.
 
-We first look at the adverb ON, if there's only one object in the sentence then we must be 
-trying to wear it (WEAR ARMOUR) or perhaps it could be interpreted as another synonym for 
-SWITCH (SWITCH ON TV). So we allow for the item to have a few different tags, wearable or 
-activatable. 
+We first look at the adverb ON, if there's only one object in the sentence then we must be trying 
+to wear it (WEAR ARMOUR) or perhaps it could be interpreted as another synonym for SWITCH (SWITCH ON TV). 
+So we allow for the item to have a few different tags, wearable or activatable. 
 
 If there is more than one item in the sentence then we look at the target object next.
 Using the CheckTargetAcceptItems rule we will override the default interpretation in a different 
-way and tell the engine actually this is a required item into another item type of operation, 
+way and tell the engine actually this is a put required item into another item type of operation, 
 e.g. PUT BATTERIES IN TORCH. (TORCH can't be a container because we can't put any old thing in 
 it - it has to be just the batteries).
 
@@ -2303,9 +2307,9 @@ If there is more than one rule per adverb each rule is considered until a match 
 
 ### <span id="anchor-22b"></span>Action and Target Objects
 
-The grammar parser alwats tokenizes nouns by the order they're found in, the first noun I've called 
+The grammar parser always tokenizes nouns by the order they're found in, the first noun I've called 
 the action item and the second noun I've called the target.\
-This makes sense most of the time but not always. Consider the the LOOK THROUGH and LOOK AT forms of
+This makes sense most of the time but not always. Consider the LOOK THROUGH and LOOK AT forms of
 the LOOK verb: 
 
 ```xml
@@ -2315,7 +2319,7 @@ the LOOK verb:
     LOOK; redescribe the current location
     LOOK UP [adjective] &lt;noun&gt; IN [adjective] &lt;noun&gt;; look something up in an index for example
     LOOK THROUGH [adjective] &lt;noun&gt; [AT [adjective] &lt;noun&gt;]; look through something at something else
-   LOOK AT [adjective] &lt;noun&gt; WITH|USING [adjective] &lt;noun&gt;;
+    LOOK AT [adjective] &lt;noun&gt; WITH|USING [adjective] &lt;noun&gt;;
   </help>
   <adverbs defaultHandler="LookHandler">
     <adverb adverbs="AT" handler="ExamineHandler" itemTag="viewer">
@@ -2352,7 +2356,7 @@ be the action object - that's the object we wish to examine.
 The rule (not the tokenizer) detects this order reversal when the rule matches and swaps the two around 
 to normalise the sentence construction. Now further actions down the line that refer to the action item
 will behave correctly.\
-It's important to remember this only happens if the rule matches so there are no combinaatorial effects of 
+It's important to remember this only happens if the rule matches so there are no combinatorial effects of 
 lists of rules. 
 
 Besides which, all this happens behind the scenes so you don't have to worry about it. 
