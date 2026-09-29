@@ -2393,60 +2393,55 @@ Now we’ve covered events, we can have a look at tasks.
 
 ## <span id="anchor-33"></span>Tasks and Verbs
 
-As mentioned above there are three categories of verb the engine
-understands. The second category is for performing specific tasks.
+As mentioned above there are three categories of verb the engine understands. The third category 
+is for performing specific tasks.\
 Multiple synonyms are supported for any verb here too.
 
-Internally all tasks are handled by the specialised **DoTaskHandler**
-class – this is important to know if you wish to extend the language and
-add tasks supported by new verbs.
+Internally all tasks are handled by the specialised **DoTaskHandler** class – this is important 
+to know if you wish to extend the language and add tasks supported by new verbs.
 
-Tasks can only happen in a certain location or when interacting with a
-particular NPC so they all specify either roomId or npcId.
+Tasks can only happen in a certain location or when interacting with a particular NPC so they all 
+specify either a roomId or npcId. If neither is specified then the task is interpreted as being 
+defined against an item. 
+
 
 ## <span id="anchor-34"></span>Triggers, Conditions and Consequences
 
-All tasks consist of three parts:\
-\
+All tasks consist of three parts:
+
 A trigger: what the player needs to do to trigger the action? Basically
 what do they need to type. Minimally which verb and noun are typed and
-which room you have to be in or NPC you are interacting with.\
-\
+which room you have to be in or NPC you are interacting with.
+
 You may need to specify what object you are directing the action to and
-which object you are acting with (an action object and a target object).\
-\
-Optionally a task can be directed towards an NPC.\
-\
-One of either room or an NPC has to be defined.\
-\
-Which prepositions are accepted are defined by the verb. They are
-(currently) mandatory for the player to type. \
-A preposition implies there will be two objects involved or an object and an NPC.\
-\
+which object you are acting with (an action object and a target object).
+
+Optionally a task can be directed towards an NPC.
+
+One of either room or an NPC has to be defined.
+
+Which prepositions are accepted are defined by the verb. They are (currently) mandatory 
+for the player to type.\
+A preposition implies there will be two objects involved or an object and an NPC.
+
 So, you do something WITH something else, or do something WITH someone.
 
-\
-Second and third there’s the conditions and consequences blocks exactly
-as with events.
-\
-A minor difference is some optional CDATA text may be included in each
-condition tag which will be used, if present, as an output message if
-that particular condition fails.
+Second and third there’s the conditions and consequences blocks exactly as with events.
 
-This feature makes sense for tasks but not so much for events.
+A minor difference is some optional CDATA text may be included in each condition tag which will 
+be used, if present, as an output message if that particular condition fails.
 
-Since events can run randomly and often run in the background unbeknownst to
-the player if you use condition messages for event conditions the
-game could well appear to show a message appearing for no particular reason.
+This feature makes sense for tasks but not so much for events.\
+Since events can run randomly and often run in the background unbeknownst to the player if you use 
+condition messages for event conditions the game could well appear to show a message for no particular 
+reason.
 
-There’s nothing stopping you using this feature of course but I’d say be
-careful with it.
+There’s nothing stopping you using this feature of course but I’d say be careful with it.
 
 ## <span id="anchor-35"></span>A First Task Example – Open The Desk
 
-Here’s a simple task, let’s OPEN the caretakers’ desk (the room with id
-= 13 is where the Caretaker NPC is and more importantly for this task
-where the DESK object has been added.
+Here’s a simple task, let’s OPEN the caretakers’ desk (the room with id=13 is where the 
+Caretaker NPC is and more importantly for this task where a DESK object has been added.
 
 ```xml
 <task id="13000" name="Open Caretakers Desk">
@@ -2464,52 +2459,48 @@ where the DESK object has been added.
 </task>
 ```
 
-The trigger specifies the **action** attribute which is the verb the
-player must type, the **actionObject** which is the item to interact
-with (noun) and the **roomId** where the interaction takes place. The
-**actionAdjective** is also specified but is optional in the player
-command.
+The trigger specifies the **action** attribute which is the verb the player must type, the 
+**actionObject** which is the item to interact with (noun) and the **roomId** where 
+the interaction takes place. The **actionAdjective** is also specified but is optional in 
+the player command.
 
-So for this task the player must be in room 13 and type OPEN DESK or
-OPEN CARETAKERS DESK for the trigger to fire.
+So for this task the player must be in room 13 and type OPEN DESK or OPEN CARETAKERS DESK for 
+the trigger to fire.
 
-The conditions block checks that the desk isn’t already open 
-(**isCaretakersDeskOpen** flag) and ensures you can only open it and steal 
-its contents if you’ve managed to distract the Caretaker first.
+The conditions block checks that the desk isn’t already open (**isCaretakersDeskOpen** flag) 
+and ensures you can only open it and steal its contents if you’ve managed to distract the Caretaker 
+first.
 
-The consequences **addItemToRoom** and **removeItemFromRoom** swap
-the DESK item for a different item that represents the open version of
-the desk. Rather than having an isOpen flag on every item or having lots
-of item specific flags we just define two items and swap them.
+The consequences **addItemToRoom** and **removeItemFromRoom** swap the DESK item for a different 
+item that represents the open version of the desk. Rather than having an isOpen flag on every item 
+or having lots of item specific flags we just define two items and swap them.
 
-The **setGameState** consequence simply sets the
-‘**isCaretakersDeskOpen**’ flag to true to say the desk is now open.
-It’s not especially necessary in this case, a bit nit-picky perhaps as
-nothing bad would happen if you open it twice but it’s good practice to
-do it anyway, and it provides a bit of feedback to the player.
+The **setGameState** consequence simply sets the ‘**isCaretakersDeskOpen**’ flag to true to say the desk 
+is now open. It’s not especially necessary in this case, a bit nit-picky perhaps as nothing bad would 
+happen if you open it twice but it’s good practice to do it anyway, and it provides a bit of feedback 
+to the player.
 
-In other situations doing something twice may have more severe or even
-nonsensical consequences.
+In other situations doing something twice may have more severe or even nonsensical consequences.
 
 ## <span id="anchor-36"></span>Task Types 
+
 There are three distinct task types which are identified in the trigger. 
-When you specify roomId the task is room specific. 
 
-If you specify npcId then the task will apply to the NPC specified (by id 
-not name, so it doesn't matter what room - the name will be matched with any
-NPCs present).
+When you specify roomId the task is **room** specific. 
 
-The most interesting case is when you don't specify either roomId or npcId.
-This becomes an item specific task - so it has to handled carefully. 
+If you specify npcId then the task will apply to the **NPC** specified (by id not name, so it doesn't 
+matter what room the NPC is in - the name typed will be matched with any NPCs present).
 
-It's mostly common sense - use a room level task when you're expecting the player
-to interact with an item in a particular room. These items can be fairly generic, e.g
-OPEN DESK. There's likely to be more than one desk that can be opened so script this 
-to a particular room and then the engine can distinguish this OPEN DESK task from all the
-others. 
+The most interesting case is when you don't specify either roomId or npcId. This becomes an item 
+specific task - so it has to handled carefully. 
 
-Where it gets interesting is the item level tasks. When you specify neither roomId nor
-npcId then the task becomes generalised and the player can run it wherever they are. 
+It's mostly common sense - use a room level task when you're expecting the player to interact with an 
+item in a particular room. These items can be fairly generic, e.g OPEN DESK. There's likely to be more 
+than one desk that can be opened so script this to a particular room and then the system can distinguish 
+the DESK being referred from all the others. 
+
+Where it gets interesting is the item level tasks. When you specify neither roomId nor npcId then the 
+task becomes generalised and the player can run it wherever they are. 
 
 Consider REMOVE BATTERIES FROM TORCH: 
 
@@ -2525,15 +2516,15 @@ Consider REMOVE BATTERIES FROM TORCH:
 </task>
 ```
 
-Putting the batteries into the torch is handled differently because it's handled by the PUT verb and has
-been special cased.
+Putting the batteries into the torch is handled differently because it's handled by the PUT verb 
+and so has to be a special case. We need to define a grammar rule to special case PUT as described 
+above (see the section on Handler Selection Rules).
 
 
 ## <span id="anchor-37"></span>Second Task Example – Throw A Rock 
 
-Here’s a task that requires you to specify both action and target
-objects, let’s throw a rock at the lamp by the bandstand and smash the
-glass thus distracting the guards:
+Here’s a task that requires you to specify both action and target objects, let’s throw a rock at the 
+lamp by the bandstand and smash the glass thus distracting the guards:
 
 ```xml
 <task id="10400" name="Distract patrols with rock">
@@ -2554,30 +2545,26 @@ roomId="104"/>
 </task>
 ```
 
-Any synonyms defined for lamp are all understood in place of the
-canonical noun. You can also define these synonyms in the synonyms.xml
-file and they’ll be general synonyms but if defined here the local
+Any synonyms defined for lamp are all understood in place of the canonical noun. You can also define 
+these synonyms in the synonyms.xml file and they’ll be general synonyms but if defined here the local 
 synonyms will be accepted.
 
 The preposition AT is defined by the THROW verb so it will be expected.
 
-The sentence the player needs to type in this case would be THROW ROCK
-AT LAMP – the adjective LOOSE is optional, specificity is only needed if
-there two or more objects with a matching noun, maybe two different keys
-or something.
+The sentence the player needs to type in this case would be THROW ROCK AT LAMP – the adjective LOOSE 
+is optional, specificity is only needed if there two or more objects with a matching noun, maybe two 
+different keys or something.
 
 ## <span id="anchor-38"></span>More on Task Triggers
 
-There are a few options in the trigger aside from verb/noun/adjective
-matching, you can also specify some quoted text but most importantly you
-need to specify either which room the task is completed in or with which
-NPC you are conversing with using roomId or npcId respectively.
+There are a few options in the trigger aside from verb/noun/adjective matching, you can also 
+specify some quoted text but most importantly you need to specify either which room the task is 
+completed in or with which NPC you are conversing with using roomId or npcId respectively.
 
-Here’s a task that involves interacting with an NPC, note there are
-multiple options for the NPC name that is understood. At least one of
-the names should be the official NPC name as defined in an npc_xxx.xml
-file. Others can be shortened versions, anything natural that the player
-may type instead of spelling out the full name.
+Here’s a task that involves interacting with an NPC, note there are multiple options for the NPC 
+name that is understood. At least one of the names should be the official NPC name as defined in 
+an npc_xxx.xml file. Others can be shortened versions, anything natural that the player may type 
+instead of spelling out the full name.
 
 ```xml
 <task id="11000" name="Show flyer to prole">
@@ -2608,14 +2595,13 @@ may type instead of spelling out the full name.
 </task>
 ```
 
-The trigger for this task translates to the player typing SHOW LEAFLET
-TO \[PROLE\|LOITERING PROLE\|PROLE LOITERER\]
+The trigger for this task translates to the player typing\
+SHOW LEAFLET TO [PROLE|LOITERING PROLE|PROLE LOITERER]
 
-So, the above task is not room specific but the NPC has to be present
-for the player to be able to trigger it.
+So, the above task is not room specific but the NPC has to be present for the player to be able 
+to trigger it.
 
-Here’s a task where you say a password in a location to open up a new
-location:
+Here’s a task where you say a password in a location to open up a new location:
 
 ```xml
 <task id="32600" name="Say Harry sent me">
@@ -2637,6 +2623,7 @@ location:
 
 Quoted text must match exactly and is in quotes when the player types it – SAY “HARRY SENT ME” 
 so it must be clear exactly what to type.
+
 
 ## <span id="anchor-39"></span>Triggers and Adjectives
 
@@ -2661,32 +2648,35 @@ they typed doesn’t match:
 
 Non-Player Charaacters are all other characters that feature in your game. This could people, animals 
 or beasts that attack or even inanimate objects that benefit from having a state machine. In the 1984 
-demo game, I model a lift as an NPC. \
-Also see the appendix for how the Quit Game function works. 
+demo game, I model a lift as an NPC. Also see the Appendix for how the Quit Game function works.
+
+NPCs in this system are technically known as Finite State Machines. They start life in one particular 
+state and player actions or other events move them from that initial state to other states throughout 
+your encounter. Each state comprises some actions. 
 
 NPCs can of course also be split among multiple XML definition files:
 
 npc_*.xml
 
-You can have as many NPCs as you like. Unless you're a masochist you'll
-probably want to keep all the definitions in separate files, just call
-the file ‘npc_[character name].xml’ and add it to the dev directory.
+You can have as many NPCs as you like. Unless you're a masochist you'll probably want to keep all 
+the definitions in separate files, just call the file ‘npc_[character name].xml’ and add it to your 
+dev directory.
 
-Each NPC has an id, a name, some optional local properties and a set of
-states. Each state consists of zero or more actions. 
+Each NPC has an id, a name, some optional local properties and a set of states. Each state 
+consists of zero or more actions. 
 
-NPCs run whatever their current state is per turn after the player command has completed. 
-If you need more than one state to run you can hook two or more states together using the 
-**runNpcState** action. 
+NPCs run whatever their current state is per turn after the player command has completed. If you 
+need more than one state to run you can hook two or more states together using the **runNpcState** 
+action.\
 The states start with the initialState from the configuration and continue from there. 
 
-Only NPCs in the current room are executed. You can update the states of other NPCs using 
-the **setNpcState** or **runNpcState** actions. 
+Only NPCs in the current room are executed. You can update the states of other NPCs using the 
+**setNpcState** or **runNpcState** actions. 
 
-You will often want to bring an NPC into play as a consequence of some other action (a task or 
-event) so you can configure the NPC initial room to be a limbo room (a room definition on its own, 
-not part of the world map) and then bring them into play using the **moveNpc** action to move them 
-to a particular room. See the **Show flyer to prole** task example above. 
+You will often want to bring an NPC into play as a consequence of some other action (a task or event) 
+so you can configure the NPC initial room to be a limbo room (a room definition on its own, not part 
+of the world map) and then bring them into play using the **moveNpc** action to move them to a particular 
+room. See the **SHOW LEAFLET TO PROLE** task example above. 
 
 The general structure is as follows (properties are optional):
 
@@ -2704,9 +2694,7 @@ The general structure is as follows (properties are optional):
 
     <!-- idle state is empty -->
     <state id="7"/>
-
   </npc>
-
 </npcs>
 ```
 
@@ -2736,11 +2724,10 @@ two dashes and a right angle bracket to close it.
 
 ## <span id="anchor-42"></span>NPC Configuration
 
-The NPC configuration sets up the initial values for an NPC. Which room it starts in and 
-which state to start with too.
+The NPC configuration sets up the initial values for an NPC. 
 
-Most important of these is the initial room where the NPC starts off and the initial state 
-that they start in. 
+Most important of these is the initial room where the NPC starts off and the initial state that they 
+start in. 
 
 It's been mentioned a few times already but I’ve found it useful to define a limbo room which 
 is not part of the main map.\
@@ -2754,9 +2741,9 @@ and patrol circuits but we'll get to that later.
 
 Actions are analogous to consequences for Tasks and Events. 
 
-Each \<**state**\>\</**state**\> block can contain zero or more actions
-– yes, a state may be have no actions at all and thus the NPC will
-remain completely inert whilst in that state.
+Each \<**state**\>\<**state**\> block can contain zero or more actions.\
+– yes, a state may be have no actions at all and thus the NPC will remain completely inert whilst in 
+that state.
 
 Each action is defined as follows:
 
@@ -2766,27 +2753,25 @@ Each action is defined as follows:
 
 within a **\<state\>\</state\>** block.
 
-There are several different types of action. As with events and tasks
-each action has a specific set of attributes.
+There are several different types of action.\
+As with events and tasks each action has a specific set of attributes.
 
-Listed below are the specific actions that only NPCs can use do but
-remember that any event consequence may also be used as an action. You
-still use \<action type=”\[consequence type\]”… \> even if you’re
-reusing a consequence.
+Listed below are the specific actions that only NPCs can use do but remember that any 
+event consequence may also be used as an action. You still use \<action type=”**type**”… \> 
+but **type** is the consequence type instead. 
 
-Any condition defined above may also be used as a branching action but
-you have to define both **onSuccess** and **onFail** parameters in
-addition to the existing parameters the condition already expects. These
-two parameters define the states to jump to should the condition pass or
+Any condition defined above may also be used as a branching action but you have to define both 
+**onSuccess** and **onFail** parameters in addition to the existing parameters the condition 
+already expects. These two parameters define the states to jump to should the condition pass or
 fail.
 
 This does mean you can use the fireEvent consequence to run an EVENT_TRIGGERED event but 
 there’s not much need as anything you can do there should more or less work directly as an action.\
 It might help with code reuse of course.
 
-Note on NPC Actions: NPCs do not have a separate action language. They completely reuse the existing 
-Task and Event Consequences and Conditions defined in the system. The only difference is that when 
-used inside an NPC state, conditions require an **onSuccess** and **onFail** attribute to cleanly branch 
+Remember that NPCs do not have a separate action language. They reuse the existing Task and Event 
+Consequences and Conditions defined in the system. The only difference is that when used inside an 
+NPC state, conditions require an **onSuccess** and **onFail** attribute to cleanly branch 
 the NPC's state machine.\
 So every event/task consequence above can be used as an action, instead of writing: 
 
@@ -2801,9 +2786,11 @@ or
 You instead write:  
 ```xml
 <action type="xxx" ...>
+```
 
 or if you want a condition: 
 
+```xml
 <action type="xxx" onSuccess="s1" onFail="s2"> 
 ```
 
@@ -2817,49 +2804,45 @@ rather than being a general task or event consequence from above.
 <td>Action</td>
 <td>Parameters</td>
 </tr>
+
 <tr>
 <td>1</td>
 <td>Choice – the NPC offers the player a choice.<br />
 Choices should be formatted as numbered options in the CDATA text.<br />
-When a choice is presented to the player the input prompt will change
-from ‘What next? ’ to ‘Choose an option: ‘ and only numeric input is
-accepted.<br />
-The player cannot enter a normal verb/noun style command (well, they can
-type it in but it won’t accepted). </td>
+When a choice is presented to the player the input prompt will change from ‘What next? ’ to 
+‘Choose an option: ‘.<br />
+The player cannot enter a normal verb/noun style command (well, they can type it in but it 
+won’t be accepted). </td>
 <td><strong>type</strong>=”choice”<br />
-<strong>validResponses</strong>: a pipe separated list of accepted
-responses, e.g. “1|2|3” for three choices.<br />
-<strong>prompt:</strong> The text to show before the choices are
-presented, by default it will be ‘Choose: ‘</td>
+<strong>validResponses</strong>: a pipe separated list of accepted responses, e.g. “1|2|3” 
+for three choices - but they're not limited to numeric choices.<br />
+<strong>prompt:</strong> The text to show before the choices are presented, by default it will be ‘Choose: ‘</td>
 </tr>
+
 <tr>
 <td>2</td>
 <td>Response – Interpret the response from a choice action.<br />
-– the player input to a choice is interpreted. Further states can be run
-according to that choice.<br />
-The same response state can be re-used for more than one input from the
-choice. </td>
+– the player input to a choice is interpreted. Further states can be run according to that choice.<br />
+The same response state can be re-used for more than one input from the choice. </td>
 <td><strong>type</strong>=”response”<br />
 <strong>response</strong>: the response to match the player input<br />
-<strong>nextState</strong>: A pipe separated list of NPC states (this
-NPC only).<br />
-As usual, if more than one is provided then a random one will be picked
-so you can randomize outcomes. </td>
+<strong>nextState</strong>: A pipe separated list of NPC states (this NPC only).<br />
+As usual, if more than one is provided then a random one will be picked so you can randomize outcomes. </td>
 </tr>
+
 <tr>
 <td>3</td>
-<td>Run NPC State – Run the whatever NPC state is currently set (so you
-need to set a different state first otherwise you could end up in an
-infinite loop).<br />
-This often goes hand in hand with the response handler action to
-auto-run the next state.</td>
-<td><strong>type</strong>=”runNpcState”<br />
+<td>Run NPC State – Run the whatever NPC state is currently set (so you need to set a different state 
+first otherwise you could end up in an infinite loop).<br />
+This often goes hand in hand with the response handler action to auto-run the next state.</td>
+<td><strong>type</strong>=”runNpcState”<br/>
 <strong>npcId</strong>: the id of which NPC you wish to run (optional if
 not set the current NPC is assumed, so this can be used to summon other
 NPCs and invoke them).<br />
 <strong>nextState</strong>: optional, the state to run – if not set then
 whatever is current in the context.</td>
 </tr>
+
 <tr>
 <td>4</td>
 <td><p>Set Next State.</p>
@@ -2877,6 +2860,7 @@ If the attribute is not present whatever the current state (set by a
 previous action such as response or a checkXXX onSuccess/onFail) is run.
 </td>
 </tr>
+
 <tr>
 <td>5</td>
 <td>Display Offers<br />
@@ -2893,6 +2877,7 @@ block under &lt;<strong>trading</strong>&gt;</p>
 <p>Further offers may be added from items the players sells or
 swaps.</p></td>
 </tr>
+
 <tr>
 <td>6</td>
 <td>Set a local property.<br />
@@ -2901,6 +2886,7 @@ swaps.</p></td>
 <strong>key</strong>: the key of the property to set<br />
 <strong>value</strong>: boolean true or false.</td>
 </tr>
+
 <tr>
 <td>7</td>
 <td>Set NPC Distracted</td>
@@ -2911,17 +2897,15 @@ present the current Npc from the context is inferred.<br />
 <p>Use <strong>checkDistracted</strong> in an action, task or event to
 check if an NPC has been distracted.</p></td>
 </tr>
+
 <tr>
 <td>8</td>
 <td>Set NPC Status<br/>
-Most NPCs will start their life in STATE_MODE which means they follow
-the usual state scripting but patrolling NPCs need to be AUTONOMOUS to
-continue their patrol.<br/>
+Most NPCs will start their life in STATE_MODE which means they follow the usual state scripting 
+but patrolling NPCs need to be AUTONOMOUS to continue their patrol.<br/>
 <br/>
-A patrolling NPC will switch to STATE_MODE automatically on encountering
-the player. 
-Your script should switch them back to AUTONOMOUS when the
-encounter is finished.<br/>
+A patrolling NPC will switch to STATE_MODE automatically on encountering the player. 
+Your script should switch them back to AUTONOMOUS when the encounter is finished.<br/>
 <br/>
 DEAD is mostly for use when an NPC is in combat mode and will be set 
 automatically if their HP value falls to 0.<br/>
@@ -2937,6 +2921,7 @@ STATE_MODE.<br/>
 <br/>
 </td>
 </tr>
+
 </tbody>
 </table>
 
@@ -2987,35 +2972,33 @@ STATE_MODE.<br/>
 </npc>   
 ```
 
-So on encountering Mrs Parsons she will imediately ask you for help. This is the **choice** action defined.\
+So on encountering Mrs Parsons she will immediately ask you for help. This is the **choice** action defined.\
 Upon executing the choice action the game will show:
 
 Choose: 1) Yes, 2) I’m sorry but I can’t at the moment
 
 then jump to a state 4 to await and then interpret the player response.
-State 4 is not run until the player responds to the initial choice
-presented.
+State 4 is not run until the player responds to the initial choice presented.
 
-Control is returned to the player but the prompt changes to ‘Choose an
-option: ‘ (by default) and the player must enter 1 or 2. 
-If the player enters anything else it is rejected and the ‘Choose an option: ‘ prompt
-is displayed again.
+Control is returned to the player but the prompt changes to ‘Choose an option: ‘ (by default) 
+and the player must enter 1 or 2. 
+If the player enters anything else it is rejected and the ‘Choose an option: ‘ prompt is 
+displayed again.
 
-Once the player has entered an option state 4 is run to interpret it.
-State 1 or 2 is chosen depending on which option the player chose and
-that state is jumped to and executed immediately because of the
-**runNpcState** action.
+Once the player has entered a valid option state 4 is run to interpret it.\
+State 1 or 2 is chosen depending on which option the player chose and that state is jumped to 
+and executed immediately because of the **runNpcState** action.
 
-If Yes is chosen state 2 is run. State 2 dynamically adds a new exit from the hallway into Mrs Parsons flat,
-you can't just go in without being invited. We move Mrs Parsons to her kitchen (roomId="7") and set her state 
-to waiting. 
+If Yes is chosen state 2 is run. State 2 dynamically adds a new exit from the hallway into Mrs Parsons 
+flat - you can't just go in without being invited. We move Mrs Parsons to her kitchen (roomId="7") and 
+set her state to waiting. 
 
-Note that the property ‘**loop_exit**’ is set before jumping so if state
-1 is jumped to again it will actually be skipped this time so we don’t
-end up in a loop of being given the same choice again and again. The
-player can back out or do something else.
+Note that the property ‘**loop_exit**’ is set before jumping so if state 1 is jumped to again it will 
+actually be skipped this time so we don’t end up in a loop of being given the same choice again and again. 
+The player can back out or do something else.
 
-Remember that some states will only be invoked by a task or other event. Not every state needs to lead to another. 
+Remember that some states will only be invoked by a task or other event. Not every state needs to lead to 
+another. 
 
 
 ## <span id="anchor-41c"></span>Trading 
@@ -3031,12 +3014,12 @@ SWAP x FOR y.
 
 You can also SHOW x TO y and if the NPC is a trader he will make you an offer.
 
-Let's have a look at how you can configure a trader. Start with a \<trading enabled="true"\> tag 
-that lives inside the \<configuration\> block.\
-Inside tha the trading enabled we define the onTrade block, the block defines how your trader buys 
-objects from the player. Each tag is another auxiliary message with a few extra attributes that allow
-you to configure how the trader marks up items, what they will pay for an item, or they may refuse to
-buy it from you. Plus which state the state machine will run when the player buys. sell, swaps or shows 
+Let's have a look at how you can configure a trader.\
+Start with a \<trading\> tag that lives inside the \<configuration\> block.\
+Inside the \<trading\> tag the block defines how your trader buys objects from the player.\
+Each tag is actually an auxiliary message with a few extra attributes that allow you to configure 
+how the trader marks up items, what they will pay for an item, or if they will refuse to buy some
+things from you. Plus which state the state machine will run when the player buys. sell, swaps or shows 
 an item with the trader.
 
 You'll see \<onTrade\> defines three (up to four) attributes for onBuy, onSell, onSwap and onShow. These 
