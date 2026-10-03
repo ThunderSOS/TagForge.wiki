@@ -606,7 +606,6 @@ So all the valid attributes for the exit tag are as follows:
 If **verb** is specified then it must be used to access the exit. e.g. CRAWL SOUTH. Using just SOUTH
 results in the **noVerbMatch** text being shown. 
 
-And that’s pretty much all there is to rooms. 
 
 ## <span id="anchor-24a"></span>Friend Rooms
 
