@@ -181,10 +181,10 @@ The files are:
 
 **game.xml** – This file gives you startup conditions, the game clock definition, wallet and 
 currencies, the player - what items are initially being carried, hit points, etc. Basically all 
-your initial game state.\
+your initial game state.
 You can also set some global properties (flags) and counts here if you wish.
 
-One very important thing the game.xml file does is it defines the **debug** flag.\
+One very important thing the game.xml file does is it defines the **debug** flag.
 If you set \<game debug="true"\> in the root \<game\> tag, extra information about everything the 
 engine is doing as it evaluates your conditions and consequences will be output which could be 
 useful when something isn't working as you expect it. 
@@ -210,11 +210,11 @@ A complete description of the game.xml file is given in Appendix A.
 
 The rest of the files the system expects are as follows:
 
-**rooms_xxx.xml** – descriptions for every room.\
+**rooms_xxx.xml** – descriptions for every room.
 There can be multiple of these files all starting with the prefix ‘**rooms**’ and ending with **.xml** 
 so you can group rooms logically into areas of your map.
 
-**items_xxx.xml** – all the items that can be found, picked up or otherwise interacted with.\
+**items_xxx.xml** – all the items that can be found, picked up or otherwise interacted with.
 Again items can be split among multiple files with name starting **items** and having a **.xml** file 
 type.
 
@@ -228,7 +228,7 @@ Then after that we have the files that essentially define puzzles and interactio
 things that happen randomly in the background. These are split into multiple files so you can group them 
 logically, each file shout be prefixed ‘**events**’ and ending with extension **.xml**
 
-**tasks_xxx.xml** – tasks are essentially the puzzles you solve.\
+**tasks_xxx.xml** – tasks are essentially the puzzles you solve.
 Again we can split these either logically or simply because you don’t want the file to get too big.
 
 **npc_xxx.xml** – Non Player Character state machines (NPCs). Unless you have a bunch of NPCs 
@@ -557,15 +557,15 @@ Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip 
 </rooms>
 ```
 
-Each room has a list of exits which take a compass direction and the id of the room that direction 
-takes you to.
-
 Each room also has a pipe | separated list of items that are available in that room \<**roomItems**\> 
 specifies the list of the items (defined in items.xml described above).
 
 Each room can also have a list of tags (pipe | separated list of strings e.g. tags=”home|safe”). Later 
 when we come to discuss tasks and events you’ll see how you can make use of the tags during play.
 
+# <span id="anchor-24c"></span>Room Exits and Movement Modes
+
+Each room has a list of exits which take a compass direction and the id of the room that direction takes you to.
 A room can optionally have an **onEntered** list of events which as you might guess run when the player 
 enters that specific location.\
 onEntered events run before the room is described. There are ROOM events too which run after the room 
@@ -575,7 +575,35 @@ Exits work like you think, you declare direction=\<compass_direction\> and the r
 You may also optionally declare some text to print if the exit is blocked using the **exitBlockedText** 
 attribute. The presence of this tag means the exit is blocked and can't be used.
 
-And that’s pretty much all there is to it.
+Exits can also have some further attributes and movement mode verb.\
+The movement modes are defined in the game.xml file in the \<movementModes\> block and define a verb that 
+can be used in front of a direction to augment how the movement is performed.\
+e.g. CRAWL, RUN, SWIM.
+
+```xml
+<movementModes>
+  <mode verb="CRAWL" timeMultiplier="2"/>
+  <mode verb="RUN" timeMultiplier="0.5"/>
+</movementModes>
+```
+
+Movement modes can be used anywhere but if they're defined on exit then the exit can only be accessed using that
+mode verb.
+
+When used on an exit three extra attributes are used to set the movement mode:\
+So all the valid attributes for the exit tag are as follows:
+
+|**room**| The id of the room the exit leads to|
+|**direction** | The direction that leads there| 
+|**blockedText**| Some text to show if the direction is currently blocked | 
+|**verb** | The verb to use | 
+|**verbMatch** | A message to print when the verb matches |
+|**noVerbMatch** | A message to print when the verb isn't present in the sentence |
+
+If **verb** is specified then it must be used to access the exit. e.g. CRAWL SOUTH. Using just SOUTH
+results in the **noVerbMatch** text being shown. 
+
+And that’s pretty much all there is to rooms. 
 
 ## <span id="anchor-24a"></span>Friend Rooms
 
@@ -2053,27 +2081,24 @@ Here’s an example of an event that makes use of a **gateway** condition:
   </onFailed>
 </event>
 ```
-\
-So the upshot of this event is either:\
-1, If the room has a **no-telescreen** or **telescreen-hidden** tag then
-by default the player sees the No telescreen here message unless it also
-has the tag ‘**dark’** in which case we we fall through to the
-**onFailed** block.
+
+So the upshot of this event is either:
+1, If the room has a **no-telescreen** or **telescreen-hidden** tag then by default the player sees 
+the No telescreen here message unless it also has the tag ‘**dark’** in which case we we fall through 
+to the **onFailed** block.
 
 Or:
 
-2, We reach the **onFailed** section. We have to repeat the first check
-since the initial condition block can fail for one of two reasons. Now
-if the room is in darkness then the player won’t see the message unless
-they happen to be carrying an active light source, e.g. a switched on
-torch which overrides the darkness.
+2, We reach the **onFailed** section. We have to repeat the first check since the initial condition 
+block can fail for one of two reasons. Now if the room is in darkness then the player won’t see the 
+message unless they happen to be carrying an active light source, e.g. a switched on torch which 
+overrides the darkness.
 
-The event is marked as UNIVERSAL so it runs after every player action
-and therefore applies to any room with these tags.
+The event is marked as UNIVERSAL so it runs after every player action and therefore applies to any 
+room with these tags.
 
-Note that the actual tag, dark and no-telescreen used here are just part
-of the room definition. They don’t have any special meaning within the
-engine.
+Note that the actual tag, dark and no-telescreen used here are just part of the room definition. They 
+don’t have any special meaning within the engine.
 
 
 
@@ -2091,7 +2116,7 @@ So using **onTaken**=”1001” in the item definition to run event 1001 when th
 
 Note these attributes used to fire a randomized event from a list but now will fire all events in order. 
 To fire a randomized event you can just define a distributor event with no conditions and a single 
-fireEvent consequenc, e.g \<consequence type="fireEvent" eventIds="1|2|3|4"\>.\
+fireEvent consequenc, e.g \<consequence type="fireEvent" eventIds="1|2|3|4"\>.
 The fireEvent consequence type will fire a random event if supplied with a list. 
 
 
@@ -2240,19 +2265,19 @@ Let's just go over the verb definitions in game.xml so you can see how the two a
 </verb>
 ```
 
-TAKE and TAKE OUT (TAKE x OUT OF y) are both handled natively inside the TakeHandler but TAKE 
-also defines an adverb for when TAKE OFF is used. 
-TAKE on its own performs the default action of picking up an object, so TAKE is mapped to the 
-**AdverbHandler**, the adverb OFF is mapped to the **ItemActionListener** and we default to 
-the standard **TakeHandler** if no adverb is supplied.  
+TAKE and TAKE OUT (TAKE x OUT OF y) are both handled natively inside the TakeHandler but TAKE also defines an 
+adverb for when TAKE OFF is used. 
+TAKE on its own performs the default action of picking up an object, so TAKE is mapped to the **AdverbHandler**, 
+the adverb OFF is mapped to the **ItemActionListener** and we default to the standard **TakeHandler** if no 
+adverb is supplied.  
 
-WEAR maps the verb + adverb combination so it uses the **ItemActionListener** directly instead of 
-needing a default handler.
+WEAR maps the verb + adverb combination so it uses the **ItemActionListener** directly instead of needing 
+a default handler.
 
-Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.
+Also note I've defined the itemTag="wearable" at the verb level rather than the adverb.\
 This is fine, if it's at the adverb level it will override the verb level if both happen to be defined 
-but more usefully you can provide different tags if needed per adverb. One for ON and one for OFF 
-as shown above for SWITCH.
+but more usefully you can provide different tags if needed per adverb. One for ON and one for OFF as shown 
+above for SWITCH.
 
 If you don't need different tags per adverb then don't bother, just the verb level definition will do. 
 
@@ -3870,6 +3895,11 @@ you’re developing a game.
      <direction direction="NNW" canonicalDirection="NNW" display="North by NorthWest"/>
     -->
   </directions>
+
+  <movementModes>
+    <mode verb="CRAWL" timeMultiplier="2"/>
+    <mode verb="RUN" timeMultiplier="0.5"/>
+  </movementModes>
   
   <renderers package="org.happysoft.games.renderers">
     <renderer type="DarkRoomRenderer" roomTag="dark" itemTagsNotPresent="light-source-active"/>
