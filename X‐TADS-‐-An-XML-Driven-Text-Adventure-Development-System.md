@@ -593,12 +593,13 @@ mode verb.
 When used on an exit three extra attributes are used to set the movement mode:\
 So all the valid attributes for the exit tag are as follows:
 
-|**room**| The id of the room the exit leads to|
-|**direction** | The direction that leads there| 
-|**blockedText**| Some text to show if the direction is currently blocked | 
-|**verb** | The verb to use | 
-|**verbMatch** | A message to print when the verb matches |
-|**noVerbMatch** | A message to print when the verb isn't present in the sentence |
+| Attribute       | | Meaning        |
+| **room**        | |The id of the room the exit leads to|
+| **direction**   | |The direction that leads there| 
+| **blockedText** | |Some text to show if the direction is currently blocked | 
+| **verb**        | |The verb to use | 
+| **verbMatch**   | |A message to print when the verb matches |
+| **noVerbMatch** | | A message to print when the verb isn't present in the sentence |
 
 If **verb** is specified then it must be used to access the exit. e.g. CRAWL SOUTH. Using just SOUTH
 results in the **noVerbMatch** text being shown. 
@@ -635,7 +636,7 @@ In the game.xml file you will note the definition of the LOOK verb also includes
 ```
 
 This provides the other half of the equation - since the items are not in the current room 
-LOOK AT x or EXAMINCE x cannot work so this is where the CheckTargetIsInFriendRoomRule comes 
+LOOK AT x or EXAMINE x cannot work so this is where the CheckTargetIsInFriendRoomRule comes 
 into play. This rules checks if what you are looking at is available in the friend room and 
 allows you to see it. Again it uses the same 'viewable' tag so the verb LOOK can only be used 
 to see remote objects with the right tag. 
