@@ -563,7 +563,7 @@ specifies the list of the items (defined in items.xml described above).
 Each room can also have a list of tags (pipe | separated list of strings e.g. tags=”home|safe”). Later 
 when we come to discuss tasks and events you’ll see how you can make use of the tags during play.
 
-# <span id="anchor-24c"></span>Room Exits and Movement Modes
+##<span id="anchor-24c"></span>Room Exits and Movement Modes
 
 Each room has a list of exits which take a compass direction and the id of the room that direction takes you to.
 A room can optionally have an **onEntered** list of events which as you might guess run when the player 
@@ -593,19 +593,15 @@ mode verb.
 When used on an exit three extra attributes are used to set the movement mode:\
 So all the valid attributes for the exit tag are as follows:
 
-| Entity  |     | Meaning        |
-|---------|-----|----------------|
-| \&lt;   | \<  | less than      |
 
-
-| Attribute       |    | Meaning        |
-|-----------------|----|----------------|
-| **room**        |    |The id of the room the exit leads to|
-| **direction**   |    |The direction that leads there| 
-| **blockedText** |    |Some text to show if the direction is currently blocked | 
-| **verb**        |    |The verb to use | 
-| **verbMatch**   |    |A message to print when the verb matches |
-| **noVerbMatch** |    | A message to print when the verb isn't present in the sentence |
+| Attribute   |  Meaning       |
+|-------------|----------------|
+| room        | The id of the room the exit leads to|
+| direction   | The direction that leads there| 
+| blockedText | Some text to show if the direction is currently blocked | 
+| verb        | The verb to use | 
+| verbMatch   | A message to print when the verb matches |
+| noVerbMatch | A message to print when the verb isn't present in the sentence |
 
 If **verb** is specified then it must be used to access the exit. e.g. CRAWL SOUTH. Using just SOUTH
 results in the **noVerbMatch** text being shown. 
