@@ -563,7 +563,7 @@ specifies the list of the items (defined in items.xml described above).
 Each room can also have a list of tags (pipe | separated list of strings e.g. tags=”home|safe”). Later 
 when we come to discuss tasks and events you’ll see how you can make use of the tags during play.
 
-##<span id="anchor-24c"></span>Room Exits and Movement Modes
+## <span id="anchor-24c"></span>Room Exits and Movement Modes
 
 Each room has a list of exits which take a compass direction and the id of the room that direction takes you to.
 A room can optionally have an **onEntered** list of events which as you might guess run when the player 
