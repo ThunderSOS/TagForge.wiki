@@ -341,7 +341,8 @@ words isn't supported. You can't define NORTH|N against the canonical direction 
 
 The set of canonical directions can be added to as well using the \<canonicalDirections\> 
 element in the game.xml file.\
-Using this you can expand the compass directions to a 16-point compass or even 32-points.
+Using this you can expand the compass directions to a 16-point compass or even 32-point.\
+You can add IN and OUT if you need them.
 
 An example is provided in game.xml, commented out by default.
 
