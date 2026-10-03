@@ -2457,34 +2457,34 @@ defined against an item.
 
 All tasks consist of three parts:
 
-A trigger: what the player needs to do to trigger the action? Basically
-what do they need to type. Minimally which verb and noun are typed and
+The first part is the trigger. The trigger is what the player needs to do to trigger the action. 
+Basically this boils down to what do they need to type? Minimally a verb and noun are typed and
 which room you have to be in or NPC you are interacting with.
 
-You may need to specify what object you are directing the action to and
-which object you are acting with (an action object and a target object).
+You may need to specify what object you are directing the action to and which object you are acting 
+with (an action object and a target object).
 
-Optionally a task can be directed towards an NPC.
+Optionally a task can be directed towards an NPC or specified in a direction. Imagine\ 
+ATTACK TROLL WITH AXE or PUSH WOODEN CRATE SOUTH.\ 
+These are both tasks and so require appropriate triggers being defined. 
 
-One of either room or an NPC has to be defined.
+Which prepositions are accepted are defined by the verb. They are (currently) mandatory for the player 
+to type.\
+A preposition implies there will be two objects involved or an object and an NPC. So, you do something 
+WITH something else, or do something WITH someone or TO someone.
 
-Which prepositions are accepted are defined by the verb. They are (currently) mandatory 
-for the player to type.\
-A preposition implies there will be two objects involved or an object and an NPC.
+Second and third there’s the conditions and consequences blocks. These are exactly the same as conditions 
+and consequences that events have.
 
-So, you do something WITH something else, or do something WITH someone.
-
-Second and third there’s the conditions and consequences blocks exactly as with events.
-
-A minor difference is some optional CDATA text may be included in each condition tag which will 
-be used, if present, as an output message if that particular condition fails.
+A minor difference is some optional CDATA text may be included in each condition tag which will be used, 
+if present, as an output message if that particular condition fails.
 
 This feature makes sense for tasks but not so much for events.\
-Since events can run randomly and often run in the background unbeknownst to the player if you use 
-condition messages for event conditions the game could well appear to show a message for no particular 
-reason.
+Since events can run randomly and often run in the background unbeknownst to the player if you use condition 
+messages for event conditions the game could well appear to show a message for no particular reason.
 
 There’s nothing stopping you using this feature of course but I’d say be careful with it.
+
 
 ## <span id="anchor-35"></span>A First Task Example – Open The Desk
 
@@ -2507,45 +2507,46 @@ Caretaker NPC is and more importantly for this task where a DESK object has been
 </task>
 ```
 
-The trigger specifies the **action** attribute which is the verb the player must type, the 
-**actionObject** which is the item to interact with (noun) and the **roomId** where 
-the interaction takes place. The **actionAdjective** is also specified but is optional in 
-the player command.
+The trigger specifies the **action** attribute which is the verb the player must type, the **actionObject** 
+which is the item to interact with (noun) and the **roomId** where the interaction takes place. The 
+**actionAdjective** is also specified but is optional in the player command.
 
-So for this task the player must be in room 13 and type OPEN DESK or OPEN CARETAKERS DESK for 
-the trigger to fire.
+So for this task the player must be in room 13 and type OPEN DESK or OPEN CARETAKERS DESK for the trigger 
+to fire.
 
-The conditions block checks that the desk isn’t already open (**isCaretakersDeskOpen** flag) 
-and ensures you can only open it and steal its contents if you’ve managed to distract the Caretaker 
-first.
+The conditions block checks that the desk isn’t already open (**isCaretakersDeskOpen** flag) and ensures you 
+can only open it and steal its contents if you’ve managed to distract the Caretaker first.
 
-The consequences **addItemToRoom** and **removeItemFromRoom** swap the DESK item for a different 
-item that represents the open version of the desk. Rather than having an isOpen flag on every item 
-or having lots of item specific flags we just define two items and swap them.
+The consequences **addItemToRoom** and **removeItemFromRoom** swap the DESK item for a different item that 
+represents the open version of the desk. Rather than having an isOpen flag on every item or having lots of 
+item specific flags we just define two items and swap them.
 
-The **setGameState** consequence simply sets the ‘**isCaretakersDeskOpen**’ flag to true to say the desk 
-is now open. It’s not especially necessary in this case, a bit nit-picky perhaps as nothing bad would 
-happen if you open it twice but it’s good practice to do it anyway, and it provides a bit of feedback 
-to the player.
+The **setGameState** consequence simply sets the ‘**isCaretakersDeskOpen**’ flag to true to say the desk is now 
+open. It’s not especially necessary in this case, a bit nit-picky perhaps as nothing bad would happen if you open 
+it twice but it’s good practice to do it anyway, and it provides a bit of feedback to the player.
 
 In other situations doing something twice may have more severe or even nonsensical consequences.
 
+
 ## <span id="anchor-36"></span>Task Types 
 
-There are three distinct task types which are identified in the trigger. 
+There are several distinct task types which are identified in the trigger. 
 
 When you specify roomId the task is **room** specific. 
 
 If you specify npcId then the task will apply to the **NPC** specified (by id not name, so it doesn't 
 matter what room the NPC is in - the name typed will be matched with any NPCs present).
 
-The most interesting case is when you don't specify either roomId or npcId. This becomes an item 
-specific task - so it has to handled carefully. 
+If you specify **useDirection="true"** in the trigger then the task trigger requires a direction in the 
+sentence. 
+
+The last case (so far at least) is when you don't specify roomId or npcId. This becomes an item specific 
+task (this includes the directional version). 
 
 It's mostly common sense - use a room level task when you're expecting the player to interact with an 
 item in a particular room. These items can be fairly generic, e.g OPEN DESK. There's likely to be more 
 than one desk that can be opened so script this to a particular room and then the system can distinguish 
-the DESK being referred from all the others. 
+the DESK being referred from any others that are defined in other rooms. 
 
 Where it gets interesting is the item level tasks. When you specify neither roomId nor npcId then the 
 task becomes generalised and the player can run it wherever they are. 
@@ -2567,6 +2568,26 @@ Consider REMOVE BATTERIES FROM TORCH:
 Putting the batteries into the torch is handled differently because it's handled by the PUT verb 
 and so has to be a special case. We need to define a grammar rule to special case PUT as described 
 above (see the section on Handler Selection Rules).
+
+Or how about PUSH CRATE SOUTH:
+
+```xml
+<task id="200104" name="Push Crate">
+  <trigger action="PUSH" actionObject="CRATE" actionObjectAdjective="WOODEN" useDIrection="true"/>
+  <conditions>
+     <condition type="roomHasItem" itemId="29">The crate isn't here.</condition>
+  </conditions>
+  <onSuccess>
+    <consequence type="moveItem" itemId="29"/>
+  </onSuccess>
+</task>
+```
+
+Notice the direction itself isn't built into the trigger so you can push the crate in any valid direction
+for the current location. The direction is pulled from the current context.\
+Also note that the removeItemFromRoom and addItemToRoom conseqences aren't used here, these would hardcode 
+the action to a particular room. We use the specialised moveItem consequence type instead to figure out where
+to put the object. 
 
 
 ## <span id="anchor-37"></span>Second Task Example – Throw A Rock 
