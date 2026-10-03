@@ -593,13 +593,19 @@ mode verb.
 When used on an exit three extra attributes are used to set the movement mode:\
 So all the valid attributes for the exit tag are as follows:
 
-| Attribute       | | Meaning        |
-| **room**        | |The id of the room the exit leads to|
-| **direction**   | |The direction that leads there| 
-| **blockedText** | |Some text to show if the direction is currently blocked | 
-| **verb**        | |The verb to use | 
-| **verbMatch**   | |A message to print when the verb matches |
-| **noVerbMatch** | | A message to print when the verb isn't present in the sentence |
+| Entity  |     | Meaning        |
+|---------|-----|----------------|
+| \&lt;   | \<  | less than      |
+
+
+| Attribute       |    | Meaning        |
+|-----------------|----|----------------|
+| **room**        |    |The id of the room the exit leads to|
+| **direction**   |    |The direction that leads there| 
+| **blockedText** |    |Some text to show if the direction is currently blocked | 
+| **verb**        |    |The verb to use | 
+| **verbMatch**   |    |A message to print when the verb matches |
+| **noVerbMatch** |    | A message to print when the verb isn't present in the sentence |
 
 If **verb** is specified then it must be used to access the exit. e.g. CRAWL SOUTH. Using just SOUTH
 results in the **noVerbMatch** text being shown. 
