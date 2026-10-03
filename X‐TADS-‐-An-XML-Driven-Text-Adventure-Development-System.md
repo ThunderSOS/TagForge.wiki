@@ -352,11 +352,25 @@ UP, DOWN.
 
 These can be added to but you can't remove any. 
 
+### <span id="anchor-9a_a"></span>Movement Modes
+
+```xml
+<movementModes>
+  <mode verb="CRAWL" timeMultiplier="2"/>
+  <mode verb="RUN" timeMultiplier="0.5"/>
+</movementModes>
+```
+
+Movement modes primarily change the amount of time taken to get somewhere. CRAWL SOUTH takes longer 
+than just SOUTH (twice as long) and RUN SOUTH is faster still taking half the amount of time.\
+The timeMultipler attribute changes the default amount of time taken to get from one location to the 
+next. This is defined with the exit definitions in each location on the map.\
+There's a second use for movement modes also used when defining room exits. We'll cover both later. 
+
 ## <span id="anchor-9b"></span>General Verbs
 
-The second category is for standard things you can do in any text adventure: picking up 
-and dropping items, (re-)describing the current location, checking your inventory, examining 
-objects fighting, etc.\
+The second category is for standard things you can do in any text adventure: picking up and dropping 
+items, (re-)describing the current location, checking your inventory, examining objects fighting, etc.\
 These verbs can be used in any location.
 
 Other standard category one actions include:
@@ -370,7 +384,7 @@ DROP, drop an item (leave it in the current room).\
 HELP - Get some help (currently restricted to just syntax).
 INVENTORY|INV, check what items you’re carrying and how much money you have.\
 LOOK, re-describe the current location. Locations may change after some actions, exits added, 
-removed description has been changed, or NPC has arrived or left.\
+removed, the description has been changed or an NPC has arrived or left.\
 PUT, put an item in a container such as a cupboard or drawer – see below for containers (also PUT ON 
 clothing etc).\
 SAVE, save your game.\
@@ -575,20 +589,13 @@ Exits work like you think, you declare direction=\<compass_direction\> and the r
 You may also optionally declare some text to print if the exit is blocked using the **exitBlockedText** 
 attribute. The presence of this tag means the exit is blocked and can't be used.
 
-Exits can also have some further attributes and movement mode verb.\
+Exits can also have some further attributes and a movement mode verb.\
 The movement modes are defined in the game.xml file in the \<movementModes\> block and define a verb that 
 can be used in front of a direction to augment how the movement is performed.\
 e.g. CRAWL, RUN, SWIM.
 
-```xml
-<movementModes>
-  <mode verb="CRAWL" timeMultiplier="2"/>
-  <mode verb="RUN" timeMultiplier="0.5"/>
-</movementModes>
-```
-
-Movement modes can be used anywhere but if they're defined on exit then the exit can only be accessed using that
-mode verb.
+Movement modes can be used anywhere but if they're defined on exit then the exit can only be accessed if the 
+player uses that verb as well as the direction.
 
 So all the valid attributes for the exit tag are as follows:
 
@@ -597,14 +604,18 @@ So all the valid attributes for the exit tag are as follows:
 |-------------|----------------|
 | room        | The id of the room the exit leads to|
 | direction   | The direction that leads there| 
+| timeCost    | The number of game minutes elapsed getting to the next room |
 | blockedText | Some text to show if the direction is currently blocked | 
 | verb        | An optional movement mode verb to use | 
 | verbMatch   | A message to print if a movement mode is set and the verb matches |
 | noVerbMatch | A message to print if a movement mode is set but the verb isn't present or doesn't match |
 
 If **verb** is specified then it must be used to access the exit. e.g. CRAWL SOUTH. Using just SOUTH
-results in the **noVerbMatch** text being shown. 
+results in the **noVerbMatch** text being shown.\
+The timeMultiplier attribute in the **movementMode** definition is used here to change the default time cost 
+when moving from one room to the next. 
 
+If no timeCost attribute is set the time elapsed will be zero. 
 
 ## <span id="anchor-24a"></span>Friend Rooms
 
