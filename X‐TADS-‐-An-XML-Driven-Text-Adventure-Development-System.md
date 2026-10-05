@@ -364,9 +364,10 @@ These can be added to but you can't remove any.
 
 Movement modes primarily change the amount of time taken to get somewhere. CRAWL SOUTH takes longer 
 than just SOUTH (twice as long) and RUN SOUTH is faster still taking half the amount of time.\
-The timeMultipler attribute changes the default amount of time taken to get from one location to the 
+The timeMultiplier attribute changes the default amount of time taken to get from one location to the 
 next. This is defined with the exit definitions in each location on the map.\
-There's a second use for movement modes also used when defining room exits. We'll cover both later. 
+There's a second use for movement modes when defining room exits. We'll cover this later when we get 
+to room definitions. 
 
 ## <span id="anchor-9b"></span>General Verbs
 
@@ -376,13 +377,13 @@ These verbs can be used in any location.
 
 Other standard category one actions include:
 
-ATTACK|KILL, attack an NPC (optionally WITH a weapon)\
-BUY and SELL – Buy or sell something from an NPC\
-EXCHANGE|SWAP, swap an inventory item for something an NPC is offering (item price matters here)\
+ATTACK|KILL, attack an NPC (optionally WITH a weapon).\
+BUY and SELL – Buy or sell something from an NPC.\
+EXCHANGE|SWAP, swap an inventory item for something an NPC is offering (item price matters here).\
 EXAMINE|EXAM, take a closer look at an item.\
 GET|TAKE, pick up an item.\
 DROP, drop an item (leave it in the current room).\
-HELP - Get some help (currently restricted to just syntax).
+HELP - Get some help (currently restricted to just syntax).\
 INVENTORY|INV, check what items you’re carrying and how much money you have.\
 LOOK, re-describe the current location. Locations may change after some actions, exits added, 
 removed, the description has been changed or an NPC has arrived or left.\
@@ -451,15 +452,16 @@ The last type of verb construct is those that use an adverb. Adverbs can be used
 sensitive.
 
 These verbs can be used anywhere like category one verbs or like category two verbs where they're mapped 
-to the DoTaskHandler or other special handlers which map certain classes of item (items with a particular 
+to the DoTaskHandler or other special handlers which map certain \"classes\" of item (items with a particular 
 **tag**) to an event.
 
 A full discussion of this form is given later in the section on Events. 
 
 Suffice to say the event is defined per item and verb so different items can change the world in different 
-ways.
+ways with the same verb.
 
-Other adverbs may be defined as essentially further synonyms for existing verbs.
+Other adverbs may be defined as essentially further synonyms for existing verbs, e.g PICK UP is the same thing
+as GET or TAKE but PICK LOCK means something different. 
 
 These verbs have to be defined against the **AdverbHandler** with an extra \<**adverbs**\>\</**adverbs**\> 
 element enclosed within the main \<**verb**\> element. The \<**adverbs**\> element define each adverb to
@@ -508,7 +510,9 @@ quite enough to fully determine what to do.
 
 # <span id="anchor-24"></span>Room Definitions
 
-Every adventure game needs a map for the player to explore.
+Every adventure game needs a map for the player to explore. (Well OK, I suppose there are some 
+adventures that take place in a single room).\
+Most adventure games need a map for the player to explore. 
 
 I use the words room and location interchangeably. These are the locations the player character 
 can move around among – the world.
@@ -521,13 +525,13 @@ attributes are used by the engine when describing you are in the location or des
 location to adjoining locations. Here’s an excerpt from a room description:
 
 ```
-You are in ‘the kitchen of your flat’
+You are in the kitchen of your flat.
 ``` 
 name=”the kitchen of your flat.” youPrefix=”**in**”)
 
 ```
 Exits are:
-NORTH to ‘the living room of your flat.’
+NORTH to the living room of your flat.
 
 The telescreen is blaring brassy music loudly.
 Through the window to the South you can see the four Ministries rising
@@ -572,19 +576,19 @@ Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip 
 </rooms>
 ```
 
-Each room also has a pipe | separated list of items that are available in that room \<**roomItems**\> 
-specifies the list of the items (defined in items.xml described above).
+Each room may have a pipe | separated list of items (id's) that are available in that room, the \<**roomItems**\> 
+supplies this list. Each item should be defined in items.xml file described above.
 
-Each room can also have a list of tags (pipe | separated list of strings e.g. tags=”home|safe”). Later 
+Each room may also have a list of tags (pipe | separated list of strings e.g. tags=”home|safe”). Later 
 when we come to discuss tasks and events you’ll see how you can make use of the tags during play.
 
 ## <span id="anchor-24c"></span>Room Exits and Movement Modes
 
-Each room has a list of exits which take a compass direction and the id of the room that direction takes you to.
+Each room has a list of exits which take a direction and the id of the room that direction takes you to.\
 A room can optionally have an **onEntered** list of events which as you might guess run when the player 
 enters that specific location.\
-onEntered events run before the room is described. There are ROOM events too which run after the room 
-has been described. 
+(onEntered events run **before** the room is described, there are ROOM events too which run **after** the
+ room has been described but I'll cover these properly later).\
 
 Exits work like you think, you declare direction=\<compass_direction\> and the room the exit leads to. 
 You may also optionally declare some text to print if the exit is blocked using the **exitBlockedText** 
@@ -599,7 +603,6 @@ Movement modes can be used anywhere but if they're defined on exit then the exit
 player uses that verb as well as the direction.
 
 So all the valid attributes for the exit tag are as follows:
-
 
 | Attribute   |  Meaning       |
 |-------------|----------------|
@@ -631,7 +634,7 @@ The roomId points to the definition of the room that can be seen. The prefix is 
 room description output text like the youPrefix in a normal definition, it's just used to make
 the text flow nicely.\
 The interesting bit is the **itemTag="viewable"**. This controls what items in the remote room 
-can be percieved from the current room. 
+can be perceived from the current room. 
 
 In the game.xml file you will note the definition of the LOOK verb also includes a few adverb forms: 
 
@@ -647,31 +650,28 @@ In the game.xml file you will note the definition of the LOOK verb also includes
 </adverb>
 ```
 
-This provides the other half of the equation - since the items are not in the current room 
-LOOK AT x or EXAMINE x cannot work so this is where the CheckTargetIsInFriendRoomRule comes 
-into play. This rules checks if what you are looking at is available in the friend room and 
-allows you to see it. Again it uses the same 'viewable' tag so the verb LOOK can only be used 
-to see remote objects with the right tag. 
+This provides the other half of the equation - since the items are not in the current room LOOK AT x or 
+EXAMINE x cannot work so this is where the CheckTargetIsInFriendRoomRule comes into play. This rules checks 
+if what you are looking at is available in the friend room and allows you to see it. Again it uses the same 
+'viewable' tag so the verb LOOK can only be used to see remote objects with the right tag. 
 
-You will note that the adverb itself also has an itemTag attribute. This is used to restrict 
-the type of item that can be used to view the remote item, i.e. it must be a 'viewer', e.g 
-BINOCULARS. The actual item doesn't matter as long as it has that tag. 
+You will note that the adverb itself also has an itemTag attribute. This is used to restrict the type of 
+item that can be used to view the remote item, i.e. it must be a 'viewer', e.g BINOCULARS. The actual item 
+doesn't matter as long as it has that tag. 
 
-Item tags are described more fully in the next section and also see the section on Handler 
-Selection Rules which shows you how to script what happens when the rule matches - you need
-to declare an event and hook it to the item you're viewing.\
+Item tags are described more fully in the next section and also see the section on Handler Selection Rules which 
+shows you how to script what happens when the rule matches - you need to declare an event and hook it to the 
+item you're viewing.\
 It also gives a full description of each rule and how the grammar rules work in general. 
 
 # <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
 
-All nouns and adjectives the engine understands are extracted from
-objects you define in the **items.xml** file. So the game engine doesn’t
-have a fixed list of nouns that it understands, they are completely
-determined by you, the author.
+All nouns and adjectives the engine understands are extracted from objects you define in the **items.xml** file. 
+So the game engine doesn’t have a fixed list of nouns that it understands, they are completely determined by you, 
+the author.
 
-Items may be split across multiple files each called
-items_\<something\>.xml so you can split item definitions in whichever
-way you feel appropriate.
+Items may be split across multiple files each called items_\<something\>.xml so you can split item definitions in 
+whichever way you feel appropriate.
 
 ```xml
 <item id="432" name="ASSEMBLED BOARD" price="15">
@@ -683,10 +683,8 @@ way you feel appropriate.
 </item>
 ```
 
-Nouns and adjectives are extracted from the name attribute, so here the
-noun is BOARD and adjective is ASSEMBLED. Words such as THE, OF, AN, A,
-SOME are ignored internally but will remain when the object name is
-output.
+Nouns and adjectives are extracted from the name attribute, so here the noun is BOARD and adjective is ASSEMBLED. 
+Words such as THE, OF, AN, A, SOME are ignored internally but will remain when the object name is output.
 
 ```xml
 <item id="410" name="BOARD GAME" price="20" adjectiveIsAdjunct="true">
@@ -701,37 +699,35 @@ proclaiming double points and triple points.
 
 In this case the NOUN in this case is GAME and the adjective is BOARD.
 
-There is a slight complication here – because BOARD is already a noun the grammar parser 
-needs a little help to distinguish which one you mean, so you need to set attribute 
-**adjectiveIsAdjunct**=”true” to overcome this.
+There is a slight complication here – because BOARD is already a noun the grammar parser needs a little help 
+to distinguish which one you mean, so you need to set attribute **adjectiveIsAdjunct**=”true” to overcome this.
 
-Along with the name (adjective and noun) goes an article. The attribute (if it’s declared 
-separately) is **article** or it can be declared with the name. The article is the part of 
-speech or when the description is output.
-Most of the time the article will be THE so this is the default if not specified but A, AN, 
-SOME, YOUR basically anything else can be used if and where appropriate. If you need multiple 
-words, such as ‘A FEW’ then you’ll have to use the attribute. The system will lose a word if 
-you don’t.
+Along with the name (adjective and noun) goes an article. The attribute (if it’s declared separately) is 
+**article** or it can be declared with the name. The article is the part of speech used when the description 
+is output.\
+Most of the time the article will be THE so this is the default if not specified but A, AN, SOME, YOUR 
+basically anything else can be used if and where appropriate. If you need multiple words, such as ‘A FEW’ then 
+you’ll have to use the attribute. The system will lose words if you have name="A PAIR OF SOCKS" and you'll end 
+up with the display name as 'PAIR SOCKS' with adjective 'PAIR', noun 'SOCKS'. 
 
-So, the article for any item is ‘THE’, THE ASSEMBLED BOARD, THE DESK, THE RUSTY KEY, etc but 
-if you set an **article**=”A” attribute in the \<item\> tag or just set the name to “A BOARD GAME” 
+So, the article for any item is ‘THE’, THE ASSEMBLED BOARD, THE DESK, THE RUSTY KEY, etc but if you set an 
+**article**=”A” attribute in the \<item\> tag or just set the name to “A BOARD GAME” 
 you can override it to A or anything else you need. 
 
-The article is used in some output such as when the player lists their inventory or when a trader 
-is selling something to you.
+The article is used in some output such as when the player lists their inventory or when a trader is selling 
+something to you.
 
-Also articles are ignored in player input so TAKE WATCH, TAKE THE WATCH are treated in exactly the 
-same way. 
+Also articles are ignored in player input so TAKE WATCH, TAKE THE WATCH are treated in exactly the same way. 
 
-Any new words introduced by the use of the article attribute are added to the ignored words list so 
-be careful not to override an existing noun or adjective.\
-So article="A PAIR OF" is likely to be fine for a SOCKS item, but article="BLUE" might well cause 
-problems for the BLUE WIRE or some other object. 
+Any new words introduced by the use of the article attribute are added to the ignored words list so be careful 
+not to override an existing noun or adjective.\
+So article="A PAIR OF" is likely to be fine for a SOCKS item, but article="BLUE" might well cause problems for 
+the BLUE WIRE or some other object. 
 
 There are also noun and adjective attributes that you can use in place of the name attribute.\
-I envisage the main use of this is when developing a game in languages like French where adjectives 
-usually come last in an item name but there are some exceptions. e.g. imagine the following item:\
-Le petit pain:
+I envisage the main use of this is when developing a game in languages like French where adjectives usually come 
+last in an item name but there are some legitimate exceptions. e.g. imagine the following item:\
+LE PETIT PAIN:
 ```xml
 <item id="..." noun="PAIN" adjective="PETIT"/>
 ```
@@ -739,22 +735,22 @@ Le petit pain:
 if instead you'd defined:
 
 ```
-<item id="..." name="PETIT PAIN"/>
+<item id="..." name="LE PETIT PAIN"/>
 ```
-you'd end up with PAIN as an adjective and PETIT as the noun.\
+you'd end up with PAIN as an adjective and PETIT as the noun because adjective is expected to be last.\
 
 Adjective last item name parsing can be switched on in the \<settings.properties\> file. 
 
 ## <span id="anchor-13"></span>Item Descriptions and Hidden Items
 
-Description is often just a **description** attribute in the item tag but for more 
-detailed or extensive descriptions you can enclose it in a \<**description**\>\</**description**\> 
+Description is often just a **description** attribute in the item tag but for more detailed or extensive 
+descriptions you can enclose it in a \<**description**\>\</**description**\> 
 element within the full \<**item**\> definition.\
-If both happen to be present the (assumed to be) more detailed version in 
-the description tag takes precedence.
+If both happen to be present the (assumed to be) more detailed version in the description tag takes 
+precedence.
 
-One other attribute can be set, **hidden**=”true” (default is false).
-This means the item won’t be listed when the room description is output.
+One other attribute can be set, **hidden**=”true” (default is false). This means the item won’t be listed 
+when the room description is output.
 
 Sometimes because an item is listed in the location description as you enter a room that can be a clue 
 in itself. Ah what’s that? I must have to do something with it. The **hidden** attribute can be used to 
@@ -814,8 +810,7 @@ The attribute **fixed**=”true” means it can’t be picked up (the default fo
 
 ## <span id="anchor-16"></span>Containers
 
-Some items are naturally used to store other items inside, obvious examples being a cupboard or 
-the drawer of a desk.
+Some items are naturally used to store other items inside, obvious examples being a cupboard or the drawer of a desk.
 
 ```xml
 <item id="6" name="THE OPEN DESK" 
@@ -826,82 +821,43 @@ the drawer of a desk.
 </item>
 ```
 
-This item is a container item, meaning other items can be placed inside it. The item is also 
-**fixed** meaning it can’t be moved (picked up).
+This item is a container item, meaning other items can be placed inside it. The item is also **fixed** 
+meaning it can’t be moved (picked up).
 
-The **prefix** attribute is used to make the description flow more naturally when the room is 
-described or when the player enters the LOOK command.
+The **prefix** attribute is used to make the description flow more naturally when the room is described 
+or when the player enters the LOOK command.
 
-So in the desk is item 7 (the DIARY); **prefix** is set to “in the drawer of the desk is “to list 
-out the items it contains. If a container item contains another container item it will be listed 
-but not any items it in turn contains. Technically this is known as a recursing – I did make it 
-like that for a while but realised it’s a can of worms as you’d really have to have a sense of volume 
-or weight to keep putting one object inside another and I don’t really want every item to need that
-amount of meta data. You can either it pick it up or you can’t.
+So in the desk is item 7 (the DIARY); **prefix** is set to “in the drawer of the desk is “to list out the 
+items it contains. If a container item contains another container item it will be listed but not any items 
+it in turn contains. Technically this is known as a recursing – I did make it like that for a while but 
+realised it’s a can of worms as you’d really have to have a sense of volume or weight to keep putting one 
+object inside another and I don’t really want every item to need that amount of meta data. You can either 
+it pick it up or you can’t.
 
-Containers enable the player to type PUT X IN Y where Y is a container item. Basically you can put 
-anything inside a container, it doesn’t check volume or weight or anything.
+Containers enable the player to type PUT X IN Y where Y is a container item. Basically you can put anything 
+inside a container, it doesn’t check volume or weight or anything.
 
 The upshot of all this is be careful defining containers, I recommend the following rules of thumb:\
-a) make them large (in description – cupboards and such things – so the player can’t put a sack of 
-coffee beans inside a matchbox.\
-b) make them **fixed** so the player can’t move them and hence they won’t be able to put one inside 
-another – so you can’t even create the situation where you can put a sack of coffee beans inside a 
-matchbox.
+a) make them large (in description – cupboards and such things – so the player can’t put a sack of coffee 
+beans inside a matchbox.\
+b) make them **fixed** so the player can’t move them and hence they won’t be able to put one inside another – 
+so you can’t even create the situation where you can put a sack of coffee beans inside a matchbox.
+
+Note that you can still create tasks for OPEN MATCHBOX to get a match without it being a full container. It 
+just requires a bit of work. You'd need to set a flag to say matchesAvailable and then a LIGHT MATCH can check 
+this condition to make sure you can use them.\
+This way you can simulate a container but you won't be able to put any old object in it.
+
+There is another option too as items can be declared that it **accepts** other items but this is probably overkill 
+for a matchbox.\
+I'll get to how to declare and use that kind of item in the section below on Holders. 
 
 Ultimately it’s up to you as the game designer which way you go.
 
-## <span id="anchor-17"></span>Tags 
-
-Items may have a list of tags. Tags define a general class for item, wearable, activatable, stolen, 
-contraband etc. 
-
-Tags are mostly used in conjunction with events, the presence of a tag may incur consequences and 
-they can be added and removed by events or tasks.
-
-Groups of items can be identified by tag so multiple items can be collected together this way.
-
-Tags are specified in the tags attribute if specified along with the item or they can be added and 
-removed at runtime by events and tasks. If using the attribute multiple tags are specified using a pipe |
-delimiter, e.g. tags=”stolen|contraband”.
-
-## <span id="anchor-17a"></span>Weapons
-
-Items may be weapons.\
-You define a weapon inside the \<weapon\> element inside the item tag.\
-Weapons need to define 2 sub elements, \<**hit**\> and \<**miss**\> and may define one further element \<**empty**\> for when it runs out (see consumable items below).\
-The \<hit\> tag defines the chance and some connect text to be shown if the attack is successful.\
-The \<miss\> tag just defines text for when you miss.\
-You may have | delimited alternatives for these text blocks and the system will choose a random one on each turn. 
-
-```xml
-<item id="400" name="A CROWBAR" price="7">
-  <description>A solid iron jemmy, a bit rusty but definitely still useful.</description>
-  <weapon damage="15">
-    <hit chance="6" probabilitySpace="10"
-         selectorTag="female"
-         noMatch="You swing the crowbar at :1, it connects and he staggers back."
-         match="You swing the crowbar at :1, it connects and she staggers back."/>
-    <miss selectorTag="female"
-        noMatch="You swing the crowbar at :1 but they nimbly dodge aside."
-        match="You swing the crowbar at :1 but they nimbly dodge aside."/>            
-  </weapon>
-</item>
-```
-
-You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted from a 
-task to support other verbs.
-For example you probably don't want THROW to be a full synonym for ATTACK so you can create a task to 
-cover THROW ACID AT \<npc\>. When scripting an attack this way you'd use the **doAttack** action 
-which hooks back directly to the ATTACK verb handler and this way the THROW ACID task becomes an attack 
-as opposed to just THROW BALL AT NET. 
-
-See the section on combat for how to get your \<npc\> to retaliate to an attack. 
 
 ## <span id="anchor-18"></span>Holders
 
-Other items might require further items to work or to complete them,
-consider the torch and batteries scenario:
+Other items might require further items to work or to complete them, consider the torch and batteries scenario:
 
 ```xml
 <item id="23" name="A TORCH" 
@@ -909,8 +865,7 @@ consider the torch and batteries scenario:
   <accepts itemId="24" eventId="200102"/>
 </item>
 
-<item id="24" article="SOME" 
-  name="SOME BATTERIES" 
+<item id="24" article="SOME" name="BATTERIES" 
   description="Some standard sized batteries." 
   price="1"/>
 ```
@@ -945,19 +900,69 @@ scripted.
 i.e. REMOVE BATTERIES FROM TORCH\
 has to be scripted. 
 
+## <span id="anchor-17"></span>Tags 
+
+Items may have a list of tags. Tags define a general class for an item, wearable, activatable, stolen, 
+contraband etc. 
+
+Tags are mostly used in conjunction with events, the presence of a tag may incur 'consequences' and 
+tags can be added and removed by events or tasks.
+
+Groups of items can be identified by tag so multiple items can be collected together this way.
+
+Tags are specified in the tags attribute if specified along with the item or they can be added and 
+removed at runtime by events and tasks. If using the attribute multiple tags are specified using a pipe |
+delimiter, e.g. tags=”stolen|contraband”.
+
+## <span id="anchor-17a"></span>Weapons
+
+Items may be weapons.\
+You define a weapon inside the \<weapon\> element inside the item tag.\
+Weapons need to define 2 sub elements, \<**hit**\> and \<**miss**\> and may define one further element \<**empty**\> for when it runs out (see consumable items below).\
+The \<hit\> tag defines the chance and some text to be shown if the attack is successful.\
+The \<miss\> tag just defines text for when you miss.\
+You may have | delimited alternatives for these text blocks and the system will choose a random one on each turn. 
+
+```xml
+<item id="400" name="A CROWBAR" price="7">
+  <description>A solid iron jemmy, a bit rusty but definitely still useful.</description>
+  <weapon damage="15">
+    <hit chance="6" probabilitySpace="10"
+         selectorTag="female"
+         noMatch="You swing the crowbar at :1, it connects and he staggers back."
+         match="You swing the crowbar at :1, it connects and she staggers back."/>
+    <miss selectorTag="female"
+        noMatch="You swing the crowbar at :1 but they nimbly dodge aside."
+        match="You swing the crowbar at :1 but they nimbly dodge aside."/>            
+  </weapon>
+</item>
+```
+
+You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted from a 
+task to support other verbs.
+For example you probably don't want THROW to be a full synonym for ATTACK so you can create a task to 
+cover THROW ROCK AT \<npc\>. When scripting an attack this way you'd use the **doAttack** action 
+which hooks back directly to the ATTACK verb handler and this way the THROW ROCK task becomes an attack 
+as opposed to just THROW BASKETBALL AT HOOP. 
+
+See the section on combat for how to get your \<npc\> to retaliate to an attack. 
+
 ## <span id="anchor-19"></span>Virtual Items
 
 There’s one last class of item to mention, a virtual item.\
 Virtual items are intangible, they can’t be picked up or dropped so they represent ideas or 
 information such as a password.\
-You can only gain these items by being told them, discovering them or by trading for them. Like 
-any other item these items can have a price and so can also be bought, sold or swapped.\
-Virtual items cannot be added to a room definition either.
+The player can only gain these items by being told them, discovering them or by trading for them. 
+Like any other item these items can have a price and so can also be bought, sold or swapped.\
+The only way of adding them to a players inventory is by using an evnt or task consequence or an 
+NPC action. I'll cover these later.\
+Virtual items cannot be added to a room definition either. 
 
 You mark an item virtual by setting the attribute **virtual**=”true” in the \<**item**\> tag.
 
-If a virtual item is also marked as **hidden** it cannot be traded either. It can still be manipulated 
-by task consequences though – if it’s appropriate being able to change it.
+If a virtual item is also marked as **hidden** it cannot be traded and won't appear in your inventory
+either. It can still be manipulated by task consequences though – if it’s appropriate being able to 
+change it.
 
 I've defined the ME item as a virtual hidden object. Some people like to be able to do EXAM ME to 
 get a description of the character. 
@@ -3976,10 +3981,11 @@ you see at the beginning of the game.
 
 ## <span id="anchor-53a"></span>The \<auxiliaryMessages\> Element
 Auxiliary messages provide an extension to the messages_.properties file. 
-There are only a few places where the system uses them at the moment:\
+There are only a few places where the system uses them at the moment:
+
 <ul>
 <li>Where one item requires another to work or to activate etc
-<li>When a market trader offers a newly acquirted item for sale
+<li>When a market trader offers a newly acquired item for sale
 <li>Also in trading when attempting to SELL an item to a trader,
 <li>When attacking an NPC with a weapon (in the weapon definition).
 </ul>
@@ -4014,8 +4020,8 @@ Defines the initial player conditions.
 
 inventory – pipe | separated list of items the player is initially carrying.\
 startRoom – the room to start the game in \
-timeout – amount of real world time that passes before a Time passes...\
-message is output when you don’t type anything.\
+timeout – amount of real world time that passes before a ...Time passes... message is output when you don’t 
+type anything.\
 skipTime – the amount of game time that passes when timeout occurs.\
 hp – the players initial hit points\
 onDeathEvent – should the player die in battle this event is fired.\
@@ -4031,9 +4037,10 @@ Definition of the currency for your world.
 
 major – the main unit\
 minor – the minor unit\
-symbol – currency symbol, being a text adventure this is pretty well
-restricted to usual printable characters but UTF-8 should be OK to use.\
-InitialBalance – the players starting wallet. Decimals are supported but only two decimal places will be shown. 
+symbol – currency symbol, being a text adventure this is pretty well restricted to usual printable 
+characters but UTF-8 should be OK to use.\
+InitialBalance – the players starting wallet. Decimals are supported but only two decimal places 
+will be shown. 
 
 ## <span id="anchor-56"></span>The \<gameClock\> Element
 
@@ -4044,21 +4051,18 @@ If you set hours as zero then the clock is disabled. If you set hours as
 12 then an am/pm suffix is used and the hours run from 1 to 12.
 Otherwise hours run from 0 to hours-1.
 
-Hours always have 60 minutes. I should make this configurable but I
-haven’t got around to it yet.\
+Hours always have 60 minutes. I should make this configurable but I haven’t got around to it yet.\
 Negative hours don’t mean anything.
-\
+
 ```xml
 <gameClock type="24" startTime="13:00"/\>
 ```
-\
-type – type of clock to use, 12 hour, 24 hour or any non zero number of hours 
-for your day.\
+
+type – type of clock to use, 12 hour, 24 hour or any non zero number of hours for your day.\
 startTime – the time at the beginning of the game.
 
-Note even though granularity is minutes, game events are timed only to
-the nearest hour, so you can only specify a startHour and endHour for an
-interval. But actions are timed in minutes.
+Note even though granularity is minutes, game events are timed only to the nearest hour, so you 
+can only specify a startHour and endHour for an interval. But actions are timed in minutes.
 
 ## <span id="anchor-56a"></span>The \<directions\> Element
 
@@ -4066,22 +4070,20 @@ See the section on Directional Verbs.
 
 ## <span id="anchor-57"></span> The \<renderers\> Element
 
-See the section on room renderers.
+See the section on Room Renderers.
 
 ## <span id="anchor-57a"></span> The \<interceptors\> Element
 
-Action interceptors as discussed in the main text. Interceptors are after the
-player has entered their command but before the command is run hence can be 
-used to block the command. 
+See the section on Interceptors. 
 
 ## <span id="anchor-57b"></span> The \<adverbSelectionRules\> Element
 
-Adverb sekection rules.\
+Adverb selection rules.\
 
 This is a list of defined selection rules that can alter the behaviour of a verb plus adverb 
 combination.\
-There's currently only a few of these and their use is limited. But see the PUT verb plus adverb 
-verb definition for an example of how they're used. 
+There's currently only a few of these and their use is limited. But see the PUT and LOOK verb plus adverb 
+definitions for an example of how they can be used. 
 
 ## <span id="anchor-57b"></span> The \<ignoredWords\> Element
 
@@ -4097,15 +4099,14 @@ typed in a sentence.
 
 ## <span id="anchor-58"></span> The \<properties\> Element
 
-A block level element defining any number of \<property/\>
-sub-elements, e.g.
+A block level element defining any number of \<property/\> sub-elements, e.g.
 
 ```xml 
 <properties>
   <property key=”homeDeskUnlocked” value=”true”/>
 </properties>
 ```
-\
+
 This can be used to pre-set some game states. Mainly useful for testing
 but you can use it to set any game state if you so need to.
 
@@ -4119,22 +4120,20 @@ Like properties but for game counters. It can contain any number of
   <count key=”thoughtPoliceSuspicion” count=”90”/>
 </counts>
 ```
-\
-Again, certainly useful for testing but can be used to set any counts
-you use in advance.
+
+Again, certainly useful for testing but can be used to set any counts you use in advance.
 
 ## <span id="anchor-60"></span> The \<verbs\> Element
 
-This contains all the verb definitions with their prepositions and adverb forms 
-as discussed throughout the text.
+This contains all the verb definitions with their prepositions and adverb forms as discussed throughout 
+the text.
 
 # <span id="anchor-61"></span>Appendix C - Verb Handlers and Standard Verbs
 
-Following is a list of verbs the engine currently understands and the
-handlers used to implement them.
+Following is a list of verbs the engine currently understands and the handlers used to implement them.
 
-Any handler may be reused for a new verb or with an adverb augmented
-verb. Just define it in game.xml and it will be available for your game.
+Any handler may be reused for a new verb or with an adverb augmented verb. Just define it in game.xml 
+and it will be available for your game.
 
 <table>
 <tbody>
@@ -4343,15 +4342,14 @@ SWITCH itself is mapped to the AdverbHandler.
 
 # <span id="anchor-63"></span>Appendix D – Internationalisation
 
-It is intended for the system to be fairly well internationalizable. The reality 
-of this notion may well be different from what I hope of course, languages 
-aren't really my strong point but I will show you how I think the problem can 
-be approached. 
+It is intended for the system to be fairly well internationalizable. The reality of this notion 
+may well be different from what I hope of course, languages aren't really my strong point but I 
+will show you how I think the problem can be approached. 
 
 
-## <span id="anchor-63a"></span>The messages.properties File
+## <span id="anchor-63a"></span>The messages.properties File.
 
-Internationalisation is built in mainly via the messages.properties file. 
+Internationalisation is built in mainly via the messages.properties file.
 You will notice the file is actually called **message_en_GB.properties**. 
 You can define a messages_fr_FR.properties or an equivalent for any language 
 and locale and the Java Runtime will automatically pick it up if the machine
@@ -4359,11 +4357,11 @@ running it is set to that locale.
 
 The naming of the properties follows the standard Java internationalisation 
 rules. We start with:\
-messages.properties\
+**messages.properties**\
 then we can become language specific with:\
-messages_en.properties\
+**messages_en.properties**\
 and finally we can become country specific with:\
-messages_en_GB.properties.
+**messages_en_GB.properties**
 
 Hence locale specific languages may be supported, eg. messages_en_US.properties 
 to supprt US English (usually just different spellings, but may be different phrasing etc). 
@@ -4371,10 +4369,10 @@ to supprt US English (usually just different spellings, but may be different phr
 This covers most of the system messages when an action is complete or has failed and some 
 other default messages.
 
-## <span id="anchor-63b"></span>Item Naming - The system.properties File
+## <span id="anchor-63b"></span>The system.properties File (item naming and general engine properties)
 
 Items can be named as you like so using a French or Italian name makes no difference directly.
-However, the system needs to be told to expect adjectives to come after the noun for French 
+However, the system needs to be told to expect adjectives to come after the noun for (say) French 
 language translations.\
 Any author can use the article, name and adjective fields for each item and thus alleviate the 
 need to look more closely but there is the name attribute too. If you use this then system 
@@ -4402,7 +4400,9 @@ The copy in the root folder can be used to override whatever values are in the g
 
 If neither is provided the default values above are used.
 
-CAPS_ON = true turns on CAPS LOCK at the start of a game. 
+CAPS_ON = true turns on CAPS LOCK at the start of a game.\
+I think it adds to the old school feel of a text adventure when you type in your commands in capitals
+but there's always someone who disaproves so this property can off all caps. 
 
 ## <span id="anchor-63c"></span>Other Elements That Require Translation
 
@@ -4432,7 +4432,7 @@ translated directly but may not be interpreted correctly if the language you're 
 a different order of action and target.\
 I'm not sure if this ever happens, it can be accounted for if it does. 
 
-Articles are always ignored, so that should be fine.\
+Articles are always ignored, so that should be fine as long as they're defined so it knows to skip them.\
 Pronouns such as IT are defined in the game.xml file. IT is usually interpreted as the last action 
 object typed. It's a best guess but it's not always correct.\
 Words other than articles that should be ignored are also defined in the ignored words list.
