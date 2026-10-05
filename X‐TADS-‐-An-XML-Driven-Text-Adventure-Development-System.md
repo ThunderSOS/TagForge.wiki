@@ -4386,7 +4386,7 @@ ADDITIONAL_SEPARATOR_CHARS = \
 ADJECTIVE_FIRST = true\
 DEFAULT_ARTICLE = THE
 
-You may need to set set ADDITIONAL_SEPARATOR_CHARS = ' (an apostraphe) in order for the system
+You may need to set ADDITIONAL_SEPARATOR_CHARS = ' (an apostraphe) in order for the system
 to recognize the article in words such L'ARMURE ROUILLEE or D'ARGENT COUVERT for example in 
 French.\
 DEFAULT_ARTICLE can be set to provide an article in cases where none is given but where gender
@@ -4456,7 +4456,7 @@ ITEMS_NOT_CARRYING = "You are not carrying the :1."\
 ITEMS_YOU_CANT_TAKE_THAT = "You can't take that!"\
 ITEMS_MAYBE_OPEN_IT_FIRST = "It needs to be opened first."\
 ITEMS_YOU_CANT_SEE_THAT_ITEM = "You can't see that item here."\
-ITEMS_YOU_CANT_SEE_ADJECTIVE_NOUN = "You can't see :1 :2."\
+ITEMS_YOU_CANT_SEE_ADJECTIVE_NOUN = "You can't see :1."\
 ITEMS_WHAT_DO_YOU_WANT_TO = "What do you want to :1?"\
 ITEMS_THATS_THE_WRONG = "That's the wrong :1."\
 ITEMS_SPECIFY_WHICH = "Specify which :1 to use."\
