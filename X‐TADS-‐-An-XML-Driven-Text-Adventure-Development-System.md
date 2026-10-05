@@ -954,7 +954,7 @@ Virtual items are intangible, they can’t be picked up or dropped so they repre
 information such as a password.\
 The player can only gain these items by being told them, discovering them or by trading for them. 
 Like any other item these items can have a price and so can also be bought, sold or swapped.\
-The only way of adding them to a players inventory is by using an evnt or task consequence or an 
+The only way of adding them to a players inventory is by using an event or task consequence or an 
 NPC action. I'll cover these later.\
 Virtual items cannot be added to a room definition either. 
 
