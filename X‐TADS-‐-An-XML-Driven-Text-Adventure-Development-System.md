@@ -2046,10 +2046,12 @@ turn so using it in a general event or task will usually have no effect at all.<
 <p>Move an item in a particular direction</p>
 </td>
 <td>
-<p><strong>type</strong>=”moveItem”</p>
+<p><strong>type</strong>=”moveItem”</br>
+<strong>itemId</strong>=the id of the item to move
+</p>
 <p>
 Move an item one room in the direction specified.
-Only items that aren't **fixed** can be moved.
+Only items that are in the current room and aren't **fixed** can be moved.
 </p>
 </td>
 </tr>
