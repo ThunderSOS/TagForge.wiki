@@ -2081,7 +2081,7 @@ or setNpcState consequences in an event. </p>
 <p>You should probably <strong>NOT</strong> make an NPC jump to a state
 that attempts to interpret a player response as any player action
 response is unlikely to still be valid in the context of an event or
-task.\
+task.
 Basically don’t jump to a state that contains a ‘response’ action (see
 section on NPCs).</p>
 <p>When using it as an action from within an NPC state this is obviously
