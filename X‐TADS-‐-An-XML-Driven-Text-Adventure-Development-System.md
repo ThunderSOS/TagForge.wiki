@@ -2038,6 +2038,21 @@ turn so using it in a general event or task will usually have no effect at all.<
 </p>
 </td>
 </tr>
+
+<tr>
+<td>38</td>
+<td>
+<p>Move Item </p>
+<p>Move an item in a particular direction</p>
+</td>
+<td>
+<p><strong>type</strong>=”moveItem”</p>
+<p>
+Move an item one room in the direction specified.
+Only items that aren't **fixed** can be moved.
+</p>
+</td>
+</tr>
 </tbody>
 </table>
 
@@ -2546,16 +2561,16 @@ matter what room the NPC is in - the name typed will be matched with any NPCs pr
 If you specify **useDirection="true"** in the trigger then the task trigger requires a direction in the 
 sentence. 
 
-The last case (so far at least) is when you don't specify roomId or npcId. This becomes an item specific 
-task (this includes the directional version). 
+The last case (so far at least) is when you don't specify roomId or npcId. This becomes an 
+item specific task (this includes the directional version). 
 
 It's mostly common sense - use a room level task when you're expecting the player to interact with an 
 item in a particular room. These items can be fairly generic, e.g OPEN DESK. There's likely to be more 
 than one desk that can be opened so script this to a particular room and then the system can distinguish 
-the DESK being referred from any others that are defined in other rooms. 
+the DESK being referred to from any others that are defined in other rooms. 
 
-Where it gets interesting is the item level tasks. When you specify neither roomId nor npcId then the 
-task becomes generalised and the player can run it wherever they are. 
+Where it gets interesting is the item level tasks. When you don't specify either roomId nor npcId then the 
+task becomes more general and the player can run it wherever they are. 
 
 Consider REMOVE BATTERIES FROM TORCH: 
 
