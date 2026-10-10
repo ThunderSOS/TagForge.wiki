@@ -4055,16 +4055,17 @@ Defines the initial player conditions.
 ```xml
 <player inventory="1" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"/>
 ```
-
-inventory – pipe | separated list of items the player is initially carrying.\
-startRoom – the room to start the game in \
-timeout – amount of real world time that passes before a ...Time passes... message is output when you don’t 
-type anything.\
-skipTime – the amount of game time that passes when timeout occurs.\
-hp – the players initial hit points\
-defaultCombatItem - a weapon item to be used when ATTACK <npc> does not specify a weapon. This would usually be hand=to-hand combat.\
-onDeathEvent – should the player die in battle this event is fired.\
-quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question.\ 
+| Attribute        |  Meaning          |
+|------------------|-------------------|
+|inventory         | pipe \| separated list of items the player is initially carrying.|
+|startRoom         | the room to start the game in |
+|timeout           | amount of real world time that passes before a ...Time passes... message is output when you don’t 
+type anything.     |
+|skipTime          | the amount of game time that passes when timeout occurs. |
+|hp                | the players initial hit points. |
+|defaultCombatItem | a weapon item to be used when ATTACK <npc> does not specify a weapon. This would usually be hand=to-hand combat.| 
+|onDeathEvent      | should the player die in battle this event is fired.|
+|quitGameNpc       | this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question.|
 
 ## <span id="anchor-55"></span> The \<currency\> element
 
