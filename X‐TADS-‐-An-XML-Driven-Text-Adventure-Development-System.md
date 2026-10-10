@@ -206,7 +206,7 @@ I've given a complete list of each of these classes in the Appendices, there's n
 envisage many new ones being needed as (we'll come it) the DoTaskHandler can cope with almost anything 
 that needs to change in the game world. And you can map as many verbs as you like to it. 
 
-A complete description of the game.xml file is given in Appendix A.
+A complete description of the game.xml file is given in Appendix B.
 
 The rest of the files the system expects are as follows:
 
@@ -3281,14 +3281,15 @@ run any NPC state so you can, for example, enrage an NPC by doing something.
 When scripting combat it's probably best to use the random state invocation feature so the outcomes aren't 
 entirely formulaic: 
 
-\<action type="setNextState" nextState="101|101|102|102|103|103|104|105|106|106"/\>
+```xml
+  <action type="setNextState" nextState="101|101|102|102|103|103|104|105|106|106"/>
+```
 
 We can use a setup like this to branch to any of the states 101 to 106 in weighted random fashion.
 
 ### <span id="anchor-48a"></span>Scripted Combat
 
 Here's a full NPC implementation that shows a fight situation entirely run through choices. 
-
 
 ```xml
 <npc id="361" name="The Drunken Prole" altNames="PROLE|DRUNK PROLE">  
@@ -3430,6 +3431,16 @@ Note that you can make it so the player or NPC take damage on each round and eit
 Probably more interesting is the ATTACK verb and using weapons but the nice thing is these system aren't mutually exclusive so you can mix traditional combat with the choice based system. 
 
 ### <span id="anchor-48a"></span>Combat from the ATTACK Verb
+
+The ATTACK verb (or any synonyms you define) accepts two forms:
+
+ATTACK <npc>\
+ATTACK <npc> WITH|USING x
+
+The first form defaults to combat using an item defined by the defaultCombatItem attribute in
+the player definition in your game.xml file.\
+The default combat item might just be your fists. 
+
 Consider the following XML:
 
 ```xml
@@ -3555,14 +3566,15 @@ The only real difference is the presence of the \<**combat**\> element in the \<
 We define hit points - so that the protagonist can suffer damage, and onAttack and onDeath states.
 The **onAttack** state is a weighted random, so after an attack 3 out 4 times we'll jump to state 30 
 and 1 in 4 we jump to state 31.\
-These states deal the the Guards retaliation, either he attacks back or backs off.\
-\
+These states deal the the Guards retaliation, either he attacks back or backs off.
+
 State 30 deals with with the attack and you'll notice an \<action type=\"chance\"\> action. This defines 
 a 70% chance of a successful attack - we branch again to states 32 or 33 depending on if the chance comes 
-up trumps.\
-\
+up trumps.
+
 In all cases we finish with **setNextState** to state 50 which defines a passive state that just prints 
 randomized I'm still fighting type message.
+
 
 
 ## <span id="anchor-60c"></span> The Quit Game NPC
@@ -3908,7 +3920,14 @@ you’re developing a game.
     <message type="BELONGS" selectorTag="plural" noMatch=":1 doesn't belong in :2." match=":1 don't belong n :2."/>            
   </auxiliaryMessages>
     
-  <player inventory="1|-101" startRoom="1" timeout="5" skiptime="10" hp="100" onDeathEvent="500000" quitGameNpc="99999"/>   
+  <player inventory="1|-101" 
+          startRoom="1" 
+          timeout="5" 
+          skiptime="10" 
+          hp="100" 
+          defaultCombatItem="-1" 
+          onDeathEvent="500000" 
+          quitGameNpc="99999"/>   
 
   <currency major="Dollars" minor="Cents" symbol="$" initialBalance="0"/>
   <gameClock type="24" startTime="13:00"/>
@@ -4043,7 +4062,7 @@ timeout – amount of real world time that passes before a ...Time passes... mes
 type anything.\
 skipTime – the amount of game time that passes when timeout occurs.\
 hp – the players initial hit points\
-handToHandCombatItem - a weapon item to be used when ATTACK <npc> does not specify a weapon.\
+defaultCombatItem - a weapon item to be used when ATTACK <npc> does not specify a weapon. This would usually be hand=to-hand combat.\
 onDeathEvent – should the player die in battle this event is fired.\
 quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question.\ 
 
