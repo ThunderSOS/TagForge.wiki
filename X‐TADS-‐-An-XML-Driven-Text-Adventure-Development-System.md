@@ -3970,6 +3970,7 @@ you’re developing a game.
   <!-- These are usually articles, and will need changing per language --> 
   <ignoredWords>GO|THE|A|AN|SOME|OF|YOUR|ONE|TWO|FEW| | </ignoredWords>
   <pronouns>IT</pronouns>
+  <again>A|AGAIN|REDO</again>
 
   <verbs defaultPackage="org.happysoft.games.action.handler">
     <verb synonyms="LOOK" handler="AdverbHandler" acceptedPrepositions="IN">
@@ -4042,6 +4043,7 @@ timeout – amount of real world time that passes before a ...Time passes... mes
 type anything.\
 skipTime – the amount of game time that passes when timeout occurs.\
 hp – the players initial hit points\
+handToHandCombatItem - a weapon item to be used when ATTACK <npc> does not specify a weapon.\
 onDeathEvent – should the player die in battle this event is fired.\
 quitGameNpc - this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question.\ 
 
@@ -4114,6 +4116,10 @@ so that the player can type GO NORTH instead of NORTH or N and the parser won't 
 
 The words we can use for IT. This word basically takes on the value of the most recent action object 
 typed in a sentence. 
+
+## <span id="anchor-57d"></span> The \<again\> Element
+
+The words we can use for AGAIN. AGAIN repeats the previous command. 
 
 ## <span id="anchor-58"></span> The \<properties\> Element
 
