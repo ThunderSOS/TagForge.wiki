@@ -4057,15 +4057,15 @@ Defines the initial player conditions.
 ```
 | Attribute        |  Meaning          |
 |------------------|-------------------|
-|inventory         | pipe \| separated list of items the player is initially carrying.|
-|startRoom         | the room to start the game in |
-|timeout           | amount of real world time that passes before a ...Time passes... message is output when you don’t 
-type anything.     |
+|inventory         | pipe \| separated list of items the player is initially carrying. |
+|startRoom         | the room to start the game in. |
+|timeout           | amount of real world time that passes before a ...Time passes... message is output when you don’t type anything. |
 |skipTime          | the amount of game time that passes when timeout occurs. |
 |hp                | the players initial hit points. |
 |defaultCombatItem | a weapon item to be used when ATTACK <npc> does not specify a weapon. This would usually be hand=to-hand combat.| 
 |onDeathEvent      | should the player die in battle this event is fired.|
-|quitGameNpc       | this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question.|
+|quitGameNpc       | this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question.\
+It's more flexible doing it this way then hardcoding the exit message. |
 
 ## <span id="anchor-55"></span> The \<currency\> element
 
