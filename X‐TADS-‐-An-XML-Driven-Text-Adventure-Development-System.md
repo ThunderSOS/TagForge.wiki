@@ -2105,7 +2105,7 @@ Here’s an example of an event that makes use of a **gateway** condition:
     <condition type="checkRoomHasTag" tags="dark" invert="true"/>
   </conditions>
   <onSuccess>
-    <consequence type="message"\>You note that there's no telescreen here.</consequence>
+    <consequence type="message">You note that there's no telescreen here.</consequence>
   <onSuccess>
   <onFailed>
     <gateway>
@@ -2113,7 +2113,7 @@ Here’s an example of an event that makes use of a **gateway** condition:
       <condition type="checkRoomHasTag" tags="dark">
       <condition type="checkCarrying" tags="light-source-active">
     </gateway>
-    <consequence type="message"\>You note that there's no telescreen here.</consequence>
+    <consequence type="message">You note that there's no telescreen here.</consequence>
   </onFailed>
 </event>
 ```
@@ -2235,7 +2235,6 @@ These are the associated events so you can see how they work:
   </onSuccess>
 </event>
 ```
-
 
 (Also note when the batteries are first put into the torch the unpowered torch is swapped for item 20, the 
 switcvhed off but powered torch).
