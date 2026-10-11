@@ -627,7 +627,7 @@ A room definition can also include a 'friend room'. A friend room is another loc
 map that can be viewed from this room. e.g.
 
 ```xml
-<friendRoom roomId="199" prefix="Far off you can see: " **itemTag**="viewable"/>
+<friendRoom roomId="199" prefix="Far off you can see: " itemTag="viewable"/>
 ```
 
 The roomId points to the definition of the room that can be seen. The prefix is used in the 
@@ -663,6 +663,11 @@ Item tags are described more fully in the next section and also see the section 
 shows you how to script what happens when the rule matches - you need to declare an event and hook it to the 
 item you're viewing.\
 It also gives a full description of each rule and how the grammar rules work in general. 
+
+Do you want to draw attention to the sky in certain locations? Why not define it as a friend room and add it to 
+your standard room definition. 
+
+I intend to make things like SKY or CEILING, WALL, GROUND, FLOOR default items at some point soon. Watch this space. 
 
 # <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
 
