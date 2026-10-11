@@ -3433,10 +3433,10 @@ Probably more interesting is the ATTACK verb and using weapons but the nice thin
 
 The ATTACK verb (or any synonyms you define) accepts two forms:
 
-ATTACK <npc>\
-ATTACK <npc> WITH|USING x
+ATTACK \<npc\>\
+ATTACK \<npc\> WITH|USING x
 
-The first form defaults to combat using an item defined by the defaultCombatItem attribute in
+The first form defaults to combat using an item defined by the **defaultCombatItem** attribute in
 the player definition in your game.xml file.\
 The default combat item might just be your fists. 
 
