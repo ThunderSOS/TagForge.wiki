@@ -2546,7 +2546,8 @@ item specific flags we just define two items and swap them.
 
 The **setGameState** consequence simply sets the ‘**isCaretakersDeskOpen**’ flag to true to say the desk is now 
 open. It’s not especially necessary in this case, a bit nit-picky perhaps as nothing bad would happen if you open 
-it twice but it’s good practice to do it anyway, and it provides a bit of feedback to the player.
+it twice but it’s good practice to do it anyway, and it provides a bit of feedback to the player.\
+Equivalently you could just use a checkRoomHasItem condition and check whether the open is already present. 
 
 In other situations doing something twice may have more severe or even nonsensical consequences.
 
@@ -3760,14 +3761,12 @@ LOOK on its own will still re-describe the room.
 
 # <span id="anchor-45"></span>Room Renderers
 
-Classically in old school Text Adventures you would end up somewhere in
-darkness, this would mean you can’t see anything so the usual room
-description output wouldn’t appear. All the player sees is some text
-saying ‘It’s dark’ or something similar.
+Classically in old school Text Adventures you would end up somewhere in darkness, this would mean you 
+can’t see anything so the usual room description output wouldn’t appear. All the player sees is some 
+text saying ‘It’s dark’ or something similar.
 
-This can be achieved by selecting the dark room renderer instead of the
-default renderer. In practice this simply means adding a tag to the room
-and mapping the dark room renderer to that tag.
+This can be achieved by selecting the dark room renderer instead of the default renderer. In practice 
+this simply means adding a tag to the room and mapping the dark room renderer to that tag.
 
 game.xml again provides the definitions for the renderers.
 
@@ -3784,29 +3783,34 @@ Then the room where this renderer applies would include a tag as follows:
 ... more rooms ...
 ```
 
-The DarkRoomRenderer and the default renderer are the only renderers
-available at the moment.
+The DarkRoomRenderer and the default renderer are the only renderers available at the moment.
 
-The DarkRoomRenderer is used on any room that has the tag ‘**dark**’ unless
-you are carrying an item or there is an item in the room that has the tag ‘**light-source-active**’.
+The DarkRoomRenderer is used on any room that has the tag ‘**dark**’ unless you are carrying an item 
+or there is an item in the room that has the tag ‘**light-source-active**’.
+
 These tags are configurable of course, you can use whatever you like.
 
-Why not have the tag ‘light-source-active’ on the room I hear you ask?
-You can do it if you like, it’s up to you. You can also manage all of this
-manually if really want to and dynamically change the room description.\
-This approach is best if you have lots of rooms that need to be treated this 
-way otherwise it’s a lot of scripting to keep everything up to date.\
-Also if the light source is portable there’s no especially easy way of
-noticing you’ve left a room so how do you update that it’s no longer lit?
+Note that by using the swap items paradignm I've talked about before in conjuntion with having the 
+light-source-active tag is on a carried item we also automtically solve the age old problem of what 
+happens if I have a torch and put it in a box then close the box.\
+By swapping the box for the closed box the torch is no longer present and presto, your room goes dark
+again automatically. 
 
-At some point you’ll be able to add further renderers of your own devising. 
-I can’t really think of many more that would be needed at the moment.
+Why not have the tag ‘light-source-active’ on the room I hear you ask? You can do it if you like, it’s 
+up to you. You can also manage all of this manually if really want to and dynamically change the room 
+description.\
+This approach is best if you have lots of rooms that need to be treated this way otherwise it’s a lot 
+of scripting to keep everything up to date.\
+Also if the light source is portable there’s no especially easy way of noticing you’ve left a room so 
+how do you update that it’s no longer lit?
 
-Maybe you could add some flavour renderers that add extra flavour to the default 
-description at night or in bad weather or something?\
-You can do much of this via universal events already of course, I’ll provide an 
-example in the appendix, but a renderer might be a cleaner solution as it is with 
-‘dark’.
+At some point you’ll be able to add further renderers of your own devising. I can’t really think of many 
+more that would be needed at the moment.
+
+Maybe you could add some flavour renderers that add extra flavour to the default description at night or 
+in bad weather or something?\
+You can do much of this via universal events already of course, I’ll provide an example in the appendix, 
+but a renderer might be a cleaner solution as it is with ‘dark’.
 
 # <span id="anchor-45a"></span>Interceptors
 
