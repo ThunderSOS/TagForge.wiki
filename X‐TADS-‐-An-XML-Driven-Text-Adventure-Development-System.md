@@ -3443,44 +3443,40 @@ The default combat item might just be your fists.
 Consider the following XML:
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<npcs>     
-  <npc id="50000" name="The Security Guard" altNames="GUARD|SECURITY GUARD"> 
-       
+<npc id="50000" name="The Security Guard" altNames="GUARD|SECURITY GUARD"> 
   <configuration initialRoom="500" initialState="1">
-    <combat hp="100" onAttack="30|30|30|31" onDeath="40"/>            
-  </configuration>        
+    <combat hp="100" onAttack="30|30|30|31" onMissed="50" onDeath="40"/>
+  </configuration>
         
   <properties>
     <property name="loop_exit" value="false"/>
   </properties>
-         
+          
   <state id="1" value="PASSIVE" evaluateUnless="loop_exit">
     <action type="message">A guard steps forward, gun pointed. "Where's your pass?"</action>
-    <action type="setNextState" nextState="1"/>  
-    <action type="setProperty" key="loop_exit" value="true"/>       
+    <action type="setNextState" nextState="1"/>         
   </state>
-       
+        
   <state id="2">
-    <action type="message">OK, you can go through.</action>
+    <action type="message">&quot;OK, you can go through.&quot;</action>
     <action type="setNextState" nextState="9"/>   
     <action type="addExit" roomId="500" toRoom="501" direction="W" timeCost="5"/>
   </state>
-
+  
   <state id="9" value="DONE"/>        
-                   
+                    
   <state id="10">
     <action type="message">The guard inspects your pass closely.</action>
-    <action type="checkCarrying" itemId="1" onFail="11" onSuccess="4"/>
+    <action type="checkCarrying" itemId="1" onFail="11" onSuccess="2"/>
   </state>
                                                 
   <state id="11" value="Puts you in Hospital">
     <action type="message">
       No Minitrue pass? So what are you doing here?
-               
+                 
       The guard clubs you with the butt of his gun and savagely beats you to the the ground. You have no chance of fighting back. 
       Darkness closes in...
-               
+                
       ... Time passes ... 		
     </action>
     <action type="waitForKey">...Press [Enter] to continue...</action>                
@@ -3489,14 +3485,15 @@ Consider the following XML:
     <action type="setNextState" nextState="1"/>
     <action type="timeCost" timeCost="90"/>
   </state>
-        
+       
   <state id="20" value="ARRESTED">
     <action type="message">
       More guards arrive even though you saw no sign of anyone being summoned. 
       You are roughly handcuffed and transported to the windowless Ministry of Love. 
     </action>
+    <action type="waitForKey">...Press [Enter] to contine...</action>
+    <action type="pause" amount="2.5"/>
     <action type="moveActor" roomId="900"/> <!-- Ministry of Love -->
-    <action type="setNextState" nextState="1"/>
     <action type="timeCost" timeCost="90"/>
   </state>
        
@@ -3508,7 +3505,7 @@ Consider the following XML:
     </action>
     <action type="chance" occurs="7" probabilitySpace="10" onSuccess="32" onFail="33"/>      
   </state>
-        
+       
   <state id="31">
     <action type="message">
       The guard levels at you, I'm going to report this Comrade. Desist or you'll be arrested immediately. 
@@ -3516,7 +3513,7 @@ Consider the following XML:
     <action type="points" key="thoughtPolice" amount="20"/>  
     <action type="setNextState" nextState="50"/>          
   </state>
-        
+       
   <state id="32">
     <action type="applyDamage" amount="25"/>
     <action type="message">
@@ -3525,7 +3522,7 @@ Consider the following XML:
     </action>
     <action type="setNextState" nextState="50"/>
   </state>
-        
+       
   <state id="33">
     <action type="message">
       In his angry haste he misses! | 
@@ -3534,14 +3531,14 @@ Consider the following XML:
     </action>
     <action type="setNpcState" nextState="50"/>
   </state>
-        
+       
   <state id="40">
     <action type="message">
       The Guard slumps to the floor.
       You look up at the Telescreen, you know you've crossed a line.
     </action>
     <action type="points" key="thoughtPolice" amount="101"/>
-    <action type="setNextState" nextState="9"/>
+    <action type="setNextState" nextState="20"/>
   </state>
         
   <state id="50">
@@ -3549,31 +3546,78 @@ Consider the following XML:
       The guard snarls. | 
       The guard looks at you angrily. | 
       The guard warns you. | 
-      The guard smmiles and taps his truncheon. 
+      The guard taps his truncheon. | 
+      The guard readies himself for your next attack.
     </action>
-  </state>               
+    <action type="setNextState" nextState="51"/>
+  </state>
+        
+  <state id="51">
+    <action type="setNextState" nextState="1"/>
+  </state>
 </npc>
-</npcs>
 ```
 
 The only real difference is the presence of the \<**combat**\> element in the \<configuration\> tag: 
 
 ```xml 
-<combat hp="100" onAttack="30|30|30|31" onDeath="40"/>  
+<combat hp="100" onAttack="30|30|30|31" onMissed="50" onDeath="40"/>  
 ```
 
-We define hit points - so that the protagonist can suffer damage, and onAttack and onDeath states.
+We define hit points - so that the protagonist can suffer damage, and onAttack, onMissed and onDeath states.
 The **onAttack** state is a weighted random, so after an attack 3 out 4 times we'll jump to state 30 
 and 1 in 4 we jump to state 31.\
-These states deal the the Guards retaliation, either he attacks back or backs off.
+Similarly the **onMissed** state can also be a weighted random but we're just using a single state here.\  
+These states deal the the Guards retaliation, either he attacks back or backs off and his reaction can be 
+different depending on whether your attack was successful. 
 
-State 30 deals with with the attack and you'll notice an \<action type=\"chance\"\> action. This defines 
-a 70% chance of a successful attack - we branch again to states 32 or 33 depending on if the chance comes 
-up trumps.
+State 30 deals with with the guards retaliation attack on you and you'll notice an \<action type=\"chance\"\> 
+action.\
+This defines a 70% chance of a successful attack - we branch again to states 32 or 33 depending on if the chance 
+comes up trumps.
 
 In all cases we finish with **setNextState** to state 50 which defines a passive state that just prints 
 randomized I'm still fighting type message.
 
+Your own attack on the guard also has a chance of success which varies according to whatever weapon use (the weapon
+is just another item).\
+The player can either use the ATTACK verb ATTACK GUARD WITH <weapon> or as an author you can map a task that uses the
+doAttack consequence to something like:\
+FIRE GUN AT GUARD or\
+THROW ACID AT GUARD.
+
+It's up to you. 
+
+The other states are used for different interactions, state 1 is the initial state when you first enter ther room and 
+the guard asks to see your pass. State 10 is invoked from the SHOW PASS TO GUARD task. It checks whether or not have 
+the correct pass and the guard reacts accordingly. 
+
+
+### <span id="anchor-48b"></span>Templated Tasks
+A lot of attack scenarios are very similar so if you have multiple NPCs that need to react in the same way
+then you can template the attack task:
+
+This is the task above that allows you to THROW ACID AT GUARD:
+
+```xml
+<task id="50000" name="Throw acid at guard" countable="false">
+  <trigger action="THROW" actionObject="ACID" npcIds="50000|50001"/>
+  <conditions>
+    <condition type="carrying" itemId="409">
+      The guard says, "Get out of here before I arrest you." He raises his his gun and points it at your head.
+    </condition>
+    <condition type="checkUses" itemId="409">The jar is empty.</condition>
+  </conditions>
+  <onSuccess>
+    <consequence type="doAttack" itemId="409" npcId="#{npcId}"/>
+  </onSuccess>
+</task>
+```
+
+This template defines the same THROW ACID AT task for Npcs 50000 and 50001, two different guards.\
+The #{npcId} matches all the Npcs defined in the trigger npcIds="50000|50001" attribute. 
+
+Note that both Npcs definitions need a state 20 that defines their reaction to a failed attack: 
 
 
 ## <span id="anchor-60c"></span> The Quit Game NPC
