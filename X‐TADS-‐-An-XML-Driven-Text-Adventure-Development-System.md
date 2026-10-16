@@ -706,7 +706,7 @@ following override to a particular room definition:
 
 ```xml
 <defaultItems>
-  <item id="1000" description="The carpet is thin and threadbare.">
+  <item id="1000">
     <description>The carpet is thin and threadbare.</description>
   </item>
 </defaultItems>
