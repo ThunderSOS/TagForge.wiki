@@ -508,6 +508,472 @@ how to set up more detailed verb interpretation rules where the mere presence of
 quite enough to fully determine what to do. 
 
 
+# <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
+
+So now we've discussed verbs let's look at nouns and adjectives. Items are the objects avaialable throughout 
+your game that the player can interact with. 
+
+All nouns and adjectives the engine understands are extracted from item definitions in the **items.xml** file. 
+So the game engine doesn’t have a fixed list of nouns that it understands, they are completely determined by you, 
+the author.
+
+Items may be split across multiple files each called items_\<something\>.xml so you can split item definitions in 
+whichever way you feel appropriate.
+
+Here's an example item. 
+
+```xml
+<item id="432" name="ASSEMBLED BOARD" price="15">
+  <description>
+    An assembled circuit board for plugging into (spoilers).
+    It has a connector along one side that snugly fits into a (spoilers) adaptor.
+    There's a bus alongside one of the chips, you wonder what that adaptor is used for.
+  </description>
+</item>
+```
+
+Nouns and adjectives are extracted from the name attribute, so here the noun is BOARD and adjective is ASSEMBLED. 
+
+Now consider: 
+
+```xml
+<item id="410" name="BOARD GAME" price="20" adjectiveIsAdjunct="true">
+  <description>
+    Square ivory tiles carved with a black ebony letter and a smaller number inlaid on each one. 
+    All the tiles are kept in a green baize cloth bag.
+    The board is of maple or similar hardwood and has curious coloured squares in a star pattern 
+proclaiming double points and triple points.
+  </description>
+</item>
+```
+
+In this case the NOUN in this case is GAME and the adjective is BOARD.
+
+There is a slight complication here – because BOARD is already a noun the grammar parser needs a little help 
+to distinguish which one you mean, so you need to set attribute **adjectiveIsAdjunct**=”true” to overcome this.
+
+Along with the name (adjective and noun) goes an article. So I could have defined name="THE ASSEMBLED BOARD" 
+or "A BOARD GAME" but you can declare article as a separate attribute which is simply **article** or 
+it can be declared with the name.\
+So setting name="THE ASSEMMBLED BOARD" or setting article="THE" and name="ASSEMBLED BOARD" in your item definition 
+are the same.\
+The article is used when the description is output.
+
+Most of the time the article will be THE so this is the default if not specified but A, AN, SOME, YOUR 
+basically anything else can be used if and where appropriate. If you need multiple words, such as ‘A FEW’ 
+then you’ll have to use the **article** attribute. The system will lose words if you have name="A PAIR OF SOCKS" 
+and you'll end up with the display name as 'A PAIR SOCKS' with an adjective 'PAIR' and noun 'SOCKS' which is 
+probably not what you want. So in the case you would set article="A PAIR OF" and noun or name as 'SOCKS'. 
+
+So, the article for any item is ‘THE’, THE ASSEMBLED BOARD, THE DESK, THE RUSTY KEY, etc but if you set an 
+**article**=”A” attribute in the \<item\> tag or just set the name to “A BOARD GAME” you can override it to 
+A or anything else that is appropriate. 
+
+The article is used in some output such as when the player lists their inventory or when a trader is selling 
+something to you.
+
+Also articles are ignored in player input so TAKE SOCKS or TAKE THE PAIR OF SOCKS are treated in exactly the 
+same way. 
+
+Any new words introduced by the use of the article attribute are added to the ignored words list so be careful 
+not to override an existing noun or adjective.\
+So article="A PAIR OF" is likely to be fine for a SOCKS item, but if you set article="BLUE" for whatever reason 
+you might well cause problems for the BLUE WIRE or some other object. 
+
+There are also noun and adjective attributes that you can use in place of the name attribute.\
+I envisage the main use of this is when developing a game in languages like French where adjectives usually come 
+last in an item name but there are some legitimate exceptions. e.g. imagine the following item:
+
+LE PETIT PAIN:
+
+```xml
+<item id="..." noun="PAIN" adjective="PETIT"/>
+```
+
+if instead you'd defined:
+```
+<item id="..." name="LE PETIT PAIN"/>
+```
+you'd end up with PAIN as an adjective and PETIT as the noun because adjective is expected to be last.
+
+Adjective last item name parsing can be switched on by default in the \<system.properties\> file. 
+
+
+## <span id="anchor-13"></span>Item Descriptions and Hidden Items
+
+Description is often just a **description** attribute in the item tag but for more detailed or extensive 
+descriptions you can enclose it in a \<**description**\>\<**description**\> 
+element within the full \<**item**\> definition.\
+If both happen to be present the (assumed to be) more detailed version in the description tag takes 
+precedence.
+
+One other attribute can be set, **hidden**=”true” (default is false). This means the item won’t be listed 
+when the room description is output.
+
+Sometimes because an item is listed in the location description as you enter a room that can be a clue 
+in itself. Ah what’s that? I must have to do something with it. The **hidden** attribute can be used to 
+prevent that. If you do use this attribute then the room description really should allude heavily to its 
+existence.
+
+Example:
+
+```xml
+<item id="102" name="LAMP" 
+  description="The glass will definitely fall if struck with something. You're surprised nobody has broken it already." 
+  fixed="true" 
+  hidden="true"/>
+```
+
+The room description that the lamp is in alludes to its existence and why you might want to use it in some way:
+
+```xml
+<room id="104" name="a ruined bandstand." youPrefix="by"> 
+  <description>
+    The remains of a bandstand rise like broken teeth, its roof long collapsed. This part of the park feels quieter, as if it's been
+forgotten.
+    A lamppost stands next to the bandstand, paint peeling and it’s heavily rusted beneath. 
+    It's been many years since it was last lit.
+    A pane of cracked glass dangles precariously from the rusted lamp housing catching the light. 
+    It looks like a stiff breeze would blow it down.
+
+    To the South lies Freedom Square but the route is blocked by patrols.
+  </description>
+</room>
+```
+
+This attribute has a few uses apart from just hiding the item from the usual room output such as when an item is
+also virtual as discussed below.\
+Is hiding ordinary items really fair though? Well, it's up to you whether you use it of course.
+
+Note that some items are always marked hidden such as default room items, you don't need them showing up when you 
+walk into every single location. 
+
+## <span id="anchor-14"></span>Prices and Trading
+
+All items can have a price attribute set. The price is purely numeric, the currency being defined 
+for the game as a whole. (Yeah, there’s no international or interplanetary trade just yet).
+
+If a price is set then the item can usually be traded with a trading enabled NPC (Non Player Character) 
+using the BUY, SELL and SWAP verbs. Also SHOW works to get a trader to give you an offer without committing
+to the trade.
+
+We cover NPCs more fully later on.
+
+## <span id="anchor-15"></span>Fixed Items
+
+```xml
+<item id="2" 
+  name="DESK" 
+  description="It is out of sight of the Telescreen in an alcove. This means the drawer could be used to store contraband." 
+  fixed="true"/>
+```
+
+The attribute **fixed**=”true” means it can’t be picked up (the default for fixed is false).
+
+## <span id="anchor-16"></span>Containers
+
+Some items are naturally used to store other items inside, obvious examples being a cupboard or the drawer of a desk.
+
+```xml
+<item id="6" name="THE OPEN DESK" 
+  description="The drawer is open." 
+  container="true" fixed="true" 
+  prefix="In the drawer of the desk is ">
+  <contains itemIds="7|8"/>
+</item>
+```
+
+This item is a container item, meaning other items can be placed inside it. The item is also **fixed** 
+meaning it can’t be moved (picked up).
+
+The **prefix** attribute is used to make the description flow more naturally when the room is described 
+or when the player enters the LOOK command.
+
+So in the desk is item 7 (the DIARY); **prefix** is set to “in the drawer of the desk is “to list out the 
+items it contains. If a container item contains another container item it will be listed but not any items 
+it in turn contains. Technically this is known as a recursing – I did make it like that for a while but 
+realised it’s a can of worms as you’d really have to have a sense of volume or weight to keep putting one 
+object inside another and I don’t really want every item to need that amount of meta data. You can either 
+it pick it up or you can’t.
+
+Containers enable the player to type PUT X IN Y where Y is a container item. Basically you can put anything 
+inside a container, it doesn’t check volume or weight or anything.
+
+The upshot of all this is be careful defining containers, I recommend the following rules of thumb:\
+a) make them large (in description – cupboards and such things – so the player can’t put a sack of coffee 
+beans inside a matchbox.\
+b) make them **fixed** so the player can’t move them and hence they won’t be able to put one inside another – 
+so you can’t even create the situation where you can put a sack of coffee beans inside a matchbox.
+
+Note that you can still create tasks for OPEN MATCHBOX to get a match without it being a full container. It 
+just requires a bit of work. You'd need to set a flag to say matchesAvailable and then a LIGHT MATCH command can 
+check this condition to make sure you can use them.\
+This way you can simulate a container but you won't be able to put any old object in it.
+
+Tasks are discussed fully later on. 
+
+There is another option too as items can be declared that it **accepts** other items but this is probably overkill 
+for a matchbox.\
+I'll get to how to declare and use that kind of item in the section below on Holders. 
+
+Ultimately it’s up to you as the game designer which way you go.
+
+
+## <span id="anchor-18"></span>Holders
+
+Other items might require further items to work or to complete them, consider the torch and batteries scenario:
+
+```xml
+<item id="23" name="A TORCH" 
+  description="A battery powered waterproof torch. It requires batteries." price="4">
+  <accepts itemId="24" eventId="200102"/>
+</item>
+
+<item id="24" article="SOME" name="BATTERIES" 
+  description="Some standard sized batteries." 
+  price="1"/>
+```
+
+This torch declares it **accepts** item 24, the batteries. This enables the player to type\
+PUT BATTERIES IN TORCH\
+without the game thinking the torch is a general container or even allowing anything else to be 
+put in it. So, you can’t PUT DIARY IN TORCH because TORCH is not a container.
+
+When the player types PUT BATTERIES IN TORCH, the engine runs event
+`200102`, as specified by the `<**accepts**>` element.
+
+Events are covered in detail in the next chapter. For now, simply think of an event as a list 
+of actions that the engine performs in response to something changing in the world.
+
+The game engine does not assume what adding one item to another should do in terms of your game. 
+Different objects may power up, unlock, transform, or consume the added item, so the behaviour 
+is defined by the event. The event just defines a list of things that happen in response to this 
+particular change.
+
+If the added item can later be removed again, the event must associate the two items using something 
+called the **combineItems** consequence so that we can check the batteries are actually in the torch 
+before removing them. This is covered in more detail when we talk about the events.
+
+There’s lots that can be done with this mechanism, imagine PUT GEM IN STATUE and the statue sinks and 
+a new door opens up behind it, or PUT KEYS IN IGNITION and now you can start the engine. Even PUT PASSWORD
+INTO COMPUTER and the computer unlocks allowing you to read previously secret information.
+
+You don’t have to use PUT either, you can define a task and other verbs against the DoTaskHandler, e.g. 
+ATTACH, CONNECT, INSERT, whatever is appropriate. REMOVE is a task handler verb so item removal has to
+scripted.
+i.e. REMOVE BATTERIES FROM TORCH\
+has to be scripted. 
+
+## <span id="anchor-17"></span>Tags 
+
+Items may have a list of tags. Tags define a general class for an item, wearable, activatable, stolen, 
+contraband etc. 
+
+Tags are just words, they don't mean anything special to the system but you can define certain events to happen
+when the player types a command that interacts with an item that has a particular tag. 
+
+So yes, tags are mostly used in conjunction with events, the presence of a tag may incur 'consequences'.\
+Tags can also be added and removed by events or tasks, so stealing an item might add a tag 'stolen' that other tasks
+can see so a different reaction happens from usual. 
+
+Of course, groups of items can be identified by tag so multiple items can be collected together this way.
+
+Tags are specified in the tags attribute if specified along with the item or they can be added and 
+removed at runtime by events and tasks. If using the attribute multiple tags are specified using a pipe |
+delimiter, e.g. tags=”stolen|contraband”.
+
+## <span id="anchor-17a"></span>Weapons
+
+Items may be weapons.\
+You define a weapon inside the \<weapon\> element inside the item tag.\
+Weapons need to define 2 sub elements, \<**hit**\> and \<**miss**\> and may define one further element \<**empty**\> for when it runs out (see consumable items below).\
+The \<hit\> tag defines the chance and some text to be shown if the attack is successful.\
+The \<miss\> tag just defines text for when you miss.\
+You may have | delimited alternatives for these text blocks and the system will choose a random one on each turn. 
+
+```xml
+<item id="400" name="A CROWBAR" price="7">
+  <description>A solid iron jemmy, a bit rusty but definitely still useful.</description>
+  <weapon damage="15">
+    <hit chance="6" probabilitySpace="10"
+         selectorTag="female"
+         noMatch="You swing the crowbar at :1, it connects and he staggers back."
+         match="You swing the crowbar at :1, it connects and she staggers back."/>
+    <miss selectorTag="female"
+        noMatch="You swing the crowbar at :1 but they nimbly dodge aside."
+        match="You swing the crowbar at :1 but they nimbly dodge aside."/>            
+  </weapon>
+</item>
+```
+
+You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted from a 
+task to support other verbs.
+For example you probably don't want THROW to be a full synonym for ATTACK so you can create a task to 
+cover THROW ROCK AT \<npc\>. When scripting an attack this way you'd use the **doAttack** action 
+which hooks back directly to the ATTACK verb handler and this way the THROW ROCK task becomes an attack 
+as opposed to just THROW BASKETBALL AT HOOP. 
+
+See the section on combat for how to get your \<npc\> to retaliate to an attack. 
+
+## <span id="anchor-19"></span>Virtual Items
+
+There’s one last class of item to mention, a virtual item.\
+Virtual items are intangible, they can’t be picked up or dropped so they represent ideas or 
+information such as a password.\
+The player can only gain these items by being told them, discovering them or by trading for them. 
+Like any other item these items can have a price and so can also be bought, sold or swapped.\
+The only way of adding them to a players inventory is by using an event or task consequence or an 
+NPC action. I'll cover these later.\
+Virtual items cannot be added to a room definition either. 
+
+You mark an item virtual by setting the attribute **virtual**=”true” in the \<**item**\> tag.
+
+If a virtual item is also marked as **hidden** it cannot be traded and won't appear in your inventory
+either. It can still be manipulated by task consequences though – if it’s appropriate being able to 
+change it.
+
+I've defined the ME item as a virtual hidden object. Some people like to be able to do EXAM ME to 
+get a description of the character. 
+
+## <span id="anchor-20"></span>Sub Items
+
+Sub items are items that are part of something else. They’re used when something appears in a 
+description so it ought to be examinable in and of its own right. For example, take the Telescreen item:
+
+```xml
+<item id="2" name="TELESCREEN" fixed="true" onTaken="200001">
+  <description>
+    It's playing brassy music. There's a slot on the side and a camera above the main screen.
+    It is securely fixed to the wall.
+  </description>
+</item>
+```
+
+The telescreen description makes mention of a slot on the side and a camera so you ought to be 
+able to look at these objects too.
+
+```xml
+<item id="2" name="TELESCREEN" fixed="true" onTaken="200001">
+  <description>
+It's playing brassy music. There's a slot on the side and a camera above
+the main screen.
+It is securely fixed to the wall.
+  </description>
+  <subItems>
+    <subItem name="SLOT">
+      <description>It looks like something can be plugged into it.</description>
+    </subItem>
+    <subItem name="CAMERA">
+      <description>A tiny camera mounted above the screen. You feel self-conscious looking closely at it.</description>
+    </subItem>
+  </subItems>
+</item>
+```
+
+Sub items are the same as normal items in most ways so they become part of the vocabulary that your 
+game can handle. They have their own description and name (and therefore noun and adjective).
+
+But there are some important differences:
+- They always fixed so you can’t pick them up. You pick them up by
+  picking up the parent item.
+- They have no price. That’s part of the parent.
+- They are never virtual.
+- They are never containers.
+- They cannot be weapons or consumable.
+- They can have their own events.\
+  Events (see below) such as **onTaken** and **onExamined** are
+  inherited from the parent but can be overridden.
+
+
+## <span id="anchor-23"></span>Consumable Items
+
+An item may be Consumable, in which case it can have a fixed number of uses before it requires 
+replenishing. If the item doesn’t have a limited number of uses set uses to -1.
+
+```xml
+<item id=”351” name=”FOOD RATIONS” article=”SOME”>
+  <description>A box of basic rations.</description>
+  <consumable uses=”10” onEmpty=”There are no rations left.”/>
+</item>
+```
+
+An item may also be used as a weapon – this will be covered more fully in the section on **combat** 
+discussed later on.
+
+
+## <span id="anchor-21b"></span>Final Word On Items (nearly)
+
+There are a lot of variations on how you can define an item but usually an item is one thing or another
+so a single item definition is unlikely to get too unwieldy.
+
+The majority of items you define will look like this:
+
+```xml
+<item id="16" name="CARETAKERS KEY" description="A heavy, iron key stamped with the flats' insignia."/>
+```
+
+A one-liner definition. Nothing more nothing less.
+
+A few will be containers:
+
+```xml
+<item id="13" name="OPEN DESK" 
+  description="It is strewn with bits of discarded electronics and burned out circuit boards."
+  container="true" 
+  fixed="true"
+  prefix="In the drawer of the desk is ">
+  <contains itemIds="16|22"/>
+</item>
+```
+
+A few items will accept other items:
+
+```xml
+<item id="23" name="TORCH" article="A" 
+  description="A battery powered waterproof torch. It requires batteries."
+  price="4"
+  tags="plural|activatable" onStateChanged="200103">
+  <accepts itemId="24" eventId="200102"/>
+</item>
+```
+
+and so on.
+
+This next example is about as complicated as it gets - this item is both a weapon and consumable 
+(limited number of uses):
+
+```xml
+<item id="409" name="ETCHING ACID" article="SOME" price="14" tags="dangerous">
+  <description>
+    A small jar of acid with a rubber stopper. It is very dangerous. 
+  </description>
+  <consumable uses="2" onEmpty="That was the last of the acid."/>
+  <weapon damage="50"> 
+    <hit chance="3" probabilitySpace="4" 
+         selectorTag="female"
+         noMatch="You throw the acid at :1 and he shrieks in pain as it burns through his skin."
+         match="You throw the acid at :1 and she shrieks in pain as it burns through her skin."/>
+    <miss>You throw the acid at :1 but miss, it splashes on the floor and hisses."</miss>
+    <empty>The jar is empty.</empty>
+  </weapon>
+</item>
+```
+
+Both \<hit\> and \<miss\> are in fact auxiliary messages as defined in Appendix B but these one don't need to 
+define a **type** attribute as the context is clear.\
+\<hit\> also requires you to define the chances of success or failure with the weapon.\
+\<miss\> is an auxiliary message just renamed appropriately for the context. 
+
+Note that auxiliary messages can define a fallback message if you don't need to vary it based on an item tag. This
+is what I've done with the message shown when you miss above. That could be varied instead using a selectorTag and 
+the match/noMatch options. 
+
+Note that it’s conceivable a weapon could also have sub items: imagine a revolver type gun with six bullets. 
+You might want to be able to examine the bullets.\
+That makes me think of an interesting issue, can you still examine Bullets when there are none left? Well, 
+I think yes you can at the moment – that’s probably an issue. I'll get to that. 
+
+
 # <span id="anchor-24"></span>Room Definitions
 
 Every adventure game needs a map for the player to explore. (Well OK, I suppose there are some 
@@ -734,447 +1200,6 @@ SPRAYPAINT WALL
 
 could result in the wall description being updated to read 'Daubed with crude grafitti.' or something like that. 
 
-
-# <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
-
-All nouns and adjectives the engine understands are extracted from objects you define in the **items.xml** file. 
-So the game engine doesn’t have a fixed list of nouns that it understands, they are completely determined by you, 
-the author.
-
-Items may be split across multiple files each called items_\<something\>.xml so you can split item definitions in 
-whichever way you feel appropriate.
-
-```xml
-<item id="432" name="ASSEMBLED BOARD" price="15">
-  <description>
-    An assembled circuit board for plugging into (spoilers).
-    It has a connector along one side that snugly fits into a (spoilers) adaptor.
-    There's a bus alongside one of the chips, you wonder what that adaptor is used for.
-  </description>
-</item>
-```
-
-Nouns and adjectives are extracted from the name attribute, so here the noun is BOARD and adjective is ASSEMBLED. 
-Words such as THE, OF, AN, A, SOME are ignored internally but will remain when the object name is output.
-
-```xml
-<item id="410" name="BOARD GAME" price="20" adjectiveIsAdjunct="true">
-  <description>
-    Square ivory tiles carved with a black ebony letter and a smaller number inlaid on each one. 
-    All the tiles are kept in a green baize cloth bag.
-    The board is of maple or similar hardwood and has curious coloured squares in a star pattern 
-proclaiming double points and triple points.
-  </description>
-</item>
-```
-
-In this case the NOUN in this case is GAME and the adjective is BOARD.
-
-There is a slight complication here – because BOARD is already a noun the grammar parser needs a little help 
-to distinguish which one you mean, so you need to set attribute **adjectiveIsAdjunct**=”true” to overcome this.
-
-Along with the name (adjective and noun) goes an article. The attribute (if it’s declared separately) is 
-**article** or it can be declared with the name. The article is the part of speech used when the description 
-is output.\
-Most of the time the article will be THE so this is the default if not specified but A, AN, SOME, YOUR 
-basically anything else can be used if and where appropriate. If you need multiple words, such as ‘A FEW’ then 
-you’ll have to use the attribute. The system will lose words if you have name="A PAIR OF SOCKS" and you'll end 
-up with the display name as 'PAIR SOCKS' with adjective 'PAIR', noun 'SOCKS'. 
-
-So, the article for any item is ‘THE’, THE ASSEMBLED BOARD, THE DESK, THE RUSTY KEY, etc but if you set an 
-**article**=”A” attribute in the \<item\> tag or just set the name to “A BOARD GAME” 
-you can override it to A or anything else you need. 
-
-The article is used in some output such as when the player lists their inventory or when a trader is selling 
-something to you.
-
-Also articles are ignored in player input so TAKE WATCH, TAKE THE WATCH are treated in exactly the same way. 
-
-Any new words introduced by the use of the article attribute are added to the ignored words list so be careful 
-not to override an existing noun or adjective.\
-So article="A PAIR OF" is likely to be fine for a SOCKS item, but article="BLUE" might well cause problems for 
-the BLUE WIRE or some other object. 
-
-There are also noun and adjective attributes that you can use in place of the name attribute.\
-I envisage the main use of this is when developing a game in languages like French where adjectives usually come 
-last in an item name but there are some legitimate exceptions. e.g. imagine the following item:\
-LE PETIT PAIN:
-```xml
-<item id="..." noun="PAIN" adjective="PETIT"/>
-```
-
-if instead you'd defined:
-
-```
-<item id="..." name="LE PETIT PAIN"/>
-```
-you'd end up with PAIN as an adjective and PETIT as the noun because adjective is expected to be last.\
-
-Adjective last item name parsing can be switched on in the \<settings.properties\> file. 
-
-## <span id="anchor-13"></span>Item Descriptions and Hidden Items
-
-Description is often just a **description** attribute in the item tag but for more detailed or extensive 
-descriptions you can enclose it in a \<**description**\>\</**description**\> 
-element within the full \<**item**\> definition.\
-If both happen to be present the (assumed to be) more detailed version in the description tag takes 
-precedence.
-
-One other attribute can be set, **hidden**=”true” (default is false). This means the item won’t be listed 
-when the room description is output.
-
-Sometimes because an item is listed in the location description as you enter a room that can be a clue 
-in itself. Ah what’s that? I must have to do something with it. The **hidden** attribute can be used to 
-prevent that. If you do use this attribute then the room description really should allude heavily to its 
-existence.\
-I’m still debating whether this is fair but it has its uses and equally you don’t have to use it.
-
-Example:
-
-```xml
-<item id="102" name="LAMP" 
-  description="The glass will definitely fall if struck with something. You're surprised nobody has broken it already." 
-  fixed="true" 
-  hidden="true"/>
-```
-
-The room description that the lamp is in alludes to its existence and why you might want to use it in some way:
-
-```xml
-<room id="104" name="a ruined bandstand." youPrefix="by"> 
-  <description>
-    The remains of a bandstand rise like broken teeth, its roof long collapsed. This part of the park feels quieter, as if it's been
-forgotten.
-    A lamppost stands next to the bandstand, paint peeling and it’s heavily rusted beneath. 
-    It's been many years since it was last lit.
-    A pane of cracked glass dangles precariously from the rusted lamp housing catching the light. 
-    It looks like a stiff breeze would blow it down.
-
-    To the South lies Freedom Square but the route is blocked by patrols.
-  </description>
-</room>
-```
-
-The **hidden** attribute also has a second use in conjunction with virtual items explained below.
-
-## <span id="anchor-14"></span>Prices and Trading
-
-All items can have a price attribute set. The price is purely numeric, the currency being defined 
-for the game as a whole. (Yeah, there’s no international or interplanetary trade just yet).
-
-If a price is set then the item can usually be traded with a trading enabled NPC (Non Player Character) 
-using the BUY, SELL and SWAP verbs. Also SHOW works to get a trader to give you an offer without committing
-to the trade.
-
-We cover NPCs more fully later on.
-
-## <span id="anchor-15"></span>Fixed Items
-
-```xml
-<item id="2" 
-  name="DESK" 
-  description="It is out of sight of the Telescreen in an alcove. This means the drawer could be used to store contraband." 
-  fixed="true"/>
-```
-
-The attribute **fixed**=”true” means it can’t be picked up (the default for fixed is false).
-
-## <span id="anchor-16"></span>Containers
-
-Some items are naturally used to store other items inside, obvious examples being a cupboard or the drawer of a desk.
-
-```xml
-<item id="6" name="THE OPEN DESK" 
-  description="The drawer is open." 
-  container="true" fixed="true" 
-  prefix="In the drawer of the desk is ">
-  <contains itemIds="7|8"/>
-</item>
-```
-
-This item is a container item, meaning other items can be placed inside it. The item is also **fixed** 
-meaning it can’t be moved (picked up).
-
-The **prefix** attribute is used to make the description flow more naturally when the room is described 
-or when the player enters the LOOK command.
-
-So in the desk is item 7 (the DIARY); **prefix** is set to “in the drawer of the desk is “to list out the 
-items it contains. If a container item contains another container item it will be listed but not any items 
-it in turn contains. Technically this is known as a recursing – I did make it like that for a while but 
-realised it’s a can of worms as you’d really have to have a sense of volume or weight to keep putting one 
-object inside another and I don’t really want every item to need that amount of meta data. You can either 
-it pick it up or you can’t.
-
-Containers enable the player to type PUT X IN Y where Y is a container item. Basically you can put anything 
-inside a container, it doesn’t check volume or weight or anything.
-
-The upshot of all this is be careful defining containers, I recommend the following rules of thumb:\
-a) make them large (in description – cupboards and such things – so the player can’t put a sack of coffee 
-beans inside a matchbox.\
-b) make them **fixed** so the player can’t move them and hence they won’t be able to put one inside another – 
-so you can’t even create the situation where you can put a sack of coffee beans inside a matchbox.
-
-Note that you can still create tasks for OPEN MATCHBOX to get a match without it being a full container. It 
-just requires a bit of work. You'd need to set a flag to say matchesAvailable and then a LIGHT MATCH can check 
-this condition to make sure you can use them.\
-This way you can simulate a container but you won't be able to put any old object in it.
-
-There is another option too as items can be declared that it **accepts** other items but this is probably overkill 
-for a matchbox.\
-I'll get to how to declare and use that kind of item in the section below on Holders. 
-
-Ultimately it’s up to you as the game designer which way you go.
-
-
-## <span id="anchor-18"></span>Holders
-
-Other items might require further items to work or to complete them, consider the torch and batteries scenario:
-
-```xml
-<item id="23" name="A TORCH" 
-  description="A battery powered waterproof torch. It requires batteries." price="4">
-  <accepts itemId="24" eventId="200102"/>
-</item>
-
-<item id="24" article="SOME" name="BATTERIES" 
-  description="Some standard sized batteries." 
-  price="1"/>
-```
-
-This torch declares it **accepts** item 24, the batteries. This enables the player to type\
-PUT BATTERIES IN TORCH\
-without the game thinking the torch is a general container or even allowing anything else to be 
-put in it. So, you can’t PUT DIARY IN TORCH because TORCH is not a container.
-
-When the player types PUT BATTERIES IN TORCH, the engine runs event
-`200102`, as specified by the `<**accepts**>` element.
-
-Events are covered in detail in the next chapter. For now, simply think of an event as a list 
-of actions that the engine performs in response to something changing in the world.
-
-The game engine does not assume what adding one item to another should do in terms of your game. 
-Different objects may power up, unlock, transform, or consume the added item, so the behaviour 
-is defined by the event. The event just defines a list of things that happen in response to this 
-particular change.
-
-If the added item can later be removed again, the event must associate the two items using something 
-called the **combineItems** consequence so that we can check the batteries are actually in the torch 
-before removing them. This is covered in more detail when we talk about the events.
-
-There’s lots that can be done with this mechanism, imagine PUT GEM IN STATUE and the statue sinks and 
-a new door opens up behind it, or PUT KEYS IN IGNITION and now you can start the engine. Even PUT PASSWORD
-INTO COMPUTER and the computer unlocks allowing you to read previously secret information.
-
-You don’t have to use PUT either, you can define a task and other verbs against the DoTaskHandler, e.g. 
-ATTACH, CONNECT, INSERT, whatever is appropriate. REMOVE is a task handler verb so item removal has to
-scripted.
-i.e. REMOVE BATTERIES FROM TORCH\
-has to be scripted. 
-
-## <span id="anchor-17"></span>Tags 
-
-Items may have a list of tags. Tags define a general class for an item, wearable, activatable, stolen, 
-contraband etc. 
-
-Tags are mostly used in conjunction with events, the presence of a tag may incur 'consequences' and 
-tags can be added and removed by events or tasks.
-
-Groups of items can be identified by tag so multiple items can be collected together this way.
-
-Tags are specified in the tags attribute if specified along with the item or they can be added and 
-removed at runtime by events and tasks. If using the attribute multiple tags are specified using a pipe |
-delimiter, e.g. tags=”stolen|contraband”.
-
-## <span id="anchor-17a"></span>Weapons
-
-Items may be weapons.\
-You define a weapon inside the \<weapon\> element inside the item tag.\
-Weapons need to define 2 sub elements, \<**hit**\> and \<**miss**\> and may define one further element \<**empty**\> for when it runs out (see consumable items below).\
-The \<hit\> tag defines the chance and some text to be shown if the attack is successful.\
-The \<miss\> tag just defines text for when you miss.\
-You may have | delimited alternatives for these text blocks and the system will choose a random one on each turn. 
-
-```xml
-<item id="400" name="A CROWBAR" price="7">
-  <description>A solid iron jemmy, a bit rusty but definitely still useful.</description>
-  <weapon damage="15">
-    <hit chance="6" probabilitySpace="10"
-         selectorTag="female"
-         noMatch="You swing the crowbar at :1, it connects and he staggers back."
-         match="You swing the crowbar at :1, it connects and she staggers back."/>
-    <miss selectorTag="female"
-        noMatch="You swing the crowbar at :1 but they nimbly dodge aside."
-        match="You swing the crowbar at :1 but they nimbly dodge aside."/>            
-  </weapon>
-</item>
-```
-
-You usually use a weapon from the ATTACK verb or any synonyms you define but it can be scripted from a 
-task to support other verbs.
-For example you probably don't want THROW to be a full synonym for ATTACK so you can create a task to 
-cover THROW ROCK AT \<npc\>. When scripting an attack this way you'd use the **doAttack** action 
-which hooks back directly to the ATTACK verb handler and this way the THROW ROCK task becomes an attack 
-as opposed to just THROW BASKETBALL AT HOOP. 
-
-See the section on combat for how to get your \<npc\> to retaliate to an attack. 
-
-## <span id="anchor-19"></span>Virtual Items
-
-There’s one last class of item to mention, a virtual item.\
-Virtual items are intangible, they can’t be picked up or dropped so they represent ideas or 
-information such as a password.\
-The player can only gain these items by being told them, discovering them or by trading for them. 
-Like any other item these items can have a price and so can also be bought, sold or swapped.\
-The only way of adding them to a players inventory is by using an event or task consequence or an 
-NPC action. I'll cover these later.\
-Virtual items cannot be added to a room definition either. 
-
-You mark an item virtual by setting the attribute **virtual**=”true” in the \<**item**\> tag.
-
-If a virtual item is also marked as **hidden** it cannot be traded and won't appear in your inventory
-either. It can still be manipulated by task consequences though – if it’s appropriate being able to 
-change it.
-
-I've defined the ME item as a virtual hidden object. Some people like to be able to do EXAM ME to 
-get a description of the character. 
-
-## <span id="anchor-20"></span>Sub Items
-
-Sub items are items that are part of something else. They’re used when something appears in a 
-description so it ought to be examinable in and of its own right. For example, take the Telescreen item:
-
-```xml
-<item id="2" name="TELESCREEN" fixed="true" onTaken="200001">
-  <description>
-    It's playing brassy music. There's a slot on the side and a camera above the main screen.
-    It is securely fixed to the wall.
-  </description>
-</item>
-```
-
-The telescreen description makes mention of a slot on the side and a camera so you ought to be 
-able to look at these objects too.
-
-```xml
-<item id="2" name="TELESCREEN" fixed="true" onTaken="200001">
-  <description>
-It's playing brassy music. There's a slot on the side and a camera above
-the main screen.
-It is securely fixed to the wall.
-  </description>
-  <subItems>
-    <subItem name="SLOT">
-      <description>It looks like something can be plugged into it.</description>
-    </subItem>
-    <subItem name="CAMERA">
-      <description>A tiny camera mounted above the screen. You feel self-conscious looking closely at it.</description>
-    </subItem>
-  </subItems>
-</item>
-```
-
-Sub items are the same as normal items in most ways so they become part of the vocabulary that your 
-game can handle. They have their own description and name (and therefore noun and adjective).
-
-But there are some important differences:
-- They always fixed so you can’t pick them up. You pick them up by
-  picking up the parent item.
-- They have no price. That’s part of the parent.
-- They are never virtual.
-- They are never containers.
-- They cannot be weapons or consumable.
-- They can have their own events.\
-  Events (see below) such as **onTaken** and **onExamined** are
-  inherited from the parent but can be overridden.
-
-
-## <span id="anchor-23"></span>Consumable Items
-
-An item may be Consumable, in which case it can have a fixed number of uses before it requires 
-replenishing. If the item doesn’t have a limited number of uses set uses to -1.
-
-```xml
-<item id=”351” name=”FOOD RATIONS” article=”SOME”>
-  <description>A box of basic rations.</description>
-  <consumable uses=”10” onEmpty=”There are no rations left.”/>
-</item>
-```
-
-An item may also be used as a weapon – this will be covered more fully in the section on **combat** 
-discussed later on.
-
-
-## <span id="anchor-21b"></span>Final Word On Items (nearly)
-
-There are a lot of variations on how you can define an item but usually an item is one thing or another
-so a single item definition is unlikely to get too unwieldy.
-
-The majority of items you define will look like this:
-
-```xml
-<item id="16" name="CARETAKERS KEY" description="A heavy, iron key stamped with the flats' insignia."/>
-```
-
-A one-liner definition. Nothing more nothing less.
-
-A few will be containers:
-
-```xml
-<item id="13" name="OPEN DESK" 
-  description="It is strewn with bits of discarded electronics and burned out circuit boards."
-  container="true" 
-  fixed="true"
-  prefix="In the drawer of the desk is ">
-  <contains itemIds="16|22"/>
-</item>
-```
-
-A few items will accept other items:
-
-```xml
-<item id="23" name="TORCH" article="A" 
-  description="A battery powered waterproof torch. It requires batteries."
-  price="4"
-  tags="plural|activatable" onStateChanged="200103">
-  <accepts itemId="24" eventId="200102"/>
-</item>
-```
-
-and so on.
-
-This next example is about as complicated as it gets - this item is both a weapon and consumable 
-(limited number of uses):
-
-```xml
-<item id="409" name="ETCHING ACID" article="SOME" price="14" tags="dangerous">
-  <description>
-    A small jar of acid with a rubber stopper. It is very dangerous. 
-  </description>
-  <consumable uses="2" onEmpty="That was the last of the acid."/>
-  <weapon damage="50"> 
-    <hit chance="3" probabilitySpace="4" 
-         selectorTag="female"
-         noMatch="You throw the acid at :1 and he shrieks in pain as it burns through his skin."
-         match="You throw the acid at :1 and she shrieks in pain as it burns through her skin."/>
-    <miss>You throw the acid at :1 but miss, it splashes on the floor and hisses."</miss>
-    <empty>The jar is empty.</empty>
-  </weapon>
-</item>
-```
-
-Both \<hit\> and \<miss\> are in fact auxiliary messages as defined in Appendix B but these one don't need to 
-define a **type** attribute as the context is clear.\
-\<hit\> also requires you to define the chances of success or failure with the weapon.\
-\<miss\> is an auxiliary message just renamed appropriately for the context. 
-
-Note that auxiliary messages can define a fallback message if you don't need to vary it based on an item tag. This
-is what I've done with the message shown when you miss above. That could be varied instead using a selectorTag and 
-the match/noMatch options. 
-
-Note that it’s conceivable a weapon could also have sub items: imagine a revolver type gun with six bullets. 
-You might want to be able to examine the bullets.\
-That makes me think of an interesting issue, can you still examine Bullets when there are none left? Well, 
-I think yes you can at the moment – that’s probably an issue. I'll get to that. 
 
 
 # <span id="anchor-25"></span>Events
