@@ -712,7 +712,7 @@ following override to a particular room definition:
 </defaultItems>
 ```
 
-Then EXAMINE FLOOR will show 'The carpet is thin and threadbare.' instead. 
+Then EXAMINE FLOOR will show 'The carpet is thin and threadbare.' instead in that room only. 
 
 All default items are independent of each other and can be manipulated by tasks like other items but it should be
 noted that they are restricted in other ways. They are always:  
