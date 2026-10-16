@@ -619,6 +619,8 @@ results in the **noVerbMatch** text being shown.\
 The timeMultiplier attribute in the **movementMode** definition is used here to change the default time cost 
 when moving from one room to the next. 
 
+Specifying **blockedText** means the exit is blocked. 
+
 If no timeCost attribute is set the time elapsed will be zero. 
 
 ## <span id="anchor-24a"></span>Friend Rooms
@@ -633,7 +635,7 @@ map that can be viewed from this room. e.g.
 The roomId points to the definition of the room that can be seen. The prefix is used in the 
 room description output text like the youPrefix in a normal definition, it's just used to make
 the text flow nicely.\
-The interesting bit is the **itemTag="viewable"**. This controls what items in the remote room 
+The interesting bit is the **itemTag**="viewable". This controls what items in the remote room 
 can be perceived from the current room. 
 
 In the game.xml file you will note the definition of the LOOK verb also includes a few adverb forms: 
@@ -667,7 +669,71 @@ It also gives a full description of each rule and how the grammar rules work in 
 Do you want to draw attention to the sky in certain locations? Why not define it as a friend room and add it to 
 your standard room definition. 
 
-I intend to make things like SKY or CEILING, WALL, GROUND, FLOOR default items at some point soon. Watch this space. 
+
+## <span id="anchor-24b"></span>Default Items
+
+Each room can have a default set of items. This are often things like the floor and the walls for an inside room 
+or the ground and the sky outside.\
+Since you don't really want to define the same thing for every room these items are defaulted by tag in the game.xml
+file: 
+
+```xml
+<defaultItems>
+  <itemSet itemIds="1000"/>
+  <itemSet roomTag="outside" itemIds="1001"/>
+</defaultItems>
+```
+
+The first **itemSet** defines a set of items that will get addded to every single room but only if no other itemSet matches.\
+The second **itemSet** defines a set of items that will get added to every room that has the tag **outside**.
+
+You may of course have as many itemsSets as you wish for different tags. The itemSet with no roomTag defined applies only if
+no other itemSet matches. 
+
+If there are duplicates across different tags then only one copy of the item will be added. 
+
+Default items can be overridden within the room definition by adding a \<defaultItems\> element containing the
+overriding item definitions. So for example say we have item 1000 defining FLOOR as follows: 
+
+```xml
+<item id="1000" name="FLOOR">
+  <description>Nothing out of the ordinary.</description>
+</item>
+```
+
+So FLOOR will be added to every room with the description 'Nothing out of the ordinary.' but if we then add the 
+following override to a particular room definition: 
+
+```xml
+<defaultItems>
+  <item id="1000" description="The carpet is thin and threadbare.">
+    <description>The carpet is thin and threadbare.</description>
+  </item>
+</defaultItems>
+```
+
+Then EXAMINE FLOOR will show 'The carpet is thin and threadbare.' instead. 
+
+All default items are independent of each other and can be manipulated by tasks like other items but it should be
+noted that they are restricted in other ways. They are always:  
+
+- fixed (so they can't be picked up)
+- hidden (so they don't show up in the room item list).
+- virtual (which when combined with hidden means they can't be bought or sold)
+- they have no attributes except for a description and an onExamined event. 
+
+No other attributes means they can't be weapons, containers, consumable. They don't have subItems (essentially 
+they are subItems that aren't attached to a parent object).\
+I am toying with the idea of allowing **accepts** items though, I think that could have its uses. I probably will
+allow that soon. 
+
+But being items they can be manipulated with a task, particularly the updateItemDescription consequence as a reult
+of a player action, so 
+
+SPRAYPAINT WALL 
+
+could result in the wall description being updated to read 'Daubed with crude grafitti.' or something like that. 
+
 
 # <span id="anchor-12"></span>Items: Nouns, Adjectives and Articles
 
