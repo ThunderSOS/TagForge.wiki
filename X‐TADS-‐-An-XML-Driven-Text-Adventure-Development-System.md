@@ -1462,8 +1462,9 @@ currently checked.
 being seen?<br />
 One of the possible consequences is to mark an NPC as distracted.</td>
 <td>
-<p><strong>type</strong>=”checkDistracted”<br />
+<p><strong>type</strong>=”checkNpcRoom”<br />
 <strong>npcId</strong> = id of the NPC to check</p>
+<strong>roomId</strong> = the room to check the NPC should be in</p>
 </td>
 </tr>
 <tr>
@@ -1528,20 +1529,6 @@ one match will make the condition pass. </p>
 <strong>roomId</strong> the id of the room to check<br />
 t<strong>ags </strong>= | pipe separated list of tags to check for, any
 one match will make the condition pass. </p>
-</td>
-</tr>
-<tr>
-<td>12</td>
-<td>
-<p>Check room has an item<br />
-– is an item in the room?<br />
-This doesn’t include carried items.</p>
-</td>
-<td>
-<p><strong>type</strong>=”checkFriendRoomHasItem”<br />
-<strong>roomId</strong> = the id of the room which has the friend room<br/>
-<strong>itemId</strong> or <strong>itemIds</strong> = | separated list
-of items to check, any one match will make the condition pass. </p>
 </td>
 </tr>
 <tr>
