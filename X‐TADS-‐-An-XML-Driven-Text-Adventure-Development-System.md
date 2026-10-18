@@ -1962,7 +1962,8 @@ This will advance the world clock by a number of minutes. </p>
 <p>Output an item description</p>
 </td>
 <td>
-<p><strong>type</strong>=”describeItem”<br />
+<p><strong>type</strong>=”describeItem”<br/>
+<strong>itemId</strong>: the ID of the item to describe
 <p>Output the description of an item according to the current room renderer. See the section
 on room renderers but basically this will usually be the normal item description but if the 
 room is dark it might change to 'You can't see anything.'
@@ -1972,11 +1973,12 @@ room is dark it might change to 'You can't see anything.'
 <tr>
 <td>26</td>
 <td>
-<p>Output the room description</p>
+<p>Output a room description</p>
 </td>
 <td>
 <p><strong>type</strong>=”describeRoom”<br />
-<p>Output the room description according to the current room renderer. </p>
+<strong>roomId</strong>: the ID of the room to describe
+<p>Output the room description according to the current room renderer.</p>
 </td>
 </tr>
 <tr>
