@@ -1132,8 +1132,10 @@ shows you how to script what happens when the rule matches - you need to declare
 item you're viewing.\
 It also gives a full description of each rule and how the grammar rules work in general. 
 
-Do you want to draw attention to the sky in certain locations? Why not define it as a friend room and add it to 
+Do you want to draw attention to the sky in certain locations? You could define it as a friend room and add it to 
 your standard room definition. 
+
+But if you want the SKY to be available everywhere that is tagged as 'outside' then you can use a default item. 
 
 
 ## <span id="anchor-24b"></span>Default Items
@@ -1150,16 +1152,18 @@ file:
 </defaultItems>
 ```
 
-The first **itemSet** defines a set of items that will get addded to every single room but only if no other itemSet matches.\
+The first **itemSet** defines a set of items that will get added to every single room but only if no other itemSet 
+matches.\
 The second **itemSet** defines a set of items that will get added to every room that has the tag **outside**.
 
-You may of course have as many itemsSets as you wish for different tags. The itemSet with no roomTag defined applies only if
-no other itemSet matches. 
+You may of course have as many itemsSets as you wish for different tags and itemIds accepts a | pipe delimited list
+of item ids.\
+The itemSet with no roomTag defined applies only if no other itemSet matches. 
 
-If there are duplicates across different tags then only one copy of the item will be added. 
+If there are duplicate items across different tags only one copy of the item will be added. 
 
-Default items can be overridden within the room definition by adding a \<defaultItems\> element containing the
-overriding item definitions. So for example say we have item 1000 defining FLOOR as follows: 
+Default items can be overridden within the \<room\> definition by adding a \<defaultItems\> element containing the
+overridden items. So for example say we have item 1000 defining FLOOR as follows: 
 
 ```xml
 <item id="1000" name="FLOOR">
@@ -1171,14 +1175,17 @@ So FLOOR will be added to every room with the description 'Nothing out of the or
 following override to a particular room definition: 
 
 ```xml
-<defaultItems>
-  <item id="1000">
-    <description>The carpet is thin and threadbare.</description>
-  </item>
-</defaultItems>
+<room id="1" ... > 
+  ... The rest of the room definition ... 
+  <defaultItems>
+    <item id="1000">
+      <description>The carpet is thin and threadbare.</description>
+    </item>
+  </defaultItems>
+</room>
 ```
 
-Then EXAMINE FLOOR will show 'The carpet is thin and threadbare.' instead in that room only. 
+Then EXAMINE FLOOR will show 'The carpet is thin and threadbare.' instead in room 1 only. 
 
 All default items are independent of each other and can be manipulated by tasks like other items but it should be
 noted that they are restricted in other ways. They are always:  
@@ -1189,17 +1196,16 @@ noted that they are restricted in other ways. They are always:
 - they have no attributes except for a description and an onExamined event. 
 
 No other attributes means they can't be weapons, containers, consumable. They don't have subItems (essentially 
-they are subItems that aren't attached to a parent object).\
+they are subItems that aren't attached to any parent object).\
 I am toying with the idea of allowing **accepts** items though, I think that could have its uses. I probably will
 allow that soon. 
 
-But being items they can be manipulated with a task, particularly the updateItemDescription consequence as a reult
+But being items they can be manipulated with a task, particularly the updateItemDescription consequence as a result
 of a player action, so 
 
 SPRAYPAINT WALL 
 
 could result in the wall description being updated to read 'Daubed with crude grafitti.' or something like that. 
-
 
 
 # <span id="anchor-25"></span>Events
@@ -1229,6 +1235,7 @@ can script tasks which you can use to set up the core puzzles in your game.
 
 Tasks are very similar to events and share a lot of common XML definition so let’s look first at events.
 
+
 ## <span id="anchor-27"></span>Event Definitions
 
 As with other all data files, event definitions can be split across multiple .xml files each called 
@@ -1242,12 +1249,16 @@ they may be related.
 Events can be scripted to occur randomly or in a specific time interval or they can even be scheduled to 
 happen at a point X number of game minutes in the future or at a specific time.
 
-With both events and tasks there may be one or more conditions that have to be satisfied before that event 
+With both events and tasks there may be zero or more conditions that have to be satisfied before that event 
 or task can run. Multiple conditions are grouped into a \<**conditions**\> block.
+
+Yes, there can be zero conditions for an event to run. Imagine an onExamined event for example, the condition 
+is already satisfied because the player typed EXAMINE x (whatever the item is). 
 
 Consequences are grouped into \<**onSuccess\>** and \<**onFailed\>** blocks that run only if all conditions 
 are satisfied or any one condition fails respectively. In my experience tasks make more use of the 
 \<**onFailed\>** block.
+
 
 ## <span id="anchor-28"></span>Types of Event
 
@@ -1277,7 +1288,8 @@ event - in fact they are defined with a list of events to run, | pipe separated 
 
 Events can also be scheduled to run in the future a consequence of doing something may not be seen immediately.
 
-Let's look at a couple of UNIVERSAL events first off: 
+Let's have look at a couple of UNIVERSAL events first off: 
+
 ```xml
 <event id="100000" name="Lights out (home)" type="UNIVERSAL">
   <conditions>
@@ -1312,18 +1324,18 @@ Let's look at a couple of UNIVERSAL events first off:
 </event>
 ```
 
-These are a pair of events defining lights out in our game world. Lights out occurs 
-at 10pm and finishes at 7am.\
+These are a pair of events defining lights out in our game world. Lights out occurs at 10pm and finishes at 
+7am.\
 You'll see there's two events that define what happens if you are at home and if not at home.\
 If you're at home time passes until morning.\
-If you're not at home you might get screamed at by a Telescreen but only if there's 
-one available. If you get screamed at you also accrue some thoughtPolice points. 
+If you're not at home you might get screamed at by a Telescreen but only if there's one available and there's 
+still only a 1 in 5 chance. If you get screamed at you also accrue some thoughtPolice points. 
 
-Here’s an example of a ROOM event that occurs randomly - Mrs Parson’s children fire a 
-catapult at you. Notice there’s a 1 in 5 chance of it happening, you have to be in one 
-of two rooms (either room 6 or room 7) and the checkGameState condition ensures that once 
-it has happened it doesn’t happen again. It also fires a further event which checks how many 
-points you've accrued: if you've accrued enough you will be arrested and it's game over.
+Here’s an example of a ROOM event that occurs randomly - Mrs Parson’s children fire a catapult at you. Notice 
+there’s also a 1 in 5 chance of it happening, you have to be in one of two rooms (either room 6 or room 7) and 
+the checkGameState condition ensures that once it has happened it doesn’t happen again. It also fires a further 
+event which checks how many points you've accrued: if you've accrued enough you will be arrested and it's game 
+over.
 
 ```xml
 <event id="600" name="Mrs Parsons children fire catapult at you" roomIds="6|7">
@@ -1342,11 +1354,9 @@ points you've accrued: if you've accrued enough you will be arrested and it's ga
 </event>
 ```
 
-So we see there are two conditions, one is the chance, just 1 in 5 and
-the flag is not set. Only if **both** conditions pass will the
-\<**onSuccess\>** block run.\
-There’s no need for an \<**onFailed\>** block, if either condition fails
-nothing happens.
+So we see there are two conditions, one is the chance, just 1 in 5 and the flag is not set. Only if **both** 
+conditions pass will the \<**onSuccess\>** block run.\
+There’s no need for an \<**onFailed\>** block, if either condition fails nothing happens.
 
 ## <span id="anchor-29"></span>Conditions
 
@@ -1357,14 +1367,16 @@ Conditions are declared in a \<**conditions**\>\</**conditions**\> block.\
 Each condition is declared in a \<**condition**\>\</**condition**\>
 element.
 
-All conditions are evaluated in order. If any one condition fails then execution is short-circuited, 
-no further conditions will execute. If there is an \<**onFailed**\> block of consequences execution 
-passes to that.\
-Crucially no condition will change the state of the world in any way nor the context in which it was 
-executed so there can be no hidden side effects of execution. 
+All conditions are evaluated in order. If any one condition fails then execution is short-circuited, no further 
+conditions will execute. If there is an \<**onFailed**\> block of consequences execution passes to that.\
+Crucially no condition will change the state of the world in any way nor the context in which it was executed 
+so there can be no hidden side effects of execution. 
 
-If there's no \<conditions\>\<conditions\> block or \<conditions\> is empty then the event will always 
-run (subject to whatever triggered it). 
+Be judicious with your use of conditions, if you find yourself writing more than a few then you're probably tying
+too much state into your event (or task).
+
+If there's no \<conditions\>\<conditions\> block or \<conditions\> is empty then the event will always run (subject 
+to whatever triggered it). 
 
 Here’s a list of all conditions you can currently use:
 
@@ -2171,32 +2183,30 @@ role="doc-endnotes">
 <hr />
 <ol>
 <li id="fn1">
-<p> This is required only if it’s intended for the items
-to be pulled apart again. A “REMOVE BATTERIES FROM TORCH” task will not
-work without this.<a href="#fnref1" class="footnote-back"
-role="doc-backlink">↩︎ </a></p></li>
+<p> This is required only if it’s intended for the items to be pulled apart again. A 
+“REMOVE BATTERIES FROM TORCH” task will not work without this.
+<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎ </a>
+</p>
+</li>
 <li id="fn2">
-<p> - When using pipe separated messages some can be empty so you don’t
-have to have a message appear after every turn. To set this up you just
-need empty pipes like so: ‘message1 | message2| | | | |‘ but you must
-keep a space between them otherwise they won’t be used. So in this
-example 4 times out of 6 there will be no message and 1/3 of the time
-you’ll see either message1 or message2.
-<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎ </a></li>
-<li id="fn3"><p> - A little care should be taken using the runNpcState
-or setNpcState consequences in an event. </p>
-<p>You should probably <strong>NOT</strong> make an NPC jump to a state
-that attempts to interpret a player response as any player action
-response is unlikely to still be valid in the context of an event or
-task.
-Basically don’t jump to a state that contains a ‘response’ action (see
-section on NPCs).</p>
-<p>When using it as an action from within an NPC state this is obviously
-fine, and in fact expected.</p>
-<p>Also bear in mind this can be used on any NPC anywhere in your world,
-if the new state has any text output it will be shown even if the NPC is
-not present in the players location! 
-<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></li>
+<p> - When using pipe separated messages some can be empty so you don’t have to have a message 
+appear after every turn. To set this up you just need empty pipes like so: ‘message1| message2| | | | |‘ 
+but you must keep a space between them otherwise they won’t be used. So in this example 4 times 
+out of 6 there will be no message and 1/3 of the time you’ll see either message1 or message2.
+<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎ </a>
+</li>
+<li id="fn3">
+<p> - A little care should be taken using the runNpcState or setNpcState consequences in an event. 
+</p>
+<p>You should probably <strong>NOT</strong> make an NPC jump to a state that attempts to interpret a 
+player response as any player action response is unlikely to still be valid in the context of an event or
+task. Basically don’t jump to a state that contains a ‘response’ action (see section on NPCs).
+</p>
+<p>When using it as an action from within an NPC state this is obviously fine, and in fact expected.</p>
+<p>Also bear in mind this can be used on any NPC anywhere in your world, if the new state has any text output 
+it will be shown even if the NPC is not present in the players location! 
+<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a>
+</li>
 </br>
 </ol>
 </section>
@@ -2244,10 +2254,9 @@ Note that the actual tag, dark and no-telescreen used here are just part of the 
 don’t have any special meaning within the engine.
 
 
-
 ## <span id="anchor-21"></span>Item Events
 
-Now we've properly discussed events, it seems like a good time to introduce item events. 
+Now I've properly discussed events, it seems like a good time to introduce item events. 
 
 The item tag can take four more attributes that hook directly into the event system.
 
@@ -2344,7 +2353,7 @@ These are the associated events so you can see how they work:
 ```
 
 (Also note when the batteries are first put into the torch the unpowered torch is swapped for item 20, the 
-switcvhed off but powered torch).
+switched off but powered torch).
 
 The above is great for SWITCH ON and SWITCH OFF since the verb is the same for the action and opposite action. 
 The **onAction** plus the adverb definition is all you need to swap one item for the other but what if the 
@@ -2588,25 +2597,31 @@ defined against an item.
 All tasks consist of three parts:
 
 The first part is the trigger. The trigger is what the player needs to do to trigger the action. 
-Basically this boils down to what do they need to type? Minimally a verb and noun are typed and
-which room you have to be in or NPC you are interacting with.
+Basically this boils down to what do they need to type? Minimally a verb and noun are typed and 
+perhaps the trigger will specify which room you have to be in or NPC you are interacting with.
 
 You may need to specify what object you are directing the action to and which object you are acting 
 with (an action object and a target object).
 
 Optionally a task can be directed towards an NPC or specified in a direction. Imagine\ 
-ATTACK TROLL WITH AXE or PUSH WOODEN CRATE SOUTH.\ 
+FIRE GUN AT GUARD or PUSH WOODEN CRATE SOUTH.\ 
 These are both tasks and so require appropriate triggers being defined. 
 
 Which prepositions are accepted are defined by the verb. They are (currently) mandatory for the player 
 to type.\
-A preposition implies there will be two objects involved or an object and an NPC. So, you do something 
-WITH something else, or do something WITH someone or TO someone.
+The oresence of a preposition implies there will be two objects involved or an object and an NPC. So, you 
+do something WITH something else, or do something WITH someone or TO someone.
 
 Second and third there’s the conditions and consequences blocks. These are exactly the same as conditions 
 and consequences that events have.
 
-A minor difference is some optional CDATA text may be included in each condition tag which will be used, 
+Being judicious with conditions applies to tasks even more than events:\
+For example to OPEN a DOOR it only needs to be unlocked, unlocking the door is another task so don't have 
+conditions check you have the right key or anything, the only thing it needs to do is check the unlocked version
+of the door is present. Another task that defines UNLOCK DOOR WITH KEY can check you are carrying the right key.\
+If you find yourself writing half a dozen conditions in a block you are probably loading too much into one task.
+
+A minor difference from events is some optional CDATA text may be included in each condition tag which will be used, 
 if present, as an output message if that particular condition fails.
 
 This feature makes sense for tasks but not so much for events.\
@@ -2616,20 +2631,19 @@ messages for event conditions the game could well appear to show a message for n
 There’s nothing stopping you using this feature of course but I’d say be careful with it.
 
 
-## <span id="anchor-35"></span>A First Task Example – Open The Desk
+## <span id="anchor-35"></span>A First Task Example – Open The Caretakers Desk
 
 Here’s a simple task, let’s OPEN the caretakers’ desk (the room with id=13 is where the 
 Caretaker NPC is and more importantly for this task where a DESK object has been added.
 
 ```xml
-<task id="13000" name="Open Caretakers Desk">
+<task id="1300" name="Open Caretakers Desk">
   <trigger action="OPEN" actionObject="DESK" actionAdjective="CARETAKERS" roomId="13"/>
   <conditions>
-    <condition type="checkGameState" key="isCaretakersDeskOpen" value="true">It's already open.</condition>
-    <condition type="checkDistracted" npcId="13">The Caretaker barks at you, "Don't touch that!"</condition>
+    <condition type="checkRoomHasItem" itemId="12">It's already open.</condition>
+    <condition type="checkNpcRoom" npcId="1300" invert="true">The Caretaker barks at you, "Don't touch that!"</condition>
   </conditions>
   <onSuccess>
-    <consequence type="setGameState" key="isCaretakersDeskOpen" value="true"/>
     <consequence type="message">You open the desk drawer.</consequence>
     <consequence type="addItemToRoom" itemId="13">
     <consequence type="removeItemFromRoom" itemId="12">
@@ -2641,23 +2655,19 @@ The trigger specifies the **action** attribute which is the verb the player must
 which is the item to interact with (noun) and the **roomId** where the interaction takes place. The 
 **actionAdjective** is also specified but is optional in the player command.
 
-So for this task the player must be in room 13 and type OPEN DESK or OPEN CARETAKERS DESK for the trigger 
-to fire.
+So for this task the player must be in room 13 and type OPEN DESK or OPEN CARETAKERS DESK for the trigger to 
+fire.
 
-The conditions block checks that the desk isn’t already open (**isCaretakersDeskOpen** flag) and ensures you 
-can only open it and steal its contents if you’ve managed to distract the Caretaker first.
+Before I start the explanation of what's going on here note that there are two Caretaker desk objects, one is 
+the closed desk (itemId 12) and the other is the open desk (itemId 13).
 
-The consequences **addItemToRoom** and **removeItemFromRoom** swap the DESK item for a different item that 
-represents the open version of the desk. Rather than having an isOpen flag on every item or having lots of 
-item specific flags we just define two items and swap them.
+The conditions block checks that the desk isn’t already open by checking the closed version of the desk 
+(itemId 12) is present. It also ensures you can only open it and steal its contents if you’ve managed to distract the 
+Caretaker first (checkNpcRoom with invert="true" checks the Caretaker is NOT in the current room).
 
-The **setGameState** consequence simply sets the ‘**isCaretakersDeskOpen**’ flag to true to say the desk is now 
-open. It’s not especially necessary in this case, a bit nit-picky perhaps as nothing bad would happen if you open 
-it twice but it’s good practice to do it anyway, and it provides a bit of feedback to the player.\
-Equivalently you could just use a checkRoomHasItem condition and check whether the open is already present. 
-
-In other situations doing something twice may have more severe or even nonsensical consequences.
-
+The consequences **addItemToRoom** and **removeItemFromRoom** swaps the closed desk item for a the open version. 
+So rather than having an isOpen flag on every item or having lots of item specific flags I've just define two items 
+and swap them.
 
 ## <span id="anchor-36"></span>Task Types 
 
@@ -2668,7 +2678,7 @@ When you specify roomId the task is **room** specific.
 If you specify npcId then the task will apply to the **NPC** specified (by id not name, so it doesn't 
 matter what room the NPC is in - the name typed will be matched with any NPCs present).
 
-If you specify **useDirection="true"** in the trigger then the task trigger requires a direction in the 
+If you specify **useDirection**="true" in the trigger then the task trigger requires a direction in the 
 sentence. 
 
 The last case (so far at least) is when you don't specify roomId or npcId. This becomes an 
@@ -2676,7 +2686,7 @@ item specific task (this includes the directional version).
 
 It's mostly common sense - use a room level task when you're expecting the player to interact with an 
 item in a particular room. These items can be fairly generic, e.g OPEN DESK. There's likely to be more 
-than one desk that can be opened so script this to a particular room and then the system can distinguish 
+than one desk that can be opened so script this for a particular room and the system can distinguish 
 the DESK being referred to from any others that are defined in other rooms. 
 
 Where it gets interesting is the item level tasks. When you don't specify either roomId nor npcId then the 
@@ -2718,7 +2728,7 @@ Notice the direction itself isn't built into the trigger so you can push the cra
 for the current location. The direction is pulled from the current context.\
 Also note that the removeItemFromRoom and addItemToRoom conseqences aren't used here, these would hardcode 
 the action to a particular room. We use the specialised moveItem consequence type instead to figure out where
-to put the object. 
+to push the object. 
 
 
 ## <span id="anchor-37"></span>Second Task Example – Throw A Rock 
