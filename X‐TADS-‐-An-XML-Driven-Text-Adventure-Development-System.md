@@ -1286,7 +1286,7 @@ Triggered events are run from player actions, such as when a task is completed o
 actions such as picking up an object or examining something (onTaken, onDropped and onExamined trigger an 
 event - in fact they are defined with a list of events to run, | pipe separated as usual).
 
-Events can also be scheduled to run in the future a consequence of doing something may not be seen immediately.
+Events can also be scheduled to run in the future so a consequence of doing something may not be seen immediately.
 
 Let's have look at a couple of UNIVERSAL events first off: 
 
@@ -1328,14 +1328,17 @@ These are a pair of events defining lights out in our game world. Lights out occ
 7am.\
 You'll see there's two events that define what happens if you are at home and if not at home.\
 If you're at home time passes until morning.\
-If you're not at home you might get screamed at by a Telescreen but only if there's one available and there's 
-still only a 1 in 5 chance. If you get screamed at you also accrue some thoughtPolice points. 
+If you're not at home you might get screamed at by a Telescreen but only if there's one available but there's 
+only a 1 in 5 chance of that happening. If you do get screamed at you also accrue some thoughtPolice points.
+This event also fires a further event which checks how many points you've accrued: if you've accrued enough you 
+will be arrested and it's game over. 
+
+The name attribute doesn't do anything, it's just somewhere that you can put a small description of what the 
+event does. You could use a comment, probably should do if it's a lengthy description. 
 
 Here’s an example of a ROOM event that occurs randomly - Mrs Parson’s children fire a catapult at you. Notice 
-there’s also a 1 in 5 chance of it happening, you have to be in one of two rooms (either room 6 or room 7) and 
-the checkGameState condition ensures that once it has happened it doesn’t happen again. It also fires a further 
-event which checks how many points you've accrued: if you've accrued enough you will be arrested and it's game 
-over.
+there’s also a 1 in 5 chance of this happening and you have to be in one of two rooms (either room 6 or room 7). 
+The checkGameState condition ensures that once it has happened it doesn’t happen again. 
 
 ```xml
 <event id="600" name="Mrs Parsons children fire catapult at you" roomIds="6|7">
@@ -1373,7 +1376,7 @@ Crucially no condition will change the state of the world in any way nor the con
 so there can be no hidden side effects of execution. 
 
 Be judicious with your use of conditions, if you find yourself writing more than a few then you're probably tying
-too much state into your event (or task).
+too much state into your event (or task) or you're checking things that don't need to be checked. 
 
 If there's no \<conditions\>\<conditions\> block or \<conditions\> is empty then the event will always run (subject 
 to whatever triggered it). 
@@ -1394,12 +1397,10 @@ Here’s a list of all conditions you can currently use:
 <td>Chance<br />
 - roll a dice</td>
 <td>
-<p><strong>type</strong>="chance"<br />
-<strong>probabilitySpace</strong> = total number of outcomes<br/>
-<strong>occurs = </strong>chance<br />
-e.g. for a 1 in 6 chance set:<br />
-<strong>occurs</strong>=“1” and <strong>probabilitySpace</strong>=
-“6”</p>
+<p><strong>type</strong>: "chance"<br/>
+<strong>probabilitySpace</strong>: total number of outcomes<br/>
+<strong>occurs: </strong>chance of success, e.g. for a 1 in 6 chance set:<br/>
+<strong>occurs</strong>=“1” and <strong>probabilitySpace</strong>=“6”</p>
 </td>
 </tr>
 <tr>
@@ -1407,10 +1408,14 @@ e.g. for a 1 in 6 chance set:<br />
 <td>Check game state<br/> - has a certain state been set. </td>
 <td>
 <p>
-  <strong>type</strong>=”checkGameState”<br/>
-  <strong>key</strong> = the state to check
+<strong>type</strong>: ”checkGameState”<br/>
+<strong>key</strong>: the state to check (basically any string is accepted as a key so it's a good 
+idea to stick to some sort of naming convention)
 </p>
 <p>Return true if the key is set to true.</p>
+<p>
+See also the setGameState consequence in the next section. 
+</p>
 </td>
 </tr>
 <tr>
@@ -1421,9 +1426,12 @@ Check a counter<br/>
 </td>
 <td>
 <p>
-  <strong>type</strong>=”checkCount”<br/>
-  <strong>key </strong>= counter to check<br/>
-  <strong>amount</strong>=the threshold to fire if exceeded
+  <strong>type</strong>: ”checkCount”<br/>
+  <strong>key </strong>: counter to check (as with checkGameState any string is accepted as a key) <br/>
+  <strong>amount</strong>: the threshold to fire if exceeded
+</p>
+<p>
+See also the points/setCounter consequence in the next section. 
 </p>
 </td>
 </tr>
@@ -1433,17 +1441,17 @@ Check a counter<br/>
 – does the player possess a particular item? </td>
 <td>
 <p>
-  <strong>type</strong>=”checkCarrying”<br />
-  <strong>itemIds</strong> = | separated list of id’s of the items to
+<strong>type</strong>: ”checkCarrying”<br />
+<strong>itemIds</strong>: | separated list of id’s of the items to
 check for. Any match returns true.<br/> 
-  <strong>itemId</strong> can be used for a single item.<br/>
-  If you need to check multiple items use multiple conditions.<br/>
-  <strong>tags</strong>=| separated list of item tags to check the players
+<strong>itemId</strong> can be used for a single item.<br/>
+If you need to check multiple items use multiple conditions.<br/>
+<strong>tags</strong>: | separated list of item tags to check the players
 inventory for. It will return true if the player is carrying at least
 one item with at least one matching tag. 
 </p>
 <p>
-  Both <strong>itemIds</strong> and <strong>tags</strong> attributes can be used, 
+Both <strong>itemIds</strong> and <strong>tags</strong> attributes can be used, 
 any match will result in a true. 
 </p>
 </td>
@@ -1455,11 +1463,11 @@ any match will result in a true.
 – check the time of day. Will the event only run at night say? </p>
 </td>
 <td>
-<p><strong>type</strong>=”checkTime”<br />
-<strong>startHour</strong>=”HH” – start time (which should accord with
+<p><strong>type</strong>: ”checkTime”<br/>
+<strong>startHour</strong>: ”HH” – start time (which should accord with
 your clock definition in game.xml, if you use a 12 hour clock keep the
 values in the range 1 - 12)<br/>
-<strong>endHour</strong>=”HH” - end time<br />
+<strong>endHour</strong>: ”HH” - end time<br/>
 The current world time is evaluated against the interval defined by
 <strong>startHour</strong> and <strong>endHour</strong>.<br/>
 Note that for a 12 hour clock this will be true twice a day, am/pm is not 
@@ -1469,14 +1477,14 @@ currently checked.
 </tr>
 <tr>
 <td>6</td>
-<td>Check an NPC is distracted<br />
+<td>Check an NPC is distracted<br/>
 – Is this particular NPC distracted, can you perform the task without
 being seen?<br />
 One of the possible consequences is to mark an NPC as distracted.</td>
 <td>
-<p><strong>type</strong>=”checkNpcRoom”<br />
-<strong>npcId</strong> = id of the NPC to check</p>
-<strong>roomId</strong> = the room to check the NPC should be in</p>
+<p><strong>type</strong>: ”checkNpcRoom”<br/>
+<strong>npcId</strong>: id of the NPC to check</p>
+<strong>roomId</strong>: the room to check the NPC should be in</p>
 </td>
 </tr>
 <tr>
@@ -1486,8 +1494,8 @@ One of the possible consequences is to mark an NPC as distracted.</td>
 Damage HP is taken automatically during combat. If HP reduces below 0
 then the NPC is marked as dead.</td>
 <td>
-<p><strong>type</strong>=”checkAlive”<br />
-<strong>npcId</strong> = id of the NPC to check</p>
+<p><strong>type</strong>: ”checkAlive”<br />
+<strong>npcId</strong>: id of the NPC to check</p>
 </td>
 </tr>
 <tr>
@@ -1499,21 +1507,20 @@ There are task and event consequences available that enable you to
 manipulate the players’ balance. </p>
 </td>
 <td>
-<p><strong>type</strong>=”checkBalance”<br />
-<strong>amount</strong> = minimum amount (floating point value
-allowed)</p>
+<p><strong>type</strong>: ”checkBalance”<br />
+<strong>amount</strong>: minimum amount (floating point value allowed)</p>
 </td>
 </tr>
 <tr>
 <td>9</td>
 <td>
-<p>Check uses<br />
-– how many uses left on an item?<br />
-e.g. Guns can run out of bullets. </p>
+<p>Check uses<br/>
+– how many uses left on an item?<br/>
+e.g. Guns can run out of bullets.</p>
 </td>
 <td>
-<p><strong>type</strong>=”checkUses”<br />
-<strong>itemId</strong> = the item to check.<br />
+<p><strong>type</strong>: ”checkUses”<br />
+<strong>itemId</strong>: the item to check.<br />
 </p>
 </td>
 </tr>
@@ -1524,9 +1531,9 @@ e.g. Guns can run out of bullets. </p>
 – does the item have a particular tag? </p>
 </td>
 <td>
-<p><strong>type</strong>=”checkItemHasTag”<br />
+<p><strong>type</strong>: ”checkItemHasTag”<br />
 <strong>itemId</strong> the item to check.<br />
-t<strong>ags </strong>= | pipe separated list of tags to check for, any
+t<strong>ags </strong>: | pipe separated list of tags to check for, any
 one match will make the condition pass. </p>
 </td>
 </tr>
@@ -1537,9 +1544,9 @@ one match will make the condition pass. </p>
 – does the room have the particular tag? </p>
 </td>
 <td>
-<p><strong>type</strong>=”checkRoomHasTag”<br />
+<p><strong>type</strong>: ”checkRoomHasTag”<br />
 <strong>roomId</strong> the id of the room to check<br />
-t<strong>ags </strong>= | pipe separated list of tags to check for, any
+<strong>tags </strong>: | pipe separated list of tags to check for, any
 one match will make the condition pass. </p>
 </td>
 </tr>
@@ -1551,9 +1558,9 @@ one match will make the condition pass. </p>
 This doesn’t include carried items.</p>
 </td>
 <td>
-<p><strong>type</strong>=”checkRoomHasItem”<br />
-<strong>roomId</strong> = the id of the room to check<br />
-<strong>itemId</strong> or <strong>itemIds</strong> = | separated list
+<p><strong>type</strong>: ”checkRoomHasItem”<br />
+<strong>roomId</strong>: the id of the room to check<br />
+<strong>itemId</strong> or <strong>itemIds</strong>: | separated list
 of items to check, any one match will make the condition pass. </p>
 </td>
 </tr>
@@ -1563,8 +1570,8 @@ of items to check, any one match will make the condition pass. </p>
 <p>Check Noun</p>
 </td>
 <td>
-<p><strong>type</strong>=”checkNoun”<br />
-<strong>nouns</strong> = the set of nouns (pipe separated list) to check
+<p><strong>type</strong>: ”checkNoun”<br/>
+<strong>nouns</strong>: the set of nouns (pipe separated list) to check
 against the last type sentence. Any one match will pass. </p>
 <p>This should <strong>NOT</strong> be used in an event, certainly a
 universal event anyway as you need the current player input for it to
@@ -1578,11 +1585,13 @@ evaluate properly. </p>
 </td>
 <td>
 <p><strong>type</strong>=”checkAdjective”<br />
-<strong>adjectives</strong> = the set of adjectives to check against the
+<strong>adjectives</strong>: the set of adjectives to check against the
 last sentence typed (pipe separated list). Any one match will pass. </p>
-<p>This should <strong>NOT</strong> be used in an event, certainly a
+<p>
+This should <strong>NOT</strong> be used in an event, certainly not a
 universal event anyway as you need the current player input for it to
-evaluate properly. </p>
+evaluate properly. 
+</p>
 </td>
 </tr>
 </tbody>
