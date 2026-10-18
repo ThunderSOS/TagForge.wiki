@@ -1959,6 +1959,29 @@ This will advance the world clock by a number of minutes. </p>
 <tr>
 <td>25</td>
 <td>
+<p>Output an item description</p>
+</td>
+<td>
+<p><strong>type</strong>=”describeItem”<br />
+<p>Output the description of an item according to the current room renderer. See the section
+on room renderers but basically this will usually be the normal item description but if the 
+room is dark it might change to 'You can't see anything.'
+</p>
+</td>
+</tr>
+<tr>
+<td>26</td>
+<td>
+<p>Output the room description</p>
+</td>
+<td>
+<p><strong>type</strong>=”describeRoom”<br />
+<p>Output the room description according to the current room renderer. </p>
+</td>
+</tr>
+<tr>
+<td>27</td>
+<td>
 <p>Update an item description</p>
 </td>
 <td>
@@ -1969,7 +1992,7 @@ being an attribute. </p>
 </td>
 </tr>
 <tr>
-<td>26</td>
+<td>28</td>
 <td>
 <p>Update a room description.</p>
 </td>
@@ -1982,7 +2005,7 @@ being an attribute. </p>
 </td>
 </tr>
 <tr>
-<td>27</td>
+<td>29</td>
 <td>
 <p>Update balance.<br />
 Update the players’ balance.</p>
@@ -1993,7 +2016,7 @@ Update the players’ balance.</p>
 </td>
 </tr>
 <tr>
-<td>28</td>
+<td>30</td>
 <td>
 <p>Use an item<br />
 If an item has limited uses then deplete one use. </p>
@@ -2004,7 +2027,7 @@ If an item has limited uses then deplete one use. </p>
 </td>
 </tr>
 <tr>
-<td>29</td>
+<td>31</td>
 <td>Fire an event.<br />
 Trigger an event to run. </td>
 <td>
@@ -2021,7 +2044,7 @@ world). </p>
 </td>
 </tr>
 <tr>
-<td>30</td>
+<td>32</td>
 <td>
 <p>Cycle through a list of events.</p>
 </td>
@@ -2034,7 +2057,7 @@ will round robin back to the start.</p>
 </td>
 </tr>
 <tr>
-<td>31</td>
+<td>33</td>
 <td>
 <p>Points</p>
 </td>
@@ -2046,7 +2069,7 @@ hadn’t previously been defined it starts off at zero).</p>
 </td>
 </tr>
 <tr>
-<td>32</td>
+<td>34</td>
 <td>
 <p>New game.<br />
 Start a new game. You should probably use this in conjunction with
@@ -2059,7 +2082,7 @@ The player can SAVE at any point and LOAD a game back. </p>
 </td>
 </tr>
 <tr>
-<td>33</td>
+<td>35</td>
 <td>
 <p>Pause</p>
 <p>Insert a pause for dramatic purposes. Occasionally useful between two
@@ -2071,7 +2094,7 @@ messages or when moving a player to a different location. </p>
 </td>
 </tr>
 <tr>
-<td>34</td>
+<td>36</td>
 <td>
 <p>Wait for a key press</p>
 <p>Specifically, since this is a console application it does have to
@@ -2085,7 +2108,7 @@ to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
 </td>
 </tr>
 <tr>
-<td>35</td>
+<td>37</td>
 <td>
 <p>Do Attack</p>
 <p>Used as a hook from a task into the Attack verb. </p>
@@ -2098,7 +2121,7 @@ to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
 </td>
 </tr>
 <tr>
-<td>36</td>
+<td>38</td>
 <td>
 <p>Apply Damage</p>
 <p>Apply damage points to an actor, either the player or an NPC.</p>
@@ -2117,7 +2140,7 @@ the section on NPCs and combat for a full description. </p>
 </td>
 </tr>
 <tr>
-<td>37</td>
+<td>39</td>
 <td>
 <p>Block Player Action</p>
 <p>Block the current player action</p>
@@ -2134,9 +2157,8 @@ turn so using it in a general event or task will usually have no effect at all.<
 </p>
 </td>
 </tr>
-
 <tr>
-<td>38</td>
+<td>40</td>
 <td>
 <p>Move Item </p>
 <p>Move an item in a particular direction</p>
