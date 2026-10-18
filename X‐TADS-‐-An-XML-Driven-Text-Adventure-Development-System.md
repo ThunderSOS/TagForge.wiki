@@ -1397,7 +1397,7 @@ Here’s a list of all conditions you can currently use:
 <td>Chance<br />
 - roll a dice</td>
 <td>
-<p><strong>type</strong>: "chance"<br/>
+<p><strong>type</strong>="chance"<br/>
 <strong>probabilitySpace</strong>: total number of outcomes<br/>
 <strong>occurs: </strong>chance of success, e.g. for a 1 in 6 chance set:<br/>
 <strong>occurs</strong>=“1” and <strong>probabilitySpace</strong>=“6”</p>
@@ -1408,7 +1408,7 @@ Here’s a list of all conditions you can currently use:
 <td>Check game state<br/> - has a certain state been set. </td>
 <td>
 <p>
-<strong>type</strong>: ”checkGameState”<br/>
+<strong>type</strong>=”checkGameState”<br/>
 <strong>key</strong>: the state to check (basically any string is accepted as a key so it's a good 
 idea to stick to some sort of naming convention)
 </p>
@@ -1426,9 +1426,9 @@ Check a counter<br/>
 </td>
 <td>
 <p>
-  <strong>type</strong>: ”checkCount”<br/>
-  <strong>key </strong>: counter to check (as with checkGameState any string is accepted as a key) <br/>
-  <strong>amount</strong>: the threshold to fire if exceeded
+<strong>type</strong>=”checkCount”<br/>
+<strong>key</strong>: counter to check (as with checkGameState any string is accepted as a key) <br/>
+<strong>amount</strong>: the threshold to fire if exceeded
 </p>
 <p>
 See also the points/setCounter consequence in the next section. 
@@ -1441,7 +1441,7 @@ See also the points/setCounter consequence in the next section.
 – does the player possess a particular item? </td>
 <td>
 <p>
-<strong>type</strong>: ”checkCarrying”<br />
+<strong>type</strong>=”checkCarrying”<br />
 <strong>itemIds</strong>: | separated list of id’s of the items to
 check for. Any match returns true.<br/> 
 <strong>itemId</strong> can be used for a single item.<br/>
@@ -1463,7 +1463,7 @@ any match will result in a true.
 – check the time of day. Will the event only run at night say? </p>
 </td>
 <td>
-<p><strong>type</strong>: ”checkTime”<br/>
+<p><strong>type</strong>=”checkTime”<br/>
 <strong>startHour</strong>: ”HH” – start time (which should accord with
 your clock definition in game.xml, if you use a 12 hour clock keep the
 values in the range 1 - 12)<br/>
@@ -1482,7 +1482,7 @@ currently checked.
 being seen?<br />
 One of the possible consequences is to mark an NPC as distracted.</td>
 <td>
-<p><strong>type</strong>: ”checkNpcRoom”<br/>
+<p><strong>type</strong>=”checkNpcRoom”<br/>
 <strong>npcId</strong>: id of the NPC to check</p>
 <strong>roomId</strong>: the room to check the NPC should be in</p>
 </td>
@@ -1494,7 +1494,7 @@ One of the possible consequences is to mark an NPC as distracted.</td>
 Damage HP is taken automatically during combat. If HP reduces below 0
 then the NPC is marked as dead.</td>
 <td>
-<p><strong>type</strong>: ”checkAlive”<br />
+<p><strong>type</strong>=”checkAlive”<br />
 <strong>npcId</strong>: id of the NPC to check</p>
 </td>
 </tr>
@@ -1507,7 +1507,7 @@ There are task and event consequences available that enable you to
 manipulate the players’ balance. </p>
 </td>
 <td>
-<p><strong>type</strong>: ”checkBalance”<br />
+<p><strong>type</strong>=”checkBalance”<br />
 <strong>amount</strong>: minimum amount (floating point value allowed)</p>
 </td>
 </tr>
@@ -1519,7 +1519,7 @@ manipulate the players’ balance. </p>
 e.g. Guns can run out of bullets.</p>
 </td>
 <td>
-<p><strong>type</strong>: ”checkUses”<br />
+<p><strong>type</strong>=”checkUses”<br />
 <strong>itemId</strong>: the item to check.<br />
 </p>
 </td>
@@ -1531,7 +1531,7 @@ e.g. Guns can run out of bullets.</p>
 – does the item have a particular tag? </p>
 </td>
 <td>
-<p><strong>type</strong>: ”checkItemHasTag”<br />
+<p><strong>type</strong>=”checkItemHasTag”<br />
 <strong>itemId</strong> the item to check.<br />
 t<strong>ags </strong>: | pipe separated list of tags to check for, any
 one match will make the condition pass. </p>
@@ -1544,7 +1544,7 @@ one match will make the condition pass. </p>
 – does the room have the particular tag? </p>
 </td>
 <td>
-<p><strong>type</strong>: ”checkRoomHasTag”<br />
+<p><strong>type</strong>=”checkRoomHasTag”<br />
 <strong>roomId</strong> the id of the room to check<br />
 <strong>tags </strong>: | pipe separated list of tags to check for, any
 one match will make the condition pass. </p>
@@ -1558,7 +1558,7 @@ one match will make the condition pass. </p>
 This doesn’t include carried items.</p>
 </td>
 <td>
-<p><strong>type</strong>: ”checkRoomHasItem”<br />
+<p><strong>type</strong>=”checkRoomHasItem”<br />
 <strong>roomId</strong>: the id of the room to check<br />
 <strong>itemId</strong> or <strong>itemIds</strong>: | separated list
 of items to check, any one match will make the condition pass. </p>
@@ -1570,7 +1570,7 @@ of items to check, any one match will make the condition pass. </p>
 <p>Check Noun</p>
 </td>
 <td>
-<p><strong>type</strong>: ”checkNoun”<br/>
+<p><strong>type</strong>=”checkNoun”<br/>
 <strong>nouns</strong>: the set of nouns (pipe separated list) to check
 against the last type sentence. Any one match will pass. </p>
 <p>This should <strong>NOT</strong> be used in an event, certainly a
@@ -1862,10 +1862,8 @@ class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
 </td>
 <td>
 <p><strong>type</strong>=”moveActor”<br />
-<strong>type</strong>=”movePlayer” or <strong>type</strong>=”moveNpc” do
-exactly the same thing.<br />
-<strong>npcId</strong>: (optional) id of the NPC to move if not present
-move the player.<br />
+<strong>type</strong>=”movePlayer” or <strong>type</strong>=”moveNpc” also do the same thing.<br />
+<strong>npcId</strong>: (optional) id of the NPC to move if not present it moves the player.<br />
 <strong>roomId</strong>: the room to move them to</p>
 </td>
 </tr>
@@ -1873,8 +1871,8 @@ move the player.<br />
 <td>18</td>
 <td>Make an NPC give items to another actor</td>
 <td>
-<p><strong>type=</strong>”npcGiveItems”<strong><br />
-npcId</strong>: the NPC who’s trading the items<br />
+<p><strong>type</strong>=”npcGiveItems”<br/>
+<strong>npcId</strong>: the NPC who’s trading the items<br />
 <strong>toNpc</strong>: (optional) the NPC to receive them. If not
 specified then the player will receive them into their inventory. </p>
 </td>
@@ -1883,11 +1881,10 @@ specified then the player will receive them into their inventory. </p>
 <td>19</td>
 <td>Make an NPC take things from a room </td>
 <td>
-<p><strong>type</strong>=”npcTakeItemsFromRoom”<br />
+<p><strong>type</strong>=”npcTakeItemsFromRoom”<br/>
 <strong>tags</strong>: (optional) specifying the type of item you want
-them to take.<br />
-<strong>itemIds</strong>: (optional) specify specific items to
-take.<br />
+them to take.<br/>
+<strong>itemIds</strong>: (optional) specify specific items to take.<br/>
 Both lists are optional but I suppose you ought to define one or the
 other at least. </p>
 <p>It’s probably more useful to use <strong>tags</strong> to specify the
@@ -1899,8 +1896,8 @@ other at least. </p>
 <td>Set a game state flag.<br />
 e.g. homeDeskIsOpen = true or false</td>
 <td>
-<p><strong>type</strong>=”setGameState”<br />
-<strong>key</strong>: the flag to set (any string)<br />
+<p><strong>type</strong>=”setGameState”<br/>
+<strong>key</strong>: the flag to set (any string)<br/>
 <strong>value</strong>: true or false</p>
 </td>
 </tr>
@@ -1911,8 +1908,7 @@ Unlike time cost below we can set a specific time of day. </td>
 <td>
 <p><strong>type</strong>=”setNewTime”<br />
 <strong>time</strong>: Time string of the form HH:mm<br />
-HH must be appropriate to the number of hours in a day defined in
-game.xml.<br />
+HH must be appropriate to the number of hours in a day defined in game.xml.<br />
 (Note that minutes in an hour is currently always 60 but hours in a day
 can be anything, if you set 12 then am/pm will be used and the day will
 start at hour 12 otherwise there’s no suffix and the day starts at hour
@@ -1936,7 +1932,7 @@ runNpcState</p>
 <tr>
 <td>23</td>
 <td>
-<p>Run an NPC state.<br />
+<p>Run an NPC state.<br/>
 Invoke the state machine for an NPC for whatever state it’s currently in
 or set and run the state.<br />
 </p>
@@ -2069,10 +2065,10 @@ will round robin back to the start.</p>
 <tr>
 <td>33</td>
 <td>
-<p>Points</p>
+<p>Points/Set a Counter</p>
 </td>
 <td>
-<p><strong>type</strong>=”points”<br />
+<p><strong>type</strong>=”points” or <strong>type</strong>="setCounter"<br/>
 <strong>key: </strong>counter to update (any string)<br />
 <strong>amount</strong>: amount to increment the counter (if the counter
 hadn’t previously been defined it starts off at zero).</p>
