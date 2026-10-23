@@ -2545,13 +2545,14 @@ In the first case the BINOCULARS is the first noun (the action) and in the secon
 The object being looked at can also be in either position but we wish for the object being looked at to 
 be the action object - that's the object we wish to examine. 
 
-The rule (not the tokenizer) detects this order reversal when the rule matches and swaps the two around 
-to normalise the sentence construction. Now further actions down the line that refer to the action item
-will behave correctly.\
-It's important to remember this only happens if the rule matches so there are no combinatorial effects of 
-lists of rules. 
+The adverb form AT of LOOK (not the tokenizer) detects this order reversal by checking for a matching 
+'viewer' itemTag and swaps the two around if a match is found in order to to normalise the sentence 
+construction. Now further actions down the line that refer to the action item will behave correctly.\
+It's important to remember this only happens if the adverb and itemTag matches so there are no combinatorial 
+effects of lists of rules. 
 
-Besides which, all this happens behind the scenes so you don't have to worry about it. 
+Besides which, all this happens behind the scenes so you don't have to worry about it but you do need to know 
+when and where to add the itemTag attributes.  
 
 ### <span id="anchor-22c"></span>Available Rules
 
