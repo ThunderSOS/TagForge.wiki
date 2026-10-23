@@ -2453,22 +2453,24 @@ Here's an example - the various ways we can use the verb PUT:
 ```xml
 <verb synonyms="PUT" handler="AdverbHandler" acceptedPrepositions="IN|INTO" onCompleted="OK">
   <help>
-    PUT [adjective] &lt;noun&gt;; IN|INTO [adjective] &lt;container&gt;; PUT an item in or into a container such as a cupboard or on a chair, etc or you can use it in the more abstract sense to PUT an item IN|INTO something that uses it, like PUT BATTERIES IN TORCH or PUT PHOTO IN ALBUM
-    PUT [adjective] &lt;noun&gt; ON [adjective] &lt;noun&gt;; PUT something ON something else like HANG x ON y, PUT x ON table. 
-    PUT ON [adjective] &lt;noun&gt; like WEAR x
-    See also: GET, TAKE
+    PUT [adjective] &lt;noun&gt;; IN|INTO [adjective] &lt;container&gt;; PUT an item in or into a container such as a cupboard, etc.
+    Or you can use it in the more abstract sense to PUT an item IN|INTO something that uses it, like 
+    PUT BATTERIES IN TORCH or PUT PHOTO IN ALBUM
+    PUT [adjective] &lt;noun&gt; ON [adjective] &lt;noun&gt;; PUT something ON something else. 
+    see also: GET, TAKE    
   </help>
+  <!-- default fall back to PUT x IN CUPBOARD using PutHandler -->
   <adverbs defaultHandler="PutHandler">
-    <!-- PUT ON x (like WEAR) --> 
-    <adverb adverbs="ON" handler="ItemActionListener" itemTag="wearable|activatable">
+    <!-- PUT x ON y --> 
+    <adverb adverbs="ON" handler="DoTaskHandler">
       <rules>
-        <!-- PUT x ON y, maybe like HANG x ON y --> 
-        <rule name="CheckTargetObjectIsNotNull" override="DoTaskHandler"/>	
+        <!-- if no target then it should be like WEAR x -->
+        <rule name="CheckTargetObjectIsNull" override="ItemActionListener" itemTag="wearable|activatable"/>
       </rules>
     </adverb>
     <adverb adverbs="IN|INTO">
       <rules>
-        <!-- PUT BATTERIES IN TORCH or fall back to PUT x IN CUPBOARD? -->
+        <!-- PUT BATTERIES IN TORCH -->
         <rule name="CheckTargetObjectAcceptsItems" override="ItemAcceptsObjectHandler"/>
       </rules>
     </adverb>
@@ -2478,24 +2480,27 @@ Here's an example - the various ways we can use the verb PUT:
 
 We can use some rules to differentiate all the ways PUT can be interpreted.
 
-We start with assuming a default PUT x IN y where y is a cupboard or some sort of container, 
-**\<adverbs defaultHandler="PutHandler"\>**. But then we start overriding that interpretation 
-according to whether there's an adverb and if so the properties of the objects in the sentence 
-the player typed.
+We start with assuming a default PUT x IN y where y is a cupboard or some sort of container,\ 
+**\<adverbs defaultHandler="PutHandler"\>**\
+But then we start overriding that interpretation according to first whether there's an adverb and if so 
+then look at the properties of the objects in the sentence the player typed.
 
-We first look at the adverb ON, if there's only one object in the sentence then we must be trying 
-to wear it (WEAR ARMOUR) or perhaps it could be interpreted as another synonym for SWITCH (SWITCH ON TV). 
-So we allow for the item to have a few different tags, wearable or activatable. 
+We first look at the adverb ON, and try the rule CheckTargetObjectIsNull - if there's only one object in 
+the sentence then we must be trying to wear it (WEAR ARMOUR) or perhaps it could be interpreted as another 
+synonym for SWITCH (SWITCH ON TV), either way we shunt it off to the ItemActionListener.
 
-If there is more than one item in the sentence then we look at the target object next.
-Using the CheckTargetAcceptItems rule we will override the default interpretation in a different 
-way and tell the engine actually this is a put required item into another item type of operation, 
-e.g. PUT BATTERIES IN TORCH. (TORCH can't be a container because we can't put any old thing in 
-it - it has to be just the batteries).
+If there is more than one item in the sentence then we shunt it off to the DoTaskHandler as a default handler
+so there must be a task defined to handle PUT x ON y.
+
+Next we look at the adverbs IN and INTO:\
+Using the CheckTargetAcceptItems rule we will override the default interpretation in a different way and tell 
+the engine actually this is a put required item into another item type of operation, e.g. PUT BATTERIES IN TORCH. 
+(TORCH can't be a container because we can't put any old thing in it - it has to be just the batteries).
 
 If neither of these fit then it falls back to the standard PUT object IN container interpretation. 
 
 If there is more than one rule per adverb each rule is considered until a match is found. 
+
 
 ### <span id="anchor-22b"></span>Action and Target Objects
 
@@ -2542,17 +2547,21 @@ LOOK AT x THROUGH BINOCULARS
 
 You'll notice the rule names all refer to the target, i.e. the second noun found in the sentence.\
 In the first case the BINOCULARS is the first noun (the action) and in the second case it is the target. 
-The object being looked at can also be in either position but we wish for the object being looked at to 
+The object being looked at can also be in either position but really we need the object being looked at to 
 be the action object - that's the object we wish to examine. 
 
-The adverb form AT of LOOK (not the tokenizer) detects this order reversal by checking for a matching 
-'viewer' itemTag and swaps the two around if a match is found in order to to normalise the sentence 
-construction. Now further actions down the line that refer to the action item will behave correctly.\
+The adverb forms AT and WITH of LOOK (not the tokenizer) detect this order reversal by checking for a 
+matching 'viewer' itemTag and swaps the two around if no match is found on the original action object.\
+Now further actions down the line that refer to the action item will behave correctly.\
+But note this check is also indiscrimate, the target object, even its presence is **not** considered, 
+at least not yet. So don't apply the itemTag unless you really need it. 
+
 It's important to remember this only happens if the adverb and itemTag matches so there are no combinatorial 
 effects of lists of rules. 
 
 Besides which, all this happens behind the scenes so you don't have to worry about it but you do need to know 
-when and where to add the itemTag attributes.  
+when and where to add the itemTag attributes. Basically only add them at the adverb level and only if you want 
+the item reversal to happen. 
 
 ### <span id="anchor-22c"></span>Available Rules
 
