@@ -226,10 +226,14 @@ Then after that we have the files that essentially define puzzles and interactio
 
 **events_xxx.xml** – events that can happen either as a consequence of player actions or they are just 
 things that happen randomly in the background. These are split into multiple files so you can group them 
-logically, each file shout be prefixed ‘**events**’ and ending with extension **.xml**
+logically, each file shout be prefixed ‘**events**’ and ending with extension **.xml**.\
+I tend to split these according to events associated with areas of the map plus another file for more general 
+events.\
+We'll come to types of event and how to define them later on.  
 
-**tasks_xxx.xml** – tasks are essentially the puzzles you solve.
-Again we can split these either logically or simply because you don’t want the file to get too big.
+**tasks_xxx.xml** – tasks are essentially the puzzles you solve.\
+Again we can split these either logically or simply because you don’t want the file to get too big.\
+I tend to split these along the same lines as events. 
 
 **npc_xxx.xml** – Non Player Character state machines (NPCs). Unless you have a bunch of NPCs 
 that don’t do anything except say hello I’d definitely split these into different files as 
