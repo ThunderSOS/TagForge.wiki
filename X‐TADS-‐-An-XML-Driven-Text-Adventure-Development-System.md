@@ -128,10 +128,10 @@ it doesn’t support this and to be fair, we don’t need it so it’s OK).
 ## <span id="anchor-3"></span>XML Entities 
 
 Lastly, you may wonder what happens if you need to use \< or \> in your CDATA text or " (quotes) 
-in in an attribute value?\
+in an attribute value?\
 The answer is something called an entity reference. Sounds mysterious and complicated but all it 
 is doing is replacing those characters with a small alternative sequence of characters that mean 
-the same thing. There are only five of these (out of the box) as follows:
+the same thing. There are only five of these (by default). They are as follows:
 
 | Entity  |     | Meaning        |
 |---------|-----|----------------|
