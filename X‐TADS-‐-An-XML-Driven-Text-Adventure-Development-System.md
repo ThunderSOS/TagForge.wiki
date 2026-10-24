@@ -4247,7 +4247,7 @@ Defines the initial player conditions.
 |hp                | the players initial hit points. |
 |defaultCombatItem | a weapon item to be used when ATTACK <npc> does not specify a weapon. This would usually be hand-to-hand combat.| 
 |onDeathEvent      | should the player die in battle this event is fired.|
-|quitGameNpc       | this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question. |
+|quitGameNpc       | this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question. If it's not specified the player will just get the Press [Enter] to Continue message without any 'Are you sure? Y or N' confirmation. |
 
 ## <span id="anchor-55"></span> The \<currency\> element
 
