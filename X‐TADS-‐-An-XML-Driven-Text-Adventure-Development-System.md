@@ -2556,7 +2556,7 @@ Now further actions down the line that refer to the action item will behave corr
 But note this check is also indiscrimate, the target object, even its presence is **not** considered, 
 at least not yet. So don't apply the itemTag unless you really need it. 
 
-It's important to remember this only happens if the adverb and itemTag matches so there are no combinatorial 
+It's important to remember the swap only happens if the adverb and itemTag matches so there are no combinatorial 
 effects of lists of rules. 
 
 Besides which, all this happens behind the scenes so you don't have to worry about it but you do need to know 
