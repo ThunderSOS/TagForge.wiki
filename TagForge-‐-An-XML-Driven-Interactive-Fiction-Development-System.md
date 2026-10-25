@@ -1,6 +1,6 @@
 # <span id="anchor"></span>Introduction
 
-Welcome to the XML Text Adventure development system!
+Welcome to TagForge IF!
 
 I’ve used a few of these in the past, early ones for the old ZX Spectrum
 home computer back in the 80s – I remember The Quill and Graphic
