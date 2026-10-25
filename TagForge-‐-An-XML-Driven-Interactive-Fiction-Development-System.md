@@ -1569,7 +1569,23 @@ of items to check, any one match will make the condition pass. </p>
 </td>
 </tr>
 <tr>
+<tr>
 <td>13</td>
+<td>
+<p>Check a combined item <br/>
+– checks to see if an item has been successfully slotted 
+into or combined with a target holder object. <br/> 
+e.g are the batteries in the torch.</p>
+</td>
+<td>
+<p>
+<strong>type</strong>=”checkCombinedItem”<br/>
+<strong>itemId</strong>: the ID of the item to check<br />
+<strong>containerId</strong>: the ID of the holder item.
+</p>
+</td>
+</tr>
+<td>14</td>
 <td>
 <p>Check Noun</p>
 </td>
@@ -1583,7 +1599,7 @@ evaluate properly. </p>
 </td>
 </tr>
 <tr>
-<td>14</td>
+<td>15</td>
 <td>
 <p>Check Adjective</p>
 </td>
