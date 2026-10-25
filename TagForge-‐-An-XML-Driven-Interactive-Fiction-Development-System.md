@@ -1569,13 +1569,12 @@ of items to check, any one match will make the condition pass. </p>
 </td>
 </tr>
 <tr>
-<tr>
 <td>13</td>
 <td>
-<p>Check a combined item <br/>
+<p>Check if two items are combined <br/>
 – checks to see if an item has been successfully slotted 
 into or combined with a target holder object. <br/> 
-e.g are the batteries in the torch.</p>
+e.g are the batteries in the torch?</p>
 </td>
 <td>
 <p>
