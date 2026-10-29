@@ -1584,6 +1584,7 @@ e.g are the batteries in the torch?</p>
 </p>
 </td>
 </tr>
+<tr>
 <td>14</td>
 <td>
 <p>Check Noun</p>
@@ -1864,11 +1865,15 @@ reconstituted from the holder. </p>
 <td>Message.<br />
 Output a message</td>
 <td>
-<p><strong>type</strong>=”message”<br />
+<p><strong>type</strong>=”message”<br/>
+<strong>alert</strong>: true or false<br />
 The message itself is the CDATA in the tag rather than given as an
 attribute. Multiple messages can be specified separated by | pipe
 characters.<br />
-If there’s more than one a random message is chosen.<a href="#fn2"
+If there’s more than one a random message is chosen.<br/>
+If alert is set to true this message becomes a broadcast message and any NPCs 
+present may react to it. 
+<a href="#fn2"
 class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
 </p>
 </td>
@@ -1925,9 +1930,9 @@ e.g. homeDeskIsOpen = true or false</td>
 <td>Set a new time.<br />
 Unlike time cost below we can set a specific time of day. </td>
 <td>
-<p><strong>type</strong>=”setNewTime”<br />
-<strong>time</strong>: Time string of the form HH:mm<br />
-HH must be appropriate to the number of hours in a day defined in game.xml.<br />
+<p><strong>type</strong>=”setNewTime”<br/>
+<strong>time</strong>: Time string of the form HH:mm<br/>
+HH must be appropriate to the number of hours in a day defined in game.xml.<br/>
 (Note that minutes in an hour is currently always 60 but hours in a day
 can be anything, if you set 12 then am/pm will be used and the day will
 start at hour 12 otherwise there’s no suffix and the day starts at hour
@@ -2970,16 +2975,29 @@ two dashes and a right angle bracket to close it.
 
 The NPC configuration sets up the initial values for an NPC. 
 
+```xml
+<configuration initialRoom="1" initiLState="1" onBroadcast="99"/>
+```
+
 Most important of these is the initial room where the NPC starts off and the initial state that they 
 start in. 
 
 It's been mentioned a few times already but I’ve found it useful to define a limbo room which 
 is not part of the main map.\
 This is somewhere you can place all NPCs that you don’t yet need and put NPCs that you’ve finished 
-with. You summon them into existence or dismiss or banish them using the **moveNpc** action.
+with. You can summon them into existence or dismiss or banish them using the **moveNpc** action.
 
 The \<configuration\> block is also where you can define if the NPC is a trader, combat parameters 
 and patrol circuits but we'll get to that later. 
+
+One other attribute you may have noticed above is the onBroadcast attribute. This is used to respond to 
+broadcast messages (messages displayed using the broadcastMessage consequence described above).\
+This is just a state that will be run as a one-off after a message is displayed, it can be used to have 
+an NPC react to whatever the message was.\
+Once the state has run the NPC will be returned to whatever the previous state was before the message 
+was displayed so setting a different state or trying to make it jump to a different state from within this
+state won't work. You can use the **runNpcState** action to run another state immediately but even then when 
+all these states have finished the NPC will still be returned to its previous state. 
 
 ## <span id="anchor-41"></span>NPC Actions
 
