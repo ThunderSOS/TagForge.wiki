@@ -2,27 +2,24 @@
 
 Welcome to TagForge IF!
 
-I’ve used a few of these in the past, early ones for the old ZX Spectrum
-home computer back in the 80s – I remember The Quill and Graphic
-Adventure Creator! I owe a large debt of gratitude to these creations (and
-indeed the many text adventures I played on those platforms way back
-when) for the inspiration to write something like this.
+I’ve used a few of these in the past, early ones for the old ZX Spectrum home computer back in the 80s 
+– I remember The Quill and Graphic Adventure Creator! I owe a large debt of gratitude to these creations 
+(and indeed the many text adventures I played on those platforms way back when) for the inspiration to write 
+something like this.
 
-The system is written in the Java programming language. It is already extensible 
-in many ways but it is my intention to make it possible to add new custom Renderers 
-and other things (we'll see exactly what that means later on) extensible but for now 
-I may just document a few of the key classes.\
-I’ll relegate that to the appendices for later.
+This system is written in the Java programming language, but as an author you use something called XML. The 
+engine is already extensible in many ways and I intend to make it possible to add custom Renderers and other 
+components. I’ll leave the technical details for the appendices though. 
 
-So let’s start with the basics. Are you familiar with XML? Probably not
-but it’s a simple system, you have HTML-like tags with attributes except
-with XML you can make up your own tags, so they can be pretty much
-anything you like, they don’t have to describe a web page.
+Let’s start with the basics.
 
-There’s no programming in this system; everything can be described using
-various files with some XML. I will endeavour to show you what the
-system expects in terms of room descriptions, items, tasks, events and
-non-player characters (referred to throughout this document as NPCs).
+Are you familiar with XML? Probably not but it’s a simple system, you have 
+HTML-like tags with attributes except with XML you can make up your own tags, so they can be pretty much anything 
+you like, they don’t have to describe a web page.
+
+There’s no programming in this system; everything can be described using various files with some XML. I will 
+endeavour to show you what the system expects in terms of room descriptions, items, tasks, events and non-player 
+characters (referred to throughout this document as NPCs).
 
 All you need to create your adventure is an idea for a game!
 
