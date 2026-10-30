@@ -9,7 +9,7 @@ something like this.
 
 This system is written in the Java programming language, but as an author you use something called XML. The 
 engine is already extensible in many ways and I intend to make it possible to add custom Renderers and other 
-components. I’ll leave the technical details for the appendices though. 
+components. We'll see what this really means later but I’ll leave the technical details for the appendices. 
 
 Let’s start with the basics.
 
