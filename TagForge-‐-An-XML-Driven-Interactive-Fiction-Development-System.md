@@ -3784,8 +3784,6 @@ This is the task above that allows you to THROW ACID AT GUARD:
 This template defines the same THROW ACID AT task for Npcs 50000 and 50001, two different guards.\
 The #{npcId} matches all the Npcs defined in the trigger npcIds="50000|50001" attribute. 
 
-Note that both Npcs definitions need a state 20 that defines their reaction to a failed attack: 
-
 
 ## <span id="anchor-60c"></span> The Quit Game NPC
 
