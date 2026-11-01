@@ -1051,13 +1051,9 @@ when we come to discuss tasks and events you’ll see how you can make use of th
 
 ## <span id="anchor-24c"></span>Room Exits and Movement Modes
 
-Each room has a list of exits which take a direction and the id of the room that direction takes you to.\
-A room can optionally have an **onEntered** list of events which as you might guess run when the player 
-enters that specific location.\
-(onEntered events run **before** the room is described, there are ROOM events too which run **after** the
- room has been described but I'll cover these properly later).\
+Each room has a list of exits which take a direction and the id of the room that direction takes you to.
 
-Exits work like you think, you declare direction=\<compass_direction\> and the room the exit leads to. 
+Exits work like you think, you declare direction=\<compass_direction\> and the room the exit leads to.
 You may also optionally declare some text to print if the exit is blocked using the **exitBlockedText** 
 attribute. The presence of this tag means the exit is blocked and can't be used.
 
@@ -1079,7 +1075,7 @@ So all the valid attributes for the exit tag are as follows:
 | exitBlockedText | Some text to show if the direction is currently blocked     | 
 | verb            | An optional movement mode verb to use                       | 
 
-Specifying **blockedText** means the exit is blocked whichever way it is accessed.
+Specifying **exitBlockedText** means the exit is blocked whichever way it is accessed.
 
 If **verb** is specified then access is blocked unless the player uses the appropriate movement mode verb.\
 An appropriate message will be shown when attempting access. These are defined using the **\<playerVerbMatch\>** 
@@ -1090,10 +1086,10 @@ If the **verb** is specified then when accessing the exit the **playerVerbMatch*
 will change depending on whether the verb matched or not.\
 If the direction is the result of an NPC command then the **npcVerbMatch** message is used.
 
-Example: let's say CRAWL is specified and the player types CRAWL SOUTH then the verb matches and the output
-message could be 'You crawl south through the tunnel.' but if the verb doesn't match it might say 'The tunnel 
-is very low and you bang your head.' and access is denied.\
-The npcVerbMatch is used for when you command an NPC to go somewhere by typing \'SAY TO \<npc\> "CRAWL SOUTH"\' 
+Example: let's say CRAWL is specified and the player types CRAWL SOUTH then the verb matches and the output message 
+could be 'You crawl south through the tunnel.' but if the verb doesn't match it might say 'The tunnel is very low and 
+you bang your head.' and access is denied.\
+The **npcVerbMatch** is used for when you command an NPC to go somewhere by typing \'SAY TO \<npc\> "CRAWL SOUTH"\' 
 instead. 
 
 **playerVerbMatch** and **npcVerbMatch** are both AuxiliaryMessage elements as defined in Appendix B. 
