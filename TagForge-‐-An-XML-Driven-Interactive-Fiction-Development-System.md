@@ -1078,17 +1078,31 @@ So all the valid attributes for the exit tag are as follows:
 | timeCost    | The number of game minutes elapsed getting to the next room |
 | blockedText | Some text to show if the direction is currently blocked | 
 | verb        | An optional movement mode verb to use | 
-| verbMatch   | A message to print if a movement mode is set and the verb matches |
-| noVerbMatch | A message to print if a movement mode is set but the verb isn't present or doesn't match |
 
-If **verb** is specified then it must be used to access the exit. e.g. CRAWL SOUTH. Using just SOUTH
-results in the **noVerbMatch** text being shown.\
+Specifying **blockedText** means the exit is blocked whichever way it is accessed.
+
+If **verb** is specified then access is blocked unless the player uses the appropriate movement mode verb.\
+An appropriate message will be shown when attempting access. These are defined using the **\<playerVerbMatch\>** 
+or **\<npcVerbMatch\>** inner elements.\
+You don't need to define these if the **verb** attribute is not specified.
+
+If the **verb** is specified then when accessing the exit the **playerVerbMatch** message is shown. This message
+will change depending on whether the verb matched or not.\
+If the direction is the result of an NPC command then the **npcVerbMatch** message is used.
+
+Example: let's say CRAWL is specified and the player types CRAWL SOUTH then the verb matches and the output
+message could be 'You crawl south through the tunnel.' but if the verb doesn't match it might say 'The tunnel 
+is very low and you bang your head.' and access is denied.\
+The npcVerbMatch is used for when you command an NPC to go somewhere by typing \'SAY TO \<npc\> "CRAWL SOUTH"\' 
+instead. 
+
+**playerVerbMatch** and **npcVerbMatch** are both AuxiliaryMessage elements as defined in Appendix B. 
+
 The timeMultiplier attribute in the **movementMode** definition is used here to change the default time cost 
 when moving from one room to the next. 
 
-Specifying **blockedText** means the exit is blocked. 
-
 If no timeCost attribute is set the time elapsed will be zero. 
+
 
 ## <span id="anchor-24a"></span>Friend Rooms
 
@@ -4128,7 +4142,9 @@ you’re developing a game.
       Auxiliary messages handle structural grammar logic that standard key-values can't.
       This can be translated directly.    
     -->
-    <message type="BELONGS" selectorTag="plural" noMatch=":1 doesn't belong in :2." match=":1 don't belong n :2."/>            
+    <message type="BELONGS" selectorTag="plural" noMatch=":1 doesn't belong in :2." match=":1 don't belong n :2.">
+      (default text can go here if you don't need to have different messages for match and noMatch)
+    </message>       
   </auxiliaryMessages>
     
   <player inventory="1|-101" 
@@ -4230,18 +4246,23 @@ you see at the beginning of the game.
 
 ## <span id="anchor-53a"></span>The \<auxiliaryMessages\> Element
 Auxiliary messages provide an extension to the messages_.properties file. 
-There are only a few places where the system uses them at the moment:
+
+Basically they provide the ability to output a message with the correct auxiliary verb based on 
+the presence of a matching attribute, e.g. Them vs It in the case of plurality or possibly different 
+messages based on gender.
+
+Usually the matching attribute is an item tag, but it coud be a tag on an Npc or room or even the Verb 
+typed in the last input. 
+
+There are a few places where the system can use them at the moment:
 
 <ul>
-<li>Where one item requires another to work or to activate etc
-<li>When a market trader offers a newly acquired item for sale
-<li>Also in trading when attempting to SELL an item to a trader,
-<li>When attacking an NPC with a weapon (in the weapon definition).
+<li>Where one item requires another to work or to activate etc (singular or plural item),
+<li>When a market trader offers a newly acquired item for sale (singular or plural item),
+<li>Also in trading when attempting to SELL an item to a trader (gender choice),
+<li>When attacking an NPC with a weapon (gender of the Npc),
+<li>Defining room exits that are blocked unless the correct movement mode is used.
 </ul>
-
-Basically they provide the ability to output a message with the correct auxiliary 
-verb based on the presence of an item tag, e.g.\
-Them vs It in the case of plurality or possibly different messages based on gender.
 
 ```xml
 <auxiliaryMessages>
@@ -4258,6 +4279,9 @@ Them vs It in the case of plurality or possibly different messages based on gend
 
 For weapons the inner message element \<message\> is embedded into an item \<weapon\> definition disguised as 
 the \<hit\> and \<miss\> elements.
+
+For exits the auxiliary messages are the playerVerbMatch and npcVerbMatch elements. 
+
 
 ## <span id="anchor-54"></span>The \<player\> Element
 
@@ -4276,6 +4300,7 @@ Defines the initial player conditions.
 |defaultCombatItem | a weapon item to be used when ATTACK <npc> does not specify a weapon. This would usually be hand-to-hand combat.| 
 |onDeathEvent      | should the player die in battle this event is fired.|
 |quitGameNpc       | this is an NPC that the Quit Game Verb runs to handle the 'Do you really want to quit?' question. If it's not specified the player will just get the Press [Enter] to Continue message without any 'Are you sure? Y or N' confirmation. |
+
 
 ## <span id="anchor-55"></span> The \<currency\> element
 
