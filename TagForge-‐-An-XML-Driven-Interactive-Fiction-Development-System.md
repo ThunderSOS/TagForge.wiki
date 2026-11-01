@@ -1071,13 +1071,13 @@ player uses that verb as well as the direction.
 
 So all the valid attributes for the exit tag are as follows:
 
-| Attribute   |  Meaning       |
-|-------------|----------------|
-| room        | The id of the room the exit leads to|
-| direction   | The direction that leads there| 
-| timeCost    | The number of game minutes elapsed getting to the next room |
-| blockedText | Some text to show if the direction is currently blocked | 
-| verb        | An optional movement mode verb to use | 
+| Attribute       |  Meaning                                                    |
+|-----------------|-------------------------------------------------------------|
+| room            | The id of the room the exit leads to                        |
+| direction       | The direction that leads there                              | 
+| timeCost        | The number of game minutes elapsed getting to the next room |
+| exitBlockedText | Some text to show if the direction is currently blocked     | 
+| verb            | An optional movement mode verb to use                       | 
 
 Specifying **blockedText** means the exit is blocked whichever way it is accessed.
 
@@ -1103,6 +1103,39 @@ when moving from one room to the next.
 
 If no timeCost attribute is set the time elapsed will be zero. 
 
+Example 1:\
+From Cloak of Darkness, blocking the route out of the theatre. 
+
+```xml
+<room id="1" name="the Foyer of the Opera House." youPrefix="in"> 
+  <description>
+    You are standing in a spacious hall, splendidly decorated in red and gold, with glittering chandeliers overhead. 
+    The entrance from the street is to the north, and there are doorways south and west.
+  </description>
+  <exits>
+    <exit room="2" direction="N" exitBlockedText="You've only just arrived, and besides, the weather outside seems to be getting worse."/>
+    <exit room="3" direction="S"/>
+    <exit room="4" direction="W"/>
+  </exits>
+</room>
+'''
+
+Example 2:\
+A cramped tunnel that forces you to crawl. 
+
+```xml
+<room id="1" name="the catacombs." youPrefix="in"> 
+  <description>
+    A cramped tunnel. The only exit is low crawl-way leading North.
+  </description>
+  <exits>
+    <exit room="2" direction="S" verb="CRAWL">
+      <playerVerbMatch selectorTag="CRAWL" 
+          match="You crawl South through the narrow tunnel." 
+          noMatch="The tunnel is very low and you bang your head."/> 
+      <npcVerbMatch ... />      
+  </exits>
+</room>
 
 ## <span id="anchor-24a"></span>Friend Rooms
 
