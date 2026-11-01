@@ -1118,7 +1118,7 @@ From Cloak of Darkness, blocking the route out of the theatre.
     <exit room="4" direction="W"/>
   </exits>
 </room>
-'''
+```
 
 Example 2:\
 A cramped tunnel that forces you to crawl. 
@@ -1136,6 +1136,7 @@ A cramped tunnel that forces you to crawl.
       <npcVerbMatch ... />      
   </exits>
 </room>
+```
 
 ## <span id="anchor-24a"></span>Friend Rooms
 
