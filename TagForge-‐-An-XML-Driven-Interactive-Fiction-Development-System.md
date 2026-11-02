@@ -1129,7 +1129,8 @@ A cramped tunnel that forces you to crawl.
       <playerVerbMatch selectorTag="CRAWL" 
           match="You crawl South through the narrow tunnel." 
           noMatch="The tunnel is very low and you bang your head."/> 
-      <npcVerbMatch ... />      
+      <npcVerbMatch ... /> 
+    </exit>     
   </exits>
 </room>
 ```
