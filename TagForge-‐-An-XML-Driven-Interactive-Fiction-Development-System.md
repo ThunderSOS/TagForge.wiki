@@ -3458,7 +3458,7 @@ Valid statuses are:\
 <li>DEAD
 </ul>
 
-## <span id="anchor-43"></span>NPC Proximity Hints
+## <span id="anchor-43"></span>Proximity Hints
 
 You can warn the player of the upcoming danger from a patrol by defining a proximity hint.\
 A proximity hint message will be shown when the NPC is in an adjoining room. The :1 placeholder
