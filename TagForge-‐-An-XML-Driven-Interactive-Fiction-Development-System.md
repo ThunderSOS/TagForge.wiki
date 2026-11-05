@@ -3462,7 +3462,7 @@ Valid statuses are:\
 
 You can warn the player of the upcoming danger from a patrol by defining a proximity hint.\
 A proximity hint message will be shown when the NPC is in an adjoining room. The :1 placeholder
-will be replaced some text like 'to the South' or 'upstairs' as appropriate. 
+will be replaced with some text like 'to the South' or 'upstairs' as appropriate. 
 
 ```xml
 <proximityHints>
