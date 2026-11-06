@@ -1,3 +1,5 @@
+Downloads: https://github.com/ThunderSOS/TagForge-IF/
+
 # <span id="anchor"></span>Introduction
 
 Welcome to TagForge IF!
