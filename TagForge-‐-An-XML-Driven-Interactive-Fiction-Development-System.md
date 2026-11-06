@@ -1,4 +1,4 @@
-Downloads: 
+Downloads:\
 Main repository: https://github.com/ThunderSOS/TagForge-IF/ \
 Direct Download: https://github.com/ThunderSOS/TagForge-IF/releases/ 
 
