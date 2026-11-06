@@ -2,7 +2,7 @@ Downloads:\
 Main repository: https://github.com/ThunderSOS/TagForge-IF/ \
 Direct Download: https://github.com/ThunderSOS/TagForge-IF/releases/ 
 
-Download and unzip the 'source.zip' file and use 'run 1984.dat' or 'run cloak_of_darkness' to launch pme of the demo games. 
+Download and unzip the 'source.zip' file and use 'run 1984.dat' or 'run cloak_of_darkness' to launch one of the demo games. 
 
 # <span id="anchor"></span>Introduction
 
