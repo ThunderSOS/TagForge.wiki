@@ -1920,7 +1920,7 @@ If there’s more than one a random message is chosen.<br/>
 <td>
 <p><strong>type</strong>=”moveActor”<br/>
 <strong>type</strong>=”movePlayer” or <strong>type</strong>=”moveNpc” also do the same thing.<br/>
-<strong>npcId</strong>: (optional) id of the NPC to move if not present it moves the player.\
+<strong>npcId</strong>: (optional) id of the NPC to move if not present it moves the player.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
 current NPC. (See the section on NPC commands).<br/>
 <strong>roomId</strong>: the room to move them to</p>
@@ -1931,7 +1931,7 @@ current NPC. (See the section on NPC commands).<br/>
 <td>Make an NPC give items to another actor</td>
 <td>
 <p><strong>type</strong>=”npcGiveItems”<br/>
-<strong>npcId</strong>: the NPC who’s trading the items.\
+<strong>npcId</strong>: the NPC who’s trading the items.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
 current NPC. (See the section on NPC commands).<br/>
 <br/>
@@ -1981,7 +1981,7 @@ Set the next state for an NPC. This is often used in conjunction with runNpcStat
 </td>
 <td>
 <p><strong>type</strong>=”setNpcState” also type=”setNextState”<br/>
-<strong>npcId</strong>: the id of the Npc.\
+<strong>npcId</strong>: the id of the Npc.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
 current NPC. (See the section on NPC commands).<br/>
 <strong>nextState</strong>: the id of the state to set</p>
@@ -1999,7 +1999,7 @@ current NPC. (See the section on NPC commands).<br/>
 </td>
 <td>
 <p><strong>type</strong>=”runNpcState”<br/>
-<strong>npcId</strong>: the id of the NPC to invoke.\
+<strong>npcId</strong>: the id of the NPC to invoke.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
 current NPC. (See the section on NPC commands).<br/>
 <strong>nextState</strong>: optional if not specified use the state set
@@ -2015,7 +2015,7 @@ that.
 <p>Time cost.<br />
 There can be a time cost involved in performing this action or because
 of this event.<br />
-This will advance the world clock by a number of minutes. </p>
+This will advance the world clock by a number of minutes.</p>
 </td>
 <td>
 <p><strong>type</strong>=”timeCost”<br />
@@ -2077,10 +2077,10 @@ being an attribute. </p>
 <td>29</td>
 <td>
 <p>Update balance.<br />
-Update the players’ balance.</p>
+Update the actors’ balance.</p>
 </td>
 <td>
-<p><strong>type</strong>=”updateBalance”<br />
+<p><strong>type</strong>=”updateBalance”<br/>
 <strong>amount</strong>: a floating point amount, may be negative. </p>
 </td>
 </tr>
@@ -2102,7 +2102,7 @@ Trigger an event to run.</td>
 <td>
 <p><strong>type</strong>=”fireEvent”<br />
 <strong>eventId</strong>: a single specific event<br />
-<strong>eventIds</strong>: a pipe separated list of event IDs,<br />
+<strong>eventIds</strong>: a pipe separated list of event IDs, <br/>
 e.g. eventIds=”1|2|3|4”. If more than one event is given then which
 event to run is chosen at random.<br />
 <strong>timeout</strong>: If timeout is specified then the event will
@@ -2145,7 +2145,7 @@ Start a new game. You should probably use this in conjunction with
 waitForKey below.</p>
 </td>
 <td>
-<p><strong>type</strong>=”newGame”<br />
+<p><strong>type</strong>=”newGame”<br/>
 The game data is re-read and a new game started from scratch.<br />
 The player can SAVE at any point and LOAD a game back. </p>
 </td>
@@ -2186,7 +2186,7 @@ to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
 <td>
 <p><strong>type</strong>=”doAttack”<br />
 <strong>itemId</strong>: (optional) weapon to use<br />
-<strong>npcId</strong>: the NPC to attack.
+<strong>npcId</strong>: the NPC to attack.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
 current NPC. (See the section on NPC commands).<br/>
 </p>
@@ -2198,21 +2198,20 @@ current NPC. (See the section on NPC commands).<br/>
 <p>Apply Damage</p>
 <p>Apply damage points to an actor, either the player or an NPC.</p>
 <p>If the player is killed the players onDeath event will be fired. </p>
-<p>If an NPC is killed their onDeath state will be set (if there is
-one). 
+<p>If an NPC is killed their onDeath state will be set (if there is one). 
 </p>
 </td>
 <td>
 <p><strong>type</strong>=”applyDamage”<br/>
 <strong>amount</strong>: amount of hit points to deduct<br />
-<strong>npcId</strong>: (optional) the NPC to apply it to.\
-You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
-current NPC. (See the section on NPC commands).<br/>
+<strong>npcId</strong>: (optional) the NPC to apply it to.<br/>
+You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to 
+the current NPC. (See the section on NPC commands).<br/>
 </p>
 <p>
-Using applyDamage with an NPC may also result in retaliation **on the player**. See the section on NPCs 
-and combat for a full description. But this currently means using this in an NPC task could result in the 
-player being attacked because the assailant is currently assumed to be the player. 
+Using applyDamage with an NPC task will currently result in retaliation **on the player**. See the 
+section on NPCs and combat for a full description. But this currently means using this in an NPC task 
+could result in the player being attacked because the assailant is currently assumed to be the player. 
 </p>
 <p>If npcId is not specified the damage is applied to the player.<br/>
 </p>
@@ -2249,8 +2248,10 @@ turn so using it in a general event or task will usually have no effect at all.<
 </p>
 <p>
 Move an item one room in the direction specified.
-Only items that are in the current room and aren't **fixed** can be moved.<br/>
-This could be used as an event consequence but fits better as a task consequence, the result of PUSH x SOUTH for example.
+Only items that are in the current room and aren't **fixed** can be moved and they can only move in a 
+valid direction as defined by the standard room exits.<br/>
+This could be used as an event consequence but fits better as a task consequence, the result of PUSH x SOUTH 
+for example.
 </p>
 </td>
 </tr>
