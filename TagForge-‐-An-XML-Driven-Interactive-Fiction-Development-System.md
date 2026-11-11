@@ -1489,8 +1489,8 @@ See also the points/setCounter consequence in the next section.
 </tr>
 <tr>
 <td>4</td>
-<td>Check if player is carrying<br />
-– does the player possess a particular item? </td>
+<td>Check if the actor is carrying<br />
+– does the actor possess a particular item? </td>
 <td>
 <p>
 <strong>type</strong>=”checkCarrying”<br />
@@ -1498,8 +1498,8 @@ See also the points/setCounter consequence in the next section.
 check for. Any match returns true.<br/> 
 <strong>itemId</strong> can be used for a single item.<br/>
 If you need to check multiple items use multiple conditions.<br/>
-<strong>tags</strong>: | separated list of item tags to check the players
-inventory for. It will return true if the player is carrying at least
+<strong>tags</strong>: | separated list of item tags to check the actors 
+inventory for. It will return true if the actor is carrying at least
 one item with at least one matching tag. 
 </p>
 <p>
@@ -1553,10 +1553,10 @@ then the NPC is marked as dead.</td>
 <tr>
 <td>8</td>
 <td>
-<p>Check the players balance<br />
-– does the player have enough money?<br />
+<p>Check the current actors balance<br/>
+– does the actor have enough money?<br />
 There are task and event consequences available that enable you to
-manipulate the players’ balance. </p>
+manipulate the actors’ balance. </p>
 </td>
 <td>
 <p><strong>type</strong>=”checkBalance”<br />
@@ -1585,8 +1585,8 @@ e.g. Guns can run out of bullets.</p>
 <td>
 <p><strong>type</strong>=”checkItemHasTag”<br />
 <strong>itemId</strong> the item to check.<br />
-t<strong>ags </strong>: | pipe separated list of tags to check for, any
-one match will make the condition pass. </p>
+t<strong>ags </strong>: | pipe separated list of tags to check for, any one match will make the 
+condition pass. </p>
 </td>
 </tr>
 <tr>
@@ -1598,8 +1598,8 @@ one match will make the condition pass. </p>
 <td>
 <p><strong>type</strong>=”checkRoomHasTag”<br />
 <strong>roomId</strong> the id of the room to check<br />
-<strong>tags </strong>: | pipe separated list of tags to check for, any
-one match will make the condition pass. </p>
+<strong>tags </strong>: | pipe separated list of tags to check for, any one match will make the 
+condition pass. </p>
 </td>
 </tr>
 <tr>
@@ -1612,16 +1612,16 @@ This doesn’t include carried items.</p>
 <td>
 <p><strong>type</strong>=”checkRoomHasItem”<br />
 <strong>roomId</strong>: the id of the room to check<br />
-<strong>itemId</strong> or <strong>itemIds</strong>: | separated list
-of items to check, any one match will make the condition pass. </p>
+<strong>itemId</strong> or <strong>itemIds</strong>: | separated list of items to check, any one 
+match will make the condition pass. </p>
 </td>
 </tr>
 <tr>
 <td>13</td>
 <td>
 <p>Check if two items are combined <br/>
-– checks to see if an item has been successfully slotted 
-into or combined with a target holder object. <br/> 
+– checks to see if an item has been successfully slotted into or combined with a target holder 
+object.<br/> 
 e.g are the batteries in the torch?</p>
 </td>
 <td>
@@ -1639,11 +1639,10 @@ e.g are the batteries in the torch?</p>
 </td>
 <td>
 <p><strong>type</strong>=”checkNoun”<br/>
-<strong>nouns</strong>: the set of nouns (pipe separated list) to check
-against the last type sentence. Any one match will pass. </p>
-<p>This should <strong>NOT</strong> be used in an event, certainly a
-universal event anyway as you need the current player input for it to
-evaluate properly. </p>
+<strong>nouns</strong>: the set of nouns (pipe separated list) to check against the last type 
+sentence. Any one match will pass. </p>
+<p>This should <strong>NOT</strong> be used in an event, certainly a universal event anyway as 
+you need the current input (player or actor) for it to evaluate properly. </p>
 </td>
 </tr>
 <tr>
@@ -1653,66 +1652,56 @@ evaluate properly. </p>
 </td>
 <td>
 <p><strong>type</strong>=”checkAdjective”<br />
-<strong>adjectives</strong>: the set of adjectives to check against the
-last sentence typed (pipe separated list). Any one match will pass. </p>
+<strong>adjectives</strong>: the set of adjectives to check against the last sentence typed 
+(pipe separated list). Any one match will pass. </p>
 <p>
-This should <strong>NOT</strong> be used in an event, certainly not a
-universal event anyway as you need the current player input for it to
-evaluate properly. 
+This should <strong>NOT</strong> be used in an event, certainly not a universal event anyway 
+as you need the last sentence the player or actor processed for it to evaluate properly. 
 </p>
 </td>
 </tr>
 </tbody>
 </table>
 
-All conditions (one or more) are tied together in a
-\<**conditions**\>\</**conditions**\> block. All conditions in a block
-have to be true for the consequences to fire.
+All conditions (one or more) are tied together in a \<**conditions**\>\</**conditions**\> block. 
+All conditions in a block have to be true for the consequences to fire.
 
-One final point to remember is any condition can be inverted by setting
-**invert**=”**true**” as an attribute.\
-This means you can change **type**=”**checkCarrying**” for example to a
-check that the player does **NOT** have the specific item. Or you can
-invert a **checkGameState** check so it would look for the key to be
-false instead of true or indeed a **checkCount** so instead of amount
-exceeds (or equal) it becomes amount (strictly) less than.
+One final point to remember is any condition can be inverted by setting **invert**=”**true**” as 
+an attribute.\
+This means you can change **type**=”**checkCarrying**” for example to a check that the player does 
+**NOT** have the specific item. Or you can invert a **checkGameState** check so it would look for 
+the key to be false instead of true or indeed a **checkCount** so instead of amount exceeds (or equal) 
+it becomes amount (strictly) less than.
 
-You could also check an item or room does not have a tag or is that NPC
-still alive? Anything if it makes sense to you.
+You could also check an item or room does not have a tag or is that NPC still alive? Anything if it 
+makes sense to you.
 
 ## <span id="anchor-30"></span>Consequences
 
-If all the conditions pass then the event happens or the task succeeds
-and there will inevitably be consequences.
+If all the conditions pass then the event happens or the task succeeds and there will inevitably be 
+consequences.
 
-There can be many consequences if an event occurs or a task is
-successfully accomplished. All consequences are of form:
+There can be many consequences if an event occurs or a task is successfully accomplished. All consequences 
+are of form:
 
 \<consequence type=”...” parameters... /\>
 
-As stated briefly above there may be multiple consequences and all
-consequences are kept in an \<**onSuccess**\>\</**onSuccess**\> block or
-an optional \<**onFailed**\>\</**onFailed**\> block.\
-Which block is executed depends on whether or not all the conditions
-passed.
+As stated briefly above there may be multiple consequences and all consequences are kept in an\
+\<**onSuccess**\>\</**onSuccess**\> block or an optional \<**onFailed**\>\</**onFailed**\> block.\
+Which block is executed depends on whether or not all the conditions passed.
 
-Further conditions may be placed within a
-\<**gateway**\>\</**gateway**\> block within the \<**onSuccess**\> or
-\<**onFailed**\> blocks. These may be used to concatenate two different
-sets of conditions together to create different circumstance – so for
-example, if a \<**conditions**\> block fails we go to the
-\<**onFailed**\> block but we can then optionally prevent even that from
-running by imposing further more specific conditions at that point. The
-same goes for \<**onSuccess**\> of course.\
+Further conditions may be placed within a \<**gateway**\>\</**gateway**\> block within the \<**onSuccess**\> or
+\<**onFailed**\> blocks. These may be used to concatenate two different sets of conditions together to 
+create different circumstance – so for example, if a \<**conditions**\> block fails we go to the
+\<**onFailed**\> block but we can then optionally prevent even that from running by imposing further 
+more specific conditions at that point. The same goes for \<**onSuccess**\> of course.\
 I’ll give an example of this later.
 
-When we do get to the \<**consequences**\> block all consequences are
-executed in the order presented.
+When we do get to the \<**consequences**\> block all consequences are executed in the order presented.
 
-There are many possible consequences that all alter the state of the
-game world in some way. Each requires a specific set of parameters
-specified as attributes. The following table summarises all the current
-possible consequences.
+There are many possible consequences that all alter the state of the game world in some way. Each requires a 
+specific set of parameters
+specified as attributes. The following table summarises all the current possible consequences.
 
 <table>
 <tbody>
@@ -1781,20 +1770,17 @@ not present it will be the players inventory.</p>
 <tr>
 <td>5</td>
 <td>Drop items.<br />
-Remove item from an actors inventory and add them to the current
-room.<br />
+Remove item from an actors inventory and add them to the current room.<br />
 By default the player but you can specify an NPC. </td>
 <td>
 <p><strong>type</strong>=”dropItems”<br />
-<strong>itemIds</strong>: | pipe separated list of IDs of the items to
-drop.<br />
+<strong>itemIds</strong>: | pipe separated list of IDs of the items to drop.<br />
 When dropped the items appear in the current room.<br />
 This is different from using <strong>removeItemsFromInventory</strong>
-and then <strong>addItemsToRoom</strong> in that if you’re not carrying
-some or all of the items, the items you’re not carrying won’t be added
-to the room.<br />
-<strong>npcId</strong>: (optional) the NPC you want to remove the items
-from. If not present it will assume the player. </p>
+and then <strong>addItemsToRoom</strong> in that if you’re not carrying some or all of the items, 
+the items you’re not carrying won’t be added to the room.<br />
+<strong>npcId</strong>: (optional) the NPC you want to remove the items from. If not present it will 
+assume the player. </p>
 </td>
 </tr>
 <tr>
@@ -1804,10 +1790,8 @@ from. If not present it will assume the player. </p>
 </td>
 <td>
 <p><strong>type</strong>=”addItemsToRoom”<br />
-<strong>itemIds</strong>: | pipe separated list of items IDs to add. All
-items are added.<br />
-<strong>roomId</strong>: optional, if not present the current room is
-assumed</p>
+<strong>itemIds</strong>: | pipe separated list of items IDs to add. All items are added.<br />
+<strong>roomId</strong>: optional, if not present the current room is assumed</p>
 </td>
 </tr>
 <tr>
@@ -1815,10 +1799,8 @@ assumed</p>
 <td>Remove items from a room.</td>
 <td>
 <p><strong>type</strong>=”removeRoomItems”<br />
-<strong>itemIds</strong>: | pipe separated list of items IDs to
-remove<br />
-<strong>roomId</strong>: optional, if not present the current room is
-assumed</p>
+<strong>itemIds</strong>: | pipe separated list of items IDs to remove<br />
+<strong>roomId</strong>: optional, if not present the current room is assumed</p>
 </td>
 </tr>
 <tr>
@@ -1845,9 +1827,8 @@ assumed</p>
 <td>10</td>
 <td>Add room tags.</td>
 <td>
-<p><strong>type</strong>=”addRoomTags”<br />
-<strong>roomId</strong>: the room to tag (only one room can be
-specified)<br />
+<p><strong>type</strong>=”addRoomTags”<br/>
+<strong>roomId</strong>: the room to tag (only one room can be specified)<br />
 <strong>tags</strong>: | pipe separated list of tags to add</p>
 </td>
 </tr>
@@ -1855,9 +1836,8 @@ specified)<br />
 <td>11</td>
 <td>Remove room tags.</td>
 <td>
-<p><strong>type</strong>=”removeIRoomTags”<br />
-<strong>roomId</strong>: the room to tag (only one room can be
-specified)<br />
+<p><strong>type</strong>=”removeRoomTags”<br />
+<strong>roomId</strong>: the room to tag (only one room can be specified)<br/>
 <strong>tags</strong>: | pipe separated list of tags to add</p>
 </td>
 </tr>
@@ -1866,10 +1846,9 @@ specified)<br />
 <td>Add items to container</td>
 <td>
 <p><strong>type</strong>=”addItemsToContainer”<br />
-<strong>container</strong>: the container to put them in (can be
-anywhere, not necessarily the current room).<br />
-<strong>itemId</strong> or <strong>itemIds</strong>: the items to
-add</p>
+<strong>container</strong>: the container to put them in (can be anywhere, not necessarily the 
+current room).<br/>
+<strong>itemId</strong> or <strong>itemIds</strong>: the items to add</p>
 </td>
 </tr>
 <tr>
@@ -1877,35 +1856,33 @@ add</p>
 <td>Remove items from container</td>
 <td>
 <p><strong>type</strong>=”removeItemsToContainer”<br />
-<strong>container</strong>: the container to remove items from (can be
-anywhere, not necessarily the current room).<br />
+<strong>container</strong>: the container to remove items from (can be anywhere, not necessarily 
+the current room).<br/>
 <strong>itemId</strong> or <strong>itemIds</strong>: the items to ad</p>
 </td>
 </tr>
 <tr>
 <td>14</td>
 <td><p>Combine Items </p>
-<p>As alluded to in the section on Holder Items. Used for when two
-objects are combined to make one so we keep a record of which two
-individual items were originally combined. <a href="#fn1"
-class="footnote-ref" id="fnref1"
-role="doc-noteref"><sup>1</sup></a></p></td>
+<p>As alluded to in the section on Holder Items. Used for when two objects are combined to make 
+one so we keep a record of which two individual items were originally combined. 
+<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+</p>
+</td>
 <td>
 <p><strong>type</strong>=”combineItems”<br />
 <strong>container</strong>: the holder item<br />
-<strong>itemId </strong>or<strong> itemIds</strong>: the items to be
-subsumed</p>
+<strong>itemId </strong>or<strong> itemIds</strong>: the items to be subsumed</p>
 </td>
 </tr>
 <tr>
 <td>15</td>
 <td><p>Separate Items</p>
-<p>The opposite of combine items. </p></td>
+<p>The opposite of combine items.</p></td>
 <td>
-<p><strong>type</strong>=”separateItems”<br />
-<strong>container</strong>: the holder item<br />
-<strong>itemId </strong>or<strong> itemIds</strong>: the items to be
-reconstituted from the holder. </p>
+<p><strong>type</strong>=”separateItems”<br/>
+<strong>container</strong>: the holder item<br/>
+<strong>itemId </strong>or<strong> itemIds</strong>: the items to be reconstituted from the holder. </p>
 </td>
 </tr>
 <tr>
@@ -1915,14 +1892,10 @@ Output a message</td>
 <td>
 <p><strong>type</strong>=”message”<br/>
 <strong>alert</strong>: true or false<br />
-The message itself is the CDATA in the tag rather than given as an
-attribute. Multiple messages can be specified separated by | pipe
-characters.<br />
+The message itself is the CDATA in the tag rather than given as an attribute. Multiple messages 
+can be specified separated by | pipe characters.<br />
 If there’s more than one a random message is chosen.<br/>
-If alert is set to true this message becomes a broadcast message and any NPCs 
-present may react to it. 
-<a href="#fn2"
-class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
+<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
 </p>
 </td>
 </tr>
@@ -1933,9 +1906,11 @@ class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
 <p>Move an NPC from its current location to a different location</p>
 </td>
 <td>
-<p><strong>type</strong>=”moveActor”<br />
-<strong>type</strong>=”movePlayer” or <strong>type</strong>=”moveNpc” also do the same thing.<br />
-<strong>npcId</strong>: (optional) id of the NPC to move if not present it moves the player.<br />
+<p><strong>type</strong>=”moveActor”<br/>
+<strong>type</strong>=”movePlayer” or <strong>type</strong>=”moveNpc” also do the same thing.<br/>
+<strong>npcId</strong>: (optional) id of the NPC to move if not present it moves the player.\
+You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
+current NPC. (See the section on NPC commands).<br/>
 <strong>roomId</strong>: the room to move them to</p>
 </td>
 </tr>
@@ -1944,9 +1919,12 @@ class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
 <td>Make an NPC give items to another actor</td>
 <td>
 <p><strong>type</strong>=”npcGiveItems”<br/>
-<strong>npcId</strong>: the NPC who’s trading the items<br />
-<strong>toNpc</strong>: (optional) the NPC to receive them. If not
-specified then the player will receive them into their inventory. </p>
+<strong>npcId</strong>: the NPC who’s trading the items.\
+You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
+current NPC. (See the section on NPC commands).<br/>
+<br/>
+<strong>toNpc</strong>: (optional) the NPC to receive them. If not specified then the player will receive 
+them into their inventory. </p>
 </td>
 </tr>
 <tr>
@@ -1954,13 +1932,10 @@ specified then the player will receive them into their inventory. </p>
 <td>Make an NPC take things from a room </td>
 <td>
 <p><strong>type</strong>=”npcTakeItemsFromRoom”<br/>
-<strong>tags</strong>: (optional) specifying the type of item you want
-them to take.<br/>
+<strong>tags</strong>: (optional) specifying the type of item you want them to take.<br/>
 <strong>itemIds</strong>: (optional) specify specific items to take.<br/>
-Both lists are optional but I suppose you ought to define one or the
-other at least. </p>
-<p>It’s probably more useful to use <strong>tags</strong> to specify the
-‘type’ off thing to take. </p>
+Both lists are optional but I suppose you ought to define one or the other at least. </p>
+<p>It’s probably more useful to use <strong>tags</strong> to specify the ‘type’ off thing to take. </p>
 </td>
 </tr>
 <tr>
@@ -1981,23 +1956,22 @@ Unlike time cost below we can set a specific time of day. </td>
 <p><strong>type</strong>=”setNewTime”<br/>
 <strong>time</strong>: Time string of the form HH:mm<br/>
 HH must be appropriate to the number of hours in a day defined in game.xml.<br/>
-(Note that minutes in an hour is currently always 60 but hours in a day
-can be anything, if you set 12 then am/pm will be used and the day will
-start at hour 12 otherwise there’s no suffix and the day starts at hour
-0). am/pm can be appended to the time string but will only matter for a 
-12 hour clock.</p>
+(Note that minutes in an hour is currently always 60 but hours in a day can be anything, if you set 12 
+then am/pm will be used and the day will start at hour 12 otherwise there’s no suffix and the day starts 
+at hour 0). am/pm can be appended to the time string but will only matter for a 12 hour clock.</p>
 </td>
 </tr>
 <tr>
 <td>22</td>
 <td>
-<p>Set an NPC state machine state.<br />
-Set the next state for an NPC. This is often used in conjunction with
-runNpcState</p>
+<p>Set an NPC state machine state.<br/>
+Set the next state for an NPC. This is often used in conjunction with runNpcState</p>
 </td>
 <td>
-<p><strong>type</strong>=”setNpcState” also type=”setNextState”<br />
-<strong>npcId</strong>: the id of the Npc<br />
+<p><strong>type</strong>=”setNpcState” also type=”setNextState”<br/>
+<strong>npcId</strong>: the id of the Npc.\
+You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
+current NPC. (See the section on NPC commands).<br/>
 <strong>nextState</strong>: the id of the state to set</p>
 </td>
 </tr>
@@ -2006,16 +1980,21 @@ runNpcState</p>
 <td>
 <p>Run an NPC state.<br/>
 Invoke the state machine for an NPC for whatever state it’s currently in
-or set and run the state.<br />
+or set and run the state.\
+You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
+current NPC. (See the section on NPC commands).<br/>
 </p>
 </td>
 <td>
-<p><strong>type</strong>=”runNpcState”<br />
-<strong>npcId</strong>: the id of the NPC to invoke<br />
+<p><strong>type</strong>=”runNpcState”<br/>
+<strong>npcId</strong>: the id of the NPC to invoke.\
+You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
+current NPC. (See the section on NPC commands).<br/>
 <strong>nextState</strong>: optional if not specified use the state set
 in the NPC’s current context otherwise set the state specified and run
-that. <a href="#fn3" class="footnote-ref" id="fnref3"
-role="doc-noteref"><sup>3</sup></a></p>
+that. 
+<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>
+</p>
 </td>
 </tr>
 <tr>
@@ -2052,7 +2031,7 @@ room is dark it might change to 'You can't see anything.'
 <p>Output a room description</p>
 </td>
 <td>
-<p><strong>type</strong>=”describeRoom”<br />
+<p><strong>type</strong>=”describeRoom”<br/>
 <strong>roomId</strong>: the ID of the room to describe
 <p>Output the room description according to the current room renderer.</p>
 </td>
@@ -2096,7 +2075,7 @@ Update the players’ balance.</p>
 <tr>
 <td>30</td>
 <td>
-<p>Use an item<br />
+<p>Use an item<br/>
 If an item has limited uses then deplete one use. </p>
 </td>
 <td>
@@ -2107,7 +2086,7 @@ If an item has limited uses then deplete one use. </p>
 <tr>
 <td>31</td>
 <td>Fire an event.<br />
-Trigger an event to run. </td>
+Trigger an event to run.</td>
 <td>
 <p><strong>type</strong>=”fireEvent”<br />
 <strong>eventId</strong>: a single specific event<br />
@@ -2179,7 +2158,7 @@ messages or when moving a player to a different location. </p>
 Enter</p>
 </td>
 <td>
-<p><strong>type</strong>=”waitForKey”<br />
+<p><strong>type</strong>=”waitForKey”<br/>
 A message can be output using the text in the tags. e.g.
 &lt;<strong>consequence </strong>type=”waitForKey”&gt;Press [Enter] key
 to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
@@ -2195,7 +2174,10 @@ to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
 <td>
 <p><strong>type</strong>=”doAttack”<br />
 <strong>itemId</strong>: (optional) weapon to use<br />
-<strong>npcId</strong>: the NPC to attack</p>
+<strong>npcId</strong>: the NPC to attack.
+You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
+current NPC. (See the section on NPC commands).<br/>
+</p>
 </td>
 </tr>
 <tr>
@@ -2205,15 +2187,22 @@ to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
 <p>Apply damage points to an actor, either the player or an NPC.</p>
 <p>If the player is killed the players onDeath event will be fired. </p>
 <p>If an NPC is killed their onDeath state will be set (if there is
-one). </p>
+one). 
+</p>
 </td>
 <td>
-<p><strong>type</strong>=”applyDamage”<br />
+<p><strong>type</strong>=”applyDamage”<br/>
 <strong>amount</strong>: amount of hit points to deduct<br />
-<strong>npcId</strong>: (optional) the NPC to apply it to. </p>
-<p>Using applyDamage with an NPC will also result in retaliation. See
-the section on NPCs and combat for a full description. </p>
-<p>If npcId is not specified the damage is applied to the player.<br />
+<strong>npcId</strong>: (optional) the NPC to apply it to.\
+You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
+current NPC. (See the section on NPC commands).<br/>
+</p>
+<p>
+Using applyDamage with an NPC may also result in retaliation **on the player**. See the section on NPCs 
+and combat for a full description. But this currently means using this in an NPC task could result in the 
+player being attacked because the assailant is currently assumed to be the player. 
+</p>
+<p>If npcId is not specified the damage is applied to the player.<br/>
 </p>
 </td>
 </tr>
@@ -2225,10 +2214,11 @@ the section on NPCs and combat for a full description. </p>
 </td>
 <td>
 <p><strong>type</strong>=”blockAction”</p>
-<p>This will prevent the current player input from being processed. Clearly if we 
-reach this point the current player input has normally already been processed. Hence 
-this consequence only makes sense when used by an event that is run 
-<strong>before</strong> the player input is processed.</p>
+<p>
+This will prevent the current player input from being processed. Clearly if we reach this point 
+the current player input has normally already been processed. Hence this consequence only makes sense 
+when used by an event that is run <strong>before</strong> the player input is processed.
+</p>
 <p>See the section on Interceptors below for examples of how to use this feature.</p>
 <p>The blockAction consequence only lasts for the remainder of the current 
 turn so using it in a general event or task will usually have no effect at all.<br/> 
@@ -3955,14 +3945,44 @@ set of conditions and consequences available from the task system in exactly the
 a player facing task. 
 
 The sentence structure used is\
-SAY TO \<npc\> \"\<command\>\"; where \<command\> is another sentence with the same grammar structure as a normal 
+SAY TO \<npc\> \"\<command\>\" where \<command\> is another sentence with the same grammar structure as a normal 
 player sentence. The command must be in quotes.\
 e.g. SAY TO MRS PARSONS \"NORTH\" can be used to request Mrs Parsons move to the location North of her current location. 
 
-For a task you may write, SAY TO MRS PARSONS \"UNBLOCK SINK WITH PLUNGER\". 
+For a task you may write, for example, SAY TO MRS PARSONS \"UNBLOCK SINK WITH PLUNGER\". 
 
 Clearly you don't want every NPC to respond to every command so you can define which verbs an NPC will respond to in their 
 \<configuration\> section.
+
+```xml
+<configuration initialRoom="5" initialState="1">
+  <proximityHints>You can hear Mrs Parsons whistling a tune :1.| | | |</proximityHints>
+    <commands>
+      <command verbs="GET|TAKE|DROP"/>
+      <command actionHandler="DirectionHandler">
+        <condition type="checkChance" occurs="1" probabilitySpace="4">
+          Mrs Parson says 'What for?' | Mrs Parsons says, 'Oh but me feet ache so much, what with the kids an' all.'
+        </condition>
+    </command>
+    <command verbs="UNBLOCK"/>
+  </commands>
+</configuration>
+```
+
+To enable an NPC oriented task there's hardly any difference. Tasks are templated but we specify npcIds="#{npcId}"
+in the trigger. Any references to npcId="{npcId}" in a condition or consequence is translated as the current actor.\
+Any reference to a fixed npcId in a condition or consequence is read as that specific NPC. Hence an NPC can interact 
+with another NPC.
+
+Check the section on consequences for exactly how a consequence will be interpreted when an NPC is the current actor. 
+
+Many verbs are not understood and will result in a blank look from the NPC. In particular ATTACK and anything that 
+is currently handled with the AdverbHandler is not understood.\
+There's no point in doing things like SCORE, LOOK, EXAMINE, etc.\
+I suppose you could ask an NPC about their inventory? You can't at them moment but maybe I'll add that. 
+
+I'll keep adding support for more classes of command as we go on. Currently it directions, GET|TAKE|DROP and basic 
+tasks only. 
 
 
 # <span id="anchor-45"></span>Room Renderers
