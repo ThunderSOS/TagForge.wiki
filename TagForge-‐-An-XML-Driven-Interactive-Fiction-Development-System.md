@@ -279,6 +279,17 @@ game. You can rename this folder to **dev** to start building your own game.
 
 When a player SAVEs their game the save files are also encrypted in the same way.
 
+# <span id="anchor-7b"></span>Actors 
+When the player types a command usually it is requesting the player to do something. However, NPCs can also 
+be given commands and act upon them so there is the concept of an **actor** that plays the role.
+So usually the **actor** is the Player but it may be an NPC if they have been commanded to do something by the 
+player.
+
+This distinction becomes important when writing your tasks because both the player and NPCs can act them out.\
+You will see task consequences referring to 'actor' later on. 
+
+We'll get to that. 
+
 # <span id="anchor-8"></span>Verbs
 
 So let's have a closer look at verbs and how they are defined. 
@@ -1419,8 +1430,7 @@ Let's look further at conditions.
 
 As mentioned above whether or not an event should run is determined by one or more conditions.\
 Conditions are declared in a \<**conditions**\>\</**conditions**\> block.\
-Each condition is declared in a \<**condition**\>\</**condition**\>
-element.
+Each condition is declared in a \<**condition**\>\</**condition**\> element.
 
 All conditions are evaluated in order. If any one condition fails then execution is short-circuited, no further 
 conditions will execute. If there is an \<**onFailed**\> block of consequences execution passes to that.\
@@ -1432,6 +1442,8 @@ too much state into your event (or task) or you're checking things that don't ne
 
 If there's no \<conditions\>\<conditions\> block or \<conditions\> is empty then the event will always run (subject 
 to whatever triggered it). 
+
+Conditions may refer to the current **actor**. 
 
 Here’s a list of all conditions you can currently use:
 
@@ -1489,7 +1501,7 @@ See also the points/setCounter consequence in the next section.
 </tr>
 <tr>
 <td>4</td>
-<td>Check if the actor is carrying<br />
+<td>Check if the actor is carrying something<br />
 – does the actor possess a particular item? </td>
 <td>
 <p>
