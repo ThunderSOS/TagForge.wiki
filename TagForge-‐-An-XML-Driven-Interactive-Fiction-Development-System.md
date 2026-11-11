@@ -2690,9 +2690,9 @@ perhaps the trigger will specify which room you have to be in or NPC you are int
 You may need to specify what object you are directing the action to and which object you are acting 
 with (an action object and a target object).
 
-Optionally a task can be directed towards an NPC or specified in a direction. Imagine\ 
-FIRE GUN AT GUARD or PUSH WOODEN CRATE SOUTH.\ 
-These are both tasks and so require appropriate triggers being defined. 
+Optionally a task can be directed towards an NPC or specified in a direction. Imagine:\
+FIRE GUN AT GUARD or PUSH WOODEN CRATE SOUTH.\
+these are both tasks and so require appropriate triggers being defined. 
 
 Which prepositions are accepted are defined by the verb. They are (currently) mandatory for the player 
 to type.\
@@ -2755,6 +2755,7 @@ Caretaker first (checkNpcRoom with invert="true" checks the Caretaker is NOT in 
 The consequences **addItemToRoom** and **removeItemFromRoom** swaps the closed desk item for a the open version. 
 So rather than having an isOpen flag on every item or having lots of item specific flags I've just define two items 
 and swap them.
+
 
 ## <span id="anchor-36"></span>Task Types 
 
@@ -2892,7 +2893,7 @@ instead of spelling out the full name.
 </task>
 ```
 
-The trigger for this task translates to the player typing\
+The trigger for this task translates to the player typing:\
 SHOW LEAFLET TO [PROLE|LOITERING PROLE|PROLE LOITERER]
 
 So, the above task is not room specific but the NPC has to be present for the player to be able 
@@ -2920,6 +2921,23 @@ Here’s a task where you say a password in a location to open up a new location
 
 Quoted text must match exactly and is in quotes when the player types it – SAY “HARRY SENT ME” 
 so it must be clear exactly what to type.
+
+### <span id="anchor-38a"></span>Tasks and Adverbs
+
+When specifying an adverb enhanced verb for use in a task you only need to specify the verb in the 
+trigger action, e.g. the following trigger specifies LOOK as a supported verb but it is only the 
+LOOK UP adverb enhanced form of LOOK that is actually supported, the UP adverb in the LOOK defiition
+is mapped to the DoTaskHandler. Here's an example trigger for clarity:
+
+```xml
+<trigger 
+  action="COMPARE|MATCH|LOOK" actionObject="FILE" actionObjectAdjective="SECRET" 
+  targetObject="INDEX" targetObjectAdjective="REFERENCE"
+  roomId="546"/>
+```
+
+This enables LOOKUP [SECRET] FILE IN [REFERENCE] INDEX as a task.\
+We can also use MATCH or COMPARE as alternate verbs. 
 
 
 ## <span id="anchor-39"></span>Triggers and Adjectives
