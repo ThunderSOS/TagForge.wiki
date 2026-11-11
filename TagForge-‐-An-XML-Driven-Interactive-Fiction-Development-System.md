@@ -3930,48 +3930,8 @@ Note that at the moment TELL can only be used to implement
 
 TELL \<npc\> ABOUT \<object\>
 
-Giving an order to an NPC is not yet possible - but is planned for a future release 
-probably using the SAY verb, SAY TO \<npc\> "quoted text".
 
-When specifying an adverb enhanced verb for use in a task you only need
-to specify the verb part in the trigger action, e.g. the following
-trigger specifies LOOK as a supported verb but it is only the LOOK UP
-adverb enhanced form that is actually supported:
-
-```xml
-<trigger 
-  action="COMPARE|MATCH|LOOK" actionObject="FILE|FOLDER" 
-  targetObject="CARD|INDEX" targetObjectAdjective="REFERENCE"
-  roomId="546"/>
-```
-
-Here’s the verb definition in game.xml:
-
-```xml
-<verb synonyms="LOOK" implementation="AdverbHandler" acceptedPrepositions="IN">
-  <help>
-    LOOK: Re-describe the current location or 
-    LOOK UP [adjective] <noun> IN [adjective] <noun>; do a comparison of one object with another, look something up in an index,
-etc
-  </help>
-  <adverbs defaultHandler="LookHandler">
-    <adverb adverbs="UP" handler="DoTaskHandler">
-  </adverbs>
-</verb>
-```
-
-The main handler is **AdverbHandler** which acts to delegate processing to a matching subsystem. 
-The **defaultHandler** specified in the \<**adverbs**\> tag is what to do when there’s no adverb 
-typed, i.e. a standard LOOK is performed and the current room is re-described.\
-The only adverb understood for LOOK is UP and when UP is added the action delegates to the task 
-handling system using **DoTaskHandler**.
-
-The prepositions specified in this case are only used in the augmented adverb form of the verb.
-
-So you can use:\
-LOOK UP FILE IN INDEX instead of or as well as COMPARE FILE WITH INDEX or even COMPARE FILE AGAINST 
-INDEX.\
-LOOK on its own will still re-describe the room.
+## <span id="anchor-44"></span>Giving NPCs Commands
 
 
 # <span id="anchor-45"></span>Room Renderers
