@@ -3893,10 +3893,10 @@ TELL verb and the Npc you need to respond:
 <task id="32600" name="ASK Gandalf about the Ring">
   <trigger action="ASK" npcId="50000">
   <conditions>
-    <condition type="checkNoun" nouns=”RING”>
+    <condition type="checkNoun" nouns="RING">
   </conditions>
   <onSuccess>
-    <consequence type="runNpcState" npcId=”50000” nextState=”20”>
+    <consequence type="runNpcState" npcId="50000" nextState="20">
   </onSuccess>
 </task>
 ```
@@ -3905,33 +3905,46 @@ Then the NPC state machine state 20 interprets what is asked:
 
 ```xml
 <state id="20">
-  <action type="checkNoun" nouns=”RING” onSuccess=”21” onFail=”22”>
+  <action type="checkNoun" nouns="RING" onSuccess="21" onFail="22">
 </state>
-<state id=”21”>
-  <action type=”message”>Gandalf, urges you not to use it!</sction>
+<state id="21">
+  <action type="message">Gandalf, urges you not to use it!</sction>
 </state>
-<state id=”22”>
+<state id="22">
   ... more actions....
 </state>
 ```
-You can add checks for other nouns in state 22 and cascade through to support
-knowledge of as many items as you like.
-Finish with the default ‘I don’t know what you’re talking about’ or
-whatever is appropriate.
+You can add checks for other nouns in state 22 and cascade through to support knowledge of as many 
+items as you like.
+Finish with the default ‘I don’t know what you’re talking about’ or whatever is appropriate.
 
-Note that the **nouns** attribute is plural – it can take a pipe
-separated list of nouns to recognize so the Npc can respond to multiple
-different requests in the same way.
+Note that the **nouns** attribute is plural – it can take a pipe separated list of nouns to recognize 
+so the Npc can respond to multiple different requests in the same way.
 
-Each noun does have to be a known Item within the items.xml file but
-those items can be virtual so you can ask about a password or even ME.
+Each noun does have to be a known Item within the items.xml file but those items can be virtual so you 
+can ask about a password or even ME.
 
-Note that at the moment TELL can only be used to implement
+A TELL verb could be implemented as TELL \<npc\> ABOUT \<item\> in a similar manner. 
 
-TELL \<npc\> ABOUT \<object\>
-
+NB, because of the way the parser works, ASK/TELL \item\> ABOUT \<npc\> will also be understood and 
+interpreted in exactly the same way. 
 
 ## <span id="anchor-44"></span>Giving NPCs Commands
+
+NPCs can understand and act on full sentences. Currently this is a limited subset of the full set of verbs - notably, 
+anything mapped to the **AdverbHandler** is **NOT** understood. But an NPC can handle tasks with the full 
+set of conditions and consequences available from the task system in exactly the same way as you would define
+a player facing task. 
+
+The sentence structure used is\
+SAY TO \<npc\> \"\<command\>\"; where \<command\> is another sentence with the same grammar structure as a normal 
+player sentence. The command must be in quotes.\
+e.g. SAY TO MRS PARSONS \"NORTH\" can be used to request Mrs Parsons move to the location North of her current location. 
+
+For a task you may write, SAY TO MRS PARSONS \"UNBLOCK SINK WITH PLUNGER\". 
+
+Clearly you don't want every NPC to respond to every command so you can define which verbs an NPC will respond to in their 
+\<configuration\> section.
 
 
 # <span id="anchor-45"></span>Room Renderers
