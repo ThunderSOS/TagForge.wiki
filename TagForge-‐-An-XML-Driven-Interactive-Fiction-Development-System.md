@@ -332,9 +332,10 @@ mapped to the DirectionHandler class.
 
 The system actually understands a set of canonical directions (standard directions) and you map the 
 directions the player types to these, i.e. you map NORTH and N to the canonical direction NORTH.\
-This sounds redundant but imagine if you're writing in another language and your word for NORTH is 
-ZULU - doing it this way means you can map ZULU and Z to the internal direction the system understands 
-as NORTH. 
+This sounds redundant but imagine part of your game is onboard a ship and you need the system to understand 
+FORE, AFT, PORT and STARBOARD.\
+Or perhaps you're writing in a different language and your word for NORTH is ZULU - doing it this way means 
+you can map ZULU and Z to the internal direction the system understands as NORTH.
 
 Directions are defined in the game.xml in a \<directions\> element as follows:
 
@@ -4742,7 +4743,7 @@ If neither is provided the default values above are used.
 
 CAPS_ON = true turns on CAPS LOCK at the start of a game.\
 I think it adds to the old school feel of a text adventure when you type in your commands in capitals
-but there's always someone who disaproves so this property can off all caps. 
+but there's always someone who disaproves so this property can switch off all caps. 
 
 ## <span id="anchor-63c"></span>Other Elements That Require Translation
 
