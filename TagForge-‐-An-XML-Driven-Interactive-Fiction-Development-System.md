@@ -1159,14 +1159,13 @@ A room definition can also include a 'friend room'. A friend room is another loc
 map that can be viewed from this room. e.g.
 
 ```xml
-<friendRoom roomId="199" prefix="Far off you can see: " itemTag="viewable"/>
+<friendRoom roomId="199" prefix="Far off you can see: " itemPrefix="By the bridge you can see: " itemTag="viewable"/>
 ```
 
-The roomId points to the definition of the room that can be seen. The prefix is used in the 
-room description output text like the youPrefix in a normal definition, it's just used to make
-the text flow nicely.\
-The interesting bit is the **itemTag**="viewable". This controls what items in the remote room 
-can be perceived from the current room. 
+The roomId points to the definition of the room that can be seen. The prefix is used in the room description 
+output text like the youPrefix in a normal definition, it's just used to make the text flow nicely.\
+The interesting bit is the **itemTag**="viewable". This controls what items in the remote room can be perceived 
+from the current room. 
 
 In the game.xml file you will note the definition of the LOOK verb also includes a few adverb forms: 
 
@@ -1175,6 +1174,7 @@ In the game.xml file you will note the definition of the LOOK verb also includes
   <rules>
     <!-- LOOK AT x THROUGH y --> 
     <rule name="CheckTargetObjectIsNull" override="ExamineHandler"/>
+    <rule name="CheckNoMatchForTag" override="ExamineHandler"/>
     <rule name="CheckTargetIsInFriendRoom" override="ItemActionListener" itemTag="viewable"/>
     <rule name="CheckTargetObjectIsLocal" override="ItemActionListener" itemTag="magnifiable"/>
     <rule name="NoMatch" override="DefaultHandler">You don't need :1 to do that.</rule>
@@ -1182,21 +1182,30 @@ In the game.xml file you will note the definition of the LOOK verb also includes
 </adverb>
 ```
 
-This provides the other half of the equation - since the items are not in the current room LOOK AT x or 
-EXAMINE x cannot work so this is where the CheckTargetIsInFriendRoomRule comes into play. This rules checks 
-if what you are looking at is available in the friend room and allows you to see it. Again it uses the same 
-'viewable' tag so the verb LOOK can only be used to see remote objects with the right tag. 
+This allows the player to type LOOK AT x WITH BINOCULARS (or MAGNIFYING GLASS). 
 
-You will note that the adverb itself also has an itemTag attribute. This is used to restrict the type of 
-item that can be used to view the remote item, i.e. it must be a 'viewer', e.g BINOCULARS. The actual item 
-doesn't matter as long as it has that tag. 
+The first rule is CheckTargetObjectIsNull, this simply checks we have a two noun sentence and invokes a standard 
+EXAMINE function if not.\
+The second rule is CheckNoMatchForTag. This checks we have a 'viewer' tag on either the action or target item so 
+allowing for different forms - we could equally type LOOK THROUGH BINOCULARS AT x. This rule will **swap** the nouns 
+around to normalise the sentence if need be.\
+The third rule is the main one for remote viewing - this checks the action item (whatever it is) is in the remote 
+location and has a 'viewable' tag. If it does we pass control to the ItemActionListener which can decide what event 
+to run according the item definition.\
+If instead we're looking through a magnifying glass at something then the third rule won't match (or ought not to)
+because it will have the tag 'magnifiable' instead of 'viewable'. So the fourth rule should match instead.\
+The fifth rule provides a fallback if nothing else has matched. 
 
 Item tags are described more fully in the next section and also see the section on Handler Selection Rules which 
 shows you how to script what happens when the rule matches - you need to declare an event and hook it to the 
 item you're viewing.\
-It also gives a full description of each rule and how the grammar rules work in general. 
+It also gives a full description of each rule and how the grammar rules work in general. Although to be hoest there's
+not much more to it than described above. 
 
-Do you want to draw attention to the sky in certain locations? You could define it as a friend room and add it to 
+This means the item in question must define an action event to be invoked when the rule matches. 
+
+
+Do you want to draw attention to the sky in certain locations? You could also define it as a friend room and add it to 
 your standard room definition. 
 
 But if you want the SKY to be available everywhere that is tagged as 'outside' then you can use a default item. 
