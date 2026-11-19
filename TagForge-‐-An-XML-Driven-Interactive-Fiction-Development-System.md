@@ -1184,22 +1184,26 @@ In the game.xml file you will note the definition of the LOOK verb also includes
 
 This allows the player to type LOOK AT x WITH BINOCULARS (or MAGNIFYING GLASS). 
 
-The first rule is CheckTargetObjectIsNull, this simply checks we have a two noun sentence and invokes a standard 
-EXAMINE function if not.\
-The second rule is CheckNoMatchForTag. This checks we have a 'viewer' tag on either the action or target item so 
-allowing for different forms - we could equally type LOOK THROUGH BINOCULARS AT x. This rule will **swap** the nouns 
-around to normalise the sentence if need be.\
+The first rule is CheckTargetObjectIsNull, this simply checks we have a two noun sentence and passes control to the 
+standard EXAMINE function if not.
+
+The second rule is CheckNoMatchForTag. This checks we have a 'viewer' tag on either the action or target item (so 
+allowing for different forms - we could equally type LOOK THROUGH BINOCULARS AT x).\
+This rule will **swap** the nouns in the sentence around to normalise the sentence if need be.
+
 The third rule is the main one for remote viewing - this checks the action item (whatever it is) is in the remote 
-location and has a 'viewable' tag. If it does we pass control to the ItemActionListener which can decide what event 
-to run according the item definition.\
+location and has a matching 'viewable' tag. If it does we pass control to the ItemActionListener which can decide 
+what event to run according the item definition.
+
 If instead we're looking through a magnifying glass at something then the third rule won't match (or ought not to)
-because it will have the tag 'magnifiable' instead of 'viewable'. So the fourth rule should match instead.\
-The fifth rule provides a fallback if nothing else has matched. 
+because it will have the tag 'magnifiable' instead of 'viewable'. So the fourth rule should match instead.
+
+The final rule provides a fallback if nothing else has matched. 
 
 Item tags are described more fully in the next section and also see the section on Handler Selection Rules which 
 shows you how to script what happens when the rule matches - you need to declare an event and hook it to the 
 item you're viewing.\
-It also gives a full description of each rule and how the grammar rules work in general. Although to be hoest there's
+That section also gives a full description of each rule and how the grammar rules work in general. Although to be hoest there's
 not much more to it than described above. 
 
 This means the item in question must define an action event to be invoked when the rule matches. 
