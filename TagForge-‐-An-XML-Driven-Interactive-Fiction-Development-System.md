@@ -1162,15 +1162,15 @@ map that can be viewed from this room. e.g.
 <friendRoom roomId="199" prefix="Far off you can see: " itemPrefix="By the bridge you can see: " itemTag="viewable"/>
 ```
 
-The roomId points to the definition of the room that can be seen. The prefix is used in the room description 
-output text like the youPrefix in a normal definition, it's just used to make the text flow nicely.\
-The interesting bit is the **itemTag**="viewable". This controls what items in the remote room can be perceived 
-from the current room. 
+The roomId points to the definition of the room that can be seen. The prefix is used in the room description output text 
+like the youPrefix in a normal definition, it's just used to make the text flow nicely. Same with itemPrefix.\
+The interesting bit is the **itemTag**="viewable". This controls what items in the remote room can be perceived from the 
+current room. 
 
 In the game.xml file you will note the definition of the LOOK verb also includes a few adverb forms: 
 
 ```xml
-<adverb adverbs="AT" handler="ExamineHandler" itemTag="viewer">
+<adverb adverbs="AT|THROUGH" handler="ExamineHandler" itemTag="viewer">
   <rules>
     <!-- LOOK AT x THROUGH y --> 
     <rule name="CheckTargetObjectIsNull" override="ExamineHandler"/>
@@ -1182,37 +1182,19 @@ In the game.xml file you will note the definition of the LOOK verb also includes
 </adverb>
 ```
 
-This allows the player to type LOOK AT x WITH BINOCULARS (or MAGNIFYING GLASS). 
+This allows the player to type LOOK AT x WITH BINOCULARS or LOOK THROUGH BINOCULARS AT x. 
 
-The first rule is CheckTargetObjectIsNull, this simply checks we have a two noun sentence and passes control to the 
-standard EXAMINE function if not.
+I'll go into all the rules specifically later on but for now the third rule is the main one that allows remote viewing - 
+this checks the action item (whatever it is) is in the remote location and has a matching 'viewable' tag. If it does we 
+pass control to the ItemActionListener which can decide what event to run according the item definition.
 
-The second rule is CheckNoMatchForTag. This checks we have a 'viewer' tag on either the action or target item (so 
-allowing for different forms - we could equally type LOOK THROUGH BINOCULARS AT x).\
-This rule will **swap** the nouns in the sentence around to normalise the sentence if need be.
+This means the item xneeds to define an &lt;actionListener&gt; block with an onAction event matching the LOOK verb.\
+The event then defines the behaviour when LOOK AT is invoked. 
 
-The third rule is the main one for remote viewing - this checks the action item (whatever it is) is in the remote 
-location and has a matching 'viewable' tag. If it does we pass control to the ItemActionListener which can decide 
-what event to run according the item definition.
+You can of course change the tags to whatever you like or maybe the viewer object is an infrared camera or an oscilloscope? 
 
-If instead we're looking through a magnifying glass at something then the third rule won't match (or ought not to)
-because it will have the tag 'magnifiable' instead of 'viewable'. So the fourth rule should match instead.
-
-The final rule provides a fallback if nothing else has matched. 
-
-Item tags are described more fully in the next section and also see the section on Handler Selection Rules which 
-shows you how to script what happens when the rule matches - you need to declare an event and hook it to the 
-item you're viewing.\
-That section also gives a full description of each rule and how the grammar rules work in general. Although to be hoest there's
-not much more to it than described above. 
-
-This means the item in question must define an action event to be invoked when the rule matches. 
-
-
-Do you want to draw attention to the sky in certain locations? You could also define it as a friend room and add it to 
-your standard room definition. 
-
-But if you want the SKY to be available everywhere that is tagged as 'outside' then you can use a default item. 
+Item tags are described more fully in the next section and the section on **Handler Selection Rules** shows you what each
+of the rules do in detail.
 
 
 ## <span id="anchor-24b"></span>Default Items
@@ -3996,20 +3978,17 @@ Clearly you don't want every NPC to respond to every command so you can define w
 </configuration>
 ```
 
-To enable an NPC oriented task there's hardly any difference. Tasks are templated but we specify npcIds="#{npcId}"
-in the trigger. Any references to npcId="{npcId}" in a condition or consequence is translated as the current actor.\
+There's not much difference between a regular player task and an NPC oriented task. Tasks are templated but we specify npcIds="#{npcId}" in the trigger. Any references to npcId="#{npcId}" in a condition or consequence is translated as the 
+current actor.\
 Any reference to a fixed npcId in a condition or consequence is read as that specific NPC. Hence an NPC can interact 
 with another NPC.
 
 Check the section on consequences for exactly how a consequence will be interpreted when an NPC is the current actor. 
 
-Many verbs are not understood and will result in a blank look from the NPC. In particular ATTACK and anything that 
-is currently handled with the AdverbHandler is not understood.\
-There's no point in doing things like SCORE, LOOK, EXAMINE, etc.\
+Many verbs are not understood and will result in a blank look from the NPC. In particular ATTACK and anything associated
+with trading is not understood.\
+There's not much point in doing things like SCORE, LOOK, EXAMINE, etc.\
 I suppose you could ask an NPC about their inventory? You can't at them moment but maybe I'll add that. 
-
-I'll keep adding support for more classes of command as we go on. Currently it directions, GET|TAKE|DROP and basic 
-tasks only. 
 
 
 # <span id="anchor-45"></span>Room Renderers
