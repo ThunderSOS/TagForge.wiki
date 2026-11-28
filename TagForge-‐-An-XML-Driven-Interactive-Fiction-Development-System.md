@@ -2712,7 +2712,6 @@ Let's look at the rules individually:
 <table>
 <tbody>
 <tr>
-<td></td>
 <td>Rule</td>
 <td>
 <p>Use</p>
@@ -2725,12 +2724,12 @@ Let's look at the rules individually:
 <tr>
 <td>NoMatchForActionObjectRule</td>
 <td>Checks the action item from the sentence is to hand (either in the players inventory or in the 
-room somewhere) AND it has the tag specified by the rule.</br>
+room somewhere) AND it has the tag specified by the rule.<br/>
 If it does and there's also a target object in the sentence then this rule will swap action and target 
-over to 'normalise' the sentence.</br>
+over to 'normalise' the sentence.<br/>
 e.g. LOOK THROUGH BINOCULARS AT RIVER, the target object here is the one we want to remotely examine and 
 the action object is the one doing the examining however, handlers further down the line will need the 
-action object to be the principle object.</br>
+action object to be the principle object.<br/>
 The BINOCULARS item requires a tag to say this is the viewer object.
 </td>
 </tr>
@@ -2738,10 +2737,10 @@ The BINOCULARS item requires a tag to say this is the viewer object.
 <tr>
 <td>NoMatchForTargetObjectRule</td>
 <td>Checks the target item from the sentence is to hand (either in the players inventory or in the 
-room somewhere) AND it has the tag specified by the rule.</br>
-No swap is performed for this rule because the action object is already in the correct place.</br>
+room somewhere) AND it has the tag specified by the rule.<br/>
+No swap is performed for this rule because the action object is already in the correct place.<br/>
 e.g. LOOK AT RIVER THROUGH BINOCULARS, the action object here is the one we want to remotely examine and 
-the target object is the one doing the examining so nothing needs to change.</br>
+the target object is the one doing the examining so nothing needs to change.<br/>
 The BINOCULARS item still requires a tag to say this is the viewer object.
 </td>
 </tr>
@@ -2750,8 +2749,8 @@ The BINOCULARS item still requires a tag to say this is the viewer object.
 <td>TargetObjectAcceptsItemsRule</td>
 <td>Checks the target item from the sentence is to hand (either in the players inventory or in the 
 room somewhere) and accepts specific items.</br>
-No check is made as to the kind of item it accepts, just that it allows that kind of interaction.</br>
-e.g. PUT BATTERIES IN TORCH, the target object here is the one we want to put the batteries in.</br>
+No check is made as to the kind of item it accepts, just that it allows that kind of interaction.<br/>
+e.g. PUT BATTERIES IN TORCH, the target object here is the one we want to put the batteries in.<br/>
 PUT x IN y where y is a container like a cupboard is handled by default. 
 </td>
 </tr>
@@ -2759,25 +2758,25 @@ PUT x IN y where y is a container like a cupboard is handled by default.
 <tr>
 <td>TargetObjectIsInFriendRoomRule</td>
 <td>Checks the target item from the sentence is in a friend room linked to the current room. If it is the 
-item also needs the required tag.</br>
+item also needs the required tag.<br/>
 The rule itemTag must be set otherwise this rule will never match.
 </td>
 </tr>
 
 <tr>
 <td>TargetObjectIsLocalRule</td>
-<td>Checks the target item from the sentence is local or carried. If it is the item also needs the required tag.</br>
+<td>Checks the target item from the sentence is local or carried. If it is the item also needs the required tag.<br/>
 The rule itemTag must be set otherwise this rule will never match.
 </td>
 </tr>
 
 <tr>
 <td>ActionObjectIsNotHere</td>
-<td>Checks the action item from the sentence is NOT local or carried. </br>
+<td>Checks the action item from the sentence is NOT local or carried. <br/>
 This rule does not consider any tags.</br>
 This rule is useful mainly for validation when nothing matches so you can output a sensible message.
 The rule text ought to be set when using this rtule, e.g: <p>
-\<rule name="CheckActionObjectIsNotHere" override="DefaultHandler"\>You can't see :action: here.\</rule\>
+&lt;rule name=&quot;CheckActionObjectIsNotHere&quot; override=&quot;DefaultHandler&quot;&gt;You can't see :action: here.&lt;/rule&gt;
 </p>
 </td>
 </tr>
@@ -2787,9 +2786,9 @@ The rule text ought to be set when using this rtule, e.g: <p>
 <td>Checks the target item from the sentence is NOT local or carried. </br>
 This rule does not consider any tags.</br>
 This rule is useful mainly for validation when nothing matches so you can output a sensible message.
-The rule text ought to be set when using it, e.g.
+The rule text ought to be set when using it, e.g. 
 <p>
-\<rule name="ChecTargetObjectIsNotHere" override="DefaultHandler"\>You can't see :target: here.\</rule\>
+&lt;rule name=&quot;CheckTargetObjectIsNotHere&quot; override=&quot;DefaultHandler&quot;&gt;You can't see :target: here.&lt;/rule&gt;
 </p>
 </td>
 </tr>
