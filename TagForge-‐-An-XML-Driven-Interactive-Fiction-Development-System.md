@@ -2380,17 +2380,29 @@ In the game.xml file we have the following definition for the SWITCH verb.
     SWITCH ON|OFF [adjective] &lt;noun&gt;; SWITCH an object ON or OFF
   </help>
   <adverbs>
-    <adverb adverbs="ON" handler="ItemActionListener" itemTag="activatable" itemTagFailureText="Is it on already?"/>
-    <adverb adverbs="OFF" handler="ItemActionListener" itemTag="deactivatable" itemTagFailureText="Is it currently off?"/>
+    <adverb adverbs="ON" handler="ItemActionListener" itemTag="activatable">
+      <rules>
+        <rule name="CheckNoMatchForActionObjectTag" override="DefaultHandler">Is it on already?</rule>
+      </rules>
+   </adverb>
+     <adverb adverbs="OFF" handler="ItemActionListener" itemTag="deactivatable">
+       <rules>
+         <rule name="CheckNoMatchForActionObjectTag" override="DefaultHandler">Is it currently off?</rule>
+       </rules>                    
+    </adverb>
   </adverbs>
 </verb>    
 ```
 
 The SWITCH ON and SWITCH OFF variants are mapped to the ItemActionListener.\
 The itemTag defined on each adverb is **activatable** or **deactivatable** and each version of the torch 
-item is also tagged as **activatable** or **deactivatable**.
+item is also tagged as **activatable** or **deactivatable**.\
+If there's no match for the tag on the item then the item is not activatable (SWITCH ON or SWITCH OFF can't 
+be used).\
+The CDATA text in the rule is used as feedback and the handler is set to the DefaultHandler which doesn't 
+do anything more. 
 
-These tags don't mean anything to the system itself, they're just words, but they are the glue holding the 
+The tags don't mean anything to the system itself, they're just words, but they are the glue holding the 
 two pieces together: the verb/adverb definition and the event that gets run when the player performs the 
 specific actions. 
 
@@ -2403,33 +2415,65 @@ carrying the correct version of the torch (and so the tags match).
 These are the associated events so you can see how they work: 
 
 ```xml
-<!-- fired from item.onAction - so the torch either already present or being carried -->
- <event id="200100" name="Switch on Torch" type="EVENT_TRIGGERED">
-    <conditions/>
-    <onSuccess>
-      <consequence type="message">You switch on the torch. It's beam is broad and bright.</consequence>
-      <!-- cater for when the torch is either carried or in the room --> 
-      <consequence type="removeItemsFromInventory" itemIds="20"/> <!-- inactive torch -->
-      <consequence type="removeItemsFromRoom" itemIds="20"/>
-      <consequence type="addItemsToInventory" itemIds="21"/> <!-- active torch --> 
-      <consequence type="describeRoom"/> <!-- redescribe now the torch is on --> 
-    </onSuccess>
-  </event>
-  
-  <event id="200101" name="Switch off Torch" type="EVENT_TRIGGERED">
-  <conditions/>
+<!-- fired from item.onAction - so it is either already present or being carried -->
+<event id="200100" name="Switch on Torch" type="EVENT_TRIGGERED">
+  <conditions>
+    <condition type="checkCarrying" npcId="#{npcId}" itemId="20"/>
+  </conditions>
   <onSuccess>
-    <consequence type="message">You switch off the torch.</consequence>
-    <consequence type="removeItemsFromInventory" itemIds="21"/>
-    <consequence type="removeItemsFromRoom" itemIds="21"/>
-    <consequence type="addItemsToInventory" itemIds="20"/>
+    <consequence type="message" 
+                 auxType="ACTOR" 
+                 selectorTag="player" 
+                 match="You switch on the torch. It's beam is broad and bright." 
+                 noMatch=":Subject: switches on the torch. It's beam is broad and bright."/>
+    <consequence type="removeItemsFromInventory" npcId="#{npcId}" itemIds="20"/>
+    <consequence type="addItemsToInventory" npcId="#{npcId}" itemIds="21"/>
+    <consequence type="removeItemsFromRoom" itemIds="20"/>
     <consequence type="describeRoom"/>
   </onSuccess>
+  <onFailed>
+    <gateway>
+      <condition type="checkCarrying" npcId="#{npcId}" itemIds="21|23"
+                 auxType="ACTOR" 
+                 selectorTag="player" 
+                 match="You don't have a torch." 
+                 noMatch=":Subject: doesn't have a torch"/>
+      <condition type="checkCarrying" npcId="#{npcId}" itemIds="21">The torch needs batteries.</condition>
+    </gateway>
+    <consequence type="message">The torch is already on.</consequence>
+  </onFailed>
+</event>
+    
+<event id="200101" name="Switch off Torch" type="EVENT_TRIGGERED">
+  <conditions>
+    <condition type="checkCarrying" itemId="21"/>
+  </conditions>
+  <onSuccess>
+    <consequence type="message" 
+                 auxType="ACTOR" 
+                 selectorTag="player" 
+                 match="You switch off the torch." 
+                 noMatch=":Subject: switches off the torch."/>
+    <consequence type="removeItemsFromInventory" npcId="#{npcId}" itemIds="21"/>
+    <consequence type="removeItemsFromRoom" itemIds="21"/>
+    <consequence type="addItemsToInventory" npcId="#{npcId}" itemIds="20"/>
+    <consequence type="describeRoom"/>
+  </onSuccess>
+  <onFailed>
+    <gateway>
+      <condition type="checkCarrying" itemIds="20|23"
+                 auxType="ACTOR" 
+                 selectorTag="player" 
+                 match="You don't have a torch." 
+                 noMatch=":Subject: doesn't have a torch."/>
+    </gateway>
+    <consequence type="message">The torch isn't switched on.</consequence>
+  </onFailed>
 </event>
 ```
 
 (Also note when the batteries are first put into the torch the unpowered torch is swapped for item 20, the 
-switched off but powered torch).
+powered torch which is currently switched off).
 
 The above is great for SWITCH ON and SWITCH OFF since the verb is the same for the action and opposite action. 
 The **onAction** plus the adverb definition is all you need to swap one item for the other but what if the 
@@ -2553,12 +2597,13 @@ We can use some rules to differentiate all the ways PUT can be interpreted.
 
 We start with assuming a default PUT x IN y where y is a cupboard or some sort of container,\ 
 **\<adverbs defaultHandler="PutHandler"\>**\
-But then we start overriding that interpretation according to first whether there's an adverb and if so 
-then look at the properties of the objects in the sentence the player typed.
+But then we start overriding that interpretation according to first whether there's an adverb and if so then 
+look at the properties of the objects in the sentence the player typed.
 
-We first look at the adverb ON, and try the rule CheckTargetObjectIsNull - if there's only one object in 
-the sentence then we must be trying to wear it (WEAR ARMOUR) or perhaps it could be interpreted as another 
-synonym for SWITCH (SWITCH ON TV), either way we shunt it off to the ItemActionListener.
+We first look at the adverb ON, and try the rule CheckTargetObjectIsNull - if there's only one object in the 
+sentence then we must be trying to wear it (WEAR ARMOUR) or perhaps it could be interpreted as another synonym 
+for SWITCH (SWITCH ON TV), either way we guess that you're trying to do something with the item and shunt it 
+off to the ItemActionListener.
 
 If there is more than one item in the sentence then we shunt it off to the DoTaskHandler as a default handler
 so there must be a task defined to handle PUT x ON y.
@@ -2572,7 +2617,6 @@ If neither of these fit then it falls back to the standard PUT object IN contain
 
 If there is more than one rule per adverb each rule is considered until a match is found. 
 
-
 ### <span id="anchor-22b"></span>Action and Target Objects
 
 The grammar parser always tokenizes nouns by the order they're found in, the first noun I've called 
@@ -2581,34 +2625,37 @@ This makes sense most of the time but not always. Consider the LOOK THROUGH and 
 the LOOK verb: 
 
 ```xml
-<verbs defaultPackage="org.happysoft.games.action.handler">
-  <verb synonyms="LOOK|L" handler="AdverbHandler" acceptedPrepositions="AT|IN|WITH|USING|THROUGH">
+<verb synonyms="LOOK|L" handler="AdverbHandler" acceptedPrepositions="AT|IN|WITH|USING|THROUGH">
   <help>
     LOOK; redescribe the current location
     LOOK UP [adjective] &lt;noun&gt; IN [adjective] &lt;noun&gt;; look something up in an index for example
     LOOK THROUGH [adjective] &lt;noun&gt; [AT [adjective] &lt;noun&gt;]; look through something at something else
-    LOOK AT [adjective] &lt;noun&gt; WITH|USING [adjective] &lt;noun&gt;;
+    LOOK AT [adjective] &lt;noun&gt; WITH|USING [adjective] &lt;noun&gt;; look at something with something else
   </help>
   <adverbs defaultHandler="LookHandler">
     <adverb adverbs="AT" handler="ExamineHandler" itemTag="viewer">
       <rules>
-        <!-- LOOK AT x THROUGH y --> 
+        <!-- LOOK AT x WITH y --> 
         <rule name="CheckTargetObjectIsNull" override="ExamineHandler"/>
+        <rule name="CheckNoMatchForTargetObjectTag" override="ExamineHandler">You need something to enhance your view with.</rule>                      
         <rule name="CheckTargetIsInFriendRoom" override="ItemActionListener" itemTag="viewable"/>
         <rule name="CheckTargetObjectIsLocal" override="ItemActionListener" itemTag="magnifiable"/>
-        <rule name="NoMatch" override="DefaultHandler">You don't need :1 to do that.</rule>
+        <rule name="CheckTargetObjectIsNotHere" override="DefaultHandler">You can't see :action: here.</rule>
+        <rule name="NoMatch" override="ExamineHandler">You don't need :target: to do that.</rule>
+      </rules>
+    </adverb>
+    <adverb adverbs="THROUGH" handler="ExamineHandler" itemTag="viewer">
+      <rules>
+        <!-- LOOK THROUGH y AT x - nouns are reversed --> 
+        <rule name="CheckTargetObjectIsNull" override="ExamineHandler"/>
+        <rule name="CheckNoMatchForActionObjectTag" override="ExamineHandler">You need something to enhance your view with.</rule>
+        <rule name="CheckTargetIsInFriendRoom" override="ItemActionListener" itemTag="viewable"/>
+        <rule name="CheckTargetObjectIsLocal" override="ItemActionListener" itemTag="magnifiable"/>
+        <rule name="CheckTargetObjectIsNotHere" override="DefaultHandler">You can't see :action: here.</rule>
+        <rule name="NoMatch" override="ExamineHandler">You don't need :target: to do that.</rule>
       </rules>
     </adverb>
     <adverb adverbs="UP" handler="DoTaskHandler"/>
-    <adverb adverbs="THROUGH" handler="ExamineHandler" itemTag="viewer">                               
-      <rules>
-        <!-- LOOK THROUGH x AT y --> 
-        <rule name="CheckTargetObjectIsNull" override="ExamineHandler"/>
-        <rule name="CheckTargetIsInFriendRoom" override="ItemActionListener" itemTag="viewable"/>
-        <rule name="CheckTargetObjectIsLocal" override="ItemActionListener" itemTag="magnifiable"/>
-        <rule name="NoMatch" override="DefaultHandler">You don't need :1 to do that.</rule>
-      </rules>
-    </adverb>
   </adverbs>
 </verb>
 ```
@@ -2616,16 +2663,15 @@ the LOOK verb:
 LOOK THROUGH BINOCULARS AT x\
 LOOK AT x THROUGH BINOCULARS
 
-You'll notice the rule names all refer to the target, i.e. the second noun found in the sentence.\
-In the first case the BINOCULARS is the first noun (the action) and in the second case it is the target. 
+In the first case the BINOCULARS is the first noun, the action object and in the second case it is the target. 
 The object being looked at can also be in either position but really we need the object being looked at to 
 be the action object - that's the object we wish to examine. 
 
-The adverb forms AT and WITH of LOOK (not the tokenizer) detect this order reversal by checking for a 
-matching 'viewer' itemTag and swaps the two around if no match is found on the original action object.\
+The adverb forms AT and WITH or THROUGH of LOOK detect this order reversal by checking for a matching 'viewer' 
+itemTag and swaps the two around if no match is found on the original action object.\
 Now further actions down the line that refer to the action item will behave correctly.\
-But note this check is also indiscrimate, the target object, even its presence is **not** considered, 
-at least not yet. So don't apply the itemTag unless you really need it. 
+But note this check is also indiscrimate, the target object, even its presence is **not** considered at this 
+point.
 
 It's important to remember the swap only happens if the adverb and itemTag matches so there are no combinatorial 
 effects of lists of rules. 
@@ -2646,16 +2692,110 @@ All available rules are declared in the **\<handlerSelectRules\>** element in th
   <rule name="CheckTargetObjectAcceptsItems" implementation="TargetObjectAcceptsItemsRule"/>
   <rule name="CheckTargetObjectIsLocal" implementation="TargetObjectIsLocalRule"/>
   <rule name="CheckTargetIsInFriendRoom" implementation="TargetObjectIsInFriendRoomRule"/>
+  <rule name="CheckNoMatchForActionObject" implementation="NoMatchForActionObjectRule"/>
+  <rule name="CheckNoMatchForTargetObject" implementation="NoMatchForTargetObjectRule"/>
+  <rule name="CheckActionObjectIsNotHere" implementation="ActionObjectIsNotHereRule"/>
+  <rule name="CheckTargetObjectIsNotHere" implementation="TargetObjectIsNotHereRule"/>
   <rule name="NoMatch" implementation="NoMatchRule"/>
 </handlerSelectionRules>
 ```
 
-There's no need to change this configuration unless either you wish to use a different name for 
-whatever reason, or you add your own rules (I'll cover how to do this later when I've properly 
-separated out a library from the main java archive). 
+There's no need to change this configuration unless either you wish to use a different name for whatever reason, or 
+you add your own rules (I'll cover how to do this later when I've properly separated out a library from the main 
+java archive). 
 
-You probably won't need to change the adverb forms already existing either but you may want to add 
-adverbs extensions to other verbs.
+You probably won't need to change the adverb forms already existing either unless you are translating to a different 
+language where adverb forms work differently but you may want to add adverbs extensions to other verbs.
+
+Let's look at the rules individually: 
+
+<table>
+<tbody>
+<tr>
+<td></td>
+<td>Rule</td>
+<td>
+<p>Use</p>
+</td>
+</tr>
+<tr>
+<td>TargetObjectIsNotNullRule</td>
+<td>Simply checks we have a two noun sentence. Nothing more.</td>
+</tr>
+<tr>
+<td>NoMatchForActionObjectRule</td>
+<td>Checks the action item from the sentence is to hand (either in the players inventory or in the 
+room somewhere) AND it has the tag specified by the rule.</br>
+If it does and there's also a target object in the sentence then this rule will swap action and target 
+over to 'normalise' the sentence.</br>
+e.g. LOOK THROUGH BINOCULARS AT RIVER, the target object here is the one we want to remotely examine and 
+the action object is the one doing the examining however, handlers further down the line will need the 
+action object to be the principle object.</br>
+The BINOCULARS item requires a tag to say this is the viewer object.
+</td>
+</tr>
+
+<tr>
+<td>NoMatchForTargetObjectRule</td>
+<td>Checks the target item from the sentence is to hand (either in the players inventory or in the 
+room somewhere) AND it has the tag specified by the rule.</br>
+No swap is performed for this rule because the action object is already in the correct place.</br>
+e.g. LOOK AT RIVER THROUGH BINOCULARS, the action object here is the one we want to remotely examine and 
+the target object is the one doing the examining so nothing needs to change.</br>
+The BINOCULARS item still requires a tag to say this is the viewer object.
+</td>
+</tr>
+
+<tr>
+<td>TargetObjectAcceptsItemsRule</td>
+<td>Checks the target item from the sentence is to hand (either in the players inventory or in the 
+room somewhere) and accepts specific items.</br>
+No check is made as to the kind of item it accepts, just that it allows that kind of interaction.</br>
+e.g. PUT BATTERIES IN TORCH, the target object here is the one we want to put the batteries in.</br>
+PUT x IN y where y is a container like a cupboard is handled by default. 
+</td>
+</tr>
+
+<tr>
+<td>TargetObjectIsInFriendRoomRule</td>
+<td>Checks the target item from the sentence is in a friend room linked to the current room. If it is the 
+item also needs the required tag.</br>
+The rule itemTag must be set otherwise this rule will never match.
+</td>
+</tr>
+
+<tr>
+<td>TargetObjectIsLocalRule</td>
+<td>Checks the target item from the sentence is local or carried. If it is the item also needs the required tag.</br>
+The rule itemTag must be set otherwise this rule will never match.
+</td>
+</tr>
+
+<tr>
+<td>ActionObjectIsNotHere</td>
+<td>Checks the action item from the sentence is NOT local or carried. </br>
+This rule does not consider any tags.</br>
+This rule is useful mainly for validation when nothing matches so you can output a sensible message.
+The rule text ought to be set when using this rtule, e.g: <p>
+\<rule name="CheckActionObjectIsNotHere" override="DefaultHandler"\>You can't see :action: here.\</rule\>
+</p>
+</td>
+</tr>
+
+<tr>
+<td>TargetObjectIsLocalRule</td>
+<td>Checks the target item from the sentence is NOT local or carried. </br>
+This rule does not consider any tags.</br>
+This rule is useful mainly for validation when nothing matches so you can output a sensible message.
+The rule text ought to be set when using it, e.g.
+<p>
+\<rule name="ChecTargetObjectIsNotHere" override="DefaultHandler"\>You can't see :target: here.\</rule\>
+</p>
+</td>
+</tr>
+
+</tbody>
+</table>
 
 Exercise for the reader, can you figure out how to extend EXAMINE to allow for\
 EXAM x WITH MAGNIFYING GLASS? 
