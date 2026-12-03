@@ -1012,17 +1012,29 @@ location to adjoining locations. Here’s an excerpt from a room description:
 ```
 You are in the kitchen of your flat.
 ``` 
+
 name=”the kitchen of your flat.” youPrefix=”**in**”)
 
 ```
-Exits are:
-NORTH to the living room of your flat.
-
 The telescreen is blaring brassy music loudly.
-Through the window to the South you can see the four Ministries rising
-far above all other structures in the city.
+Through the window to the South you can see the four Ministries rising far above all other structures in the city.
+Huge gleaming white pyramidal structures, a stark contrast to the grey London skyline.
+The Party slogans, in black lettering large enough to read even at this distance, are picked out on the Ministry of Truth:
+
+WAR IS PEACE.
+FREEDOM IS SLAVERY.
+IGNORANCE IS STRENGTH.
+
+Exits are:
+North to the living room of your flat.
 
 You can see: THE PLUNGER
+
+Through the window you can see: Vauxhall Bridge.
+By the bridge you can see: THE RIVER
+
+Exits are:
+NORTH to the living room of your flat.
 ```
 
 The XML that produces this: 
@@ -1040,16 +1052,14 @@ The XML that produces this:
     <roomItems itemIds="2|5"/>
   </room>
 
-  <room id="2" name="the kitchen in your flat." youPrefix="in" tags="home">
+  <room id="2" name="the kitchen in your flat." youPrefix="in" tags="inside|home">
     <description>
-      The telescreen is blaring brassy music loudly.
-
+      The telescreen is blaring brassy music loudly. 
       Through the window to the South you can see the four Ministries rising far above all other structures in the city. 
-Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip One skyline.
-
+      Huge gleaming white pyramidal structures, a stark contrast to the grey London skyline. 
       The Party slogans, in black lettering large enough to read even at this distance, are picked out on the Ministry of Truth:
-
-      WAR IS PEACE.
+            
+      WAR IS PEACE. 
       FREEDOM IS SLAVERY.
       IGNORANCE IS STRENGTH.
     </description>
@@ -1057,6 +1067,7 @@ Huge gleaming white pyramidal structures, a stark contrast to the grey Airstrip 
       <exit room="1" direction="N"/>
     </exits>
     <roomItems itemIds="11"/>
+    <friendRoom roomId="153" prefix="Through the window you can see: " itemPrefix="By the bridge you can see: " itemTag="viewable"/>
   </room>
 </rooms>
 ```
@@ -1066,6 +1077,11 @@ supplies this list. Each item should be defined in items.xml file described abov
 
 Each room may also have a list of tags (pipe | separated list of strings e.g. tags=”home|safe”). Later 
 when we come to discuss tasks and events you’ll see how you can make use of the tags during play.
+
+You'll notice there's a **friendRoom** declaration in room 2. I'll cover this in more detail later but for now it will
+suffice to say a **friendRoom** allows you to see other locations and items in those locations remotely from the current 
+location. 
+
 
 ## <span id="anchor-24c"></span>Room Exits and Movement Modes
 
@@ -1145,13 +1161,16 @@ A cramped tunnel that forces you to crawl.
   <exits>
     <exit room="2" direction="S" verb="CRAWL">
       <playerVerbMatch selectorTag="CRAWL" 
-          match="You crawl South through the narrow tunnel." 
+          match="You crawl North through the narrow tunnel." 
           noMatch="The tunnel is very low and you bang your head."/> 
       <npcVerbMatch ... /> 
-    </exit>     
+    </exit>
   </exits>
 </room>
 ```
+
+playerVerbMatch and npcVerbMatch are further examples of the AuxiliaryMessage system described in Appendix B. 
+
 
 ## <span id="anchor-24a"></span>Friend Rooms
 
@@ -4473,7 +4492,8 @@ There are a few places where the system can use them at the moment:
 For weapons the inner message element \<message\> is embedded into an item \<weapon\> definition disguised as 
 the \<hit\> and \<miss\> elements.
 
-For exits the auxiliary messages are the playerVerbMatch and npcVerbMatch elements. 
+For exits the auxiliary messages are the playerVerbMatch and npcVerbMatch elements and are switched on the main 
+action verb. CRAWL NORTH, SWIM SOUTH etc. 
 
 
 ## <span id="anchor-54"></span>The \<player\> Element
@@ -4606,6 +4626,10 @@ Following is a list of verbs the engine currently understands and the handlers u
 
 Any handler may be reused for a new verb or with an adverb augmented verb. Just define it in game.xml 
 and it will be available for your game.
+NPC's also understand the same set of verbs minus a few exceptions: LOOK and EXAMINE are implemented 
+for NPC's. What would they do that you can't simulate with a message produced by some other task?\
+Similarly, WAIT, LOAD, SAVE, TIME, SCORE, HELP aren't implemented as it's not clear what they would do.\ 
+More importantly trading is not (yet) implemented, so BUY, SELL, EXCHANGE and SHOW do not currently work. 
 
 <table>
 <tbody>
@@ -4716,16 +4740,11 @@ a show event. </p>
 <tr>
 <td>SayHandler</td>
 <td><p>SAY<br />
-Say something out loud.<br/>
-At some point I need to support SAY TO &lt;npc&gt; “quote”, where quote
-could be another Sentence that instructs the NPC to do something but currently 
-that's not supported.<br/>
-This can be used to say a password for example to get a past a guard or open a 
-secret entrance.
+SAY "quote" - Say something out loud.<br/>
+SAY TO &lt;npc&gt; "quote", where quote is another Sentence that instructs the NPC to do something.<br/>
+The former can be used to say a password for example to get a past a guard or open a secret entrance.
+The latter is used to give a command to an NPC.
 </p>
-<p>The Hobbit did it back in 1983 so I should do it! e.g. SAY TO THORIN
-“CARRY ME” and Thorin picks you up so you can reach a Window. </p></td>
-</tr>
 </td>
 </tr>
 <tr>
@@ -4780,7 +4799,7 @@ secret entrance.
 <p>DoTaskHandler</p>
 <p>Many verbs including but not limited to:<br/>
 ASK, ATTACH, DETACH, BOLT, UNBOLT, CALL, OPEN, CLOSE,
-GIVE, INSERT, SMASH, LOCK, UNLOCK, PAY, PLUG, UNPLUG, REMOVE, THROW</p>
+GIVE, INSERT, SMASH, LOCK, UNLOCK, PAY, PLUG, UNPLUG, REMOVE, TELL, THROW</p>
 </td>
 <td>
 <p>Various Verbs</p>
