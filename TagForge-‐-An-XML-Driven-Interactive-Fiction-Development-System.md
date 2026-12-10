@@ -759,7 +759,7 @@ without the game thinking the torch is a general container or even allowing anyt
 put in it. So, you can’t PUT DIARY IN TORCH because TORCH is not a container.
 
 When the player types PUT BATTERIES IN TORCH, the engine runs event
-`200102`, as specified by the `<**accepts**>` element.
+`200102`, as specified by the **\<accepts\>** element.
 
 Events are covered in detail in the next chapter. For now, simply think of an event as a list 
 of actions that the engine performs in response to something changing in the world.
@@ -771,7 +771,7 @@ particular change.
 
 If the added item can later be removed again, the event must associate the two items using something 
 called the **combineItems** consequence so that we can check the batteries are actually in the torch 
-before removing them. This is covered in more detail when we talk about the events.
+before removing them. This is covered in more detail when we talk about events.
 
 There’s lots that can be done with this mechanism, imagine PUT GEM IN STATUE and the statue sinks and 
 a new door opens up behind it, or PUT KEYS IN IGNITION and now you can start the engine. Even PUT PASSWORD
@@ -804,7 +804,7 @@ delimiter, e.g. tags=”stolen|contraband”.
 ## <span id="anchor-17a"></span>Weapons
 
 Items may be weapons.\
-You define a weapon inside the \<weapon\> element inside the item tag.\
+You define a weapon using a \<weapon\> element inside the item tag.\
 Weapons need to define 2 sub elements, \<**hit**\> and \<**miss**\> and may define one further element \<**empty**\> for when it runs out (see consumable items below).\
 The \<hit\> tag defines the chance and some text to be shown if the attack is successful.\
 The \<miss\> tag just defines text for when you miss.\
@@ -841,7 +841,7 @@ Virtual items are intangible, they can’t be picked up or dropped so they repre
 information such as a password.\
 The player can only gain these items by being told them, discovering them or by trading for them. 
 Like any other item these items can have a price and so can also be bought, sold or swapped.\
-The only way of adding them to a players inventory is by using an event or task consequence or an 
+The only way of adding them to a players inventory is by using an event, a task consequence or an 
 NPC action. I'll cover these later.\
 Virtual items cannot be added to a room definition either. 
 
@@ -852,7 +852,9 @@ either. It can still be manipulated by task consequences though – if it’s ap
 change it.
 
 I've defined the ME item as a virtual hidden object. Some people like to be able to do EXAM ME to 
-get a description of the character. 
+get a description of the character.\
+Support for ME in an NPC oriented task is not there yet but is imminent, e.g. SAY TO ELROND "GIVE MAP TO ME".
+ME is slightly different from other items so requires a little bit of special handling. 
 
 ## <span id="anchor-20"></span>Sub Items
 
@@ -874,9 +876,8 @@ able to look at these objects too.
 ```xml
 <item id="2" name="TELESCREEN" fixed="true" onTaken="200001">
   <description>
-It's playing brassy music. There's a slot on the side and a camera above
-the main screen.
-It is securely fixed to the wall.
+    It's playing brassy music. There's a slot on the side and a camera above the main screen.
+    It is securely fixed to the wall.
   </description>
   <subItems>
     <subItem name="SLOT">
@@ -893,8 +894,7 @@ Sub items are the same as normal items in most ways so they become part of the v
 game can handle. They have their own description and name (and therefore noun and adjective).
 
 But there are some important differences:
-- They always fixed so you can’t pick them up. You pick them up by
-  picking up the parent item.
+- They always fixed so you can’t pick them up. You pick them up by picking up the parent item.
 - They have no price. That’s part of the parent.
 - They are never virtual.
 - They are never containers.
@@ -990,7 +990,7 @@ the match/noMatch options.
 Note that it’s conceivable a weapon could also have sub items: imagine a revolver type gun with six bullets. 
 You might want to be able to examine the bullets.\
 That makes me think of an interesting issue, can you still examine Bullets when there are none left? Well, 
-I think yes you can at the moment – that’s probably an issue. I'll get to that. 
+I think yes you could at the moment – that’s probably an issue. I'll get to that. 
 
 
 # <span id="anchor-24"></span>Room Definitions
