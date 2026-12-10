@@ -2,7 +2,7 @@ Downloads:\
 Main repository: https://github.com/ThunderSOS/TagForge/ \
 Direct Download: https://github.com/ThunderSOS/TagForge/releases/ 
 
-Download and unzip the 'source.zip' file and use 'run 1984.dat' or 'run cloak_of_darkness' to launch one of the demo games. 
+Download and unzip the 'source.zip' file and use 'run 1984.dat' or 'run cloak_of_darkness.dat' to launch one of the demo games. 
 
 # <span id="anchor"></span>Introduction
 
