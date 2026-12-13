@@ -1273,17 +1273,16 @@ noted that they are restricted in other ways. They are always:
 - virtual (which when combined with hidden means they can't be bought or sold)
 - they have no attributes except for a description and an onExamined event. 
 
-No other attributes means they can't be weapons, containers, consumable. They don't have subItems (essentially 
-they are subItems that aren't attached to any parent object).\
-I am toying with the idea of allowing **accepts** items though, I think that could have its uses. I probably will
-allow that soon. 
+No other attributes means they can't be weapons, containers, consumable. They may have subItems and they may be 
+holders, that is they may contain other items or allow items to be added.
 
 But being items they can be manipulated with a task, particularly the updateItemDescription consequence as a result
 of a player action, so 
 
 SPRAYPAINT WALL 
 
-could result in the wall description being updated to read 'Daubed with crude grafitti.' or something like that. 
+could result in the wall description being updated to read 'Daubed with crude graffiti.' or something like that for 
+that particular copy of the object. 
 
 
 # <span id="anchor-25"></span>Events
@@ -1773,7 +1772,7 @@ an NPC.</td>
 <strong>itemIds</strong>: | pipe separated list of ids of the new
 items<br />
 <strong>npcId</strong>: (optional) the NPC to add the items to, if not
-present thn they go to the player. </p>
+present then they go to the player. </p>
 </td>
 </tr>
 <tr>
@@ -1817,7 +1816,10 @@ assume the player. </p>
 </td>
 <td>
 <p><strong>type</strong>=”addItemsToRoom”<br />
-<strong>itemIds</strong>: | pipe separated list of items IDs to add. All items are added.<br />
+<strong>itemIds</strong>: | pipe separated list of items IDs to add. All items are added.</br>
+Note that new items are added to the beginning of the list meaning they will be found first on subsequent
+searches, e.g. GET or any other interaction. This has the important effect that an EXAMINE command will 
+always EXAMINE the new one if an old version still remains. <br/>
 <strong>roomId</strong>: optional, if not present the current room is assumed</p>
 </td>
 </tr>
@@ -1845,7 +1847,7 @@ assume the player. </p>
 <p>Remove tags from an item</p>
 </td>
 <td>
-<p><strong>type</strong>=”removeItemTags”<br />
+<p><strong>type</strong>=”removeItemTags”<br/>
 <strong>itemId: </strong>singular – the item to remove tags from.<br />
 <strong>tags: </strong>pipe separated list of tags to add</p>
 </td>
