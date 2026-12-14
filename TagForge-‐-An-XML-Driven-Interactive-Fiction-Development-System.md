@@ -416,7 +416,6 @@ SCORE, show your current score.\
 SHOW, show an item to an NPC. If the NPC is a trader they will give you a price for it.\
 TIME, what time is it? Game time can be disabled, if disabled this action will print a message 
 telling you so.\
-QUIT – Give up and start over.\
 WAIT|WA, wait for a while or until a specific time.\
 
 Here’s a typical verb definition found in the game.xml file:
