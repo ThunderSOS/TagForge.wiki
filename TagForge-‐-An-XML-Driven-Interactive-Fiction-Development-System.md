@@ -391,10 +391,10 @@ to room definitions.
 ## <span id="anchor-9b"></span>General Verbs
 
 The second category is for standard things you can do in any text adventure: picking up and dropping 
-items, (re-)describing the current location, checking your inventory, examining objects fighting, etc.\
+items, (re-)describing the current location, checking your inventory, examining objects, fighting, etc.\
 These verbs can be used in any location.
 
-Other standard category one actions include:
+All the standard category one verbs are as follows:
 
 ATTACK|KILL, attack an NPC (optionally WITH a weapon).\
 BUY and SELL – Buy or sell something from an NPC.\
@@ -406,11 +406,14 @@ HELP - Get some help (currently restricted to just syntax).\
 INVENTORY|INV, check what items you’re carrying and how much money you have.\
 LOOK, re-describe the current location. Locations may change after some actions, exits added, 
 removed, the description has been changed or an NPC has arrived or left.\
-PUT, put an item in a container such as a cupboard or drawer – see below for containers (also PUT ON 
-clothing etc).\
+PUT, put an item in a container such as a cupboard or drawer – see below for containers. Also PUT ON 
+(an item of clothing) and PUT x IN y where x is something that y requires to work or activate.\
+QUIT, give up and start again.\
 SAVE, save your game.\
+SAY, say something or ask an NPC to do something.\
 LOAD|RESTORE, reload a saved game.\
 SCORE, show your current score.\
+SHOW, show an item to an NPC. If the NPC is a trader they will give you a price for it.\
 TIME, what time is it? Game time can be disabled, if disabled this action will print a message 
 telling you so.\
 QUIT – Give up and start over.\
@@ -445,7 +448,7 @@ and a target object or an action object and an NPC.
 Here’s a typical verb definition found in the game.xml file:
 
 ```xml
-<verb synonyms="JEMMY|PRISE|SMASH" implementation="**DoTaskHandler**" acceptedPrepositions="WITH|USING">
+<verb synonyms="JEMMY|PRISE|SMASH" implementation="DoTaskHandler" acceptedPrepositions="WITH|USING">
   <help>
     JEMMY [adjective] noun WITH|USING [adjective] noun; Jemmy or smash something open (e.g. lock, window, door)
   </help>
