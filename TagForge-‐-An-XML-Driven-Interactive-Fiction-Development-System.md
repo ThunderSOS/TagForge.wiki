@@ -4110,10 +4110,9 @@ interpreted in exactly the same way.
 
 ## <span id="anchor-44"></span>Giving NPCs Commands
 
-NPCs can understand and act on full sentences. Currently this is a limited subset of the full set of verbs - notably, 
-anything mapped to the **AdverbHandler** is **NOT** understood. But an NPC can handle tasks with the full 
-set of conditions and consequences available from the task system in exactly the same way as you would define
-a player facing task. 
+NPCs can understand and act on full sentences. Currently this is a limited subset of the full set of verbs.\
+An NPC can handle tasks with the full set of conditions and consequences available from the task system in exactly the same way as you would define a player facing task.\
+Verbs with adverb forms are supported in the same way as the player commands so there is an ItemActionListener, ItemAcceptsObjectHandler etc. 
 
 The sentence structure used is\
 SAY TO \<npc\> \"\<command\>\" where \<command\> is another sentence with the same grammar structure as a normal 
@@ -4122,8 +4121,8 @@ e.g. SAY TO MRS PARSONS \"NORTH\" can be used to request Mrs Parsons move to the
 
 For a task you may write, for example, SAY TO MRS PARSONS \"UNBLOCK SINK WITH PLUNGER\". 
 
-Clearly you don't want every NPC to respond to every command so you can define which verbs an NPC will respond to in their 
-\<configuration\> section.
+Clearly you don't want to have to script every NPC to respond to every possible command so you can define which verbs an 
+NPC will respond to in their \<configuration\> section.
 
 ```xml
 <configuration initialRoom="5" initialState="1">
