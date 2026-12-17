@@ -3557,7 +3557,7 @@ Here's an example:
 
 You can have as many \<tag\> elements as you like.\
 The \<tag\> elements define how the trader reacts to different items according to tags defined on the 
-item itself. So if an item has the tag **contrabandI** the first tag will be applied, etc.
+item itself. So if an item has the tag **contraband** the first tag will be applied, etc.
 
 **priceModifier** changes the price the trader will buy an item for and **markup** changes the price 
 thay will sell it on for.\
