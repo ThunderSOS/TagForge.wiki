@@ -1886,10 +1886,10 @@ current room).<br/>
 <td>13</td>
 <td>Remove items from container</td>
 <td>
-<p><strong>type</strong>=”removeItemsToContainer”<br />
+<p><strong>type</strong>=”removeItemsFromContainer”<br />
 <strong>container</strong>: the container to remove items from (can be anywhere, not necessarily 
 the current room).<br/>
-<strong>itemId</strong> or <strong>itemIds</strong>: the items to ad</p>
+<strong>itemId</strong> or <strong>itemIds</strong>: the items to remove</p>
 </td>
 </tr>
 <tr>
@@ -1901,7 +1901,7 @@ one so we keep a record of which two individual items were originally combined.
 </p>
 </td>
 <td>
-<p><strong>type</strong>=”combineItems”<br />
+<p><strong>type</strong>="combineItems"<br />
 <strong>container</strong>: the holder item<br />
 <strong>itemId </strong>or<strong> itemIds</strong>: the items to be subsumed</p>
 </td>
@@ -1911,7 +1911,7 @@ one so we keep a record of which two individual items were originally combined.
 <td><p>Separate Items</p>
 <p>The opposite of combine items.</p></td>
 <td>
-<p><strong>type</strong>=”separateItems”<br/>
+<p><strong>type</strong>="separateItems"<br/>
 <strong>container</strong>: the holder item<br/>
 <strong>itemId </strong>or<strong> itemIds</strong>: the items to be reconstituted from the holder. </p>
 </td>
@@ -1921,7 +1921,7 @@ one so we keep a record of which two individual items were originally combined.
 <td>Message.<br />
 Output a message</td>
 <td>
-<p><strong>type</strong>=”message”<br/>
+<p><strong>type</strong>="message"<br/>
 <strong>alert</strong>: true or false<br />
 The message itself is the CDATA in the tag rather than given as an attribute. Multiple messages 
 can be specified separated by | pipe characters.<br />
@@ -1937,7 +1937,7 @@ If there’s more than one a random message is chosen.<br/>
 <p>Move an NPC from its current location to a different location</p>
 </td>
 <td>
-<p><strong>type</strong>=”moveActor”<br/>
+<p><strong>type</strong>="moveActor"<br/>
 <strong>type</strong>=”movePlayer” or <strong>type</strong>=”moveNpc” also do the same thing.<br/>
 <strong>npcId</strong>: (optional) id of the NPC to move if not present it moves the player.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
@@ -1962,7 +1962,7 @@ them into their inventory. </p>
 <td>19</td>
 <td>Make an NPC take things from a room </td>
 <td>
-<p><strong>type</strong>=”npcTakeItemsFromRoom”<br/>
+<p><strong>type</strong>="npcTakeItemsFromRoom"<br/>
 <strong>tags</strong>: (optional) specifying the type of item you want them to take.<br/>
 <strong>itemIds</strong>: (optional) specify specific items to take.<br/>
 Both lists are optional but I suppose you ought to define one or the other at least. </p>
@@ -1999,7 +1999,7 @@ at hour 0). am/pm can be appended to the time string but will only matter for a 
 Set the next state for an NPC. This is often used in conjunction with runNpcState</p>
 </td>
 <td>
-<p><strong>type</strong>=”setNpcState” also type=”setNextState”<br/>
+<p><strong>type</strong>="setNpcState" also type=”setNextState”<br/>
 <strong>npcId</strong>: the id of the Npc.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
 current NPC. (See the section on NPC commands).<br/>
@@ -2017,7 +2017,7 @@ current NPC. (See the section on NPC commands).<br/>
 </p>
 </td>
 <td>
-<p><strong>type</strong>=”runNpcState”<br/>
+<p><strong>type</strong>="runNpcState"<br/>
 <strong>npcId</strong>: the id of the NPC to invoke.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
 current NPC. (See the section on NPC commands).<br/>
@@ -2048,7 +2048,7 @@ This will advance the world clock by a number of minutes.</p>
 <p>Output an item description</p>
 </td>
 <td>
-<p><strong>type</strong>=”describeItem”<br/>
+<p><strong>type</strong>="describeItem"<br/>
 <strong>itemId</strong>: the ID of the item to describe
 <p>Output the description of an item according to the current room renderer. See the section
 on room renderers but basically this will usually be the normal item description but if the 
@@ -2062,7 +2062,7 @@ room is dark it might change to 'You can't see anything.'
 <p>Output a room description</p>
 </td>
 <td>
-<p><strong>type</strong>=”describeRoom”<br/>
+<p><strong>type</strong>="describeRoom"<br/>
 <strong>roomId</strong>: the ID of the room to describe
 <p>Output the room description according to the current room renderer.</p>
 </td>
@@ -2073,7 +2073,7 @@ room is dark it might change to 'You can't see anything.'
 <p>Update an item description</p>
 </td>
 <td>
-<p><strong>type</strong>=”updateItemDescription”<br />
+<p><strong>type</strong>="updateItemDescription"<br />
 <strong>itemId</strong>: the item id of the item to update</p>
 <p>The description itself is set as the CDATA in the tag rather than
 being an attribute. </p>
@@ -2085,7 +2085,7 @@ being an attribute. </p>
 <p>Update a room description.</p>
 </td>
 <td>
-<p><strong>type</strong>=”updateRoomDescription”<br />
+<p><strong>type</strong>="updateRoomDescription"<br />
 <strong>roomId</strong>: the ID of the room to update the description
 for</p>
 <p>The description itself is set as the CDATA in the tag rather than
@@ -2099,7 +2099,7 @@ being an attribute. </p>
 Update the actors’ balance.</p>
 </td>
 <td>
-<p><strong>type</strong>=”updateBalance”<br/>
+<p><strong>type</strong>="updateBalance"<br/>
 <strong>amount</strong>: a floating point amount, may be negative. </p>
 </td>
 </tr>
@@ -2110,7 +2110,7 @@ Update the actors’ balance.</p>
 If an item has limited uses then deplete one use. </p>
 </td>
 <td>
-<p><strong>type</strong>=”useItem”<br />
+<p><strong>type</strong>="useItem"<br />
 <strong>itemId</strong>: the id of the item to deplete</p>
 </td>
 </tr>
@@ -2119,10 +2119,10 @@ If an item has limited uses then deplete one use. </p>
 <td>Fire an event.<br />
 Trigger an event to run.</td>
 <td>
-<p><strong>type</strong>=”fireEvent”<br />
+<p><strong>type</strong>="fireEvent"<br />
 <strong>eventId</strong>: a single specific event<br />
 <strong>eventIds</strong>: a pipe separated list of event IDs, <br/>
-e.g. eventIds=”1|2|3|4”. If more than one event is given then which
+e.g. eventIds="1|2|3|4". If more than one event is given then which
 event to run is chosen at random.<br />
 <strong>timeout</strong>: If timeout is specified then the event will
 run timeout game minutes in the future.<br />
@@ -2137,7 +2137,7 @@ world). </p>
 <p>Cycle through a list of events.</p>
 </td>
 <td>
-<p><strong>type</strong>=”cycleEvent”<br />
+<p><strong>type</strong>="cycleEvent"<br />
 <strong>eventIds</strong>: a pipe separated list of event IDs but this
 time instead of picking an event at random we cycle through each one
 every time the task is executed. Once the end of the list is reached it
@@ -2150,7 +2150,7 @@ will round robin back to the start.</p>
 <p>Points/Set a Counter</p>
 </td>
 <td>
-<p><strong>type</strong>=”points” or <strong>type</strong>="setCounter"<br/>
+<p><strong>type</strong>="points" or <strong>type</strong>="setCounter"<br/>
 <strong>key: </strong>counter to update (any string)<br />
 <strong>amount</strong>: amount to increment the counter (if the counter
 hadn’t previously been defined it starts off at zero).</p>
@@ -2164,7 +2164,7 @@ Start a new game. You should probably use this in conjunction with
 waitForKey below.</p>
 </td>
 <td>
-<p><strong>type</strong>=”newGame”<br/>
+<p><strong>type</strong>="newGame"<br/>
 The game data is re-read and a new game started from scratch.<br />
 The player can SAVE at any point and LOAD a game back. </p>
 </td>
@@ -2177,7 +2177,7 @@ The player can SAVE at any point and LOAD a game back. </p>
 messages or when moving a player to a different location. </p>
 </td>
 <td>
-<p><strong>type</strong>=”pause”<br />
+<p><strong>type</strong>="pause"<br />
 <strong>amount</strong>: duration of the pause in seconds. </p>
 </td>
 </tr>
@@ -2189,9 +2189,9 @@ messages or when moving a player to a different location. </p>
 Enter</p>
 </td>
 <td>
-<p><strong>type</strong>=”waitForKey”<br/>
+<p><strong>type</strong>="waitForKey"<br/>
 A message can be output using the text in the tags. e.g.
-&lt;<strong>consequence </strong>type=”waitForKey”&gt;Press [Enter] key
+&lt;<strong>consequence </strong>type="waitForKey"&gt;Press [Enter] key
 to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
 </td>
 </tr>
@@ -2203,7 +2203,7 @@ to continue…&lt;/<strong>consequence</strong>&gt; tags.</p>
 <p>See the section on combat for a full description. </p>
 </td>
 <td>
-<p><strong>type</strong>=”doAttack”<br />
+<p><strong>type</strong>="doAttack"<br />
 <strong>itemId</strong>: (optional) weapon to use<br />
 <strong>npcId</strong>: the NPC to attack.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to the 
@@ -2221,7 +2221,7 @@ current NPC. (See the section on NPC commands).<br/>
 </p>
 </td>
 <td>
-<p><strong>type</strong>=”applyDamage”<br/>
+<p><strong>type</strong>="applyDamage"<br/>
 <strong>amount</strong>: amount of hit points to deduct<br />
 <strong>npcId</strong>: (optional) the NPC to apply it to.<br/>
 You may use #{npcId} as the value here if the task or event is an NPC task, then it will apply to 
@@ -2243,7 +2243,7 @@ could result in the player being attacked because the assailant is currently ass
 <p>Block the current player action</p>
 </td>
 <td>
-<p><strong>type</strong>=”blockAction”</p>
+<p><strong>type</strong>="blockAction"</p>
 <p>
 This will prevent the current player input from being processed. Clearly if we reach this point 
 the current player input has normally already been processed. Hence this consequence only makes sense 
@@ -2262,7 +2262,7 @@ turn so using it in a general event or task will usually have no effect at all.<
 <p>Move an item in a particular direction</p>
 </td>
 <td>
-<p><strong>type</strong>=”moveItem”<br/>
+<p><strong>type</strong>="moveItem"<br/>
 <strong>itemId</strong>: the id of the item to move
 </p>
 <p>
@@ -2283,7 +2283,7 @@ role="doc-endnotes">
 <ol>
 <li id="fn1">
 <p> This is required only if it’s intended for the items to be pulled apart again. A 
-“REMOVE BATTERIES FROM TORCH” task will not work without this.
+"REMOVE BATTERIES FROM TORCH" task will not work without this.
 <a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎ </a>
 </p>
 </li>
