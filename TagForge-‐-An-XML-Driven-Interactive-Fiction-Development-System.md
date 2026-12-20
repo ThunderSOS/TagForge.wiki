@@ -2722,13 +2722,12 @@ All available rules are declared in the **\<handlerSelectRules\>** element in th
 
 ```xml
 <handlerSelectionRules package="org.happysoft.games.action.handler.rules">
+  <rule name="CheckNoMatchAndNormalise" implementation="NoMatchButNormaliseRule"/>
   <rule name="CheckTargetObjectIsNotNull" implementation="TargetObjectIsNotNullRule"/>
   <rule name="CheckTargetObjectIsNull" implementation="TargetObjectIsNullRule"/>
   <rule name="CheckTargetObjectAcceptsItems" implementation="TargetObjectAcceptsItemsRule"/>
   <rule name="CheckTargetObjectIsLocal" implementation="TargetObjectIsLocalRule"/>
   <rule name="CheckTargetIsInFriendRoom" implementation="TargetObjectIsInFriendRoomRule"/>
-  <rule name="CheckNoMatchForActionObject" implementation="NoMatchForActionObjectRule"/>
-  <rule name="CheckNoMatchForTargetObject" implementation="NoMatchForTargetObjectRule"/>
   <rule name="CheckActionObjectIsNotHere" implementation="ActionObjectIsNotHereRule"/>
   <rule name="CheckTargetObjectIsNotHere" implementation="TargetObjectIsNotHereRule"/>
   <rule name="NoMatch" implementation="NoMatchRule"/>
