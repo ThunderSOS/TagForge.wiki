@@ -2274,6 +2274,19 @@ for example.
 </p>
 </td>
 </tr>
+<tr>
+<td>41</td>
+<td>Broadcast Message.<br />
+Broadcast a message</td>
+<td>
+<p><strong>type</strong>="broadcastMessage"<br/>
+<strong>alert</strong>: true or false<br/>
+Broadcast message behaves the same as a normal message except local NPCs can react to it via their **onBroadcast** 
+configuration attribute.<br/>
+<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
+</p>
+</td>
+</tr>
 </tbody>
 </table>
 
