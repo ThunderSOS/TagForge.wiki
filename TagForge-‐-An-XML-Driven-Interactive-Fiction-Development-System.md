@@ -2806,13 +2806,12 @@ The rule text ought to be set when using it, e.g.
 
 <tr>
 <td>NoMatchButNormaliseRule</td>
-<td>Checks either the action item or target item from the sentence has a matching tag.
-If the action item matches then action and target are swapped and false is returned to continue rule evaluation.</br>
-If the action item does not have the required tag then target object is considered and false is returned to continue
-rule evaluation.<br> 
-If neither match then true is returned and rule evaluation stops.<br>
+<td>If neither the action item or target item from the sentence has a matching tag then evaluation stops.
+If the action item matches then action and target are swapped.</br>
+Otherwise the target object must have the tag.<br> 
+<br>
 This rule is useful for normalising<br>
-LOOK AT &lt;remote-object&gt; WITH BINOCULARS and LOOK THROUGH BINOCULARS AT &lt;remote-object&gt;. 
+<font face="Courier New">LOOK AT &lt;remote-object&gt; WITH BINOCULARS and LOOK THROUGH BINOCULARS AT &lt;remote-object&gt;.</font>
 <p>
 &lt;rule name=&quot;NoMatchButNormaliseRule&quot; override=&quot;ExamineHandler&quot; itemTag=&quot;viewer&quot;&gt;You need something to enhance your view with.&lt;/rule&gt;
 </p>
