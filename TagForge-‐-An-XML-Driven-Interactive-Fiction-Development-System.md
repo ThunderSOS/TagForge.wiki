@@ -2756,29 +2756,6 @@ Let's look at the rules individually:
 <td>TargetObjectIsNotNullRule</td>
 <td>Simply checks we have a two noun sentence. Nothing more.</td>
 </tr>
-<tr>
-<td>NoMatchForActionObjectRule</td>
-<td>Checks the action item from the sentence is to hand (either in the players inventory or in the 
-room somewhere) AND it has the tag specified by the rule.<br/>
-If it does and there's also a target object in the sentence then this rule will swap action and target 
-over to 'normalise' the sentence.<br/>
-e.g. LOOK THROUGH BINOCULARS AT RIVER, the target object here is the one we want to remotely examine and 
-the action object is the one doing the examining however, handlers further down the line will need the 
-action object to be the principle object.<br/>
-The BINOCULARS item requires a tag to say this is the viewer object.
-</td>
-</tr>
-
-<tr>
-<td>NoMatchForTargetObjectRule</td>
-<td>Checks the target item from the sentence is to hand (either in the players inventory or in the 
-room somewhere) AND it has the tag specified by the rule.<br/>
-No swap is performed for this rule because the action object is already in the correct place.<br/>
-e.g. LOOK AT RIVER THROUGH BINOCULARS, the action object here is the one we want to remotely examine and 
-the target object is the one doing the examining so nothing needs to change.<br/>
-The BINOCULARS item still requires a tag to say this is the viewer object.
-</td>
-</tr>
 
 <tr>
 <td>TargetObjectAcceptsItemsRule</td>
@@ -2824,6 +2801,21 @@ This rule is useful mainly for validation when nothing matches so you can output
 The rule text ought to be set when using it, e.g. 
 <p>
 &lt;rule name=&quot;CheckTargetObjectIsNotHere&quot; override=&quot;DefaultHandler&quot;&gt;You can't see :target: here.&lt;/rule&gt;
+</p>
+</td>
+</tr>
+
+<tr>
+<td>NoMatchButNormaliseRule</td>
+<td>Checks either the action item or target item from the sentence has a matching tag.
+If the action item matches then action and target are swapped and false is returned to continue rule evaluation.</br>
+If the action item does not have the required tag then target object is considered and false is returned to continue
+rule evaluation.<br> 
+If neither match then true is returned and rule evaluation stops.<br>
+This rule is useful for normalising<br>
+LOOK AT &lt;remote-object&gt; WITH BINOCULARS and LOOK THROUGH BINOCULARS AT &lt;remote-object&gt;. 
+<p>
+&lt;rule name=&quot;NoMatchButNormaliseRule&quot; override=&quot;ExamineHandler&quot; itemTag=&quot;viewer&quot;&gt;You need something to enhance your view with.&lt;/rule&gt;
 </p>
 </td>
 </tr>
@@ -2975,7 +2967,7 @@ Or how about PUSH CRATE SOUTH:
 
 ```xml
 <task id="200104" name="Push Crate">
-  <trigger action="PUSH" actionObject="CRATE" actionObjectAdjective="WOODEN" useDIrection="true"/>
+  <trigger action="PUSH" actionObject="CRATE" actionObjectAdjective="WOODEN" useDirection="true"/>
   <conditions>
      <condition type="roomHasItem" itemId="29">The crate isn't here.</condition>
   </conditions>
@@ -2987,7 +2979,7 @@ Or how about PUSH CRATE SOUTH:
 
 Notice the direction itself isn't built into the trigger so you can push the crate in any valid direction
 for the current location. The direction is pulled from the current context.\
-Also note that the removeItemFromRoom and addItemToRoom conseqences aren't used here, these would hardcode 
+Also note that the removeItemsFromRoom and addItemsToRoom conseqences aren't used here, these would hardcode 
 the action to a particular room. We use the specialised moveItem consequence type instead to figure out where
 to push the object. 
 
@@ -3215,7 +3207,7 @@ two dashes and a right angle bracket to close it.
 The NPC configuration sets up the initial values for an NPC. 
 
 ```xml
-<configuration initialRoom="1" initiLState="1" onBroadcast="99"/>
+<configuration initialRoom="1" initialState="1" onBroadcast="99"/>
 ```
 
 Most important of these is the initial room where the NPC starts off and the initial state that they 
