@@ -2096,7 +2096,7 @@ being an attribute. </p>
 <td>29</td>
 <td>
 <p>Update balance.<br />
-Update the actors’ balance.</p>
+Update the actors' balance.</p>
 </td>
 <td>
 <p><strong>type</strong>="updateBalance"<br/>
@@ -2281,9 +2281,8 @@ Broadcast a message</td>
 <td>
 <p><strong>type</strong>="broadcastMessage"<br/>
 <strong>alert</strong>: true or false<br/>
-Broadcast message behaves the same as a normal message except local NPCs can react to it via their <strong>onBroadcast</strong> 
-configuration attribute.<br/>
-<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
+Broadcast message behaves the same as a normal message (type 16 above) except local NPCs can react to it via 
+their <strong>onBroadcast</strong> configuration attribute.<br/>
 </p>
 </td>
 </tr>
