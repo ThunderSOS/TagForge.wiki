@@ -623,7 +623,7 @@ Adjective last item name parsing can be switched on by default in the \<system.p
 ## <span id="anchor-13"></span>Item Descriptions and Hidden Items
 
 Description is often just a **description** attribute in the item tag but for more detailed or extensive 
-descriptions you can enclose it in a \<**description**\>\<**description**\> 
+descriptions you can enclose it in a \<**description**\>\<**/description**\> 
 element within the full \<**item**\> definition.\
 If both happen to be present the (assumed to be) more detailed version in the description tag takes 
 precedence.
@@ -1422,7 +1422,7 @@ The checkGameState condition ensures that once it has happened it doesn’t happ
 ```xml
 <event id="600" name="Mrs Parsons children fire catapult at you" roomIds="6|7">
   <conditions>
-    <condition type=”chance” occurs=”1” probabilitySpace=”5”/>
+    <condition type="chance" occurs="1" probabilitySpace="5"/>
     <condition type="checkGameState" key="hasCatapultBeenFired" invert=”true”/>
   </conditions>
   <onSuccess>
@@ -1445,8 +1445,8 @@ There’s no need for an \<**onFailed\>** block, if either condition fails nothi
 Let's look further at conditions. 
 
 As mentioned above whether or not an event should run is determined by one or more conditions.\
-Conditions are declared in a \<**conditions**\>\</**conditions**\> block.\
-Each condition is declared in a \<**condition**\>\</**condition**\> element.
+Conditions are declared in a \<**conditions**\>\</**/conditions**\> block.\
+Each condition is declared in a \<**condition**\>\</**/condition**\> element.
 
 All conditions are evaluated in order. If any one condition fails then execution is short-circuited, no further 
 conditions will execute. If there is an \<**onFailed**\> block of consequences execution passes to that.\
@@ -2334,7 +2334,7 @@ Here’s an example of an event that makes use of a **gateway** condition:
   </conditions>
   <onSuccess>
     <consequence type="message">You note that there's no telescreen here.</consequence>
-  <onSuccess>
+  </onSuccess>
   <onFailed>
     <gateway>
       <condition type="checkRoomHasTag" tags="no-curfew|telescreen-hidden">
@@ -2895,8 +2895,8 @@ Caretaker NPC is and more importantly for this task where a DESK object has been
   </conditions>
   <onSuccess>
     <consequence type="message">You open the desk drawer.</consequence>
-    <consequence type="addItemToRoom" itemId="13">
-    <consequence type="removeItemFromRoom" itemId="12">
+    <consequence type="addItemToRoom" itemId="13"/>
+    <consequence type="removeItemFromRoom" itemId="12"/>
   </onSuccess>
 </task>
 ```
@@ -3068,7 +3068,7 @@ Here’s a task where you say a password in a location to open up a new location
 <task id="32600" name="Say Harry sent me">
   <trigger action="SAY" quote="HARRY SENT ME" roomId="326"/>
   <conditions>
-    <condition type="checkGameState" key="passwordHarrySet" value="true"\>Maybe a drink first? Check out the Victory Arms pub.
+    <condition type="checkGameState" key="passwordHarrySet" value="true">Maybe a drink first? Check out the Victory Arms pub.
     </condition>
   </conditions>
   <onSuccess>
@@ -3160,7 +3160,7 @@ The general structure is as follows (properties are optional):
 
 ```xml
 <npcs>
-  <npc id="40" name="Silas" altNames=”SILAS”>
+  <npc id="40" name="Silas" altNames="SILAS">
     <configuration initialRoom="999" initialState="1"/>
     <properties>
       <property name="loop_exit" value="false"/>
@@ -3239,7 +3239,7 @@ that state.
 Each action is defined as follows:
 
 ```xml
-<action type=”xxx” parameters...>(Optional message)</action>
+<action type="xxx" parameters...>(Optional message)</action>
 ```
 
 within a **\<state\>\</state\>** block.
@@ -4072,12 +4072,12 @@ TELL verb and the Npc you need to respond:
 
 ```xml
 <task id="32600" name="ASK Gandalf about the Ring">
-  <trigger action="ASK" npcId="50000">
+  <trigger action="ASK" npcId="50000"/>
   <conditions>
-    <condition type="checkNoun" nouns="RING">
+    <condition type="checkNoun" nouns="RING"/>
   </conditions>
   <onSuccess>
-    <consequence type="runNpcState" npcId="50000" nextState="20">
+    <consequence type="runNpcState" npcId="50000" nextState="20"/>
   </onSuccess>
 </task>
 ```
@@ -4086,13 +4086,13 @@ Then the NPC state machine state 20 interprets what is asked:
 
 ```xml
 <state id="20">
-  <action type="checkNoun" nouns="RING" onSuccess="21" onFail="22">
+  <action type="checkNoun" nouns="RING" onSuccess="21" onFail="22"/>
 </state>
 <state id="21">
-  <action type="message">Gandalf, urges you not to use it!</sction>
+  <action type="message">Gandalf, urges you not to use it!</action>
 </state>
 <state id="22">
-  ... more actions....
+  ... more actions ...
 </state>
 ```
 You can add checks for other nouns in state 22 and cascade through to support knowledge of as many 
@@ -4107,7 +4107,7 @@ can ask about a password or even ME.
 
 A TELL verb could be implemented as TELL \<npc\> ABOUT \<item\> in a similar manner. 
 
-NB, because of the way the parser works, ASK/TELL \item\> ABOUT \<npc\> will also be understood and 
+NB, because of the way the parser works, ASK/TELL \<item\> ABOUT \<npc\> will also be understood and 
 interpreted in exactly the same way. 
 
 ## <span id="anchor-44"></span>Giving NPCs Commands
