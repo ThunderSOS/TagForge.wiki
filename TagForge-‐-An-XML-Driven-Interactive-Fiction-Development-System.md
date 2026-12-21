@@ -144,7 +144,7 @@ the same thing. There are only five of these (by default). They are as follows:
 | \&apos; | '   | apostrophe     |
 | \&quot; | "   | quotation mark |
 
-Just use for example \&gt; wherever you want want \> to appear in text.\
+Just use for example \&gt; wherever you want \> to appear in text.\
 See further down when we describe some verb definitions.
 
 So that’s pretty much all there is to it.
@@ -229,7 +229,7 @@ Then after that we have the files that essentially define puzzles and interactio
 
 **events_xxx.xml** – events that can happen either as a consequence of player actions or they are just 
 things that happen randomly in the background. These are split into multiple files so you can group them 
-logically, each file shout be prefixed ‘**events**’ and ending with extension **.xml**.\
+logically, each file should be prefixed ‘**events**’ and ending with extension **.xml**.\
 I tend to split these according to events associated with areas of the map plus another file for more general 
 events.\
 We'll come to types of event and how to define them later on.  
@@ -576,7 +576,7 @@ to distinguish which one you mean, so you need to set attribute **adjectiveIsAdj
 Along with the name (adjective and noun) goes an article. So I could have defined name="THE ASSEMBLED BOARD" 
 or "A BOARD GAME" but you can declare article as a separate attribute which is simply **article** or 
 it can be declared with the name.\
-So setting name="THE ASSEMMBLED BOARD" or setting article="THE" and name="ASSEMBLED BOARD" in your item definition 
+So setting name="THE ASSEMBLED BOARD" or setting article="THE" and name="ASSEMBLED BOARD" in your item definition 
 are the same.\
 The article is used when the description is output.
 
@@ -2348,7 +2348,7 @@ Here’s an example of an event that makes use of a **gateway** condition:
 
 So the upshot of this event is either:
 1, If the room has a **no-telescreen** or **telescreen-hidden** tag then by default the player sees 
-the No telescreen here message unless it also has the tag ‘**dark’** in which case we we fall through 
+the No telescreen here message unless it also has the tag ‘**dark’** in which case we fall through 
 to the **onFailed** block.
 
 Or:
@@ -2705,7 +2705,7 @@ be the action object - that's the object we wish to examine.
 The adverb forms AT and WITH or THROUGH of LOOK detect this order reversal by checking for a matching 'viewer' 
 itemTag and swaps the two around if no match is found on the original action object.\
 Now further actions down the line that refer to the action item will behave correctly.\
-But note this check is also indiscrimate, the target object, even its presence is **not** considered at this 
+But note this check is also indiscriminate, the target object, even its presence is **not** considered at this 
 point.
 
 It's important to remember the swap only happens if the adverb and itemTag matches so there are no combinatorial 
@@ -3089,7 +3089,7 @@ so it must be clear exactly what to type.
 
 When specifying an adverb enhanced verb for use in a task you only need to specify the verb in the 
 trigger action, e.g. the following trigger specifies LOOK as a supported verb but it is only the 
-LOOK UP adverb enhanced form of LOOK that is actually supported, the UP adverb in the LOOK defiition
+LOOK UP adverb enhanced form of LOOK that is actually supported, the UP adverb in the LOOK definition
 is mapped to the DoTaskHandler. Here's an example trigger for clarity:
 
 ```xml
@@ -3124,7 +3124,7 @@ they typed doesn’t match:
 
 # <span id="anchor-40"></span>Non-Player Characters (NPCs)
 
-Non-Player Charaacters are all other characters that feature in your game. This could people, animals 
+Non-Player Characters are all other characters that feature in your game. This could people, animals 
 or beasts that attack or even inanimate objects that benefit from having a state machine. In the 1984 
 demo game, I model a lift as an NPC. Also see the Appendix for how the Quit Game function works.
 
@@ -3562,7 +3562,7 @@ The \<tag\> elements define how the trader reacts to different items according t
 item itself. So if an item has the tag **contraband** the first tag will be applied, etc.
 
 **priceModifier** changes the price the trader will buy an item for and **markup** changes the price 
-thay will sell it on for.\
+they will sell it on for.\
 The items' actual price is the base that these values are calculated from, so if an item has a price 
 of 5 the priceModifier -1 means the trader will pay 4 for it and markup of 2 means they will sell it 
 back to you for 7. 
@@ -3570,7 +3570,7 @@ back to you for 7.
 Also note the \<offer\> elements, which define the initial list of things the trader has for sale, how 
 much they cost and the sales pitch that goes with it.
 
-The banter for any item that you sell to the trader is defined in the game.xml file as as the TRADE type 
+The banter for any item that you sell to the trader is defined in the game.xml file as the TRADE type 
 auxiliary message. 
 
 Once trading is enabled the player can BUY, SELL and SWAP both physical items and virtual items such as 
@@ -3873,7 +3873,7 @@ Consider the following XML:
     <action type="message">
       No Minitrue pass? So what are you doing here?
                  
-      The guard clubs you with the butt of his gun and savagely beats you to the the ground. You have no chance of fighting back. 
+      The guard clubs you with the butt of his gun and savagely beats you to the ground. You have no chance of fighting back. 
       Darkness closes in...
                 
       ... Time passes ... 		
@@ -3890,7 +3890,7 @@ Consider the following XML:
       More guards arrive even though you saw no sign of anyone being summoned. 
       You are roughly handcuffed and transported to the windowless Ministry of Love. 
     </action>
-    <action type="waitForKey">...Press [Enter] to contine...</action>
+    <action type="waitForKey">...Press [Enter] to continue...</action>
     <action type="pause" amount="2.5"/>
     <action type="moveActor" roomId="900"/> <!-- Ministry of Love -->
     <action type="timeCost" timeCost="90"/>
@@ -3967,10 +3967,10 @@ We define hit points - so that the protagonist can suffer damage, and onAttack, 
 The **onAttack** state is a weighted random, so after an attack 3 out 4 times we'll jump to state 30 
 and 1 in 4 we jump to state 31.\
 Similarly the **onMissed** state can also be a weighted random but we're just using a single state here.\  
-These states deal the the Guards retaliation, either he attacks back or backs off and his reaction can be 
+These states deal the Guards retaliation, either he attacks back or backs off and his reaction can be 
 different depending on whether your attack was successful. 
 
-State 30 deals with with the guards retaliation attack on you and you'll notice an \<action type=\"chance\"\> 
+State 30 deals with the guards retaliation attack on you and you'll notice an \<action type=\"chance\"\> 
 action.\
 This defines a 70% chance of a successful attack - we branch again to states 32 or 33 depending on if the chance 
 comes up trumps.
@@ -3987,7 +3987,7 @@ THROW ACID AT GUARD.
 
 It's up to you. 
 
-The other states are used for different interactions, state 1 is the initial state when you first enter ther room and 
+The other states are used for different interactions, state 1 is the initial state when you first enter the room and 
 the guard asks to see your pass. State 10 is invoked from the SHOW PASS TO GUARD task. It checks whether or not have 
 the correct pass and the guard reacts accordingly. 
 
@@ -4809,7 +4809,7 @@ GIVE, INSERT, SMASH, LOCK, UNLOCK, PAY, PLUG, UNPLUG, REMOVE, TELL, THROW</p>
 <td>
 <p>Various Verbs</p>
 <p>This is a general handler which attempts to match what the player typed against a 
-task. If a task is found  then invokes it is invoked with all its associated conditions 
+task. If a task is found  then it is invoked with all its associated conditions 
 and consequences.<br/>
 See the section on Tasks for details on how to script a task and its sentence trigger. 
 </p>
