@@ -3456,7 +3456,7 @@ STATE_MODE.<br/>
   </state>
         
   <state id="5" value="WAITING IN KITCHEN"/>
-</npc>   
+</npc>
 ```
 
 So on encountering Mrs Parsons she will immediately ask you for help. This is the **choice** action defined.\
@@ -4170,7 +4170,7 @@ game.xml again provides the definitions for the renderers.
 Then the room where this renderer applies would include a tag as follows: 
 
 ```
-<room id=”1234” name=”Underground Tunnel” tags="dark">...</room>
+<room id="1234" name="Underground Tunnel" tags="dark">...</room>
 ... more rooms ...
 ```
 
