@@ -47,7 +47,7 @@ introduction.
 
 All the game files need to follow the syntax rules briefly described here.
 
-XML allows you to define “**elements**” also referred to as “**tags**” that may have “attributes” 
+XML allows you to define "**elements**" also referred to as "**"” that may have "attributes" 
 and use these as a simple markup. The terms ‘**tag**’ and ‘**element**’ do have specific meanings 
 but are often used interchangeably.
 
@@ -80,7 +80,7 @@ An element can contain what is called character data or CDATA for short, this is
 that lives between the open and close tag. For example:
 
 ```xml
-<room id=”1” name=”Living room”>Description of room can go here.</room>
+<room id="1" name="Living room">Description of room can go here.</room>
 ```
 
 Elements can be nested (elements within elements) so
@@ -108,7 +108,7 @@ in a rooms.xml definition file we have:
 
 ```xml
 <rooms>
-  <room id=”1” name=”Living room”>… </room>
+  <room id="1" name="Living room">… </room>
   ... more rooms ...
 </rooms>
 ```
@@ -154,7 +154,7 @@ So that’s pretty much all there is to it.
 One last post script, you will notice every file starts with the following line:
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8">
 ```
 
 Nobody knows why anymore... we just do it. Well, OK – it defines the character encoding 
@@ -194,20 +194,20 @@ useful when something isn't working as you expect it.
 
 Remember to switch it off again before releasing your game! 
 
-The last thing the game.xml file does is give you the definition of every verb the engine 
-understands including **all the directions** it knows about. 
+The last thing the game.xml file does is give you the definition of every verb the engine understands 
+including **all the directions** it knows about. 
 
-To define these things you need to know what \"class\" to map the verb to. This is the thing 
-that defines what the system does when it interprets a verb, like when you type INV or INVENTORY 
-and it lists everything you're carrying - something behind the scenes needs to actually do that.
+To define these things you need to know what \"class\" to map the verb to. This is the thing that defines 
+what the system does when it interprets a verb, like when you type INV or INVENTORY and it lists everything 
+you're carrying - something behind the scenes needs to actually do that.
 
-You don't need to know anything about how these things work, just that the verbs defined in 
-the game.xml file use them. It's important to get the spelling of the class name the exactly 
-right including capitalisation if you define any new verbs.
+You don't need to know anything about how these things work, just that the verbs defined in the game.xml 
+file use them. It's important to get the spelling of the class name the exactly right including capitalisation 
+if you define any new verbs.
 
-I've given a complete list of each of these classes in the Appendices, there's not many and I don't 
-envisage many new ones being needed as (we'll come it) the DoTaskHandler can cope with almost anything 
-that needs to change in the game world. And you can map as many verbs as you like to it. 
+I've given a complete list of each of these classes in the Appendices, there's not many and I don't envisage 
+many new ones being needed as (we'll come it) the DoTaskHandler can cope with almost anything that needs to 
+change in the game world. And you can map as many verbs as you like to it. 
 
 A complete description of the game.xml file is given in Appendix B.
 
@@ -238,52 +238,51 @@ We'll come to types of event and how to define them later on.
 Again we can split these either logically or simply because you don’t want the file to get too big.\
 I tend to split these along the same lines as events. 
 
-**npc_xxx.xml** – Non Player Character state machines (NPCs). Unless you have a bunch of NPCs 
-that don’t do anything except say hello I’d definitely split these into different files as 
-even two NPCs in the same file can get quite difficult to read through.
+**npc_xxx.xml** – Non Player Character state machines (NPCs). Unless you have a bunch of NPCs that don’t do 
+anything except say hello I’d definitely split these into different files as even two NPCs in the same file 
+can get quite difficult to read through.
 
-And that’s it! You’ll be amazed with what can be done with minimally just seven files. Actually even 
-less if you don’t define any events or synonyms.
+And that’s it! You’ll be amazed with what can be done with minimally just seven files. Actually even less if 
+you don’t define any events or synonyms.
 
 
 ## <span id="anchor-7"></span>Game Development
 
-When developing your game these .xml files need to live in a folder called **dev** under the 
-main folder of your install.
+When developing your game these .xml files need to live in a folder called **dev** under the main folder of 
+your install.
 
-Simply typing run (run.bat or ./run.sh on Linux or MacOS) will run your game directly from the 
-XML in the dev folder.
+Simply typing run (run.bat or ./run.sh on Linux or MacOS) will run your game directly from the XML in the dev 
+folder.
 
-If you prefer to keep your files in a different folder you can use run \<folder\> to run your 
-game from there instead.
+If you prefer to keep your files in a different folder you can use run \<folder\> to run your game from there 
+instead.
 
-If there is no folder then the run script will look for a file with the same name which contains 
-an encrypted version of the folder contents.
+If there is no folder then the run script will look for a file with the same name which contains an encrypted 
+version of the folder contents.
 
-If you don't provide a folder name and there is no dev folder either then the run script will attempt 
-to run a game from a file called gamedata.dat.
+If you don't provide a folder name and there is no dev folder either then the run script will attempt to run a 
+game from a file called gamedata.dat.
 
-So it will check for a specified folder first if provided, then a folder called 'dev', if that doesn’t 
-exist ir isn't specified it will expect a gamedata.dat file to run a game from.
+So it will check for a specified folder first if provided, then a folder called 'dev', if that doesn’t exist or 
+isn't specified it will expect a gamedata.dat file to run a game from.
 
-gamedata.dat is an encrypted version of all the game xml files found in the dev folder. Encrypted 
-because obviously these files contain the solutions to all your puzzles.\
-Of course anyone with enough tenacity and know-how will be able to figure out how to decrypt it but it 
-will at least keep your puzzles safe from most prying eyes.
+gamedata.dat is an encrypted version of all the game xml files found in the dev folder. Encrypted because obviously 
+these files contain the solutions to all your puzzles.\
+Of course anyone with enough tenacity and know-how will be able to figure out how to decrypt it but it will at 
+least keep your puzzles safe from most prying eyes.
 
-There are a few options for generating the gamedata.dat file (it doesn't have to be called gamedata.dat 
-for starters) but we will cover that in Appendix A. 
+There are a few options for generating the gamedata.dat file (it doesn't have to be called gamedata.dat for starters) 
+but we will cover that in Appendix A. 
 
-A sample folder is provided with a game.xml file providing verb definitions and (eventually) a skeleton 
-game. You can rename this folder to **dev** to start building your own game.
+A sample folder is provided with a game.xml file providing verb definitions and (eventually) a skeleton game. You can 
+rename this folder to **dev** to start building your own game.
 
 When a player SAVEs their game the save files are also encrypted in the same way.
 
 # <span id="anchor-7b"></span>Actors 
-When the player types a command usually it is requesting the player to do something. However, NPCs can also 
-be given commands and act upon them so there is the concept of an **actor** that plays the role.
-So usually the **actor** is the Player but it may be an NPC if they have been commanded to do something by the 
-player.
+When the player types a command usually it is requesting the player to do something. However, NPCs can also be given 
+commands and act upon them so there is the concept of an **actor** that plays the role.
+So usually the **actor** is the Player but it may be an NPC if they have been commanded to do something by the player.
 
 This distinction becomes important when writing your tasks because both the player and NPCs can act them out.\
 You will see task consequences referring to 'actor' later on. 
@@ -294,25 +293,24 @@ We'll get to that.
 
 So let's have a closer look at verbs and how they are defined. 
 
-All verbs are defined in the game.xml resource file. This defines the verb, any prepositions or adverbs 
-it understands, any synonyms for the verb and it’s implementation class (as touched upon above).\
+All verbs are defined in the game.xml resource file. This defines the verb, any prepositions or adverbs it understands, 
+any synonyms for the verb and it’s implementation class (as touched upon above).\
 You will also define the help output that shows verb syntax that should be used by the player.
 
-You can create as many synonyms for any verb as you like, they will all automatically point to the same 
-handler. Synonyms are defined by using the | (pipe) character to create a list.
+You can create as many synonyms for any verb as you like, they will all automatically point to the same handler. Synonyms 
+are defined by using the | (pipe) character to create a list.
 
-Technically the parser will only interpret words it knows and should there be more than one verb in a 
-sentence only the last verb read will matter. So it won’t make any difference if the player types something
-like GO NORTH, GO will be ignored unless you explicitly define it as a verb and map it to a handler.
+Technically the parser will only interpret words it knows and should there be more than one verb in a sentence only the 
+last verb read will matter. So it won’t make any difference if the player types something like GO NORTH, GO will be 
+ignored unless you explicitly define it as a verb and map it to a handler.
 
-Words the parser doesn’t know as verbs, adverbs, nouns, adjectives or prepositions are actually stored up 
-and if needed it will attempt to interpret them as the name of an NPC.
+Words the parser doesn’t know as verbs, adverbs, nouns, adjectives or prepositions are actually stored up and if needed 
+it will attempt to interpret them as the name of an NPC.
 
 As an aside:\
-Internally every action requires a handler, e.g. directional movements are all handled by the 
-**DirectionHandler** class.\
-The majority of verbs are handled by the general **DoTaskHandler** class which invokes a set of actions that 
-you define so it can be made to change almost anything in the game world.\
+Internally every action requires a handler, e.g. directional movements are all handled by the **DirectionHandler** class.\
+The majority of verbs are handled by the general **DoTaskHandler** class which invokes a set of actions that you define 
+so it can be made to change almost anything in the game world.\
 This means new verbs rarely require a new specialized handler, the existing handlers should cover everything.
 
 Tasks are fully described later.
@@ -459,30 +457,28 @@ of the tasks_xxx.xml files. JEMMY, PRISE and SMASH all do the same thing.
 
 All of these verbs are mapped to the **DoTaskHandler**.
 
-So these verbs are much more general in scope than the first category as the consequences of using 
-them are fully scriptable and can affect the player, items the player is carrying, items in the current 
-room or any room, the room itself (the description can be changed, exits added or removed), invoke an 
-NPC or multiple NPCs – basically any object in the game world can be manipulated as a consequence of 
-completing a task.
+So these verbs are much more general in scope than the first category as the consequences of using them are fully 
+scriptable and can affect the player, items the player is carrying, items in the current room or any room, the room 
+itself (the description can be changed, exits added or removed), invoke an NPC or multiple NPCs – basically any 
+object in the game world can be manipulated as a consequence of completing a task.
 
 See the section on tasks for full details on how to script tasks.
 
 ## <span id="anchor-11"></span>Verbs With Adverbs
 
-The last type of verb construct is those that use an adverb. Adverbs can be used to make a verb context 
-sensitive.
+The last type of verb construct is those that use an adverb. Adverbs can be used to make a verb context sensitive.
 
-These verbs can be used anywhere like category one verbs or like category two verbs where they're mapped 
-to the DoTaskHandler or other special handlers which map certain \"classes\" of item (items with a particular 
-**tag**) to an event.
+These verbs can be used anywhere like category one verbs or like category two verbs where they're mapped to the 
+DoTaskHandler or other special handlers which map certain \"classes\" of item (items with a particular **tag**) to 
+an event.
 
 A full discussion of this form is given later in the section on Events. 
 
-Suffice to say the event is defined per item and verb so different items can change the world in different 
-ways with the same verb.
+Suffice to say the event is defined per item and verb so different items can change the world in different ways with 
+the same verb.
 
-Other adverbs may be defined as essentially further synonyms for existing verbs, e.g PICK UP is the same thing
-as GET or TAKE but PICK LOCK means something different. 
+Other adverbs may be defined as essentially further synonyms for existing verbs, e.g PICK UP is the same thing as GET 
+or TAKE but PICK LOCK means something different. 
 
 These verbs have to be defined against the **AdverbHandler** with an extra \<**adverbs**\>\</**adverbs**\> 
 element enclosed within the main \<**verb**\> element. The \<**adverbs**\> element define each adverb to
@@ -491,8 +487,8 @@ be used and a more specific handler that that adverb invokes. e.g:
 ```xml
 <verb synonyms="SWITCH|TURN" implementation="AdverbHandler">
   <adverbs>
-    <adverb names=”ON” handler=”ItemActionListener” itemTag="activatable"/>
-    <adverb names=”OFF” handler=”ItemActionListener” itemTag="deactivatable"/>
+    <adverb names="ON" handler="ItemActionListener" itemTag="activatable"/>
+    <adverb names="OFF" handler="ItemActionListener" itemTag="deactivatable"/>
   </adverbs>
   <help>SWITCH ON|OFF [adjective] noun</help>
 </verb>
@@ -640,7 +636,7 @@ Example:
 
 ```xml
 <item id="102" name="LAMP" 
-  description="The glass will definitely fall if struck with something. You're surprised nobody has broken it already." 
+  description="The glass will definitely fall if struck with something. You're surprised nobody has broken it already."
   fixed="true" 
   hidden="true"/>
 ```
@@ -683,7 +679,7 @@ We cover NPCs more fully later on.
 ## <span id="anchor-15"></span>Fixed Items
 
 ```xml
-<item id="2" 
+<item id="2"
   name="DESK" 
   description="It is out of sight of the Telescreen in an alcove. This means the drawer could be used to store contraband." 
   fixed="true"/>
